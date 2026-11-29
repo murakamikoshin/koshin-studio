@@ -7,6 +7,13 @@
   <language>ja</language>
   <atom:link href="https://koshinstudio.com/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>絞り込みを足したら「読み込めませんでした」：Firestore の複合インデックスは、並べる向きが違うと使えない（12 通りを数えたら 3 通り足りなかった）</title>
+    <link>https://koshinstudio.com/notes/firestore-filter-indexes/</link>
+    <guid isPermaLink="true">https://koshinstudio.com/notes/firestore-filter-indexes/</guid>
+    <pubDate>Sun, 29 Nov 2026 15:00:00 GMT</pubDate>
+    <description>弾幕メーカーの一覧で、難しさの絞り込みと「作者＋クリア条件」だけが読めなかった。昇順のインデックスはあったのに降順で並べていたことと、条件を足して形が増えたこと。クエリの形 12 通りを firestore.indexes.json と突き合わせる検査（直す前は 3 通り不足、直した後は 0）と、効かない絞り込みを画面から消した直し方。</description>
+  </item>
+  <item>
     <title>SwiftUI で翻訳キーがそのまま画面に出た：LocalizedStringKey に \(値) を埋め込むと、キーが別物になる（同じ間違いを 2 回）</title>
     <link>https://koshinstudio.com/notes/localizedstringkey-interpolation/</link>
     <guid isPermaLink="true">https://koshinstudio.com/notes/localizedstringkey-interpolation/</guid>
