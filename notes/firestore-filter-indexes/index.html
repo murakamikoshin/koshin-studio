@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>絞り込みを足したら「読み込めませんでした」：Firestore の複合インデックスは、並べる向きが違うと使えない — Koshin Studio</title>
+<meta name="description" content="弾幕メーカーの「世界のステージ」で、難しさの絞り込みと「作者＋クリア条件」の組み合わせだけが読み込めなかった。原因は Firestore の複合インデックスの不足で、1 つは昇順のインデックスはあったのに降順で並べていたこと。クエリの形を 12 通り書き出して数える小さな検査と、効かない絞り込みを画面から消した直し方の記録。">
+<meta property="og:title" content="絞り込みを足したら「読み込めませんでした」：Firestore の複合インデックスは、並べる向きが違うと使えない">
+<meta property="og:description" content="昇順のインデックスはあったのに、降順で並べていた。クエリの形を 12 通り書き出したら、3 通りにインデックスが無かった。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="icon" href="/favicon.ico?v=1697d589" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=b9d7922f" type="image/svg+xml" sizes="any">
+<link rel="icon" href="/assets/icon/icon-192.png?v=e2566235" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
+<link rel="manifest" href="/site.webmanifest">
+<script>document.documentElement.className+=" js"</script>
+<link rel="stylesheet" href="/style.css?v=d07261d4">
+<meta name="google-adsense-account" content="ca-pub-3863314847163872">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://koshinstudio.com/notes/firestore-filter-indexes/">
+<meta property="og:url" content="https://koshinstudio.com/notes/firestore-filter-indexes/">
+<meta property="og:site_name" content="Koshin Studio">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Koshin Studio — Notes" href="https://koshinstudio.com/feed.xml">
+<link rel="alternate" type="text/markdown" href="https://koshinstudio.com/notes/firestore-filter-indexes/index.md">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"絞り込みを足したら「読み込めませんでした」：Firestore の複合インデックスは、並べる向きが違うと使えない（12 通りを数えたら 3 通り足りなかった）","url":"https://koshinstudio.com/notes/firestore-filter-indexes/","description":"弾幕メーカーの一覧で、難しさの絞り込みと「作者＋クリア条件」だけが読めなかった。昇順のインデックスはあったのに降順で並べていたことと、条件を足して形が増えたこと。クエリの形 12 通りを firestore.indexes.json と突き合わせる検査（直す前は 3 通り不足、直した後は 0）と、効かない絞り込みを画面から消した直し方。","datePublished":"2026-11-30","dateModified":"2026-11-30","inLanguage":"ja","image":"https://koshinstudio.com/assets/og/og_notes_firestore-filter-indexes.jpg","author":{"@id":"https://koshinstudio.com#koshin"},"publisher":{"@id":"https://koshinstudio.com#studio"},"mainEntityOfPage":"https://koshinstudio.com/notes/firestore-filter-indexes/"},{"@type":"Person","@id":"https://koshinstudio.com#koshin","name":"Koshin","jobTitle":"Webエンジニア・アプリエンジニア","url":"https://koshinstudio.com/about/","worksFor":{"@id":"https://koshinstudio.com#studio"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Koshin Studio","item":"https://koshinstudio.com/"},{"@type":"ListItem","position":2,"name":"Notes","item":"https://koshinstudio.com/notes/"},{"@type":"ListItem","position":3,"name":"絞り込みを足したら「読み込めませんでした」：Firestore の複合インデックスは、並べる向きが違うと使えない（12 通りを数えたら 3 通り足りなかった）","item":"https://koshinstudio.com/notes/firestore-filter-indexes/"}]}]}</script>
+<meta property="og:image" content="https://koshinstudio.com/assets/og/og_notes_firestore-filter-indexes.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+</head>
+<body class="article">
+<canvas id="motes"></canvas>
+
+<header class="site"><div class="wrap">
+  <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
+  <nav><a href="/works/">Works</a><a href="/works/#game">Games</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/calc/">Tools</a><a href="/about/">About</a></nav>
+</div></header>
+
+<main><div class="wrap">
+  <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/notes/">Notes</a><i aria-hidden="true">›</i><span aria-current="page">絞り込みを足したら「読み込めませんでした」：Firestore の複合インデックスは、並べる向きが違うと使えない（12 通りを数えたら 3 通り足りなかった）</span></nav>
+  <h1>絞り込みを足したら「読み込めませんでした」：Firestore の複合インデックスは、並べる向きが違うと使えない（12 通りを数えたら 3 通り足りなかった）</h1>  <div class="rule"></div><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-11-30</p><!--/byline--><p class="lead">弾幕メーカー 開発の記録 ／ 2026年11月</p>
+
+  <p>iOS アプリ<a href="/works/danmaku-maker/">「弾幕メーカー」</a>には、みんなが投稿したステージを並べる「世界のステージ」という一覧があります。並び順（人気・新着・むずかしい・急上昇）のほかに、クリア条件・難しさ・作者で絞り込めます。データは Cloud Firestore に入っていて、アプリから直接クエリを投げて 20 件ずつ読みます。</p>
+  <p>この一覧で、<strong>ある組み合わせを選んだときだけ「読み込めませんでした。電波の良い場所でもう一度お試しください。」と出る</strong>不具合が 2 つありました。</p>
+  <ul>
+    <li>難しさ（かんたん・ふつう・むずかしい・鬼）で絞り込んだとき</li>
+    <li>作者で絞り込んだ一覧で、さらにクリア条件を選んだとき</li>
+  </ul>
+  <p>どちらも電波ではなく、<strong>そのクエリに合う Firestore の複合インデックスが無かった</strong>のが原因です。しかも 1 つは、「既存のインデックスで足りる」と判断して足さなかったものでした。この記事は、なぜ足りなかったのか、クエリの形を全部書き出してインデックスと突き合わせる小さな検査、そして「効かない絞り込みを画面に出さない」直し方の記録です。</p>
+  <p class="note">この記事は、弾幕メーカーのリポジトリのコミット（絞り込みを足した <code>ac9daca</code>・<code>03e3a19</code>、インデックスを足した <code>06bfaee</code>・<code>3f2a165</code>、画面を直した <code>b2c854e</code>。いずれも 2026 年 11 月）と、そのコードから書いています。検査の結果は、記事を書くときにそれぞれのコミットの <code>firestore.indexes.json</code> に対して実際に走らせたものです。</p>
+<!--toc-->
+  <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">起きたこと：2 つの組み合わせだけが読めなかった</a></li><li><a href="#s2">「既存のインデックスで足りる」が外れた理由：向きが逆だった</a></li><li><a href="#s3">もう 1 つの不足：絞り込みを重ねると、別のインデックスになる</a></li><li><a href="#s4">クエリの形を全部書き出して、インデックスと突き合わせる</a></li><li><a href="#s5">インデックスを足すだけでなく、効かない絞り込みを画面から消した</a></li><li><a href="#s6">Firestore で絞り込みを足す人へ：確かめる 4 つ</a></li></ol></nav>
+<!--/toc-->
+  <h2 class="rv" id="s1">起きたこと：2 つの組み合わせだけが読めなかった</h2>
+  <div class="scroll rv"><table>
+    <thead><tr><th></th><th>難しさの絞り込み</th><th>作者＋クリア条件</th></tr></thead>
+    <tbody>
+      <tr><td>機能を足したコミット</td><td><code>03e3a19</code>（11 月 10 日）</td><td><code>ac9daca</code>（11 月 9 日）</td></tr>
+      <tr><td>そのとき足したインデックス</td><td>なし（コミットの説明に「既存の索引で足りる」）</td><td>1 つ（<code>status</code>＋<code>authorUid</code>＋<code>likes</code>↓）。クリア条件つきの分は無し</td></tr>
+      <tr><td>インデックスを足したコミット</td><td><code>06bfaee</code>（11 月 24 日）</td><td><code>3f2a165</code>（11 月 24 日）</td></tr>
+      <tr><td>足したインデックス</td><td><code>status</code>＋<code>hardRate</code>↓<br><code>status</code>＋<code>mode</code>＋<code>hardRate</code>↓</td><td><code>status</code>＋<code>authorUid</code>＋<code>mode</code>＋<code>likes</code>↓</td></tr>
+    </tbody>
+  </table></div>
+  <p>コード上は、どちらも機能を足した日から 11 月 24 日まで、合うインデックスがありませんでした（本番に出ていた期間は、この記事では確かめていません）。</p>
+
+  <h2 class="rv" id="s2">「既存のインデックスで足りる」が外れた理由：向きが逆だった</h2>
+  <p>難しさの絞り込みは、サーバーが持っている <code>hardRate</code>（クリア数 ÷ 挑戦数。挑戦 10 回以上のステージだけに値が入る）を範囲で絞ります。アプリのクエリはこうです。</p>
+  <pre><code>var q: Query = Firestore.firestore().collection("stages")
+    .whereField("status", isEqualTo: "published")
+if let mode { q = q.whereField("mode", isEqualTo: mode.rawValue) }
+if let difficulty {
+    // 難しさで絞るときは、クリア率の高い（やさしい）順に並べる
+    q = q.whereField("hardRate", isGreaterThanOrEqualTo: difficulty.range.from)
+         .whereField("hardRate", isLessThan: difficulty.range.to)
+         .order(by: "hardRate", descending: true)
+}</code></pre>
+  <p>範囲はこう決めています（<code>[from, to)</code>。かんたんの上限が 1 ではなく 1.0001 なのは、クリア率 100% を含めるためです）。</p>
+  <div class="scroll rv"><table>
+    <thead><tr><th>難しさ</th><th>hardRate の範囲</th></tr></thead>
+    <tbody>
+      <tr><td>かんたん</td><td>0.5 以上 1.0001 未満</td></tr>
+      <tr><td>ふつう</td><td>0.2 以上 0.5 未満</td></tr>
+      <tr><td>むずかしい</td><td>0.05 以上 0.2 未満</td></tr>
+      <tr><td>鬼</td><td>0 以上 0.05 未満</td></tr>
+    </tbody>
+  </table></div>
+  <p>一方、それまでにあったインデックスは、並び順「むずかしい」（クリア率の<strong>低い</strong>順）のためのものでした。</p>
+  <pre><code>// 並び順「むずかしい」のクエリ
+q.order(by: "hardRate", descending: false)
+
+// それに合わせて作ってあったインデックス
+{ "fieldPath": "status",   "order": "ASCENDING" },
+{ "fieldPath": "hardRate", "order": "ASCENDING" }</code></pre>
+  <p>同じ <code>status</code> と <code>hardRate</code> の組なので「足りる」と見えますが、難しさの絞り込みは <code>hardRate</code> を<strong>降順</strong>で並べています。Firestore の複合インデックスは、項目ごとに昇順か降順かを決めて作るもので、<strong>昇順で作ったインデックスは、降順で並べるクエリには使われません</strong>。単一項目のインデックス（Firestore が自動で作る分）は昇順・降順の両方がありますが、等号の絞り込み（<code>status</code>）と組み合わせた時点で複合インデックスが要るので、向きまで合わせて用意する必要があります。</p>
+  <p>直したコミット（<code>06bfaee</code>）は、<code>firestore.indexes.json</code> にこの 2 つを足しただけです。</p>
+  <pre><code>{ "collectionGroup": "stages", "queryScope": "COLLECTION",
+  "fields": [
+    { "fieldPath": "status",   "order": "ASCENDING" },
+    { "fieldPath": "hardRate", "order": "DESCENDING" }
+  ] },
+{ "collectionGroup": "stages", "queryScope": "COLLECTION",
+  "fields": [
+    { "fieldPath": "status",   "order": "ASCENDING" },
+    { "fieldPath": "mode",     "order": "ASCENDING" },
+    { "fieldPath": "hardRate", "order": "DESCENDING" }
+  ] }</code></pre>
+  <p class="note">クエリの並びを昇順に変えれば、新しいインデックスを足さずに済みました。ただ、難しさで絞った一覧は「その難しさの中で、やさしい方から」並べたかったので、並びはそのままにしてインデックスを足しています。</p>
+
+  <h2 class="rv" id="s3">もう 1 つの不足：絞り込みを重ねると、別のインデックスになる</h2>
+  <p>作者での絞り込みは、その作者の公開ステージを、いいねの多い順に並べます。足したとき（<code>ac9daca</code>）、クリア条件でも絞れるように引数を用意していました。</p>
+  <pre><code>func fetchByAuthor(uid: String, mode: Mode? = nil, after cursor: DocumentSnapshot?) async throws -> StagePage {
+    var q: Query = Firestore.firestore().collection("stages")
+        .whereField("status", isEqualTo: "published")
+        .whereField("authorUid", isEqualTo: uid)
+    if let mode { q = q.whereField("mode", isEqualTo: mode.rawValue) }
+    q = q.order(by: "likes", descending: true)
+    …
+}</code></pre>
+  <p>ところが、そのとき足したインデックスは <code>status</code>＋<code>authorUid</code>＋<code>likes</code>↓ の 1 つだけでした。<code>if let mode</code> の 1 行で、等号の絞り込みが 1 つ増えます。<strong>等号で絞る項目が増えれば、それを含む別の複合インデックスが要ります</strong>。足りなかったのは <code>status</code>＋<code>authorUid</code>＋<code>mode</code>＋<code>likes</code>↓ で、<code>3f2a165</code> で足しました。</p>
+  <p>コードを読むと、<code>if</code> で条件を足すたびに、クエリの「形」が倍に増えるのが分かります。1 つの関数に見えても、Firestore から見ると別々のクエリです。</p>
+
+  <h2 class="rv" id="s4">クエリの形を全部書き出して、インデックスと突き合わせる</h2>
+  <p>「足りるはず」と頭で判断して 2 回外したので、<strong>アプリが投げうるクエリの形を全部書き出して、<code>firestore.indexes.json</code> と機械で突き合わせる</strong>ことにしました。世界のステージの一覧で投げる形は、次の 12 通りです。</p>
+  <ul>
+    <li>並び順 4 種（人気・新着・むずかしい・急上昇）× クリア条件あり／なし ＝ 8 通り</li>
+    <li>難しさで絞る（4 段階とも形は同じ）× クリア条件あり／なし ＝ 2 通り</li>
+    <li>作者で絞る × クリア条件あり／なし ＝ 2 通り</li>
+  </ul>
+  <p>ステージ名の検索は Cloud Functions 経由でアプリから直接クエリを投げないので、ここには入れていません。検査のスクリプトは Node.js で 40 行ほどです。</p>
+  <pre><code>// check-indexes.mjs：node check-indexes.mjs firebase/firestore.indexes.json
+import { readFileSync } from 'node:fs';
+const { indexes } = JSON.parse(readFileSync(process.argv[2], 'utf8'));
+
+// 形 ＝ 等号で絞る項目（順不同）＋ 並べる項目と向き
+const shapes = [];
+const sorts = { popular: ['likes', 'DESCENDING'], new: ['createdAt', 'DESCENDING'],
+                hard: ['hardRate', 'ASCENDING'], trending: ['trending', 'DESCENDING'] };
+for (const mode of [false, true]) {
+  const eq = mode ? ['status', 'mode'] : ['status'];
+  for (const [name, order] of Object.entries(sorts))
+    shapes.push({ name: `並び順:${name}${mode ? '+クリア条件' : ''}`, eq, order });
+  shapes.push({ name: `難しさ${mode ? '+クリア条件' : ''}`, eq, order: ['hardRate', 'DESCENDING'] });
+  shapes.push({ name: `作者${mode ? '+クリア条件' : ''}`, eq: [...eq, 'authorUid'], order: ['likes', 'DESCENDING'] });
+}
+
+// 等号の項目がそろっていて、最後の項目が「並べる項目と向き」に一致するか
+const fits = (ix, s) => {
+  if (ix.collectionGroup !== 'stages' || ix.queryScope !== 'COLLECTION') return false;
+  const f = ix.fields;
+  if (f.length !== s.eq.length + 1) return false;
+  const head = f.slice(0, -1).map((x) => x.fieldPath).sort().join();
+  const last = f[f.length - 1];
+  return head === [...s.eq].sort().join()
+      && last.fieldPath === s.order[0] && last.order === s.order[1];
+};
+
+let miss = 0;
+for (const s of shapes) {
+  const ok = indexes.some((ix) => fits(ix, s));
+  if (!ok) miss++;
+  console.log(ok ? '○' : '✕', s.name);
+}
+console.log(`${shapes.length} 通り中、インデックスが無いもの ${miss}`);
+process.exit(miss ? 1 : 0);</code></pre>
+  <p>これを、弾幕メーカーの各コミットの <code>firestore.indexes.json</code> に対して走らせた結果です。</p>
+  <div class="scroll rv"><table>
+    <thead><tr><th>コミット</th><th>無かった形</th><th>数</th></tr></thead>
+    <tbody>
+      <tr><td><code>03e3a19</code>（難しさを足した直後）</td><td>難しさ／難しさ＋クリア条件／作者＋クリア条件</td><td>3</td></tr>
+      <tr><td><code>06bfaee</code>（難しさの分を足した）</td><td>作者＋クリア条件</td><td>1</td></tr>
+      <tr><td><code>3f2a165</code>（作者＋クリア条件の分を足した）</td><td>なし</td><td>0</td></tr>
+    </tbody>
+  </table></div>
+  <p>実際に読み込めなかった 2 つの組み合わせと、検査が ✕ を付けた形は一致しました。<strong>機能を足した時点でこれを走らせていれば、3 つとも足す前に見つかった</strong>ことになります。終了コードを 1 にしてあるので、CI やデプロイ前の検査に入れれば、足りないまま出すのを止められます。</p>
+  <p>使うときの注意です。</p>
+  <ul>
+    <li><strong>形の一覧は手で書いています。</strong>クエリを作るコードを変えたら、ここも直す必要があります。コードから自動で拾う仕組みではありません</li>
+    <li><strong>判定は「完全に一致するインデックスがあるか」だけです。</strong>Firestore は、等号だけの絞り込みなら複数のインデックスを組み合わせて使えることがあるので、この検査が ✕ でも実際には通る場合があります。</li>
+    <li><strong>範囲の絞り込みと並べる項目が同じ（<code>hardRate</code>）前提です。</strong>範囲で絞る項目と別の項目で並べるクエリは、この形では表せません</li>
+  </ul>
+  <p class="note">もう 1 つ、見つけにくかった理由があります。アプリは読み込みの失敗を <code>catch</code> で受けて <code>failed = true</code> にするだけで、エラーの中身を残していませんでした。Firestore は、インデックスが無いときのエラーに、作るためのリンクを付けて返します。開発用のビルドだけでもエラーを書き出していれば、「電波」ではないことはすぐ分かったはずです。</p>
+
+  <h2 class="rv" id="s5">インデックスを足すだけでなく、効かない絞り込みを画面から消した</h2>
+  <p>インデックスを足して読めるようになったあと、もう 1 つ問題が残りました。<strong>選べるのに、効いていないチップがあった</strong>ことです。クエリを見ると、組み合わせによっては並び順が使われていません。</p>
+  <div class="scroll rv"><table>
+    <thead><tr><th>今かけている条件</th><th>実際の並び</th><th>効かないもの</th></tr></thead>
+    <tbody>
+      <tr><td>作者で絞り込み中</td><td>いいねの多い順だけ</td><td>並び順・難しさ</td></tr>
+      <tr><td>難しさで絞り込み中</td><td>クリア率の高い順だけ</td><td>並び順</td></tr>
+      <tr><td>ステージ名で検索中</td><td>検索の結果（Cloud Functions がクリア条件だけ受け取る）</td><td>並び順・難しさ</td></tr>
+    </tbody>
+  </table></div>
+  <p>難しさで絞り込みながら「新着」を押しても、並びは変わりません。押した人から見ると、壊れているように見えます。そこで、画面を直したコミット（<code>b2c854e</code>）で次のようにしました。</p>
+  <ul>
+    <li>作者で絞り込んでいる間は、難しさと並び順のチップを出さない</li>
+    <li>難しさで絞り込んでいる間は、並び順のチップを出さない。代わりに難しさの説明に「クリア率の高い順に並びます」と書く（10 言語）</li>
+    <li>検索中は、難しさのチップを並び順と同じく薄くして押せなくする</li>
+    <li>絞り込みの欄を畳んだときに出す「今かけている条件」の 1 行にも、効いていない難しさは出さない</li>
+  </ul>
+  <pre><code>// 並び順は、作者で絞り込んでいるとき（いいね順だけ）と、
+// 難しさで絞り込んでいるとき（クリア率の高い順だけ）は効かないので出さない
+if world.author == nil &amp;&amp; world.difficulty == nil {
+    VStack(alignment: .leading, spacing: 8) {
+        sectionLabel("world.sort.title", "arrow.up.arrow.down")
+        ChipGrid(items: StageSort.allCases.map { ($0, L($0.titleKey)) },
+                 selection: $world.sort, idPrefix: "home.sort", minimum: 96)
+    }
+    .opacity(world.searching ? 0.4 : 1).disabled(world.searching)
+}</code></pre>
+  <p>組み合わせを全部インデックスで支える道もありますが、そうすると「難しさ × 並び順 4 種 × クリア条件」のように形が掛け算で増え、インデックスもその数だけ要ります。弾幕メーカーでは、<strong>組み合わせを増やすのではなく、実際に効く組み合わせだけを画面に出す</strong>方を選びました。</p>
+
+  <h2 class="rv" id="s6">Firestore で絞り込みを足す人へ：確かめる 4 つ</h2>
+  <ol>
+    <li><strong>インデックスは「項目の組」だけでなく「向き」まで見る。</strong>同じ項目の組でも、昇順のインデックスは降順で並べるクエリに使われません。「既存ので足りる」と思ったら、<code>order</code> の向きまで並べて比べます</li>
+    <li><strong><code>if</code> で条件を足すたびに、クエリの形は倍になる。</strong>引数が省略できる関数は、省略したときと、しないときの両方が別のクエリです。形を全部書き出して数えます</li>
+    <li><strong>書き出した形を、<code>firestore.indexes.json</code> と機械で突き合わせる。</strong>上のような数十行の検査で、足りない形がデプロイ前に分かります</li>
+    <li><strong>読み込みの失敗は、中身を残す。</strong>「電波の良い場所で」という案内だけでは、インデックスの不足と通信の失敗を見分けられません。開発用のビルドだけでも、エラーの文面を書き出しておきます</li>
+  </ol>
+  <p>弾幕メーカーの別の不具合の記録は、<a href="/notes/swipe-next-twice/">アプリとサーバーの点数がずれた記録</a>と、<a href="/notes/localizedstringkey-interpolation/">SwiftUI で翻訳キーがそのまま画面に出た記録</a>に書いています。</p>
+
+
+<!--related-->
+  <div class="rule" style="margin:40px 0 22px"></div>
+  <p class="eyebrow">ほかの記録</p>
+  <ul class="plain">
+    <li><a href="/notes/localizedstringkey-interpolation/">SwiftUI で翻訳キーがそのまま画面に出た：LocalizedStringKey に \(値) を埋め込むと、キーが別物になる（同じ間違いを 2 回）</a> — LocalizedStringKey("battle.rank.\(rank)") のキーは "battle.rank.%@" になり、翻訳が引けずに battle.rank.gold が画面に出た。Swift の型の決まりから原因を説明し、直し方と、同じ形を探す grep（直す前は 3 行、直した後は 0 行）を書いた。</li>
+    <li><a href="/notes/swipe-next-twice/">アプリとサーバーの点数がずれた：原因は計算ではなく、「次へ」が 2 回呼ばれてステージが入れ替わっていたこと</a> — スワイプ弾幕で、アプリの点数をサーバーが数え直すと合わない提出が出た。ずれた提出を丸ごと残し、アプリの途中経過と比べて最初にずれた場所を出す仕組みで、結果画面のタップと自動タイマーの二重呼び出しを見つけた。</li>
+    <li><a href="/notes/danmaku-patterns/">弾幕の作り方：放射・自機狙い・雨・渦巻き・追尾の仕組みを、計算式と動く見本で解説</a> — 弾幕は短い計算式でできている。弾幕メーカーで実際に使っている放射・自機狙い（奇数弾と偶数弾）・雨・首ふり扇・渦巻き・追尾の式を、動く見本で確かめられるように書いた。</li>
+  </ul>
+<!--/related-->
+
+<!--comments-->
+  <section class="comments" id="comments" data-repo="murakamikoshin/koshin-studio" data-repo-id="R_kgDOURc3ew"
+    data-category="Announcements" data-category-id="DIC_kwDOURc3e84DHTVr">
+    <h2 id="comments-h">コメント</h2>
+    <p>感想や、記事の間違いの指摘は、ここへ。書くには、GitHub のアカウントが要ります。</p>
+    <p><button type="button" class="btn ghost" id="load-comments">コメントを開く</button></p>
+    <p class="note">押すと、giscus（giscus.app）と GitHub に接続します。押さなければ、接続しません。詳しくは<a href="/privacy/">プライバシーポリシー</a>に書いています。</p>
+    <div id="giscus-box"></div>
+  </section>
+<!--/comments-->
+</div>
+</main>
+
+<footer class="site"><div class="wrap">
+  <span>© 2026 Koshin Studio</span>
+  <div class="sns-row"></div>
+  <nav><a href="/picks/">Picks</a><a href="/calc/">Tools</a><a href="/about/">運営者情報</a><a href="/about/#contact">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+</div></footer>
+<script src="/motion.js?v=1e7447ec" defer></script>
+</body>
+</html>
