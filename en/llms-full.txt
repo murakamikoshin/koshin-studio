@@ -1614,9 +1614,9 @@ Toreca Dash / Comparison / October 2026
 
      | Toreca Dash | Toreget | NowPokeca | Pokeka Tracker | Toreca no Chizu
 
-      Where | App Store (removed on November 22, 2026) | cardchusen.com (https://cardchusen.com/) | App Store (https://apps.apple.com/us/app/-/id6469001897) | App Store (https://apps.apple.com/es/app/pokeka-tracker-%E3%83%9D%E3%82%B1%E3%82%AB%E4%BE%A1%E6%A0%BC%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%A7%E3%81%8D%E3%82%8B%E3%82%A2%E3%83%97%E3%83%AA/id6450254728) | torecamap.co.jp (https://torecamap.co.jp/)
+      Where | App Store (removed on November 22, 2026) | cardchusen.com (https://cardchusen.com/) | App Store (https://apps.apple.com/us/app/-/id6469001897) | App Store (https://apps.apple.com/jp/app/id6450254728) | torecamap.co.jp (https://torecamap.co.jp/)
 
-      Form | iPhone app | Website + LINE alerts | iPhone app | iPhone / iPad app | Website
+      Form | iPhone app | Website + LINE alerts | iPhone app | iPhone / iPad app + web | Website
 
       Games | 15 (Pokémon, Yu-Gi-Oh!, One Piece, Union Arena, Lorcana, Duel Masters, Dragon Ball, Gundam, MTG, Weiß Schwarz, Detective Conan, hololive, Digimon, Haikyu!! VABACA, Palworld) | 6 (Dragon Ball, Yu-Gi-Oh!, Pokémon, One Piece, Weiß Schwarz, Duel Masters) | Pokémon (from its name and description) | Pokémon, One Piece | Seen on the page: One Piece, Yu-Gi-Oh!, Pokémon
 
@@ -1630,9 +1630,9 @@ Toreca Dash / Comparison / October 2026
 
       Price / profit tracking | Yes (Pro) | Not stated | Charts for favorite cards | Yes (the core feature) | Market prices listed
 
-      Price | Free + in-app purchase (Pro: ¥480/month, ¥3,800/year, ¥9,800 lifetime) | Not stated | Free + paid ad removal | Free + Pro (Spanish store: €5.99/month, €59.99/year; Japanese price not stated) | No user pricing stated
+      Price | Free + in-app purchase (Pro: ¥480/month, ¥3,800/year, ¥9,800 lifetime) | Not stated | Free + paid ad removal | Free + Pro (¥800/month, ¥7,800/year) | No user pricing stated
 
-  Sources: each service’s official page and App Store page, checked on October 23, 2026. Services change, so check the official page before you rely on them.
+  Sources: each service’s official page and App Store page, checked on October 23, 2026 (Pokeka Tracker’s price and web version on November 30, 2026). Services change, so check the official page before you rely on them.
 
 ## Toreca Dash: strengths
 
@@ -1704,11 +1704,11 @@ Stores with open lotteries. The number on a pin is how many entries are open the
 
 ## Pokeka Tracker
 
-  App Store page (https://apps.apple.com/es/app/pokeka-tracker-%E3%83%9D%E3%82%B1%E3%82%AB%E4%BE%A1%E6%A0%BC%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%A7%E3%81%8D%E3%82%8B%E3%82%A2%E3%83%97%E3%83%AA/id6450254728)
+  App Store page (https://apps.apple.com/jp/app/id6450254728)
 
-  An app centered on Pokémon card prices: daily price updates, PSA 10 and PSA 9 prices, unrealized profit or loss from what you paid, price alerts and lottery alerts, card scanning, and widgets. It also covers One Piece card prices.
+  An app centered on Pokémon card prices: daily price updates, PSA 10 and PSA 9 prices, unrealized profit or loss from what you paid, price alerts and lottery alerts, card scanning, and widgets. It also covers One Piece card prices. Lotteries are also listed on its web lottery page (https://web.pokeka.app/lottery), with no sign-up needed.
 
-  Good for people who want to track the value and profit of their collection. Points to note: Pro looks relatively expensive (what I could confirm was the Spanish store: €5.99/month, €59.99/year; I could not confirm the Japanese price). It needs iOS 18.0 or later.
+  Good for people who want to track the value and profit of their collection. Points to note: Pro is relatively expensive (¥800/month, ¥7,800/year on the Japanese App Store, checked on November 30, 2026). It needs iOS 18.0 or later.
 
 ## Toreca no Chizu (trading card map)
 
@@ -1738,7 +1738,7 @@ Stores with open lotteries. The number on a pin is how many entries are open the
 
 ### Is anything available on Android?
 
-  Toreget is a website, so it works in any browser. Toreca Dash is iPhone only.
+  Toreget is a website, so it works in any browser. Pokeka Tracker’s web lottery page also works in a browser. Toreca Dash is iPhone only.
 
 ### How can I raise my chance of winning?
 
@@ -1746,7 +1746,7 @@ Stores with open lotteries. The number on a pin is how many entries are open the
 
 ## How I checked, and the limits of this article
 
-- Checked on October 23, 2026. I opened each official page and App Store page and wrote down what they said. I did not use each service to measure alert speed or misses.
+- Checked on October 23, 2026 (Pokeka Tracker’s price and web version were corrected on November 30, 2026, after its developer contacted me; I checked them on the App Store and its site). I opened each official page and App Store page and wrote down what they said. I did not use each service to measure alert speed or misses.
 
 - “Not found among those I checked” does not mean “does not exist.” There are other apps and sites for card lotteries.
 
