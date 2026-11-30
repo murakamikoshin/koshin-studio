@@ -1624,7 +1624,7 @@ Toreca Dash / Comparison / October 2026
 
       Alerts | Push | LINE | Push (per store) | Push | Not stated
 
-      Store locations on a map | Yes (stores with open lotteries on a map) | No map stated (filter by prefecture) | Not stated | Not stated | Yes (a shop finder; no lottery info stated)
+      Store locations on a map | Yes (stores with open lotteries on a map) | No map stated (filter by prefecture) | Not stated | Yes (lottery map; nearby lotteries and the map are Pro) | Yes (a shop finder; no lottery info stated)
 
       Deadline calendar / entry log | Yes | Not stated | Not stated | Not stated | Not stated
 
@@ -1632,7 +1632,7 @@ Toreca Dash / Comparison / October 2026
 
       Price | Free + in-app purchase (Pro: ¥480/month, ¥3,800/year, ¥9,800 lifetime) | Not stated | Free + paid ad removal | Free + Pro (¥800/month, ¥7,800/year) | No user pricing stated
 
-  Sources: each service’s official page and App Store page, checked on October 23, 2026 (Pokeka Tracker’s price and web version on November 30, 2026). Services change, so check the official page before you rely on them.
+  Sources: each service’s official page and App Store page, checked on October 23, 2026 (Pokeka Tracker’s price, web version and lottery map on November 30, 2026). Services change, so check the official page before you rely on them.
 
 ## Toreca Dash: strengths
 
@@ -1706,7 +1706,7 @@ Stores with open lotteries. The number on a pin is how many entries are open the
 
   App Store page (https://apps.apple.com/jp/app/id6450254728)
 
-  An app centered on Pokémon card prices: daily price updates, PSA 10 and PSA 9 prices, unrealized profit or loss from what you paid, price alerts and lottery alerts, card scanning, and widgets. It also covers One Piece card prices. Lotteries are also listed on its web lottery page (https://web.pokeka.app/lottery), with no sign-up needed.
+  An app centered on Pokémon card prices: daily price updates, PSA 10 and PSA 9 prices, unrealized profit or loss from what you paid, price alerts and lottery alerts, a lottery map (nearby lotteries and the map are Pro), card scanning, and widgets. It also covers One Piece card prices. Lotteries are also listed on its web lottery page (https://web.pokeka.app/lottery), with no sign-up needed.
 
   Good for people who want to track the value and profit of their collection. Points to note: Pro is relatively expensive (¥800/month, ¥7,800/year on the Japanese App Store, checked on November 30, 2026). It needs iOS 18.0 or later.
 
@@ -1730,7 +1730,7 @@ Stores with open lotteries. The number on a pin is how many entries are open the
 
 ### Can I find stores running lotteries on a map?
 
-  Yes, in Toreca Dash’s map tab, in the open-lotteries mode. To just find card shops, Toreca no Chizu works.
+  Yes, in Toreca Dash’s map tab, in the open-lotteries mode. Pokeka Tracker also has a lottery map (nearby lotteries and the map are Pro). To just find card shops, Toreca no Chizu works.
 
 ### Do they cover Yu-Gi-Oh! and One Piece lotteries?
 
@@ -1746,7 +1746,7 @@ Stores with open lotteries. The number on a pin is how many entries are open the
 
 ## How I checked, and the limits of this article
 
-- Checked on October 23, 2026 (Pokeka Tracker’s price and web version were corrected on November 30, 2026, after its developer contacted me; I checked them on the App Store and its site). I opened each official page and App Store page and wrote down what they said. I did not use each service to measure alert speed or misses.
+- Checked on October 23, 2026 (Pokeka Tracker’s price, web version and lottery map were corrected on November 30, 2026, after its developer contacted me; I checked them on the App Store and its site). I opened each official page and App Store page and wrote down what they said. I did not use each service to measure alert speed or misses.
 
 - “Not found among those I checked” does not mean “does not exist.” There are other apps and sites for card lotteries.
 
