@@ -794,6 +794,92 @@ Survive the ones people around the world have made.
 
 ---
 
+URL: https://koshinstudio.com/en/works/zentei/
+
+# 1+1=4: Make the Rule
+
+  日本語版 (https://koshinstudio.com/works/zentei/)
+
+  1+1=4 looks wrong.
+Write the rule that makes it right.
+
+  A number and logic puzzle for iPhone, free on the App Store. 300 stages, plus a new daily puzzle, in 7 languages.
+
+  Open in the App Store (https://apps.apple.com/app/id6840276053) Play 60 stages in your browser (free) (https://koshinstudio.com/works/zentei/try/)
+
+      Build the rule with two cards
+
+      One idea makes them all true
+
+      Ten puzzles, one grade
+
+## How to play
+
+  You see a few equations that are false in ordinary arithmetic. Pick one blue condition card and one orange effect card. If the rule they form makes every equation true at once, you solved it.
+
+  Take the rule “both numbers match → the answer is 4”:
+
+- 1+1: the numbers match, so the answer is 4
+
+- 2+2: they match too, so 4
+
+- 1+3: they don’t match, so calculate normally: 4
+
+  “Any calculation → double the answer” also makes 1+1=4, but it turns 1+3 into 8. One equation is never enough, and that is the puzzle.
+
+## Tips for solving
+
+- Find the equations that are already true. Your rule must either not apply to them or leave them unchanged.
+
+- Compare the false ones: matching numbers, both even, one double the other, adding up to 10. What they share is the condition.
+
+- Look at how the answer is off. Always 1 more? Always doubled? That is the effect.
+
+- If + works and × doesn’t, suspect a condition about the operation.
+
+- With three numbers, go left to right, two at a time. The rule applies to the running answer too.
+
+## Modes
+
+- Stages: 10 chapters, 300 puzzles, from very easy to tricky.
+
+- Daily puzzle: the same puzzle for everyone, with a streak.
+
+- Endless: how far can you go without a mistake?
+
+- Rule Test: 10 puzzles without hints for a grade, or a 3-minute sprint.
+
+- Rule Notebook: every rule you solve is collected and numbered.
+
+## Price and ads
+
+  All 300 stages are free, with ads. You can buy “No ads + unlimited hints” once, or extra hints, inside the app.
+
+## FAQ
+
+### How can 1+1=4 be true?
+
+  With ordinary arithmetic, 1+1 is 2. In this game you first decide one rule. If the rule is “both numbers match → the answer is 4”, then 1+1 becomes 4. You solve for the rule, not for the answer.
+
+### Do I need to be good at math?
+
+  No. The numbers are mostly single digits. What matters is comparing the equations and spotting what they share. There are no lives and no waiting.
+
+### Where can I play?
+
+  On iPhone through the App Store (free, iOS 15 or later). There is no Android version. You can also play the first 60 stages in your browser.
+
+### Do I need an account or a connection?
+
+  No account. Every puzzle is inside the app, so you can play offline (ads and purchases use a connection).
+
+  Support (https://koshinstudio.com/zentei/contact/#en) / Privacy Policy (https://koshinstudio.com/zentei/privacy/)
+
+  Open in the App Store (https://apps.apple.com/app/id6840276053)
+
+
+---
+
 URL: https://koshinstudio.com/en/calc/
 
 # Tools

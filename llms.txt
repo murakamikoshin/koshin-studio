@@ -66,6 +66,7 @@ English: a one-person studio making browser games and an iPhone app, with develo
 - [抽選の当選確率計算機](https://koshinstudio.com/calc/lottery/): 倍率と応募の回数から、ひとつ以上当たる確率を出す。応募先ごとに確率が違っても使える。トレカの抽選販売の考え方つき。
 
 ## Works（作ったもの）
+- [1+1=4 前提パズル](https://koshinstudio.com/works/zentei/): 「1+1=4」を正しくする前提（ルール）をカードで作る、数字と論理のひらめきパズル。全300ステージと日替わりの1問。iPhone 用に App Store で配信中、ブラウザでも試せます。
 - [Tube Drift](https://koshinstudio.com/works/tube-drift/): 左右スワイプでネオンのトンネルを回して、壁ギリギリをすり抜ける3Dランゲーム。1回30秒、登録なしでスマホのブラウザからすぐ遊べる無料ゲームです。
 - [ドパガキ脱出！！](https://koshinstudio.com/works/dopagaki/): 脱出ゲームなのに謎は解かない。殴る・投げる・叫ぶで扉ごと壊して出てくる3Dブラウザゲーム。眠る見張りを起こさない壊し方を考える、全200ステージ・1000コース。
 - [弾幕メーカー](https://koshinstudio.com/works/danmaku-maker/): 弾幕ステージを自分で作って投稿し、世界中のプレイヤーが作ったステージを遊べる iPhone・iPad の弾幕ゲーム。発射台は最大8個、遊び方は4つ。10言語対応、App Store で配信中。
@@ -147,6 +148,7 @@ English: a one-person studio making browser games and an iPhone app, with develo
 - [How to choose an anime quiz that finds shows you will like](https://koshinstudio.com/en/anime/guide/): Four things to check when choosing an anime quiz, how to answer, and how to read the result, with measured numbers.
 - [The six axes of the Anime Type Quiz](https://koshinstudio.com/en/anime/axes/): What each of the six axes of the Anime Type Quiz measures.
 - [All 64 types of the Anime Type Quiz](https://koshinstudio.com/en/anime/types/): All 64 types of the Anime Type Quiz with names and codes, grouped by world and aftertaste.
+- [1+1=4: Make the Rule — logic and math puzzle (iPhone game)](https://koshinstudio.com/en/works/zentei/): Write the rule that makes 1+1=4 true: a free number and logic puzzle for iPhone with 300 stages, a daily puzzle and a browser trial, in 7 languages.
 - [English hub](https://koshinstudio.com/en/): Games, tools and development logs in English
 
 ## そのほか
