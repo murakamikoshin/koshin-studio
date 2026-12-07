@@ -172,7 +172,12 @@ const animeAxes = read('/data/anime-axes.json').axes;
 const animeData = read('/data/anime-types.json');
 const animeTypes = animeData.types;
 const typeByCode = Object.fromEntries(animeTypes.map((t) => [t.code, t]));
-const typeUrl = (code) => `/anime/types/${code.toLowerCase()}/`;
+/* 2026-12-07: 64 タイプを 1 頁ずつ出すのをやめ、世界観×後味の 4 頁（rd・rh・fd・fh）にまとめた。
+   同じ型の頁が 64 枚並ぶと、量産した頁に見えるため（AdSense「有用性の低いコンテンツ」対策）。
+   旧 URL は _redirects で、そのタイプが入った頁へ 301 で送る */
+const typeGroup = (code) => code.slice(0, 2).toLowerCase();
+const groupUrl = (g) => `/anime/types/${g}/`;
+const typeUrl = (code) => `${groupUrl(typeGroup(code))}#${code.toLowerCase()}`;
 const APP = (works.find((w) => w.slug === 'shindananime') || {}).play || '/app/shindananime/';
 const sideOf = (t, i) => (t.letters[i] === animeAxes[i].pos.l ? animeAxes[i].pos : animeAxes[i].neg);
 const codeOf = (letters) => letters.slice(0, 4).join('') + '-' + letters.slice(4).join('');
@@ -356,7 +361,8 @@ ${codeEx.letters.map((l, i) => { const ax = animeAxes[i]; const side = l === ax.
   <p class="rv">6つの軸は、それぞれ2択です。2の6乗で、<strong>64タイプ</strong>になります。診断の仕組みは<a href="/anime/guide/">アニメ診断の選び方</a>に、軸の意味は<a href="/anime/axes/">6つの軸</a>に書いています。</p>
 ${groups.map((g) => `
   <h2 class="rv">${esc(g.title)}（${g.list.reduce((n, t) => n + t.count, 0).toLocaleString('ja-JP')}作）</h2>
-  <div class="type-list rv">${g.list.map(typeChip).join('')}</div>`).join('\n')}
+  <div class="type-list rv">${g.list.map(typeChip).join('')}</div>
+  <p class="rv"><a href="${groupUrl(typeGroup(g.list[0].code))}">${esc(g.title)}の16タイプを詳しく読む →</a></p>`).join('\n')}
 
   <h2 class="rv">作品の多いタイプ、1作も無いタイプ</h2>
   <p class="rv">診断のデータベース ${animeData.total.toLocaleString('ja-JP')} 作を、6つの軸の向きで64タイプに振り分けて数えました。作品は、64タイプに均等には散らばっていません。<strong>上位4タイプだけで ${typeTop4Share}%</strong> を占め、反対に <strong>${typeZero.length} タイプには、1作もありません</strong>。</p>
@@ -382,84 +388,63 @@ ${axisCounts.map((a) => `    <tr><td>${esc(a.label)}</td><td>${a.pos.l} ${esc(a.
 const nf = (n) => n.toLocaleString('ja-JP');
 const pct1 = (x) => (Math.round(x * 10) / 10).toString();
 const zeroTypes = animeTypes.filter((t) => t.count === 0).length;
-const overallDec = Object.fromEntries(animeData.overall.decades.map((d) => [d.label, d.share]));
-/* 作品名の下に、年を小さく（作品ごとのタグは、外れが目立つので出さない。数えた表だけに使う）。右端に適合度。style.css を触らずに済むよう、並べ方だけここで指定する
-   （style.css を変えると ?v= が変わって全ページが「更新された」ことになるため） */
-const workLi = (w, right) => `    <li><div>${esc(w.title)}<span style="display:block">${w.year ? `${w.year}年` : ''}</span></div>${right ? `<span>${right}</span>` : ''}</li>`;
-for (const t of animeTypes) {
+const typeSection = (t) => {
   const opp = opposite(t);
-  const six = t.letters.map((_, i) => {
-    const a = animeAxes[i], me = sideOf(t, i), other = t.letters[i] === a.pos.l ? a.neg : a.pos;
-    return `    <li><b>${esc(a.label)}　${me.l} ${esc(me.name)}</b><span>${esc(me.desc)}。<i>反対側は${other.l}（${esc(other.name)}）</i></span></li>`;
-  }).join('\n');
-  const nb = animeAxes.map((a, i) => {
-    const o = flip(t, i);
-    return `<a class="type-chip" href="${typeUrl(o.code)}"><b>${o.code}</b><span>${esc(a.label)}だけ反対側（${esc(sideOf(o, i).name)}）・${nf(o.count)}作</span></a>`;
-  }).join('');
-  /* 数の一文。0 作・少数・ふつう、で言い方を変える */
+  const six = t.letters.map((_, i) => { const me = sideOf(t, i); return `${me.l} ${esc(me.name)}`; }).join('・');
+  const nb = animeAxes.map((a, i) => { const o = flip(t, i); return `<a href="${typeUrl(o.code)}">${o.code}</a>（${esc(a.label)}だけ反対・${nf(o.count)}作）`; }).join('、');
   const countLine = t.count === 0
-    ? `診断のデータベース ${nf(animeData.total)} 作のうち、6つの軸が<strong>すべて ${t.code} と同じ向きの作品は、1作もありません</strong>。こういうタイプは、64のうち ${zeroTypes} つあります。人の好みとしては成り立っても、その組み合わせをそのまま形にした作品が少ない、ということです。このタイプになった人には、軸の向きがいちばん近い作品から選んで出しています。`
-    : `診断のデータベース ${nf(animeData.total)} 作のうち、6つの軸がすべて ${t.code} と同じ向きの作品は <strong>${nf(t.count)} 作（${t.share < 1 ? t.share : pct1(t.share)}%）</strong>。64タイプを作品の多い順に並べると、<strong>${t.rank} 番目</strong>です。${t.count < 30 ? '作品の少ないタイプなので、好みにぴったり合う作品は貴重です。' : t.rank <= 8 ? '作品の多いタイプなので、選ぶ余地が広く、そのぶん絞り込みが大事になります。' : ''}`;
+    ? `6つの軸が<strong>すべて ${t.code} と同じ向きの作品は、1作もありません</strong>（64タイプのうち、こういうタイプは ${zeroTypes} つ）。このタイプになった人には、軸の向きがいちばん近い作品から選んで出しています。`
+    : `6つの軸がすべて ${t.code} と同じ向きの作品は <strong>${nf(t.count)} 作（${t.share < 1 ? t.share : pct1(t.share)}%）</strong>で、64タイプ中 <strong>${t.rank} 番目</strong>に多いタイプです。`;
   const topTag = t.tags[0];
-  const knownSec = t.known.length ? `
-  <h2 class="rv">${t.count > 12 ? `${t.code} のよく知られた作品` : `${t.code} の作品（全 ${t.count} 作）`}</h2>
-  <p class="rv">${t.count > 12
-    ? `6つの軸がすべて ${t.code} と同じ向きの作品を、知名度の高い順に ${t.known.length} 作並べました。同じシリーズは1つにまとめています。知っている作品が多ければ、このタイプの好みに近いはずです。`
-    : `6つの軸がすべて ${t.code} と同じ向きの作品は、これで全部です${t.known.length < t.count ? `（同じシリーズをまとめて ${t.known.length} 作）` : ''}。知名度の高い順に並べています。`}</p>
-  <ul class="near rv">
-${t.known.map((w) => workLi(w)).join('\n')}
-  </ul>` : '';
+  const known = t.known.slice(0, 8);
+  const knownSec = known.length ? `
+  <p class="rv"><b>${t.count > 12 ? 'よく知られた作品' : `作品（全 ${t.count} 作）`}：</b>${known.map((w) => `${esc(w.title)}${w.year ? `（${w.year}）` : ''}`).join('、')}${t.known.length > known.length ? ' ほか' : ''}</p>` : '';
   const tagSec = t.tags.length >= 3 ? `
-  <h2 class="rv">${t.code} に多い要素</h2>
-  <p class="rv">このタイプの ${nf(t.count)} 作に付いているタグを数えて、データベース全体と比べました。「全体の何倍」が大きいほど、このタイプらしい要素です。${topTag ? `いちばん偏っているのは「${esc(topTag.tag)}」で、全体の ${topTag.lift} 倍です。` : ''}</p>
-  <div class="scroll rv"><table>
-    <tr><th>タグ</th><th>このタイプでの割合</th><th>作品数</th><th>全体の何倍</th></tr>
-${t.tags.map((g) => `    <tr><td>${esc(g.tag)}</td><td>${pct1(g.share)}%</td><td>${nf(g.count)}</td><td>${g.lift} 倍</td></tr>`).join('\n')}
-  </table></div>` : '';
-  const decSec = t.count >= 20 ? `
-  <h2 class="rv">年代の内訳</h2>
-  <p class="rv">このタイプの作品が、いつの年代に多いか。右の列は、データベース全体での割合です。</p>
-  <div class="scroll rv"><table>
-    <tr><th>年代</th><th>作品数</th><th>このタイプ</th><th>全体</th></tr>
-${t.decades.map((d) => `    <tr><td>${d.label}</td><td>${nf(d.count)}</td><td>${pct1(d.share)}%</td><td>${pct1(overallDec[d.label])}%</td></tr>`).join('\n')}
-  </table></div>` : '';
-  const descBits = [t.count ? `該当 ${nf(t.count)} 作（${nf(animeData.total)} 作中、${t.rank} 番目）` : `6軸すべてが一致する作品は 0 作`,
-    t.known.length ? `代表作は${t.known.slice(0, 3).map((w) => `「${w.title}」`).join('')}など` : '',
-    topTag && t.tags.length >= 3 ? `多い要素は${t.tags.slice(0, 3).map((g) => g.tag).join('・')}` : ''].filter(Boolean).join('。');
-  writeAnime(`${typeUrl(t.code)}index.html`,
-    head(`${t.code}「${t.nickname}」のアニメ：特徴と、近い作品20選 — ガチアニメ診断 — Koshin Studio`,
-         `ガチアニメ診断のタイプ ${t.code}「${t.nickname}」。${descBits}。軸の向きが近い20作を、適合度つきで載せています。`) +
+  <p class="rv"><b>多い要素：</b>${t.tags.slice(0, 4).map((g) => `${esc(g.tag)}（全体の ${g.lift} 倍）`).join('、')}。${topTag ? `いちばん偏っているのは「${esc(topTag.tag)}」です。` : ''}</p>` : '';
+  const near = t.works.slice(0, 5);
+  return `
+  <h2 class="rv" id="${t.code.toLowerCase()}">${t.code}<span class="type-nick">${esc(t.nickname)}</span></h2>
+  <p class="rv"><b>軸の向き：</b>${six}</p>
+  <p class="rv">${countLine}</p>${knownSec}${tagSec}
+  <p class="rv"><b>軸の向きがいちばん近い作品：</b>${near.map((w) => `${esc(w.title)}（適合度 ${w.match}%）`).join('、')}</p>
+  <p class="rv note">1つだけ違うタイプ：${nb}。正反対は <a href="${typeUrl(opp.code)}">${opp.code}</a>（${nf(opp.count)}作）。</p>`;
+};
+for (const g of groups) {
+  const key = typeGroup(g.list[0].code);
+  const total = g.list.reduce((n, t) => n + t.count, 0);
+  const ranked = g.list.slice().sort((x, y) => y.count - x.count);
+  const zero = g.list.filter((t) => t.count === 0);
+  const top = ranked[0];
+  const w = sideOf(g.list[0], 0), m = sideOf(g.list[0], 1);
+  /* グループの中で、残り 4 軸のどちら側が多いか */
+  const lean = animeAxes.slice(2).map((a, k) => {
+    const i = k + 2, p = g.list.filter((t) => t.letters[i] === a.pos.l).reduce((n, t) => n + t.count, 0);
+    const big = p >= total - p ? a.pos : a.neg;
+    return { label: a.label, big, share: total ? Math.round(Math.max(p, total - p) / total * 1000) / 10 : 0 };
+  });
+  const others = groups.filter((x) => x !== g).map((x) => `<a href="${groupUrl(typeGroup(x.list[0].code))}">${esc(x.title)}</a>`).join(' ／ ');
+  writeAnime(`${groupUrl(key)}index.html`,
+    head(`${g.title}の16タイプ（${key.toUpperCase()}）：作品数と代表作 — ガチアニメ診断 — Koshin Studio`,
+         `ガチアニメ診断の64タイプのうち、世界観が${w.name}・後味が${m.name}の16タイプ。${nf(total)} 作（全体の ${pct1(total / animeData.total * 100)}%）を数えた、タイプごとの作品数・代表作・多い要素。`) +
 `<main><div class="wrap">
-  <h1>${t.code}<span class="type-nick">${esc(t.nickname)}</span></h1>
+  <h1>${esc(g.title)}の16タイプ</h1>
   <div class="rule"></div>
-  <p class="lead">ガチアニメ診断の64タイプのひとつ。<br>どんな好みで、どんな作品が当てはまるかを、数えた結果で書きます。</p>
+  <p class="lead">世界観が ${w.l}（${esc(w.name)}）、後味が ${m.l}（${esc(m.name)}）のタイプ。<br>コードが <code>${key.toUpperCase()}</code> で始まる16タイプを、数えた結果でまとめます。</p>
 
-  <p class="rv">${countLine}</p>
-
-  <h2 class="rv">6つの軸の向き</h2>
-  <ul class="axis-rows rv">
-${six}
-  </ul>
-${knownSec}${tagSec}${decSec}
-
-  <h2 class="rv">軸の向きがいちばん近い ${t.works.length} 作</h2>
-  <p class="rv">${t.code} の6つの軸を、すべて端まで振り切った人に、診断が出す順です。診断と同じ計算（軸の向きの近さが主で、知名度と評価を少しだけ足す）で選び、同じシリーズは1つにしています。右の数字が適合度です。${t.known.length ? '上の「よく知られた作品」より、知名度の低い作品が混じります。' : ''}実際の診断では、軸ごとの強さ、画質・年代、好きな要素の回答も加わるので、同じタイプでも人によって結果は変わります。</p>
-  <ul class="near rv">
-${t.works.map((w) => workLi(w, `${w.match}%`)).join('\n')}
-  </ul>
-
-  <h2 class="rv">1つだけ違うタイプ</h2>
-  <p class="rv">6つの軸のうち、1つだけ反対側になるタイプと、その作品数です。答えが「どちらでもない」に近い軸があると、気分や時期でこちらに動きます。</p>
-  <div class="type-list rv">${nb}</div>
-
-  <h2 class="rv">正反対のタイプ</h2>
-  <p class="rv">6軸がすべて反対側になるタイプ（${nf(opp.count)} 作）。</p>
-  <div class="type-list rv">${typeChip(opp)}</div>
+  <h2 class="rv">このグループの作品</h2>
+  <p class="rv">診断のデータベース ${nf(animeData.total)} 作のうち、世界観と後味がこの向きの作品は <strong>${nf(total)} 作（${pct1(total / animeData.total * 100)}%）</strong>です。いちばん多いのは <a href="${typeUrl(top.code)}">${top.code}</a>「${esc(top.nickname)}」の ${nf(top.count)} 作${zero.length ? `、1作も無いのは ${zero.map((t) => `<a href="${typeUrl(t.code)}">${t.code}</a>`).join('、')} の ${zero.length} タイプ` : ''}です。</p>
+  <p class="rv">残りの4つの軸では、${lean.map((x) => `${esc(x.label)}は ${x.big.l}（${esc(x.big.name)}）が ${x.share}%`).join('、')}でした。</p>
+  <div class="scroll rv"><table>
+    <tr><th>タイプ</th><th>二つ名</th><th>作品数</th><th>全体での順位</th></tr>
+${ranked.map((t) => `    <tr><td><a href="${typeUrl(t.code)}"><code>${t.code}</code></a></td><td>${esc(t.nickname)}</td><td>${nf(t.count)}</td><td>${t.count ? t.rank : '—'}</td></tr>`).join('\n')}
+  </table></div>
+${ranked.map(typeSection).join('\n')}
 
   <h2 class="rv">この数字について</h2>
-  <p class="rv">作品ごとの6軸の値は、あらすじとレビューに出てくる言葉から、このサイトが独自に見積もったものです。作品の公式の分類ではありません。見積もり方と、データベースの偏り（2000年以降の作品が 90.5%）は、<a href="/notes/anime-db/">データベースの記事</a>に書いています。タグも同じ言葉から自動で付けたもので、外れていることがあります。作品数は、軸の値が0より上か下かだけで数えているので、0に近い作品は、どちらのタイプに入ってもおかしくありません。</p>
+  <p class="rv">作品ごとの6軸の値は、あらすじとレビューに出てくる言葉から、このサイトが独自に見積もったものです。作品の公式の分類ではありません。見積もり方と、データベースの偏り（2000年以降の作品が 90.5%）は、<a href="/notes/anime-db/">データベースの記事</a>に書いています。タグも同じ言葉から自動で付けたもので、外れていることがあります。作品数は、軸の値が0より上か下かだけで数えているので、0に近い作品は、どちらのタイプに入ってもおかしくありません。「近い作品」は、そのタイプの6軸を端まで振り切った人に診断が出す順で、実際の診断では答え方によって変わります。</p>
 
   ${ctaBtn('診断で確かめる（無料・1分）')}
+  <p class="rv">ほかのグループ：${others}</p>
   <p class="rv"><a href="/anime/types/">64タイプの一覧へ</a>　<a href="/anime/axes/">6つの軸の解説へ</a></p>
 </div></main>` + foot);
 }

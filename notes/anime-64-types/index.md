@@ -44,27 +44,27 @@
 
     順位 | タイプ | 二つ名 | 作品数 | 割合
 
-    1 | RHSA-VL (https://koshinstudio.com/anime/types/rhsa-vl/) | 日常を愛する爽快エンタメハンター | 1,112 | 18.3%
+    1 | RHSA-VL (https://koshinstudio.com/anime/types/rh/#rhsa-vl) | 日常を愛する爽快エンタメハンター | 1,112 | 18.3%
 
-    2 | RHSP-VL (https://koshinstudio.com/anime/types/rhsp-vl/) | 日常を愛する直感ドラマハンター | 591 | 9.7%
+    2 | RHSP-VL (https://koshinstudio.com/anime/types/rh/#rhsp-vl) | 日常を愛する直感ドラマハンター | 591 | 9.7%
 
-    3 | FHSA-VL (https://koshinstudio.com/anime/types/fhsa-vl/) | 異世界を駆ける爽快エンタメハンター | 586 | 9.7%
+    3 | FHSA-VL (https://koshinstudio.com/anime/types/fh/#fhsa-vl) | 異世界を駆ける爽快エンタメハンター | 586 | 9.7%
 
-    4 | RHSA-TL (https://koshinstudio.com/anime/types/rhsa-tl/) | 日常を愛する爽快エンタメランナー | 583 | 9.6%
+    4 | RHSA-TL (https://koshinstudio.com/anime/types/rh/#rhsa-tl) | 日常を愛する爽快エンタメランナー | 583 | 9.6%
 
-    5 | RDCP-VM (https://koshinstudio.com/anime/types/rdcp-vm/) | 深淵を覗く考察コレクター | 461 | 7.6%
+    5 | RDCP-VM (https://koshinstudio.com/anime/types/rd/#rdcp-vm) | 深淵を覗く考察コレクター | 461 | 7.6%
 
-    6 | FDCA-VM (https://koshinstudio.com/anime/types/fdca-vm/) | 異世界を旅するロマン追及者 | 319 | 5.2%
+    6 | FDCA-VM (https://koshinstudio.com/anime/types/fd/#fdca-vm) | 異世界を旅するロマン追及者 | 319 | 5.2%
 
-    7 | FDCP-VM (https://koshinstudio.com/anime/types/fdcp-vm/) | 絶望の異界を征く考察コレクター | 267 | 4.4%
+    7 | FDCP-VM (https://koshinstudio.com/anime/types/fd/#fdcp-vm) | 絶望の異界を征く考察コレクター | 267 | 4.4%
 
-    8 | RHCP-VM (https://koshinstudio.com/anime/types/rhcp-vm/) | 日常を愛する考察コレクター | 201 | 3.3%
+    8 | RHCP-VM (https://koshinstudio.com/anime/types/rh/#rhcp-vm) | 日常を愛する考察コレクター | 201 | 3.3%
 
-    9 | RDCP-TM (https://koshinstudio.com/anime/types/rdcp-tm/) | 深淵を覗く考察アナリスト | 188 | 3.1%
+    9 | RDCP-TM (https://koshinstudio.com/anime/types/rd/#rdcp-tm) | 深淵を覗く考察アナリスト | 188 | 3.1%
 
-    10 | FDSA-VL (https://koshinstudio.com/anime/types/fdsa-vl/) | 絶望の異界を征く爽快エンタメハンター | 145 | 2.4%
+    10 | FDSA-VL (https://koshinstudio.com/anime/types/fd/#fdsa-vl) | 絶望の異界を征く爽快エンタメハンター | 145 | 2.4%
 
-- 1 位の RHSA-VL (https://koshinstudio.com/anime/types/rhsa-vl/) だけで 1,112 作（18.3%）。均等な場合の約 12 倍です。
+- 1 位の RHSA-VL (https://koshinstudio.com/anime/types/rh/#rhsa-vl) だけで 1,112 作（18.3%）。均等な場合の約 12 倍です。
 
 - 上位 10 タイプで、全体の 73.3%。
 
@@ -72,9 +72,9 @@
 
 - 64 タイプの作品数の中央値は 14.5 作。「ふつうのタイプ」には、十数作しかありません。
 
-- 1 作も無いタイプは 8 つ：FDSA-TM (https://koshinstudio.com/anime/types/fdsa-tm/)、FDSP-TL (https://koshinstudio.com/anime/types/fdsp-tl/)、FDSP-TM (https://koshinstudio.com/anime/types/fdsp-tm/)、FDSP-VL (https://koshinstudio.com/anime/types/fdsp-vl/)、FHSA-TM (https://koshinstudio.com/anime/types/fhsa-tm/)、FHSP-TM (https://koshinstudio.com/anime/types/fhsp-tm/)、RDSA-TM (https://koshinstudio.com/anime/types/rdsa-tm/)、RHSA-TM (https://koshinstudio.com/anime/types/rhsa-tm/)。
+- 1 作も無いタイプは 8 つ：FDSA-TM (https://koshinstudio.com/anime/types/fd/#fdsa-tm)、FDSP-TL (https://koshinstudio.com/anime/types/fd/#fdsp-tl)、FDSP-TM (https://koshinstudio.com/anime/types/fd/#fdsp-tm)、FDSP-VL (https://koshinstudio.com/anime/types/fd/#fdsp-vl)、FHSA-TM (https://koshinstudio.com/anime/types/fh/#fhsa-tm)、FHSP-TM (https://koshinstudio.com/anime/types/fh/#fhsp-tm)、RDSA-TM (https://koshinstudio.com/anime/types/rd/#rdsa-tm)、RHSA-TM (https://koshinstudio.com/anime/types/rh/#rhsa-tm)。
 
-  1 位のタイプには、「鬼滅の刃」「SPY×FAMILY」「ハイキュー!!」「僕のヒーローアカデミア」など、広く見られている作品が並びます。5 位の RDCP-VM (https://koshinstudio.com/anime/types/rdcp-vm/) には「進撃の巨人」「【推しの子】」「あの日見た花の名前を僕達はまだ知らない。」。作品の多いタイプは、放送されるアニメそのものの多い型、と読めます。
+  1 位のタイプには、「鬼滅の刃」「SPY×FAMILY」「ハイキュー!!」「僕のヒーローアカデミア」など、広く見られている作品が並びます。5 位の RDCP-VM (https://koshinstudio.com/anime/types/rd/#rdcp-vm) には「進撃の巨人」「【推しの子】」「あの日見た花の名前を僕達はまだ知らない。」。作品の多いタイプは、放送されるアニメそのものの多い型、と読めます。
 
 ## 片寄りの理由 1：軸ごとに、もう偏っている
 
