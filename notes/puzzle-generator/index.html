@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「答えが1つだけ」のパズルを自動で作る：1+1=4 前提パズルの300問に通している5つの検査 — Koshin Studio</title>
+<meta name="description" content="数字パズル「1+1=4 前提パズル」は、300問を種つきの乱数で自動生成している。答えが1つだけか、1本目の式だけで解けてしまわないか、何も変えない前提や言い方違いの同じ前提が混ざっていないか。生成のコードと、300問を検査し直した数字の記録。">
+<meta property="og:title" content="「答えが1つだけ」のパズルを自動で作る：1+1=4 前提パズルの300問に通している5つの検査">
+<meta property="og:description" content="300問を自動生成するとき、答えが1つだけか・1本目で決まらないか・何も変えない前提や同じ意味の前提が無いかを、どう検査しているか。コードと測った数字。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="icon" href="/favicon.ico?v=1697d589" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=b9d7922f" type="image/svg+xml" sizes="any">
+<link rel="icon" href="/assets/icon/icon-192.png?v=e2566235" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
+<link rel="manifest" href="/site.webmanifest">
+<script>document.documentElement.className+=" js"</script>
+<link rel="stylesheet" href="/style.css?v=d07261d4">
+<meta name="google-adsense-account" content="ca-pub-3863314847163872">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://koshinstudio.com/notes/puzzle-generator/">
+<meta property="og:url" content="https://koshinstudio.com/notes/puzzle-generator/">
+<meta property="og:site_name" content="Koshin Studio">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Koshin Studio — Notes" href="https://koshinstudio.com/feed.xml">
+<link rel="alternate" type="text/markdown" href="https://koshinstudio.com/notes/puzzle-generator/index.md">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"「答えが1つだけ」のパズルを自動で作る：1+1=4 前提パズルの300問に通している5つの検査","url":"https://koshinstudio.com/notes/puzzle-generator/","description":"300問を種つきの乱数で自動生成するとき、何も変えない前提を総当たりで捨て（168通り→160）、手札の全組み合わせで答えが1つかを数え、1本目の式だけで決まる問題を落とし、言い方違いの同じ前提を結果の並びで見分けている。コードと、300問を検査し直した数字。","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"ja","image":"https://koshinstudio.com/assets/og/og_notes_puzzle-generator.jpg","author":{"@id":"https://koshinstudio.com#koshin"},"publisher":{"@id":"https://koshinstudio.com#studio"},"mainEntityOfPage":"https://koshinstudio.com/notes/puzzle-generator/"},{"@type":"Person","@id":"https://koshinstudio.com#koshin","name":"Koshin","jobTitle":"Webエンジニア・アプリエンジニア","url":"https://koshinstudio.com/about/","worksFor":{"@id":"https://koshinstudio.com#studio"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Koshin Studio","item":"https://koshinstudio.com/"},{"@type":"ListItem","position":2,"name":"Notes","item":"https://koshinstudio.com/notes/"},{"@type":"ListItem","position":3,"name":"「答えが1つだけ」のパズルを自動で作る：1+1=4 前提パズルの300問に通している5つの検査","item":"https://koshinstudio.com/notes/puzzle-generator/"}]}]}</script>
+<meta property="og:image" content="https://koshinstudio.com/assets/og/og_notes_puzzle-generator.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+</head>
+<body class="article">
+<canvas id="motes"></canvas>
+
+<header class="site"><div class="wrap">
+  <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
+  <nav><a href="/works/">Works</a><a href="/works/#game">Games</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/calc/">Tools</a><a href="/about/">About</a></nav>
+</div></header>
+
+<main><div class="wrap">
+  <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/notes/">Notes</a><i aria-hidden="true">›</i><span aria-current="page">「答えが1つだけ」のパズルを自動で作る：1+1=4 前提パズルの300問に通している5つの検査</span></nav>
+  <h1>「答えが1つだけ」のパズルを自動で作る：1+1=4 前提パズルの300問に通している5つの検査</h1>  <div class="rule"></div><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-12-07</p><!--/byline--><p class="lead">1+1=4 前提パズル 開発の記録 ／ 2026年12月</p>
+
+  <p><a href="/works/zentei/">「1+1=4 前提パズル」</a>は、ふつうの計算では正しくない式（<code>1+1=4</code> など）を並べ、ぜんぶの式を同時に正しくする「前提」を、条件カードと効果カードを1枚ずつ選んで作る数字のパズルです。全300ステージあり、導入の数問と最終問題（コードの中の <code>FIXED</code>、6問）を除いて、<strong>1問ずつ手で作ったのではなく、種つきの乱数でコードが作っています</strong>。</p>
+  <p>問題を自動で作るときにいちばん困るのは、「答えが2つある」「1本目の式を見ただけで解ける」「どのカードを選んでも何も起きない」といった、<strong>パズルとして壊れた問題</strong>が混ざることです。この記事は、それを防ぐために生成のコードに入れている5つの検査と、できあがった300問を検査し直した結果の記録です。数字パズルやクイズを自動生成したい人に、そのまま使える形で書きました。</p>
+  <p class="note">この記事は、koshin-studio リポジトリのコミット <code>4de0261</code>（2026 年 12 月 1 日、ブラウザ版のお試しページ <code>works/zentei/try/</code> を追加）に入っている生成のコードと問題データから書いています。表の数字は、記事を書くときにそのコードを Node.js（v22）で動かして数えたものです。iPhone アプリ版の中のコードは見ていません。最後の例でステージ59の答えを書いています。</p>
+<!--toc-->
+  <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">パズルの作り：条件14枚 × 効果12枚</a></li><li><a href="#s2">検査1：何も変えない前提を、総当たりで捨てる</a></li><li><a href="#s3">検査2：答えが本当に1つだけか</a></li><li><a href="#s4">検査3：1本目の式だけでは決まらない</a></li><li><a href="#s5">検査4：言い方が違う「同じ前提」を見分ける</a></li><li><a href="#s6">検査5：作り直しても同じ問題になるか（固めて配る）</a></li><li><a href="#s7">おまけ：同じような問題が続かないようにする決まり</a></li><li><a href="#s8">パズルを自動で作る人へ：確かめる5つ</a></li></ol></nav>
+<!--/toc-->
+  <h2 class="rv" id="s1">パズルの作り：条件14枚 × 効果12枚</h2>
+  <p>前提は「どんなとき（条件）」と「どうなる（効果）」の組です。カードはコードの中でこう定義されています（一部）。<code>c</code> が条件、<code>e</code> が効果で、<code>w</code> は式の数、<code>o</code> は演算子です。</p>
+  <pre><code>const WORDS = {
+  '4':  { c: w =&gt; w[0] === 4 || w[1] === 4, e: () =&gt; 4 },        // 4が入った計算 / 答えが4になる
+  same: { c: w =&gt; w[0] === w[1], e: w =&gt; w[0] },                 // 同じ数字どうし / 答えが左の数になる
+  even: { c: w =&gt; w[0] % 2 === 0 &amp;&amp; w[1] % 2 === 0, e: ... },  // 偶数どうし / 答えが奇数なら1ふやす
+  big:  { c: w =&gt; w[0] &gt; w[1], e: w =&gt; Math.max(...w) },         // 左のほうが大きいとき / 大きい方になる
+  any:  { c: () =&gt; true },                                       // すべての計算
+  mul:  { e: w =&gt; w.reduce((a, b) =&gt; a * b, 1) },                // かけ算の答えにする
+  plus1:{ e: (w, o) =&gt; plainOf(w, o) + 1 },                      // 答えを1ふやす
+  // ……ほかに 0・odd・dbl・near・sum10・same3・add・times・minus・x5・ten・right
+};</code></pre>
+  <p>数えると、条件になれるカードが14枚、効果になれるカードが12枚で、組み合わせは <strong>14 × 12 = 168 通り</strong>です。式は1つの関数 <code>calc</code> で計算します。数が3つ並ぶ式は左から2つずつ計算し、途中の答えにも前提を当てはめます。この「計算の決まり」が1か所にあることが、あとの検査をぜんぶ支えています。検査はどれも、<strong>候補の前提を <code>calc</code> に通して、式と合うかを見る</strong>だけだからです。</p>
+  <p>問題の型は3つあります。</p>
+  <div class="scroll rv"><table>
+    <thead><tr><th>型</th><th>何をするか</th><th>300問の中の数</th></tr></thead>
+    <tbody>
+      <tr><td><code>fill</code></td><td>手札の条件と効果を1枚ずつ選んで前提を作る</td><td>195問</td></tr>
+      <tr><td><code>calc</code></td><td>前提が与えられて、式の答えを4択で選ぶ</td><td>78問</td></tr>
+      <tr><td><code>pick</code></td><td>できあがった前提の4択から、ぜんぶの式を正しくするものを選ぶ</td><td>27問</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 class="rv" id="s2">検査1：何も変えない前提を、総当たりで捨てる</h2>
+  <p>168 通りの中には、条件に当てはまっても答えが変わらない組があります。たとえば「偶数どうし」→「答えが奇数なら1ふやす」。偶数どうしは、足しても掛けても引いても答えが偶数なので、この前提は何もしません。これを正解にすると、ふつうに計算した式が並ぶだけの問題になります。</p>
+  <p>生成のコードは、こういう組を<strong>実際に計算して</strong>捨てています。0〜9 の数の組をすべて作り、足し算・かけ算・ひき算のどれかで、1回でも答えが変わるかを見ます。</p>
+  <pre><code>function badRule(c, e) {
+  // 先に、意味が重なると分かっている組を名前で落とす(例: 同じ数字どうし→答えが右の数になる)
+  let bad = (c === 'times' &amp;&amp; e === 'mul') || /* …… */;
+  if (!bad) {
+    const n = WORDS[c].n || 2; let changes = false;
+    for (const o of n === 3 ? ['++', '××'] : ['+', '×', '−']) {
+      const rec = w =&gt; {
+        if (changes) return;
+        if (w.length === n) {
+          if (WORDS[c].c(w, o) &amp;&amp; WORDS[e].e(w, o) !== plainOf(w, o)) changes = true;
+          return;
+        }
+        for (let d = 0; d &lt; 10; d++) rec(w.concat([d]));
+      };
+      rec([]);
+    }
+    bad = !changes;   // 一度も答えを変えなかった組は使わない
+  }
+  return bad;
+}</code></pre>
+  <p>168 通りすべてに通すと、<strong>8 通りが捨てられ、160 通りが残ります</strong>。</p>
+  <div class="scroll rv"><table>
+    <thead><tr><th>捨てられた組</th><th>理由</th></tr></thead>
+    <tbody>
+      <tr><td>偶数どうし → 答えが奇数なら1ふやす</td><td>総当たりで、答えが一度も変わらなかった</td></tr>
+      <tr><td>かけ算のとき → かけ算の答えにする</td><td>何も変わらない（名前で指定）</td></tr>
+      <tr><td>同じ数字どうし → 大きい方になる／右の数になる</td><td>「左の数になる」と同じ意味になる（名前で指定）</td></tr>
+      <tr><td>左のほうが大きいとき → 大きい方になる</td><td>「左の数になる」と同じ意味になる（名前で指定）</td></tr>
+      <tr><td>同じ数字が3つならぶとき → 左の数／大きい方／右の数になる</td><td>3つとも同じ数なので、どれも同じ意味になる（名前で指定）</td></tr>
+    </tbody>
+  </table></div>
+  <p>総当たりで見つかったのは「偶数どうし」の1組だけで、残りの7組はコードに名前で書いてあるものでした。名前で書いた分は「何も変えない」ではなく「別の効果と同じ意味になる」組が中心です。この種類は、次の検査4で、名前に頼らず見つける方法を使っています。</p>
+  <p class="note">数の範囲（0〜9）と演算子（+・×・−）は、このパズルで実際に式に出るものに合わせています。範囲を広げるパズルなら、総当たりの範囲も合わせないと、「範囲の外でだけ効く前提」を取りこぼします。</p>
+
+  <h2 class="rv" id="s3">検査2：答えが本当に1つだけか</h2>
+  <p>カードを選ぶ型（<code>fill</code>）では、手札の条件と効果のすべての組み合わせを作り、ぜんぶの式を正しくする組が<strong>ちょうど1つ</strong>のときだけ問題として採ります。</p>
+  <pre><code>const pl = [];
+for (const c of cs) for (const e of es) pl.push([c, e]);        // 手札で作れる前提をぜんぶ
+if (pl.filter(p =&gt; passes(eqs, [p])).length !== 1) continue;    // ぴったり1つでなければ作り直し</code></pre>
+  <p>ここで大事なのは、比べる相手が<strong>「正解の前提」だけでなく「手札で作れるすべての前提」</strong>であることです。正解の前提で式が合うことを確かめるだけだと、手札に入れた「おとり」のカードの組でもたまたま式が合ってしまう問題を見逃します。プレイヤーから見れば、それは「正しい前提を作ったのに不正解にされた」問題です。</p>
+  <p>できあがった300問を、生成とは別に、もう一度同じ考え方で数え直しました。</p>
+  <div class="scroll rv"><table>
+    <thead><tr><th>型</th><th>数え直したこと</th><th>結果</th></tr></thead>
+    <tbody>
+      <tr><td><code>fill</code>（195問）</td><td>手札の全組み合わせのうち、ぜんぶの式が合う組が1つだけか</td><td>195問すべて1つ</td></tr>
+      <tr><td><code>pick</code>（27問）</td><td>4つの選択肢のうち、ぜんぶの式が合うものが1つだけか</td><td>27問すべて1つ</td></tr>
+      <tr><td><code>calc</code>（78問）</td><td>正解の選択肢が、<code>calc</code> で計算し直した答えと一致するか</td><td>78問すべて一致</td></tr>
+    </tbody>
+  </table></div>
+  <p>手札で作れる前提の数は、章が進むと増えます（章ごとの平均）。</p>
+  <div class="scroll rv"><table>
+    <thead><tr><th>章</th><th>1〜2</th><th>3〜5</th><th>6〜10</th></tr></thead>
+    <tbody>
+      <tr><td>手札で作れる前提の数（fill の平均）</td><td>1章 3.3 ／ 2章 4</td><td>6</td><td>9</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 class="rv" id="s4">検査3：1本目の式だけでは決まらない</h2>
+  <p>答えが1つでも、<strong>1本目の式を見ただけで答えが決まる</strong>問題は、残りの式を見る意味がありません。このパズルのおもしろさは「1本では決まらず、式を見比べて絞る」ところなので、2章からは、1本目の式だけで合う前提が2つ以上ある問題だけを採っています（<code>tricky</code>）。</p>
+  <pre><code>if (cfg.tricky) {
+  const per = eqs.map(q =&gt; pl.filter(p =&gt; passes([q], [p])).length);  // 式1本ごとの「合う前提の数」
+  if (per[0] &lt; 2) continue;                       // 1本目の式だけでは決まらない
+  if (t &lt; 2500 &amp;&amp; per.some(x =&gt; x &lt; 2)) continue; // できれば、どの式も1本だけでは決まらない
+}</code></pre>
+  <p>2行目は「できれば」の検査です。4,000 回の試行のうち 2,500 回目までは、どの式を1本取り出しても決まらない問題を探し、見つからなければ1本目の条件だけに緩めます。条件を絶対にすると、作れない設定で止まってしまうからです。</p>
+  <p>300問で、1本目の式だけで答えが決まる <code>fill</code> の問題を数えると、こうなりました。</p>
+  <div class="scroll rv"><table>
+    <thead><tr><th>章</th><th>fill の問題</th><th>1本目だけで決まる</th></tr></thead>
+    <tbody>
+      <tr><td>1章</td><td>30問</td><td>20問</td></tr>
+      <tr><td>2章</td><td>30問</td><td>3問</td></tr>
+      <tr><td>3〜10章</td><td>135問</td><td>0問</td></tr>
+    </tbody>
+  </table></div>
+  <p>1章は、遊び方を覚える章なので <code>tricky</code> を付けていません。2章も前半8問は1章からの橋渡しとして <code>tricky</code> を外しています（ほかに、条件を満たす問題が作れなかったときは <code>tricky</code> を外して作り直す逃げ道もあります）。2章で1本目だけで決まるのは3問でした。3章からは0問です。</p>
+  <h3 class="rv">例：ステージ59</h3>
+  <p>手札は、条件「すべての計算」「左のほうが大きいとき」と、効果「かけ算の答えにする」「答えが左の数になる」。作れる前提は 2 × 2 = 4 通りです。式ごとに、合う前提を並べます。</p>
+  <div class="scroll rv"><table>
+    <thead><tr><th>式</th><th>この式と合う前提</th></tr></thead>
+    <tbody>
+      <tr><td>8+1=8</td><td>4 通りすべて（8×1 も、左の数も 8）</td></tr>
+      <tr><td>6+3=18</td><td>すべて→かけ算 ／ 左が大きい→かけ算</td></tr>
+      <tr><td>1+4=5</td><td>左が大きい→かけ算 ／ 左が大きい→左の数（どちらも 1+4 には当てはまらず、ふつうに 5）</td></tr>
+    </tbody>
+  </table></div>
+  <p>1本目の <code>8+1=8</code> は、4 通りのどれとも合います。2本目で2つに、3本目で1つに絞れて、答えは「左のほうが大きいとき → かけ算の答えにする」です。<code>1+4=5</code> のように「前提に当てはまらないので、ふつうに計算して合う式」が、条件を絞る役をしています。生成のコードも、正解の前提が効く式と、効かない式（<code>pla</code>）を混ぜて並べています。</p>
+
+  <h2 class="rv" id="s5">検査4：言い方が違う「同じ前提」を見分ける</h2>
+  <p>カードの名前が違っても、計算の結果がまったく同じになる前提があります。同じ意味の前提が続けて答えになると、プレイヤーには「さっきと同じ問題」に見えます。名前で比べると、これを見逃します。</p>
+  <p>そこで、前提の「意味」を、<strong>決まった入力をぜんぶ計算した結果の並び</strong>で表しています。0〜12 の2つの数のすべての組を、足し算・かけ算・ひき算で計算し、同じ数が3つ並ぶ式も足した結果を、1本の文字列にします。</p>
+  <pre><code>const semKey = p =&gt; {
+  const R = semRules(p), out = [];
+  for (let a = 0; a &lt;= 12; a++) {
+    for (let b = 0; b &lt;= 12; b++)
+      for (const o of ['', '×', '−']) out.push(calc([a, b], R, o).v);
+    out.push(calc([a, a, a], R).v);
+  }
+  return out.join(',');   // この文字列が同じなら、同じ前提として扱う
+};</code></pre>
+  <p>検査1を通った160通りにこれを当てると、<strong>意味の種類は157</strong>でした。名前は違うのに同じ意味になったのは、次の3組です。</p>
+  <div class="scroll rv"><table>
+    <thead><tr><th>前提A</th><th>前提B</th><th>同じになる理由</th></tr></thead>
+    <tbody>
+      <tr><td>0が入った計算 → 答えが0になる</td><td>0が入った計算 → かけ算の答えにする</td><td>0 を掛けると、いつも 0</td></tr>
+      <tr><td>偶数どうし → 答えが偶数なら1ふやす</td><td>偶数どうし → 答えを1ふやす</td><td>偶数どうしの答えはいつも偶数なので、いつも1ふえる</td></tr>
+      <tr><td>奇数どうし → 答えが奇数なら1ふやす</td><td>かけ算のとき → 答えが奇数なら1ふやす</td><td>どちらも、答えが変わるのは「奇数×奇数」のときだけ（奇数どうしの足し算・ひき算は答えが偶数、かけ算の答えが奇数になるのは奇数どうしのときだけ）</td></tr>
+    </tbody>
+  </table></div>
+  <p>3組目は、条件も効果も名前が違うので、人が表を見ても気づきにくい組です。章の中では、同じ意味の答えは近く（4問以内）に置かない、章の中で3回以上使わない、という並べ方の決まりにこのキーを使っています。日替わりの「今日の1問」も、前の6日と同じ意味の答えを避けるのに同じキーを使います。</p>
+  <p class="note">このキーは2つの数（と同じ数3つ）の式しか計算していません。3つの数が違う式でだけ差が出る前提どうしは、同じ意味として扱われる可能性があります。このパズルでは、同じ意味と判定されても「近くに置かない」だけなので、まちがっても問題が壊れることはありません。</p>
+
+  <h2 class="rv" id="s6">検査5：作り直しても同じ問題になるか（固めて配る）</h2>
+  <p>乱数は、章ごとに決まった文字列（<code>'chapter-v2-' + 章の番号</code>）を種にした、自前の小さな乱数（<code>rngFrom</code>）です。<code>Math.random()</code> を使わないので、同じコードなら、だれの端末で動かしても同じ300問ができます。</p>
+  <p>それでも、ページで配っているのは生成した結果を固めたデータ（<code>STAGE_DATA</code>、<code>tools/freeze.js</code> が作る）で、生成のコードは「データが無いときだけ」動きます。</p>
+  <pre><code>const stage = n =&gt; (STAGES_FROZEN &amp;&amp; STAGES_FROZEN[n - 1]) || FIXED[n] || chapter(Math.ceil(n / 30))[(n - 1) % 30];</code></pre>
+  <p>記事を書くときに、固めたデータを使わずに10章ぶんを生成し直して、データと比べました。</p>
+  <ul>
+    <li><strong>300問すべてが、固めたデータと1文字も違わずに一致しました。</strong></li>
+    <li>かかった時間は、この記事を書いた環境の Node.js で <strong>約65秒</strong>（64,585 ミリ秒）でした。</li>
+  </ul>
+  <p>1問ずつ作り直しと並べ替えを何百回も繰り返すので、ページを開くたびに生成するには重すぎます。また、生成のコードを少しでも直すと、乱数の使われ方が変わって300問が丸ごと入れ替わります。固めたデータを配っておけば、コードを直しても公開済みのステージは変わりません。一方で、固めたデータが「今のコードで作り直したもの」と一致するかを確かめれば、データが手でいじられていないことも分かります。</p>
+  <p class="note">日替わりの「今日の1問」は固めておけないので、日付の文字列（<code>'daily-v2-' + 日付</code>）を種にして、その場で作ります。サーバーに問い合わせなくても、世界中で同じ日には同じ問題になります。手札の枚数は曜日で決めていて、月・火は4枚、水・木は5枚、金・土・日は6枚です。</p>
+
+  <h2 class="rv" id="s7">おまけ：同じような問題が続かないようにする決まり</h2>
+  <p>5つの検査は「壊れた問題」を落とすものですが、壊れていなくても、同じ答えが続けば飽きます。生成のコードには、章ごとに数える決まりも入っています。</p>
+  <ul>
+    <li>看板の「答えが4になる」が答えになるのは、章に2回まで（1章だけ3回）</li>
+    <li>同じ条件が答えになるのは章に5回まで、同じ効果は4回まで</li>
+    <li>答えが <code>= 4</code> の式は、章に6本まで</li>
+    <li>前の章までに2回出た式は使わない（同じ数字どうしの式は数が少ないので3回）。章の中では同じ式を使わない</li>
+  </ul>
+  <p>この決まりで360回試しても見つからないときは、決まりを外して採ります。最後は、同じ型の中で「難しさ」の点（1本目の式で合う前提の数、途中の答えを読まないと解けない式の数など）の小さい順に並べ替え、章の後ろほど難しくしています。</p>
+
+  <h2 class="rv" id="s8">パズルを自動で作る人へ：確かめる5つ</h2>
+  <ol>
+    <li><strong>計算の決まりを、1つの関数にまとめる。</strong>表示も正誤判定も検査も、同じ関数を通す。検査はすべて「候補を計算して、式と合うか」で書ける</li>
+    <li><strong>答えが1つかは、正解だけでなく「プレイヤーが作れる全候補」で数える。</strong>おとりの組でも合ってしまう問題は、正解で確かめるだけでは見つからない</li>
+    <li><strong>「何も変えないルール」は、名前ではなく総当たりで捨てる。</strong>入力の範囲は、実際に出す範囲と合わせる</li>
+    <li><strong>ルールの「同じ」は、結果の並びで比べる。</strong>決まった入力をぜんぶ計算した結果を1本の文字列にすれば、名前の違う同じルールが見つかる</li>
+    <li><strong>種つきの乱数で作り、結果を固めて配る。</strong>生成し直して固めたデータと一致するかを確かめれば、コードとデータのずれも見つかる</li>
+  </ol>
+  <p>パズルそのものは、<a href="/works/zentei/">紹介ページ</a>から、ブラウザ版のお試し（60問）で遊べます。ほかのゲームで、ルールを数字で決めた記録は<a href="/notes/negaeri-balance/">寝返り将棋のルールを、AI 同士の対局で決めた記録</a>に書いています。</p>
+
+
+<!--related-->
+  <div class="rule" style="margin:40px 0 22px"></div>
+  <p class="eyebrow">ほかの記録</p>
+  <ul class="plain">
+    <li><a href="/notes/firestore-filter-indexes/">絞り込みを足したら「読み込めませんでした」：Firestore の複合インデックスは、並べる向きが違うと使えない（12 通りを数えたら 3 通り足りなかった）</a> — 弾幕メーカーの一覧で、難しさの絞り込みと「作者＋クリア条件」だけが読めなかった。昇順のインデックスはあったのに降順で並べていたことと、条件を足して形が増えたこと。クエリの形 12 通りを firestore.indexes.json と突き合わせる検査（直す前は 3 通り不足、直した後は 0）と、効かない絞り込みを画面から消した直し方。</li>
+    <li><a href="/notes/localizedstringkey-interpolation/">SwiftUI で翻訳キーがそのまま画面に出た：LocalizedStringKey に \(値) を埋め込むと、キーが別物になる（同じ間違いを 2 回）</a> — LocalizedStringKey("battle.rank.\(rank)") のキーは "battle.rank.%@" になり、翻訳が引けずに battle.rank.gold が画面に出た。Swift の型の決まりから原因を説明し、直し方と、同じ形を探す grep（直す前は 3 行、直した後は 0 行）を書いた。</li>
+    <li><a href="/notes/anime-64-types/">アニメ6,074作を64タイプに振り分けたら、8タイプは0作だった：6つの軸は、独立していなかった</a> — 診断のデータベース6,074作を、6つの軸で64タイプに振り分けて数えた。上位4タイプで47.3%、8タイプは0作。軸を2本ずつ比べると、3本の軸がほぼ同じ向きを測っていた。数え方と、まだ切り分けられていないことの記録。</li>
+  </ul>
+<!--/related-->
+
+<!--comments-->
+  <section class="comments" id="comments" data-repo="murakamikoshin/koshin-studio" data-repo-id="R_kgDOURc3ew"
+    data-category="Announcements" data-category-id="DIC_kwDOURc3e84DHTVr">
+    <h2 id="comments-h">コメント</h2>
+    <p>感想や、記事の間違いの指摘は、ここへ。書くには、GitHub のアカウントが要ります。</p>
+    <p><button type="button" class="btn ghost" id="load-comments">コメントを開く</button></p>
+    <p class="note">押すと、giscus（giscus.app）と GitHub に接続します。押さなければ、接続しません。詳しくは<a href="/privacy/">プライバシーポリシー</a>に書いています。</p>
+    <div id="giscus-box"></div>
+  </section>
+<!--/comments-->
+</div>
+</main>
+
+<footer class="site"><div class="wrap">
+  <span>© 2026 Koshin Studio</span>
+  <div class="sns-row"></div>
+  <nav><a href="/picks/">Picks</a><a href="/calc/">Tools</a><a href="/about/">運営者情報</a><a href="/about/#contact">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+</div></footer>
+<script src="/motion.js?v=1e7447ec" defer></script>
+</body>
+</html>

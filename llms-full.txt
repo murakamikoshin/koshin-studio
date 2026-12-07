@@ -5,6 +5,227 @@
 
 ---
 
+URL: https://koshinstudio.com/notes/puzzle-generator/
+
+# 「答えが1つだけ」のパズルを自動で作る：1+1=4 前提パズルの300問に通している5つの検査
+  書いた人：Koshin (https://koshinstudio.com/about/#operator)（Web エンジニア・アプリエンジニア）　公開：2026-12-07
+1+1=4 前提パズル 開発の記録 ／ 2026年12月
+
+  「1+1=4 前提パズル」 (https://koshinstudio.com/works/zentei/)は、ふつうの計算では正しくない式（1+1=4 など）を並べ、ぜんぶの式を同時に正しくする「前提」を、条件カードと効果カードを1枚ずつ選んで作る数字のパズルです。全300ステージあり、導入の数問と最終問題（コードの中の FIXED、6問）を除いて、1問ずつ手で作ったのではなく、種つきの乱数でコードが作っています。
+
+  問題を自動で作るときにいちばん困るのは、「答えが2つある」「1本目の式を見ただけで解ける」「どのカードを選んでも何も起きない」といった、パズルとして壊れた問題が混ざることです。この記事は、それを防ぐために生成のコードに入れている5つの検査と、できあがった300問を検査し直した結果の記録です。数字パズルやクイズを自動生成したい人に、そのまま使える形で書きました。
+
+  この記事は、koshin-studio リポジトリのコミット 4de0261（2026 年 12 月 1 日、ブラウザ版のお試しページ works/zentei/try/ を追加）に入っている生成のコードと問題データから書いています。表の数字は、記事を書くときにそのコードを Node.js（v22）で動かして数えたものです。iPhone アプリ版の中のコードは見ていません。最後の例でステージ59の答えを書いています。
+
+## パズルの作り：条件14枚 × 効果12枚
+
+  前提は「どんなとき（条件）」と「どうなる（効果）」の組です。カードはコードの中でこう定義されています（一部）。c が条件、e が効果で、w は式の数、o は演算子です。
+
+  const WORDS = {
+  '4':  { c: w => w[0] === 4 || w[1] === 4, e: () => 4 },        // 4が入った計算 / 答えが4になる
+  same: { c: w => w[0] === w[1], e: w => w[0] },                 // 同じ数字どうし / 答えが左の数になる
+  even: { c: w => w[0] % 2 === 0 && w[1] % 2 === 0, e: ... },  // 偶数どうし / 答えが奇数なら1ふやす
+  big:  { c: w => w[0] > w[1], e: w => Math.max(...w) },         // 左のほうが大きいとき / 大きい方になる
+  any:  { c: () => true },                                       // すべての計算
+  mul:  { e: w => w.reduce((a, b) => a * b, 1) },                // かけ算の答えにする
+  plus1:{ e: (w, o) => plainOf(w, o) + 1 },                      // 答えを1ふやす
+  // ……ほかに 0・odd・dbl・near・sum10・same3・add・times・minus・x5・ten・right
+};
+  数えると、条件になれるカードが14枚、効果になれるカードが12枚で、組み合わせは 14 × 12 = 168 通りです。式は1つの関数 calc で計算します。数が3つ並ぶ式は左から2つずつ計算し、途中の答えにも前提を当てはめます。この「計算の決まり」が1か所にあることが、あとの検査をぜんぶ支えています。検査はどれも、候補の前提を calc に通して、式と合うかを見るだけだからです。
+
+  問題の型は3つあります。
+
+    型 | 何をするか | 300問の中の数
+
+      fill | 手札の条件と効果を1枚ずつ選んで前提を作る | 195問
+
+      calc | 前提が与えられて、式の答えを4択で選ぶ | 78問
+
+      pick | できあがった前提の4択から、ぜんぶの式を正しくするものを選ぶ | 27問
+
+## 検査1：何も変えない前提を、総当たりで捨てる
+
+  168 通りの中には、条件に当てはまっても答えが変わらない組があります。たとえば「偶数どうし」→「答えが奇数なら1ふやす」。偶数どうしは、足しても掛けても引いても答えが偶数なので、この前提は何もしません。これを正解にすると、ふつうに計算した式が並ぶだけの問題になります。
+
+  生成のコードは、こういう組を実際に計算して捨てています。0〜9 の数の組をすべて作り、足し算・かけ算・ひき算のどれかで、1回でも答えが変わるかを見ます。
+
+  function badRule(c, e) {
+  // 先に、意味が重なると分かっている組を名前で落とす(例: 同じ数字どうし→答えが右の数になる)
+  let bad = (c === 'times' && e === 'mul') || /* …… */;
+  if (!bad) {
+    const n = WORDS[c].n || 2; let changes = false;
+    for (const o of n === 3 ? ['++', '××'] : ['+', '×', '−']) {
+      const rec = w => {
+        if (changes) return;
+        if (w.length === n) {
+          if (WORDS[c].c(w, o) && WORDS[e].e(w, o) !== plainOf(w, o)) changes = true;
+          return;
+        }
+        for (let d = 0; d < 10; d++) rec(w.concat([d]));
+      };
+      rec([]);
+    }
+    bad = !changes;   // 一度も答えを変えなかった組は使わない
+  }
+  return bad;
+}
+  168 通りすべてに通すと、8 通りが捨てられ、160 通りが残ります。
+
+    捨てられた組 | 理由
+
+      偶数どうし → 答えが奇数なら1ふやす | 総当たりで、答えが一度も変わらなかった
+
+      かけ算のとき → かけ算の答えにする | 何も変わらない（名前で指定）
+
+      同じ数字どうし → 大きい方になる／右の数になる | 「左の数になる」と同じ意味になる（名前で指定）
+
+      左のほうが大きいとき → 大きい方になる | 「左の数になる」と同じ意味になる（名前で指定）
+
+      同じ数字が3つならぶとき → 左の数／大きい方／右の数になる | 3つとも同じ数なので、どれも同じ意味になる（名前で指定）
+
+  総当たりで見つかったのは「偶数どうし」の1組だけで、残りの7組はコードに名前で書いてあるものでした。名前で書いた分は「何も変えない」ではなく「別の効果と同じ意味になる」組が中心です。この種類は、次の検査4で、名前に頼らず見つける方法を使っています。
+
+  数の範囲（0〜9）と演算子（+・×・−）は、このパズルで実際に式に出るものに合わせています。範囲を広げるパズルなら、総当たりの範囲も合わせないと、「範囲の外でだけ効く前提」を取りこぼします。
+
+## 検査2：答えが本当に1つだけか
+
+  カードを選ぶ型（fill）では、手札の条件と効果のすべての組み合わせを作り、ぜんぶの式を正しくする組がちょうど1つのときだけ問題として採ります。
+
+  const pl = [];
+for (const c of cs) for (const e of es) pl.push([c, e]);        // 手札で作れる前提をぜんぶ
+if (pl.filter(p => passes(eqs, [p])).length !== 1) continue;    // ぴったり1つでなければ作り直し
+  ここで大事なのは、比べる相手が「正解の前提」だけでなく「手札で作れるすべての前提」であることです。正解の前提で式が合うことを確かめるだけだと、手札に入れた「おとり」のカードの組でもたまたま式が合ってしまう問題を見逃します。プレイヤーから見れば、それは「正しい前提を作ったのに不正解にされた」問題です。
+
+  できあがった300問を、生成とは別に、もう一度同じ考え方で数え直しました。
+
+    型 | 数え直したこと | 結果
+
+      fill（195問） | 手札の全組み合わせのうち、ぜんぶの式が合う組が1つだけか | 195問すべて1つ
+
+      pick（27問） | 4つの選択肢のうち、ぜんぶの式が合うものが1つだけか | 27問すべて1つ
+
+      calc（78問） | 正解の選択肢が、calc で計算し直した答えと一致するか | 78問すべて一致
+
+  手札で作れる前提の数は、章が進むと増えます（章ごとの平均）。
+
+    章 | 1〜2 | 3〜5 | 6〜10
+
+      手札で作れる前提の数（fill の平均） | 1章 3.3 ／ 2章 4 | 6 | 9
+
+## 検査3：1本目の式だけでは決まらない
+
+  答えが1つでも、1本目の式を見ただけで答えが決まる問題は、残りの式を見る意味がありません。このパズルのおもしろさは「1本では決まらず、式を見比べて絞る」ところなので、2章からは、1本目の式だけで合う前提が2つ以上ある問題だけを採っています（tricky）。
+
+  if (cfg.tricky) {
+  const per = eqs.map(q => pl.filter(p => passes([q], [p])).length);  // 式1本ごとの「合う前提の数」
+  if (per[0] < 2) continue;                       // 1本目の式だけでは決まらない
+  if (t < 2500 && per.some(x => x < 2)) continue; // できれば、どの式も1本だけでは決まらない
+}
+  2行目は「できれば」の検査です。4,000 回の試行のうち 2,500 回目までは、どの式を1本取り出しても決まらない問題を探し、見つからなければ1本目の条件だけに緩めます。条件を絶対にすると、作れない設定で止まってしまうからです。
+
+  300問で、1本目の式だけで答えが決まる fill の問題を数えると、こうなりました。
+
+    章 | fill の問題 | 1本目だけで決まる
+
+      1章 | 30問 | 20問
+
+      2章 | 30問 | 3問
+
+      3〜10章 | 135問 | 0問
+
+  1章は、遊び方を覚える章なので tricky を付けていません。2章も前半8問は1章からの橋渡しとして tricky を外しています（ほかに、条件を満たす問題が作れなかったときは tricky を外して作り直す逃げ道もあります）。2章で1本目だけで決まるのは3問でした。3章からは0問です。
+
+### 例：ステージ59
+
+  手札は、条件「すべての計算」「左のほうが大きいとき」と、効果「かけ算の答えにする」「答えが左の数になる」。作れる前提は 2 × 2 = 4 通りです。式ごとに、合う前提を並べます。
+
+    式 | この式と合う前提
+
+      8+1=8 | 4 通りすべて（8×1 も、左の数も 8）
+
+      6+3=18 | すべて→かけ算 ／ 左が大きい→かけ算
+
+      1+4=5 | 左が大きい→かけ算 ／ 左が大きい→左の数（どちらも 1+4 には当てはまらず、ふつうに 5）
+
+  1本目の 8+1=8 は、4 通りのどれとも合います。2本目で2つに、3本目で1つに絞れて、答えは「左のほうが大きいとき → かけ算の答えにする」です。1+4=5 のように「前提に当てはまらないので、ふつうに計算して合う式」が、条件を絞る役をしています。生成のコードも、正解の前提が効く式と、効かない式（pla）を混ぜて並べています。
+
+## 検査4：言い方が違う「同じ前提」を見分ける
+
+  カードの名前が違っても、計算の結果がまったく同じになる前提があります。同じ意味の前提が続けて答えになると、プレイヤーには「さっきと同じ問題」に見えます。名前で比べると、これを見逃します。
+
+  そこで、前提の「意味」を、決まった入力をぜんぶ計算した結果の並びで表しています。0〜12 の2つの数のすべての組を、足し算・かけ算・ひき算で計算し、同じ数が3つ並ぶ式も足した結果を、1本の文字列にします。
+
+  const semKey = p => {
+  const R = semRules(p), out = [];
+  for (let a = 0; a <= 12; a++) {
+    for (let b = 0; b <= 12; b++)
+      for (const o of ['', '×', '−']) out.push(calc([a, b], R, o).v);
+    out.push(calc([a, a, a], R).v);
+  }
+  return out.join(',');   // この文字列が同じなら、同じ前提として扱う
+};
+  検査1を通った160通りにこれを当てると、意味の種類は157でした。名前は違うのに同じ意味になったのは、次の3組です。
+
+    前提A | 前提B | 同じになる理由
+
+      0が入った計算 → 答えが0になる | 0が入った計算 → かけ算の答えにする | 0 を掛けると、いつも 0
+
+      偶数どうし → 答えが偶数なら1ふやす | 偶数どうし → 答えを1ふやす | 偶数どうしの答えはいつも偶数なので、いつも1ふえる
+
+      奇数どうし → 答えが奇数なら1ふやす | かけ算のとき → 答えが奇数なら1ふやす | どちらも、答えが変わるのは「奇数×奇数」のときだけ（奇数どうしの足し算・ひき算は答えが偶数、かけ算の答えが奇数になるのは奇数どうしのときだけ）
+
+  3組目は、条件も効果も名前が違うので、人が表を見ても気づきにくい組です。章の中では、同じ意味の答えは近く（4問以内）に置かない、章の中で3回以上使わない、という並べ方の決まりにこのキーを使っています。日替わりの「今日の1問」も、前の6日と同じ意味の答えを避けるのに同じキーを使います。
+
+  このキーは2つの数（と同じ数3つ）の式しか計算していません。3つの数が違う式でだけ差が出る前提どうしは、同じ意味として扱われる可能性があります。このパズルでは、同じ意味と判定されても「近くに置かない」だけなので、まちがっても問題が壊れることはありません。
+
+## 検査5：作り直しても同じ問題になるか（固めて配る）
+
+  乱数は、章ごとに決まった文字列（'chapter-v2-' + 章の番号）を種にした、自前の小さな乱数（rngFrom）です。Math.random() を使わないので、同じコードなら、だれの端末で動かしても同じ300問ができます。
+
+  それでも、ページで配っているのは生成した結果を固めたデータ（STAGE_DATA、tools/freeze.js が作る）で、生成のコードは「データが無いときだけ」動きます。
+
+  const stage = n => (STAGES_FROZEN && STAGES_FROZEN[n - 1]) || FIXED[n] || chapter(Math.ceil(n / 30))[(n - 1) % 30];
+  記事を書くときに、固めたデータを使わずに10章ぶんを生成し直して、データと比べました。
+
+- 300問すべてが、固めたデータと1文字も違わずに一致しました。
+
+- かかった時間は、この記事を書いた環境の Node.js で 約65秒（64,585 ミリ秒）でした。
+
+  1問ずつ作り直しと並べ替えを何百回も繰り返すので、ページを開くたびに生成するには重すぎます。また、生成のコードを少しでも直すと、乱数の使われ方が変わって300問が丸ごと入れ替わります。固めたデータを配っておけば、コードを直しても公開済みのステージは変わりません。一方で、固めたデータが「今のコードで作り直したもの」と一致するかを確かめれば、データが手でいじられていないことも分かります。
+
+  日替わりの「今日の1問」は固めておけないので、日付の文字列（'daily-v2-' + 日付）を種にして、その場で作ります。サーバーに問い合わせなくても、世界中で同じ日には同じ問題になります。手札の枚数は曜日で決めていて、月・火は4枚、水・木は5枚、金・土・日は6枚です。
+
+## おまけ：同じような問題が続かないようにする決まり
+
+  5つの検査は「壊れた問題」を落とすものですが、壊れていなくても、同じ答えが続けば飽きます。生成のコードには、章ごとに数える決まりも入っています。
+
+- 看板の「答えが4になる」が答えになるのは、章に2回まで（1章だけ3回）
+
+- 同じ条件が答えになるのは章に5回まで、同じ効果は4回まで
+
+- 答えが = 4 の式は、章に6本まで
+
+- 前の章までに2回出た式は使わない（同じ数字どうしの式は数が少ないので3回）。章の中では同じ式を使わない
+
+  この決まりで360回試しても見つからないときは、決まりを外して採ります。最後は、同じ型の中で「難しさ」の点（1本目の式で合う前提の数、途中の答えを読まないと解けない式の数など）の小さい順に並べ替え、章の後ろほど難しくしています。
+
+## パズルを自動で作る人へ：確かめる5つ
+
+- 計算の決まりを、1つの関数にまとめる。表示も正誤判定も検査も、同じ関数を通す。検査はすべて「候補を計算して、式と合うか」で書ける
+
+- 答えが1つかは、正解だけでなく「プレイヤーが作れる全候補」で数える。おとりの組でも合ってしまう問題は、正解で確かめるだけでは見つからない
+
+- 「何も変えないルール」は、名前ではなく総当たりで捨てる。入力の範囲は、実際に出す範囲と合わせる
+
+- ルールの「同じ」は、結果の並びで比べる。決まった入力をぜんぶ計算した結果を1本の文字列にすれば、名前の違う同じルールが見つかる
+
+- 種つきの乱数で作り、結果を固めて配る。生成し直して固めたデータと一致するかを確かめれば、コードとデータのずれも見つかる
+
+  パズルそのものは、紹介ページ (https://koshinstudio.com/works/zentei/)から、ブラウザ版のお試し（60問）で遊べます。ほかのゲームで、ルールを数字で決めた記録は寝返り将棋のルールを、AI 同士の対局で決めた記録 (https://koshinstudio.com/notes/negaeri-balance/)に書いています。
+
+
+---
+
 URL: https://koshinstudio.com/notes/firestore-filter-indexes/
 
 # 絞り込みを足したら「読み込めませんでした」：Firestore の複合インデックスは、並べる向きが違うと使えない（12 通りを数えたら 3 通り足りなかった）
@@ -1144,9 +1365,9 @@ URL: https://koshinstudio.com/notes/tcg-lottery-app-compare/
 
      | トレカダッシュ | トレゲト | NowPokeca | Pokeka Tracker | トレカの地図
 
-      入手先 | App Store（2026年11月22日に配信終了） | cardchusen.com (https://cardchusen.com/) | App Store (https://apps.apple.com/us/app/-/id6469001897) | App Store (https://apps.apple.com/es/app/pokeka-tracker-%E3%83%9D%E3%82%B1%E3%82%AB%E4%BE%A1%E6%A0%BC%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%A7%E3%81%8D%E3%82%8B%E3%82%A2%E3%83%97%E3%83%AA/id6450254728) | torecamap.co.jp (https://torecamap.co.jp/)
+      入手先 | App Store（2026年11月22日に配信終了） | cardchusen.com (https://cardchusen.com/) | App Store (https://apps.apple.com/us/app/-/id6469001897) | App Store (https://apps.apple.com/jp/app/id6450254728) | torecamap.co.jp (https://torecamap.co.jp/)
 
-      形 | iPhone アプリ | Web サイト＋LINE 通知 | iPhone アプリ | iPhone / iPad アプリ | Web サイト
+      形 | iPhone アプリ | Web サイト＋LINE 通知 | iPhone アプリ | iPhone / iPad アプリ＋Web 版 | Web サイト
 
       ジャンル | 15（ポケカ・遊戯王・ワンピース・ユニオンアリーナ・ロルカナ・デュエマ・ドラゴンボール・ガンダム・MTG・ヴァイス・コナン・ホロライブ・デジモン・バボカ・パルワールド） | 6（ドラゴンボール・遊戯王・ポケモン・ワンピース・ヴァイス・デュエマ） | ポケカ向け（名前と説明より） | ポケカ、ワンピース | ページ上で確認できたのは、ワンピース・遊戯王・ポケモン
 
@@ -1154,15 +1375,15 @@ URL: https://koshinstudio.com/notes/tcg-lottery-app-compare/
 
       通知 | プッシュ通知 | LINE | プッシュ通知（店別） | プッシュ通知 | 記載なし
 
-      店の場所を地図で見る | あり（抽選受付中の店舗を地図に表示） | 地図は記載なし（都道府県の絞り込みはあり） | 記載なし | 記載なし | あり（ただし店の検索。抽選の情報は記載なし）
+      店の場所を地図で見る | あり（抽選受付中の店舗を地図に表示） | 地図は記載なし（都道府県の絞り込みはあり） | 記載なし | あり（抽選マップ。近くの抽選と地図は Pro） | あり（ただし店の検索。抽選の情報は記載なし）
 
       締切カレンダー・応募の記録 | あり | 記載なし | 記載なし | 記載なし | 記載なし
 
       相場・損益の管理 | あり（Pro） | 記載なし | お気に入りカードのチャート | あり（中心の機能） | 相場価格の掲載あり
 
-      料金 | 無料＋アプリ内課金（Pro：月額 480 円・年額 3,800 円・買い切り 9,800 円） | 記載なし | 無料＋広告非表示の課金 | 無料＋Pro（スペインのストアで月 5.99 ユーロ、年 59.99 ユーロ。日本の価格は記載なし） | 利用者向けの料金は記載なし
+      料金 | 無料＋アプリ内課金（Pro：月額 480 円・年額 3,800 円・買い切り 9,800 円） | 記載なし | 無料＋広告非表示の課金 | 無料＋Pro（月額 800 円・年額 7,800 円） | 利用者向けの料金は記載なし
 
-  表の出どころは、各公式ページ・App Store のページ（2026 年 10 月 23 日に確認）です。リンクは、各項の見出しの下に置きました。サービスは変わるので、使う前に公式ページで確かめてください。
+  表の出どころは、各公式ページ・App Store のページ（2026 年 10 月 23 日に確認。Pokeka Tracker の料金・Web 版・抽選マップは 2026 年 11 月 30 日に確認）です。リンクは、各項の見出しの下に置きました。サービスは変わるので、使う前に公式ページで確かめてください。
 
 ## トレカダッシュのメリット
 
@@ -1234,11 +1455,11 @@ URL: https://koshinstudio.com/notes/tcg-lottery-app-compare/
 
 ## Pokeka Tracker
 
-  App Store のページ (https://apps.apple.com/es/app/pokeka-tracker-%E3%83%9D%E3%82%B1%E3%82%AB%E4%BE%A1%E6%A0%BC%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%A7%E3%81%8D%E3%82%8B%E3%82%A2%E3%83%97%E3%83%AA/id6450254728)
+  App Store のページ (https://apps.apple.com/jp/app/id6450254728)
 
-  ポケカの価格・相場が中心のアプリです。毎日更新の価格、PSA10・PSA9 の価格、買ったときの値段を入れての含み損益、価格アラートと抽選通知、カードの読み取り登録、ウィジェットがあります。ワンピースカードの相場にも対応しています。
+  ポケカの価格・相場が中心のアプリです。毎日更新の価格、PSA10・PSA9 の価格、買ったときの値段を入れての含み損益、価格アラートと抽選通知、抽選を地図で見られる「抽選マップ」（近くの抽選と地図は Pro）、カードの読み取り登録、ウィジェットがあります。ワンピースカードの相場にも対応しています。抽選情報はアプリのほか、Web 版の抽選まとめ (https://web.pokeka.app/lottery)でも登録なしで見られます。
 
-  合うのは、集めたカードの値段と損益を管理したい人です。気になる点は、有料の Pro の価格が高めに見えることです（確認できたのは、スペインのストアの表示で月 5.99 ユーロ・年 59.99 ユーロ。日本の価格は確認できていません）。必要な OS は iOS 18.0 以降でした。
+  合うのは、集めたカードの値段と損益を管理したい人です。気になる点は、有料の Pro の価格が高めなことです（日本の App Store で月額 800 円・年額 7,800 円。2026 年 11 月 30 日に確認）。必要な OS は iOS 18.0 以降でした。
 
 ## トレカの地図
 
@@ -1260,7 +1481,7 @@ URL: https://koshinstudio.com/notes/tcg-lottery-app-compare/
 
 ### 抽選をしている店を、地図で探せますか？
 
-  トレカダッシュの「目撃マップ」タブの「抽選受付中の店舗」で、受付中の抽選がある店を地図に出せます。カードショップを探すだけなら、トレカの地図が使えます。
+  トレカダッシュの「目撃マップ」タブの「抽選受付中の店舗」で、受付中の抽選がある店を地図に出せます。Pokeka Tracker にも「抽選マップ」があります（近くの抽選と地図は Pro）。カードショップを探すだけなら、トレカの地図が使えます。
 
 ### 遊戯王やワンピースの抽選も見られますか？
 
@@ -1268,7 +1489,7 @@ URL: https://koshinstudio.com/notes/tcg-lottery-app-compare/
 
 ### Android で使えるものはありますか？
 
-  トレゲトは Web サイトなので、ブラウザから使えます。トレカダッシュは iPhone だけです。
+  トレゲトは Web サイトなので、ブラウザから使えます。Pokeka Tracker も、Web 版の抽選まとめはブラウザで見られます。トレカダッシュは iPhone だけです。
 
 ### 抽選の当選率を上げるには？
 
@@ -1276,7 +1497,7 @@ URL: https://koshinstudio.com/notes/tcg-lottery-app-compare/
 
 ## 調べ方と、この記事の限界
 
-- 確認した日は、2026 年 10 月 23 日です。各サービスの公式ページと App Store のページを開いて、書かれていたことを写しました。実際にそれぞれを使って、通知の速さや抜けを測ったわけではありません。
+- 確認した日は、2026 年 10 月 23 日です（Pokeka Tracker の料金・Web 版・抽選マップは、運営の方からご連絡をいただき、2026 年 11 月 30 日に App Store とサイトで確かめて直しました）。各サービスの公式ページと App Store のページを開いて、書かれていたことを写しました。実際にそれぞれを使って、通知の速さや抜けを測ったわけではありません。
 
 - 「私が調べた範囲では見つからなかった」は、「存在しない」という意味ではありません。ほかにも、トレカの抽選を扱うアプリ・サイトはあります。
 
@@ -8380,6 +8601,96 @@ URL: https://koshinstudio.com/calc/lottery/
 
 ---
 
+URL: https://koshinstudio.com/works/zentei/
+
+# 1+1=4 前提パズル
+
+  English version (https://koshinstudio.com/en/works/zentei/)
+
+  1+1=4。まちがいに見える式を、
+正しくする「前提」を作る。
+
+  数字と論理のパズルです。iPhone 用に App Store で配信中（無料）。全 300 ステージと、毎日 1 問の「今日の1問」があります。
+
+  App Store で開く (https://apps.apple.com/jp/app/id6840276053) ブラウザで試す（無料・60問） (https://koshinstudio.com/works/zentei/try/)
+
+      式を正しくする前提を、カードで作る
+
+      ひらめいたら、ぜんぶ正しくなる
+
+      10問で段位がわかる「前提検定」
+
+    300ステージ
+    7言語に対応
+    14種類の条件
+
+## 遊び方
+
+  画面に、ふつうの計算では正しくない式が並びます。青い「条件」カードと、朱色の「効果」カードを 1 枚ずつ選んで、ぜんぶの式が同時に正しくなる前提を作ると正解です。
+
+  たとえば、条件が「同じ数字どうしは」、効果が「答えが4になる」なら、
+
+- 1+1 は同じ数字どうしなので、4
+
+- 2+2 も同じ数字どうしなので、4
+
+- 1+3 は条件に当てはまらないので、ふつうに計算して 4
+
+  この 3 つの式は、1 つの前提でぜんぶ正しくなります。「すべての計算は、答えを2倍にする」だと、1+1=4 は正しくなりますが、1+3 が 8 になってしまいます。1 本の式だけでは決まらないのが、このパズルのおもしろいところです。
+
+## 解き方のコツ
+
+- ふつうに計算しても合う式を先に探す。その式は「条件に当てはまっていない」か「変えても同じ答え」のどちらかです。
+
+- 合わない式どうしを見比べる。同じ数字が並ぶ、両方とも偶数、片方がもう片方の 2 倍、足して 10 になる、など共通点が条件になります。
+
+- 答えのずれ方を見る。いつも 1 多いなら「答えを1ふやす」、いつも 2 倍なら「答えを2倍にする」。
+
+- ＋ は合うのに × だけ合わないときは、「かけ算のとき」のような演算の条件を疑う。
+
+- 数字が 3 つ並ぶ式は、左から 2 つずつ計算します。前提は途中の答えにも使います。
+
+## モード
+
+- ステージ：全 10 章・300 問。1 問目はだれでも解けて、章が進むと掛け算や引き算、3 つ並ぶ式が出ます。
+
+- 今日の1問：日替わり。世界中で同じ問題です。連続日数がつきます。
+
+- エンドレス：まちがえるまで、何問続けられるか。
+
+- 前提検定：ヒントなしの 10 問で、段位を判定。3 分で何問解けるかを試すモードもあります。
+
+- 前提ノート：解いた前提が、番号つきで集まります。
+
+## 料金と広告
+
+  無料で、300 ステージすべて遊べます。広告が出ます。「広告なし＋ヒント使い放題」（買い切り）と、ヒントの追加を、アプリの中で買えます。
+
+## よくある質問
+
+### 1+1=4 は、なぜ正しくなるのですか？
+
+  ふつうの計算では 1+1=2 です。このゲームでは、はじめに「前提」（ルール）を 1 つ決めます。たとえば「同じ数字どうしは、答えが4になる」と決めると、1+1 は同じ数字どうしなので 4 になります。式ではなく、ルールのほうを考えるパズルです。
+
+### 計算が苦手でも遊べますか？
+
+  はい。使うのは 1 けたの足し算・かけ算・引き算が中心です。速く計算することより、式を見比べて、共通するきまりを見つけることが大事です。ライフ制や待ち時間はありません。
+
+### どこで遊べますか？
+
+  iPhone 用のアプリを App Store で配信しています（無料・iOS 15 以降）。Android 版はありません。インストールせずに、ブラウザ版のお試しで 60 問まで遊べます。
+
+### 通信や登録は必要ですか？
+
+  登録もログインもありません。問題はすべてアプリの中に入っているので、電波のない所でも解けます（広告と購入の確認には通信を使います）。
+
+  アプリのサポート：お問い合わせ (https://koshinstudio.com/zentei/contact/) ／ プライバシーポリシー (https://koshinstudio.com/zentei/privacy/)
+
+  App Store で開く (https://apps.apple.com/jp/app/id6840276053)
+
+
+---
+
 URL: https://koshinstudio.com/works/tube-drift/
 
 # Tube Drift
@@ -13376,9 +13687,9 @@ Toreca Dash / Comparison / October 2026
 
      | Toreca Dash | Toreget | NowPokeca | Pokeka Tracker | Toreca no Chizu
 
-      Where | App Store (removed on November 22, 2026) | cardchusen.com (https://cardchusen.com/) | App Store (https://apps.apple.com/us/app/-/id6469001897) | App Store (https://apps.apple.com/es/app/pokeka-tracker-%E3%83%9D%E3%82%B1%E3%82%AB%E4%BE%A1%E6%A0%BC%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%A7%E3%81%8D%E3%82%8B%E3%82%A2%E3%83%97%E3%83%AA/id6450254728) | torecamap.co.jp (https://torecamap.co.jp/)
+      Where | App Store (removed on November 22, 2026) | cardchusen.com (https://cardchusen.com/) | App Store (https://apps.apple.com/us/app/-/id6469001897) | App Store (https://apps.apple.com/jp/app/id6450254728) | torecamap.co.jp (https://torecamap.co.jp/)
 
-      Form | iPhone app | Website + LINE alerts | iPhone app | iPhone / iPad app | Website
+      Form | iPhone app | Website + LINE alerts | iPhone app | iPhone / iPad app + web | Website
 
       Games | 15 (Pokémon, Yu-Gi-Oh!, One Piece, Union Arena, Lorcana, Duel Masters, Dragon Ball, Gundam, MTG, Weiß Schwarz, Detective Conan, hololive, Digimon, Haikyu!! VABACA, Palworld) | 6 (Dragon Ball, Yu-Gi-Oh!, Pokémon, One Piece, Weiß Schwarz, Duel Masters) | Pokémon (from its name and description) | Pokémon, One Piece | Seen on the page: One Piece, Yu-Gi-Oh!, Pokémon
 
@@ -13386,15 +13697,15 @@ Toreca Dash / Comparison / October 2026
 
       Alerts | Push | LINE | Push (per store) | Push | Not stated
 
-      Store locations on a map | Yes (stores with open lotteries on a map) | No map stated (filter by prefecture) | Not stated | Not stated | Yes (a shop finder; no lottery info stated)
+      Store locations on a map | Yes (stores with open lotteries on a map) | No map stated (filter by prefecture) | Not stated | Yes (lottery map; nearby lotteries and the map are Pro) | Yes (a shop finder; no lottery info stated)
 
       Deadline calendar / entry log | Yes | Not stated | Not stated | Not stated | Not stated
 
       Price / profit tracking | Yes (Pro) | Not stated | Charts for favorite cards | Yes (the core feature) | Market prices listed
 
-      Price | Free + in-app purchase (Pro: ¥480/month, ¥3,800/year, ¥9,800 lifetime) | Not stated | Free + paid ad removal | Free + Pro (Spanish store: €5.99/month, €59.99/year; Japanese price not stated) | No user pricing stated
+      Price | Free + in-app purchase (Pro: ¥480/month, ¥3,800/year, ¥9,800 lifetime) | Not stated | Free + paid ad removal | Free + Pro (¥800/month, ¥7,800/year) | No user pricing stated
 
-  Sources: each service’s official page and App Store page, checked on October 23, 2026. Services change, so check the official page before you rely on them.
+  Sources: each service’s official page and App Store page, checked on October 23, 2026 (Pokeka Tracker’s price, web version and lottery map on November 30, 2026). Services change, so check the official page before you rely on them.
 
 ## Toreca Dash: strengths
 
@@ -13466,11 +13777,11 @@ Stores with open lotteries. The number on a pin is how many entries are open the
 
 ## Pokeka Tracker
 
-  App Store page (https://apps.apple.com/es/app/pokeka-tracker-%E3%83%9D%E3%82%B1%E3%82%AB%E4%BE%A1%E6%A0%BC%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%A7%E3%81%8D%E3%82%8B%E3%82%A2%E3%83%97%E3%83%AA/id6450254728)
+  App Store page (https://apps.apple.com/jp/app/id6450254728)
 
-  An app centered on Pokémon card prices: daily price updates, PSA 10 and PSA 9 prices, unrealized profit or loss from what you paid, price alerts and lottery alerts, card scanning, and widgets. It also covers One Piece card prices.
+  An app centered on Pokémon card prices: daily price updates, PSA 10 and PSA 9 prices, unrealized profit or loss from what you paid, price alerts and lottery alerts, a lottery map (nearby lotteries and the map are Pro), card scanning, and widgets. It also covers One Piece card prices. Lotteries are also listed on its web lottery page (https://web.pokeka.app/lottery), with no sign-up needed.
 
-  Good for people who want to track the value and profit of their collection. Points to note: Pro looks relatively expensive (what I could confirm was the Spanish store: €5.99/month, €59.99/year; I could not confirm the Japanese price). It needs iOS 18.0 or later.
+  Good for people who want to track the value and profit of their collection. Points to note: Pro is relatively expensive (¥800/month, ¥7,800/year on the Japanese App Store, checked on November 30, 2026). It needs iOS 18.0 or later.
 
 ## Toreca no Chizu (trading card map)
 
@@ -13492,7 +13803,7 @@ Stores with open lotteries. The number on a pin is how many entries are open the
 
 ### Can I find stores running lotteries on a map?
 
-  Yes, in Toreca Dash’s map tab, in the open-lotteries mode. To just find card shops, Toreca no Chizu works.
+  Yes, in Toreca Dash’s map tab, in the open-lotteries mode. Pokeka Tracker also has a lottery map (nearby lotteries and the map are Pro). To just find card shops, Toreca no Chizu works.
 
 ### Do they cover Yu-Gi-Oh! and One Piece lotteries?
 
@@ -13500,7 +13811,7 @@ Stores with open lotteries. The number on a pin is how many entries are open the
 
 ### Is anything available on Android?
 
-  Toreget is a website, so it works in any browser. Toreca Dash is iPhone only.
+  Toreget is a website, so it works in any browser. Pokeka Tracker’s web lottery page also works in a browser. Toreca Dash is iPhone only.
 
 ### How can I raise my chance of winning?
 
@@ -13508,7 +13819,7 @@ Stores with open lotteries. The number on a pin is how many entries are open the
 
 ## How I checked, and the limits of this article
 
-- Checked on October 23, 2026. I opened each official page and App Store page and wrote down what they said. I did not use each service to measure alert speed or misses.
+- Checked on October 23, 2026 (Pokeka Tracker’s price, web version and lottery map were corrected on November 30, 2026, after its developer contacted me; I checked them on the App Store and its site). I opened each official page and App Store page and wrote down what they said. I did not use each service to measure alert speed or misses.
 
 - “Not found among those I checked” does not mean “does not exist.” There are other apps and sites for card lotteries.
 
@@ -18026,6 +18337,92 @@ Grouped here by world and aftertaste.
 
   FHCA-TLOtherworld-Racing Foreshadowing-Battle RunnerFHCA-TMOtherworld-Racing Foreshadowing-Battle AnalystFHCA-VLOtherworld-Racing Foreshadowing-Battle HunterFHCA-VMOtherworld-Racing Foreshadowing-Battle CollectorFHCP-TLOtherworld-Racing Theory-Crafting RunnerFHCP-TMOtherworld-Racing Theory-Crafting AnalystFHCP-VLOtherworld-Racing Theory-Crafting HunterFHCP-VMOtherworld-Racing Theory-Crafting CollectorFHSA-TLFull-Adrenaline Thrill HunterFHSA-TMOtherworld-Racing Thrill-Ride AnalystFHSA-VLOtherworld-Racing Thrill-Ride HunterFHSA-VMOtherworld-Racing Thrill-Ride CollectorFHSP-TLOtherworld-Racing Gut-Feeling Drama RunnerFHSP-TMOtherworld-Racing Gut-Feeling Drama AnalystFHSP-VLOtherworld-Racing Gut-Feeling Drama HunterFHSP-VMOtherworld-Racing Gut-Feeling Drama Collector
   Find your type (https://koshinstudio.com/app/shindananime/)About this quiz (https://koshinstudio.com/en/works/shindananime/)
+
+
+---
+
+URL: https://koshinstudio.com/en/works/zentei/
+
+# 1+1=4: Make the Rule
+
+  日本語版 (https://koshinstudio.com/works/zentei/)
+
+  1+1=4 looks wrong.
+Write the rule that makes it right.
+
+  A number and logic puzzle for iPhone, free on the App Store. 300 stages, plus a new daily puzzle, in 7 languages.
+
+  Open in the App Store (https://apps.apple.com/app/id6840276053) Play 60 stages in your browser (free) (https://koshinstudio.com/works/zentei/try/)
+
+      Build the rule with two cards
+
+      One idea makes them all true
+
+      Ten puzzles, one grade
+
+## How to play
+
+  You see a few equations that are false in ordinary arithmetic. Pick one blue condition card and one orange effect card. If the rule they form makes every equation true at once, you solved it.
+
+  Take the rule “both numbers match → the answer is 4”:
+
+- 1+1: the numbers match, so the answer is 4
+
+- 2+2: they match too, so 4
+
+- 1+3: they don’t match, so calculate normally: 4
+
+  “Any calculation → double the answer” also makes 1+1=4, but it turns 1+3 into 8. One equation is never enough, and that is the puzzle.
+
+## Tips for solving
+
+- Find the equations that are already true. Your rule must either not apply to them or leave them unchanged.
+
+- Compare the false ones: matching numbers, both even, one double the other, adding up to 10. What they share is the condition.
+
+- Look at how the answer is off. Always 1 more? Always doubled? That is the effect.
+
+- If + works and × doesn’t, suspect a condition about the operation.
+
+- With three numbers, go left to right, two at a time. The rule applies to the running answer too.
+
+## Modes
+
+- Stages: 10 chapters, 300 puzzles, from very easy to tricky.
+
+- Daily puzzle: the same puzzle for everyone, with a streak.
+
+- Endless: how far can you go without a mistake?
+
+- Rule Test: 10 puzzles without hints for a grade, or a 3-minute sprint.
+
+- Rule Notebook: every rule you solve is collected and numbered.
+
+## Price and ads
+
+  All 300 stages are free, with ads. You can buy “No ads + unlimited hints” once, or extra hints, inside the app.
+
+## FAQ
+
+### How can 1+1=4 be true?
+
+  With ordinary arithmetic, 1+1 is 2. In this game you first decide one rule. If the rule is “both numbers match → the answer is 4”, then 1+1 becomes 4. You solve for the rule, not for the answer.
+
+### Do I need to be good at math?
+
+  No. The numbers are mostly single digits. What matters is comparing the equations and spotting what they share. There are no lives and no waiting.
+
+### Where can I play?
+
+  On iPhone through the App Store (free, iOS 15 or later). There is no Android version. You can also play the first 60 stages in your browser.
+
+### Do I need an account or a connection?
+
+  No account. Every puzzle is inside the app, so you can play offline (ads and purchases use a connection).
+
+  Support (https://koshinstudio.com/zentei/contact/#en) / Privacy Policy (https://koshinstudio.com/zentei/privacy/)
+
+  Open in the App Store (https://apps.apple.com/app/id6840276053)
 
 
 ---

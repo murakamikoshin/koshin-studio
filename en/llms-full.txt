@@ -794,6 +794,92 @@ Survive the ones people around the world have made.
 
 ---
 
+URL: https://koshinstudio.com/en/works/zentei/
+
+# 1+1=4: Make the Rule
+
+  日本語版 (https://koshinstudio.com/works/zentei/)
+
+  1+1=4 looks wrong.
+Write the rule that makes it right.
+
+  A number and logic puzzle for iPhone, free on the App Store. 300 stages, plus a new daily puzzle, in 7 languages.
+
+  Open in the App Store (https://apps.apple.com/app/id6840276053) Play 60 stages in your browser (free) (https://koshinstudio.com/works/zentei/try/)
+
+      Build the rule with two cards
+
+      One idea makes them all true
+
+      Ten puzzles, one grade
+
+## How to play
+
+  You see a few equations that are false in ordinary arithmetic. Pick one blue condition card and one orange effect card. If the rule they form makes every equation true at once, you solved it.
+
+  Take the rule “both numbers match → the answer is 4”:
+
+- 1+1: the numbers match, so the answer is 4
+
+- 2+2: they match too, so 4
+
+- 1+3: they don’t match, so calculate normally: 4
+
+  “Any calculation → double the answer” also makes 1+1=4, but it turns 1+3 into 8. One equation is never enough, and that is the puzzle.
+
+## Tips for solving
+
+- Find the equations that are already true. Your rule must either not apply to them or leave them unchanged.
+
+- Compare the false ones: matching numbers, both even, one double the other, adding up to 10. What they share is the condition.
+
+- Look at how the answer is off. Always 1 more? Always doubled? That is the effect.
+
+- If + works and × doesn’t, suspect a condition about the operation.
+
+- With three numbers, go left to right, two at a time. The rule applies to the running answer too.
+
+## Modes
+
+- Stages: 10 chapters, 300 puzzles, from very easy to tricky.
+
+- Daily puzzle: the same puzzle for everyone, with a streak.
+
+- Endless: how far can you go without a mistake?
+
+- Rule Test: 10 puzzles without hints for a grade, or a 3-minute sprint.
+
+- Rule Notebook: every rule you solve is collected and numbered.
+
+## Price and ads
+
+  All 300 stages are free, with ads. You can buy “No ads + unlimited hints” once, or extra hints, inside the app.
+
+## FAQ
+
+### How can 1+1=4 be true?
+
+  With ordinary arithmetic, 1+1 is 2. In this game you first decide one rule. If the rule is “both numbers match → the answer is 4”, then 1+1 becomes 4. You solve for the rule, not for the answer.
+
+### Do I need to be good at math?
+
+  No. The numbers are mostly single digits. What matters is comparing the equations and spotting what they share. There are no lives and no waiting.
+
+### Where can I play?
+
+  On iPhone through the App Store (free, iOS 15 or later). There is no Android version. You can also play the first 60 stages in your browser.
+
+### Do I need an account or a connection?
+
+  No account. Every puzzle is inside the app, so you can play offline (ads and purchases use a connection).
+
+  Support (https://koshinstudio.com/zentei/contact/#en) / Privacy Policy (https://koshinstudio.com/zentei/privacy/)
+
+  Open in the App Store (https://apps.apple.com/app/id6840276053)
+
+
+---
+
 URL: https://koshinstudio.com/en/calc/
 
 # Tools
@@ -1614,9 +1700,9 @@ Toreca Dash / Comparison / October 2026
 
      | Toreca Dash | Toreget | NowPokeca | Pokeka Tracker | Toreca no Chizu
 
-      Where | App Store (removed on November 22, 2026) | cardchusen.com (https://cardchusen.com/) | App Store (https://apps.apple.com/us/app/-/id6469001897) | App Store (https://apps.apple.com/es/app/pokeka-tracker-%E3%83%9D%E3%82%B1%E3%82%AB%E4%BE%A1%E6%A0%BC%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%A7%E3%81%8D%E3%82%8B%E3%82%A2%E3%83%97%E3%83%AA/id6450254728) | torecamap.co.jp (https://torecamap.co.jp/)
+      Where | App Store (removed on November 22, 2026) | cardchusen.com (https://cardchusen.com/) | App Store (https://apps.apple.com/us/app/-/id6469001897) | App Store (https://apps.apple.com/jp/app/id6450254728) | torecamap.co.jp (https://torecamap.co.jp/)
 
-      Form | iPhone app | Website + LINE alerts | iPhone app | iPhone / iPad app | Website
+      Form | iPhone app | Website + LINE alerts | iPhone app | iPhone / iPad app + web | Website
 
       Games | 15 (Pokémon, Yu-Gi-Oh!, One Piece, Union Arena, Lorcana, Duel Masters, Dragon Ball, Gundam, MTG, Weiß Schwarz, Detective Conan, hololive, Digimon, Haikyu!! VABACA, Palworld) | 6 (Dragon Ball, Yu-Gi-Oh!, Pokémon, One Piece, Weiß Schwarz, Duel Masters) | Pokémon (from its name and description) | Pokémon, One Piece | Seen on the page: One Piece, Yu-Gi-Oh!, Pokémon
 
@@ -1624,15 +1710,15 @@ Toreca Dash / Comparison / October 2026
 
       Alerts | Push | LINE | Push (per store) | Push | Not stated
 
-      Store locations on a map | Yes (stores with open lotteries on a map) | No map stated (filter by prefecture) | Not stated | Not stated | Yes (a shop finder; no lottery info stated)
+      Store locations on a map | Yes (stores with open lotteries on a map) | No map stated (filter by prefecture) | Not stated | Yes (lottery map; nearby lotteries and the map are Pro) | Yes (a shop finder; no lottery info stated)
 
       Deadline calendar / entry log | Yes | Not stated | Not stated | Not stated | Not stated
 
       Price / profit tracking | Yes (Pro) | Not stated | Charts for favorite cards | Yes (the core feature) | Market prices listed
 
-      Price | Free + in-app purchase (Pro: ¥480/month, ¥3,800/year, ¥9,800 lifetime) | Not stated | Free + paid ad removal | Free + Pro (Spanish store: €5.99/month, €59.99/year; Japanese price not stated) | No user pricing stated
+      Price | Free + in-app purchase (Pro: ¥480/month, ¥3,800/year, ¥9,800 lifetime) | Not stated | Free + paid ad removal | Free + Pro (¥800/month, ¥7,800/year) | No user pricing stated
 
-  Sources: each service’s official page and App Store page, checked on October 23, 2026. Services change, so check the official page before you rely on them.
+  Sources: each service’s official page and App Store page, checked on October 23, 2026 (Pokeka Tracker’s price, web version and lottery map on November 30, 2026). Services change, so check the official page before you rely on them.
 
 ## Toreca Dash: strengths
 
@@ -1704,11 +1790,11 @@ Stores with open lotteries. The number on a pin is how many entries are open the
 
 ## Pokeka Tracker
 
-  App Store page (https://apps.apple.com/es/app/pokeka-tracker-%E3%83%9D%E3%82%B1%E3%82%AB%E4%BE%A1%E6%A0%BC%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%A7%E3%81%8D%E3%82%8B%E3%82%A2%E3%83%97%E3%83%AA/id6450254728)
+  App Store page (https://apps.apple.com/jp/app/id6450254728)
 
-  An app centered on Pokémon card prices: daily price updates, PSA 10 and PSA 9 prices, unrealized profit or loss from what you paid, price alerts and lottery alerts, card scanning, and widgets. It also covers One Piece card prices.
+  An app centered on Pokémon card prices: daily price updates, PSA 10 and PSA 9 prices, unrealized profit or loss from what you paid, price alerts and lottery alerts, a lottery map (nearby lotteries and the map are Pro), card scanning, and widgets. It also covers One Piece card prices. Lotteries are also listed on its web lottery page (https://web.pokeka.app/lottery), with no sign-up needed.
 
-  Good for people who want to track the value and profit of their collection. Points to note: Pro looks relatively expensive (what I could confirm was the Spanish store: €5.99/month, €59.99/year; I could not confirm the Japanese price). It needs iOS 18.0 or later.
+  Good for people who want to track the value and profit of their collection. Points to note: Pro is relatively expensive (¥800/month, ¥7,800/year on the Japanese App Store, checked on November 30, 2026). It needs iOS 18.0 or later.
 
 ## Toreca no Chizu (trading card map)
 
@@ -1730,7 +1816,7 @@ Stores with open lotteries. The number on a pin is how many entries are open the
 
 ### Can I find stores running lotteries on a map?
 
-  Yes, in Toreca Dash’s map tab, in the open-lotteries mode. To just find card shops, Toreca no Chizu works.
+  Yes, in Toreca Dash’s map tab, in the open-lotteries mode. Pokeka Tracker also has a lottery map (nearby lotteries and the map are Pro). To just find card shops, Toreca no Chizu works.
 
 ### Do they cover Yu-Gi-Oh! and One Piece lotteries?
 
@@ -1738,7 +1824,7 @@ Stores with open lotteries. The number on a pin is how many entries are open the
 
 ### Is anything available on Android?
 
-  Toreget is a website, so it works in any browser. Toreca Dash is iPhone only.
+  Toreget is a website, so it works in any browser. Pokeka Tracker’s web lottery page also works in a browser. Toreca Dash is iPhone only.
 
 ### How can I raise my chance of winning?
 
@@ -1746,7 +1832,7 @@ Stores with open lotteries. The number on a pin is how many entries are open the
 
 ## How I checked, and the limits of this article
 
-- Checked on October 23, 2026. I opened each official page and App Store page and wrote down what they said. I did not use each service to measure alert speed or misses.
+- Checked on October 23, 2026 (Pokeka Tracker’s price, web version and lottery map were corrected on November 30, 2026, after its developer contacted me; I checked them on the App Store and its site). I opened each official page and App Store page and wrote down what they said. I did not use each service to measure alert speed or misses.
 
 - “Not found among those I checked” does not mean “does not exist.” There are other apps and sites for card lotteries.
 

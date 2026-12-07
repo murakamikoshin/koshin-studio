@@ -16,6 +16,7 @@ Japanese index: https://koshinstudio.com/llms.txt
 - [Draft Party — a free multiplayer draft game you play in your browser](https://koshinstudio.com/en/works/draft-party/): Draft Party is a free browser game. Scout fictional rookies by their abilities and draw lots on ties, then watch several seasons of stats, standings and head-to-head results together. Play with friends or strangers, in four languages.
 - [Kaeru Sekai (Returning World) — a free 3D game: bring a gray world back to green](https://koshinstudio.com/en/works/kaeru-sekai/): A free 3D browser game. Plant seeds of light to bring a withered gray world back to green, then settle people and watch 100 years pass. Valleys, islands, deserts and volcanoes, generated from a number. No install.
 - [Danmaku Maker — build and share bullet-hell stages (iPhone game)](https://koshinstudio.com/en/works/danmaku-maker/): A free iPhone and iPad bullet-hell game in 10 languages: build stages with up to 8 emitters, publish them, and play stages made by players worldwide. Four modes, 30 official stages.
+- [1+1=4: Make the Rule — logic and math puzzle (iPhone game)](https://koshinstudio.com/en/works/zentei/): Write the rule that makes 1+1=4 true: a free number and logic puzzle for iPhone with 300 stages, a daily puzzle and a browser trial, in 7 languages.
 
 ## Tools (calculators)
 - [Gacha completion calculator](https://koshinstudio.com/en/calc/gacha/): How many pulls, and how much money, to collect every type. The average, the pulls by which 90% of people finish, and whether a complete set is cheaper.

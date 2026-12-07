@@ -7,6 +7,13 @@
   <language>ja</language>
   <atom:link href="https://koshinstudio.com/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>「答えが1つだけ」のパズルを自動で作る：1+1=4 前提パズルの300問に通している5つの検査</title>
+    <link>https://koshinstudio.com/notes/puzzle-generator/</link>
+    <guid isPermaLink="true">https://koshinstudio.com/notes/puzzle-generator/</guid>
+    <pubDate>Sun, 06 Dec 2026 15:00:00 GMT</pubDate>
+    <description>300問を種つきの乱数で自動生成するとき、何も変えない前提を総当たりで捨て（168通り→160）、手札の全組み合わせで答えが1つかを数え、1本目の式だけで決まる問題を落とし、言い方違いの同じ前提を結果の並びで見分けている。コードと、300問を検査し直した数字。</description>
+  </item>
+  <item>
     <title>絞り込みを足したら「読み込めませんでした」：Firestore の複合インデックスは、並べる向きが違うと使えない（12 通りを数えたら 3 通り足りなかった）</title>
     <link>https://koshinstudio.com/notes/firestore-filter-indexes/</link>
     <guid isPermaLink="true">https://koshinstudio.com/notes/firestore-filter-indexes/</guid>
