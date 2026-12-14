@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ベストアンサーを当てろ！｜質問者が選んだ回答を当てる無料ブラウザゲーム</title>
+<meta name="description" content="Q&Aの質問と4つの回答を読んで、質問者がベストアンサーに選んだ1つを当てる無料のブラウザゲーム。正しい回答が選ばれるとは限らない。質問者の気持ちを読み切れ。毎日5問の日替わりと、連続正解のエンドレス。登録なし。">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://koshinstudio.com/play/best-answer/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://koshinstudio.com/play/best-answer/">
+<meta property="og:title" content="ベストアンサーを当てろ！">
+<meta property="og:description" content="正しい回答が選ばれるとは限らない。質問者の気持ちを読んで、ベストアンサーを当てるゲーム。">
+<meta property="og:image" content="https://koshinstudio.com/assets/og/og_works_best-answer.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1b2a4a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+<!-- タイトル -->
+<section id="s-title" class="screen">
+  <div class="title-wrap">
+    <p class="kicker">質問者の気持ち、読めますか？</p>
+    <h1 class="logo"><span class="l1">ベストアンサーを</span><span class="l2">当てろ！</span></h1>
+    <div class="hanko" aria-hidden="true"><span>BA</span></div>
+    <p class="lead">質問と4つの回答を読んで、<br>質問者がベストアンサーに選んだ1つを当てる。<br><b>正しい回答が選ばれるとは限らない。</b></p>
+    <div class="menu">
+      <button class="btn primary" id="b-daily"><span class="bt">今日の5問</span><span class="bs" id="daily-sub">毎日0時に入れ替わり</span></button>
+      <button class="btn" id="b-endless"><span class="bt">エンドレス</span><span class="bs" id="endless-sub">1問まちがえたら終わり</span></button>
+      <button class="btn ghost" id="b-howto">あそびかた</button>
+    </div>
+    <dl class="mystats" id="mystats"></dl>
+    <p class="note">登場する質問・回答・人物はすべて創作です。実在のQ&Aサービスとは関係ありません。</p>
+  </div>
+</section>
+
+<!-- 問題 -->
+<section id="s-play" class="screen" hidden>
+  <header class="bar">
+    <button class="icon-btn" id="b-quit" aria-label="タイトルにもどる"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="bar-mid"><span id="mode-name">今日の5問</span><span id="progress"></span></div>
+    <button class="icon-btn" id="b-sound" aria-label="音"><svg viewBox="0 0 24 24" id="ic-sound"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg></button>
+  </header>
+  <div class="scroll" id="scroll">
+    <article class="qcard" id="qcard">
+      <div class="who">
+        <div class="av" id="q-av"></div>
+        <div class="who-t"><span class="name" id="q-name"></span><span class="cat" id="q-cat"></span></div>
+        <span class="status" id="q-status">回答受付終了</span>
+      </div>
+      <p class="qtext" id="q-text"></p>
+      <p class="hosoku" id="q-hosoku" hidden></p>
+    </article>
+    <h2 class="ahead"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>回答 <span id="a-count">4</span>件<span class="ahint">ベストアンサーだと思うものを選んでね</span></h2>
+    <ol class="answers" id="answers"></ol>
+    <div class="reveal" id="reveal" hidden>
+      <div class="verdict" id="verdict"></div>
+      <div class="thanks">
+        <div class="av sm" id="t-av"></div>
+        <div class="thanks-b"><span class="thanks-h">質問した人からのコメント</span><p id="t-text"></p></div>
+      </div>
+      <div class="yomi"><span class="yomi-h"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>読み解き</span><p id="h-text"></p></div>
+      <button class="btn primary next" id="b-next">次の質問へ</button>
+    </div>
+    <div class="spacer"></div>
+  </div>
+  <div class="dock" id="dock">
+    <button class="btn primary" id="b-decide" disabled>これがベストアンサー！</button>
+  </div>
+</section>
+
+<!-- 結果 -->
+<section id="s-result" class="screen" hidden>
+  <div class="result-wrap">
+    <p class="kicker" id="r-kicker">今日の5問</p>
+    <div class="score"><span id="r-score">0</span><small id="r-of">/5</small></div>
+    <p class="rank" id="r-rank"></p>
+    <p class="rank-d" id="r-rank-d"></p>
+    <div class="dots" id="r-dots"></div>
+    <div class="menu">
+      <button class="btn primary" id="b-share"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v7h14v-7"/></svg><span class="bt">結果をポストする</span></button>
+      <button class="btn" id="b-copy">結果をコピー</button>
+      <button class="btn" id="b-review">ふりかえる</button>
+      <button class="btn ghost" id="b-home">タイトルへ</button>
+    </div>
+    <p class="tomorrow" id="r-tomorrow"></p>
+  </div>
+</section>
+
+<!-- ふりかえり -->
+<section id="s-review" class="screen" hidden>
+  <header class="bar">
+    <button class="icon-btn" id="b-review-back" aria-label="もどる"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="bar-mid"><span>ふりかえり</span></div>
+    <span class="icon-btn" aria-hidden="true"></span>
+  </header>
+  <div class="scroll"><ol class="review" id="review-list"></ol><div class="spacer"></div></div>
+</section>
+
+<!-- あそびかた -->
+<div class="modal" id="m-howto" hidden>
+  <div class="sheet">
+    <h2>あそびかた</h2>
+    <ol class="how">
+      <li>相談サイトに投稿された<b>質問</b>と、ついた<b>4つの回答</b>を読みます。</li>
+      <li>質問した人が<b>ベストアンサー</b>に選んだ回答はどれか、1つ選んで当てます。</li>
+      <li>選ばれるのは、いちばん正しい回答とは限りません。<b>聞きたい答え</b>、<b>同じ立場の人の一言</b>、<b>試したら効いた方法</b>…。質問の書き方や補足に、ヒントが隠れています。</li>
+      <li>答えたあとに、質問者のお礼と「読み解き」が出ます。</li>
+    </ol>
+    <h3>モード</h3>
+    <ul class="how">
+      <li><b>今日の5問</b>：みんな同じ5問。1日1回。結果をポストして比べられます。</li>
+      <li><b>エンドレス</b>：まちがえるまで続く連続正解チャレンジ。</li>
+    </ul>
+    <p class="small">記録はこの端末のブラウザに保存されます。質問・回答・人物はすべて創作です。</p>
+    <button class="btn primary" data-close>わかった</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+</div>
+<script type="module" src="game.js"></script>
+</body>
+</html>
