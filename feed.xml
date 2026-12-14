@@ -7,13 +7,6 @@
   <language>ja</language>
   <atom:link href="https://koshinstudio.com/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
-    <title>位置を渡さずに「すれ違い」を判定する：geohash 7桁のマス目・前後5分・15分で変わる合言葉</title>
-    <link>https://koshinstudio.com/notes/walkshake-encounter/</link>
-    <guid isPermaLink="true">https://koshinstudio.com/notes/walkshake-encounter/</guid>
-    <pubDate>Sun, 13 Dec 2026 15:00:00 GMT</pubDate>
-    <description>すれ違いアプリの試作で、位置そのものを送らずに「同じ時間に近くにいた人」を見つける仕組み。geohash 7桁のマス目（東京で約124m×153m）と前後5分の照合、境目の5.4mを取りこぼさないためにとなり8マスまで見ること（そのかわり最大約393m）、Bluetooth で15分ごとに変わる合言葉、1日で消すデータ。</description>
-  </item>
-  <item>
     <title>「答えが1つだけ」のパズルを自動で作る：1+1=4 前提パズルの300問に通している5つの検査</title>
     <link>https://koshinstudio.com/notes/puzzle-generator/</link>
     <guid isPermaLink="true">https://koshinstudio.com/notes/puzzle-generator/</guid>
