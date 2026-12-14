@@ -31,7 +31,7 @@ const buzz = (p) => { try { navigator.vibrate && navigator.vibrate(p); } catch {
 
 /* ---------- 記録 ---------- */
 function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }
-let S = Object.assign({ daily: {}, best: 0, total: 0, correct: 0, muted: false }, load());
+let S = Object.assign({ seen: [], best: 0, total: 0, correct: 0, muted: false }, load());
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* 保存できない環境でも遊べる */ } }
 
 /* ---------- 音 ----------
@@ -117,23 +117,21 @@ function toast(msg) { const t = $('toast'); t.textContent = msg; t.hidden = fals
 /* ---------- 遊び ---------- */
 let run = null;
 
-function dailyIds(key) {
-  const perm = shuffle(QS.map((_, i) => i), rng(20261214));
-  const n = dayNo(key) - 1, out = [];
-  for (let k = 0; k < DAILY_N; k++) out.push(perm[(((n * DAILY_N + k) % perm.length) + perm.length) % perm.length]);
-  return out;
+/* 出す順番。まだ見ていない問題を先に、見た問題は後ろに（どちらの中でもばらばら） */
+function deal() {
+  const r = rng((Math.random() * 2 ** 32) >>> 0), seen = new Set(S.seen || []);
+  const all = shuffle(QS.map((_, i) => i), r);
+  return [...all.filter((i) => !seen.has(i)), ...all.filter((i) => seen.has(i))];
 }
 function order(id) { return shuffle([0, 1, 2, 3], rng(id * 7919 + 13)); }
 
 function startDaily() {
-  const key = today(), rec = S.daily[key];
-  if (rec && rec.done) return showResult({ mode: 'daily', key, ids: rec.ids, results: rec.results }, false);
-  run = { mode: 'daily', key, ids: dailyIds(key), i: rec ? rec.results.length : 0, results: rec ? rec.results.slice() : [] };
-  $('mode-name').textContent = `今日の5問　第${dayNo(key)}回`;
+  run = { mode: 'daily', ids: deal().slice(0, DAILY_N), i: 0, results: [] };
+  $('mode-name').textContent = '5問チャレンジ';
   show('s-play'); render();
 }
 function startEndless() {
-  run = { mode: 'endless', ids: shuffle(QS.map((_, i) => i), rng((Math.random() * 2 ** 32) >>> 0)), i: 0, results: [] };
+  run = { mode: 'endless', ids: deal(), i: 0, results: [] };
   $('mode-name').textContent = 'エンドレス';
   show('s-play'); render();
 }
@@ -163,7 +161,7 @@ function render() {
     avatar(li.querySelector('.av'), name);
   }
   $('th-h').textContent = '回答 4件　ベストアンサーだと思うものを選んでください';
-  $('reveal').hidden = true; $('dock').hidden = false; $('b-decide').disabled = true;
+  $('reveal').hidden = true; $('b-decide').disabled = true; $('b-decide-t').textContent = '回答を1つ選んでください'; run.phase = 'pick';
   const post = $('post'); post.classList.remove('enter'); void post.offsetWidth; if (!reduced) post.classList.add('enter');
   window.scrollTo(0, 0);
 }
@@ -177,7 +175,7 @@ function pick(btn) {
   }
   if (run.choice !== Number(btn.dataset.ai)) { SND.marker(0.22); buzz(8); }
   run.choice = Number(btn.dataset.ai);
-  $('b-decide').disabled = false;
+  $('b-decide').disabled = false; $('b-decide-t').textContent = 'これがベストアンサー';
 }
 
 async function decide() {
@@ -186,44 +184,42 @@ async function decide() {
   const id = run.ids[run.i], q = QS[id], ok = run.choice === q.ba;
   run.results.push({ id, pick: run.choice, ok });
   S.total++; if (ok) S.correct++;
-  if (run.mode === 'daily') S.daily[run.key] = { ids: run.ids, results: run.results, done: run.results.length >= run.ids.length };
+  S.seen = [...new Set([...(S.seen || []), id])];
   if (run.mode === 'endless' && ok) S.best = Math.max(S.best, run.results.length);
   save();
 
   buzz(14);
-  $('dock').hidden = true;
+  $('b-decide').disabled = true; $('b-decide-t').textContent = '答え合わせ中';
   const list = $('answers'); list.classList.add('done');
   const btns = [...list.querySelectorAll('.ans')];
   const mine = btns.find((b) => Number(b.dataset.ai) === run.choice);
   const ba = btns.find((b) => Number(b.dataset.ai) === q.ba);
   for (const b of btns) { b.classList.remove('sel'); const m = b.querySelector('.mk'); m.classList.remove('on', 'mk-b'); }
   mine.classList.add('is-you');
-  await wait(380);
+  await wait(200);
   if (!ok) {
     /* はずれ：自分の答えにピンク、少し置いて本当のベストアンサーに黄色 */
     const m = mine.querySelector('.mk'); m.classList.add('mk-p', 'on');
     const bd = mine.querySelector('.badge'); bd.textContent = 'あなたの答え'; bd.className = 'badge you show';
     SND.marker(0.26);
-    await wait(650);
+    await wait(420);
   }
   ba.classList.add('is-ba');
   ba.querySelector('.mk').classList.add('mk-y', 'on');
   const bb = ba.querySelector('.badge'); bb.textContent = 'ベストアンサー'; bb.className = 'badge ba show';
   SND.marker(0.4); buzz([10, 40, 10]);
-  if (!reduced) ba.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  await wait(520);
+  if (!reduced) ba.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  await wait(300);
   (ok ? SND.ok : SND.ng)();
 
   $('th-h').textContent = ok ? '回答 4件　あなたの読みどおりでした' : '回答 4件　質問した人が選んだのは、黄色の回答でした';
   $('verdict').innerHTML = ok ? '正解<small>質問した人の気持ちを、読み切りました</small>' : 'はずれ<small>選ばれたのは、別の回答でした</small>';
   avatar($('t-av'), q.u); $('t-name').textContent = `${q.u}からのお礼`; $('t-text').textContent = q.t; $('h-text').textContent = q.h;
   const last = run.mode === 'daily' ? run.i + 1 >= run.ids.length : (!ok || run.i + 1 >= run.ids.length);
-  $('b-next-t').textContent = last ? '結果を見る' : '次の質問へ';
+  $('b-decide-t').textContent = last ? '結果を見る' : '次の質問へ'; $('b-decide').disabled = false; run.phase = 'next';
   steps();
   if (run.mode === 'endless') $('progress').textContent = ok ? `${run.results.length}問連続正解中` : `${run.results.length - 1}問連続正解で終了`;
   $('reveal').hidden = false;
-  await wait(700);
-  if (!reduced) $('reveal').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function next() {
@@ -259,20 +255,21 @@ function summary(r) {
 function showResult(r, fresh) {
   last = r;
   const s = summary(r);
-  $('r-kicker').textContent = s.daily ? `今日の5問　第${dayNo(r.key)}回　${dateJa(r.key)}` : 'エンドレス';
+  $('r-kicker').textContent = s.daily ? '5問チャレンジ' : 'エンドレス';
+  $('b-again-t').textContent = s.daily ? 'もう一度5問に挑戦' : 'もう一度エンドレス';
   $('r-score').textContent = s.score;
   $('r-of').textContent = s.daily ? `/${s.of}` : '問連続';
   const rk = $('r-rank'); rk.textContent = s.rank; rk.classList.remove('on');
   $('r-rank-d').textContent = s.d;
   $('r-dots').innerHTML = s.daily ? r.results.map((x) => `<i class="${x.ok ? 'o' : ''}"></i>`).join('') : '';
-  $('r-tomorrow').textContent = s.daily ? '次の5問は、明日の0時に入れ替わります。' : (S.best ? `自己ベストは${S.best}問連続です。` : '');
+  $('r-tomorrow').textContent = s.daily ? `ここまでに${(S.seen || []).length}問 / 全${QS.length}問を見ました。` : (S.best ? `自己ベストは${S.best}問連続です。` : '');
   $('b-review').hidden = !r.results.length;
   show('s-result');
   setTimeout(() => { rk.classList.add('on'); if (fresh) { SND.marker(0.36); setTimeout(() => SND.result(s.score, s.daily ? s.of : Math.max(s.score, 1)), 300); } }, 380);
 }
 function shareText() {
   const s = summary(last);
-  if (s.daily) return `ベストアンサーを当てろ！ 第${dayNo(last.key)}回\n${last.results.map((x) => (x.ok ? '■' : '□')).join('')} ${s.score}/${s.of}\n${s.rank}\n${TAG}\n${URL_SELF}`;
+  if (s.daily) return `ベストアンサーを当てろ！ 5問チャレンジ\n${last.results.map((x) => (x.ok ? '■' : '□')).join('')} ${s.score}/${s.of}\n${s.rank}\n${TAG}\n${URL_SELF}`;
   return `ベストアンサーを当てろ！ エンドレス\n${s.score}問連続正解\n${s.rank}\n${TAG}\n${URL_SELF}`;
 }
 async function copy() {
@@ -289,7 +286,7 @@ async function resultImage() {
   const g = c.getContext('2d'), F = '"M PLUS 1","Hiragino Sans",sans-serif';
   g.fillStyle = '#14213d'; g.fillRect(0, 0, W, H);
   g.fillStyle = '#aab6cf'; g.font = `700 36px ${F}`;
-  g.fillText(s.daily ? `今日の5問　第${dayNo(last.key)}回　${dateJa(last.key)}` : 'エンドレス', 90, 150);
+  g.fillText(s.daily ? '5問チャレンジ' : 'エンドレス', 90, 150);
   g.fillStyle = '#fff'; g.font = `900 64px ${F}`; g.fillText('ベストアンサーを', 90, 270);
   g.font = `900 150px ${F}`; const tw = g.measureText('当てろ').width;
   g.fillStyle = '#ffe14d'; rr(g, 80, 300, tw + 26, 160, [10, 24, 16, 28]);
@@ -325,9 +322,9 @@ function review() {
 
 /* ---------- タイトル ---------- */
 function title() {
-  const key = today(), rec = S.daily[key];
-  $('t-issue').textContent = `第${dayNo(key)}回　${dateJa(key)}の5問`;
-  $('daily-sub').textContent = rec && rec.done ? `今日は${rec.results.filter((x) => x.ok).length}問正解。結果をもう一度見る` : rec ? `つづきから（${rec.results.length}問目まで回答済み）` : 'みんなと同じ5問。毎日0時に入れ替わります';
+  const left = QS.length - (S.seen || []).length;
+  $('t-issue').textContent = left > 0 ? `全${QS.length}問　まだ見ていない問題 ${left}問` : `全${QS.length}問　すべて見ました`;
+  $('daily-sub').textContent = 'ランダムに5問。何度でも遊べます';
   $('endless-sub').textContent = S.best ? `自己ベスト${S.best}問連続` : '1問まちがえるまで続きます';
   $('mystats').innerHTML = S.total
     ? `<div><dt>答えた数</dt><dd>${S.total}</dd></div><div><dt>正解率</dt><dd>${Math.round((S.correct / S.total) * 100)}<small>%</small></dd></div><div><dt>最高連続</dt><dd>${S.best}</dd></div>`
@@ -345,13 +342,12 @@ $('b-endless').onclick = () => { SND.page(); startEndless(); };
 $('b-howto').onclick = () => { SND.tap(); $('m-howto').hidden = false; };
 $('m-howto').addEventListener('click', (e) => { if (e.target === e.currentTarget || e.target.closest('[data-close]')) { SND.tap(); $('m-howto').hidden = true; } });
 $('answers').addEventListener('click', (e) => { const b = e.target.closest('.ans'); if (b) pick(b); });
-$('b-decide').onclick = decide;
-$('b-next').onclick = next;
+$('b-decide').onclick = () => (run && run.phase === 'next' ? next() : decide());
+$('b-again').onclick = () => { SND.page(); (last && last.mode === 'endless' ? startEndless : startDaily)(); };
 $('b-quit').onclick = () => { SND.tap(); run = null; title(); };
 $('b-sound').onclick = () => { S.muted = !S.muted; save(); soundIcon(); SND.tap(); };
 $('b-share').onclick = () => { SND.tap(); window.open('https://x.com/intent/post?text=' + encodeURIComponent(shareText()), '_blank', 'noopener'); };
 $('b-image').onclick = () => { SND.tap(); resultImage(); };
-$('b-copy').onclick = () => { SND.tap(); copy(); };
 $('b-review').onclick = () => { SND.page(); review(); };
 $('b-review-back').onclick = () => { SND.tap(); show('s-result'); $('r-rank').classList.add('on'); };
 $('b-home').onclick = () => { SND.tap(); title(); };
@@ -365,4 +361,4 @@ soundIcon();
 title();
 if (!S.seenHow) { S.seenHow = true; save(); $('m-howto').hidden = false; }
 
-window.__BA = { count: QS.length, dailyIds, today };
+window.__BA = { count: QS.length };
