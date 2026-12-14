@@ -7,6 +7,13 @@
   <language>ja</language>
   <atom:link href="https://koshinstudio.com/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>Mac を開かずに App Store の審査に出す：App Store Connect API で、版の作成・49言語の新機能の文・ビルド待ち・提出までを GitHub Actions に任せる</title>
+    <link>https://koshinstudio.com/notes/asc-api-review-submit/</link>
+    <guid isPermaLink="true">https://koshinstudio.com/notes/asc-api-review-submit/</guid>
+    <pubDate>Sun, 13 Dec 2026 15:00:00 GMT</pubDate>
+    <description>1行の JSON を push すると、版を作り（編集できる版があれば使い回す）、49言語の新機能の文を言語コードの対応表で入れ、ビルドの処理を1分おきに最大60分待って選び、審査に出す。ES256 の JWT を node:crypto で作るときの dsaEncoding、20分で切れるトークンの作り直し、何度動かしても同じ結果になる書き方。108行のスクリプトの中身。</description>
+  </item>
+  <item>
     <title>「答えが1つだけ」のパズルを自動で作る：1+1=4 前提パズルの300問に通している5つの検査</title>
     <link>https://koshinstudio.com/notes/puzzle-generator/</link>
     <guid isPermaLink="true">https://koshinstudio.com/notes/puzzle-generator/</guid>
