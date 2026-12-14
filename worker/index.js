@@ -22,6 +22,8 @@ const ROUTES = {
     /* dopagaki.pages.dev は他所の物なので、Pages が割り振った名前になっている。
        本体はこのリポジトリの game-dopagaki ブランチ（住所はそこの PAGES_HOST） */
     dopagaki: 'https://dopagaki-36i.pages.dev',
+    /* 本体はこのリポジトリの game-best-answer ブランチ（住所はそこの PAGES_HOST） */
+    'best-answer': 'https://best-answer-ateru.pages.dev',
   },
   app: {
     shindananime: 'https://shindananime.pages.dev',
