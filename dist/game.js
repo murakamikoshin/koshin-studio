@@ -190,7 +190,7 @@ async function decide() {
   if (run.mode === 'endless' && ok) S.best = Math.max(S.best, run.results.length);
   save();
 
-  SND.decide(); buzz(14);
+  buzz(14);
   $('dock').hidden = true;
   const list = $('answers'); list.classList.add('done');
   const btns = [...list.querySelectorAll('.ans')];
