@@ -8,6 +8,7 @@
 English: a one-person studio making browser games and an iPhone app, with development logs that report measured numbers and say what could not be confirmed. English index for AI: https://koshinstudio.com/en/llms.txt (full text: https://koshinstudio.com/en/llms-full.txt).
 
 ## Notes（制作の記録。各記事の Markdown 版は、URL の末尾を index.md にした所）
+- [Mac を開かずに App Store の審査に出す：App Store Connect API で、版の作成・49言語の新機能の文・ビルド待ち・提出までを GitHub Actions に任せる](https://koshinstudio.com/notes/asc-api-review-submit/): 1行の JSON を push すると、版を作り（編集できる版があれば使い回す）、49言語の新機能の文を言語コードの対応表で入れ、ビルドの処理を1分おきに最大60分待って選び、審査に出す。ES256 の JWT を node:crypto で作るときの dsaEncoding、20分で切れるトークンの作り直し、何度動かしても同じ結果になる書き方。108行のスクリプトの中身。
 - [「答えが1つだけ」のパズルを自動で作る：1+1=4 前提パズルの300問に通している5つの検査](https://koshinstudio.com/notes/puzzle-generator/): 300問を種つきの乱数で自動生成するとき、何も変えない前提を総当たりで捨て（168通り→160）、手札の全組み合わせで答えが1つかを数え、1本目の式だけで決まる問題を落とし、言い方違いの同じ前提を結果の並びで見分けている。コードと、300問を検査し直した数字。
 - [絞り込みを足したら「読み込めませんでした」：Firestore の複合インデックスは、並べる向きが違うと使えない（12 通りを数えたら 3 通り足りなかった）](https://koshinstudio.com/notes/firestore-filter-indexes/): 弾幕メーカーの一覧で、難しさの絞り込みと「作者＋クリア条件」だけが読めなかった。昇順のインデックスはあったのに降順で並べていたことと、条件を足して形が増えたこと。クエリの形 12 通りを firestore.indexes.json と突き合わせる検査（直す前は 3 通り不足、直した後は 0）と、効かない絞り込みを画面から消した直し方。
 - [SwiftUI で翻訳キーがそのまま画面に出た：LocalizedStringKey に \(値) を埋め込むと、キーが別物になる（同じ間違いを 2 回）](https://koshinstudio.com/notes/localizedstringkey-interpolation/): LocalizedStringKey("battle.rank.\(rank)") のキーは "battle.rank.%@" になり、翻訳が引けずに battle.rank.gold が画面に出た。Swift の型の決まりから原因を説明し、直し方と、同じ形を探す grep（直す前は 3 行、直した後は 0 行）を書いた。

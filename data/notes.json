@@ -1,5 +1,13 @@
 [
   {
+    "slug": "asc-api-review-submit",
+    "title": "Mac を開かずに App Store の審査に出す：App Store Connect API で、版の作成・49言語の新機能の文・ビルド待ち・提出までを GitHub Actions に任せる",
+    "date": "2026-12-14",
+    "work": "なぞってラン",
+    "url": "/notes/asc-api-review-submit/",
+    "blurb": "1行の JSON を push すると、版を作り（編集できる版があれば使い回す）、49言語の新機能の文を言語コードの対応表で入れ、ビルドの処理を1分おきに最大60分待って選び、審査に出す。ES256 の JWT を node:crypto で作るときの dsaEncoding、20分で切れるトークンの作り直し、何度動かしても同じ結果になる書き方。108行のスクリプトの中身。"
+  },
+  {
     "slug": "puzzle-generator",
     "title": "「答えが1つだけ」のパズルを自動で作る：1+1=4 前提パズルの300問に通している5つの検査",
     "date": "2026-12-07",
