@@ -34,8 +34,12 @@ jobs:
       - name: 出たか確かめる
         run: |
           sleep 20
-          for u in / /game.js /q3.js; do
-            c=$(curl -s -o /dev/null -w "%{http_code}" "https://$HOST$u"); echo "$c $u"; [ "$c" = 200 ] || exit 1
+          # 出したばかりの Pages は、数十秒 522 を返すことがあるので、少し待って聞き直す
+          for u in / /game.js /q1.js /q2.js /q3.js /style.css; do
+            ok=0; for i in 1 2 3 4 5 6; do
+              c=$(curl -s -o /dev/null -w "%{http_code}" "https://$HOST$u"); echo "$c $u"
+              [ "$c" = 200 ] && { ok=1; break; }; sleep 10
+            done; [ $ok = 1 ] || exit 1
           done
           curl -s "https://$HOST/" | grep -q 'ベストアンサーを当てろ' || { echo "別の中身が出ている"; exit 1; }
       - name: 住所を書き残す
