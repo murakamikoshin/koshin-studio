@@ -69,7 +69,7 @@ English: a one-person studio making browser games and an iPhone app, with develo
 - [抽選の当選確率計算機](https://koshinstudio.com/calc/lottery/): 倍率と応募の回数から、ひとつ以上当たる確率を出す。応募先ごとに確率が違っても使える。トレカの抽選販売の考え方つき。
 
 ## Works（作ったもの）
-- [ベストアンサーを当てろ！](https://koshinstudio.com/works/best-answer/): 相談サイト風の質問と4つの回答から、質問者が選んだベストアンサーを当てるブラウザゲーム。正しい回答が選ばれるとは限らない。毎日5問の日替わりと、連続正解のエンドレス。
+- [ベストアンサーを当てろ！](https://koshinstudio.com/works/best-answer/): 相談サイト風の質問と4つの回答から、質問者が選んだベストアンサーを当てるブラウザゲーム。正しい回答が選ばれるとは限らない。ランダム5問のチャレンジと、連続正解のエンドレス。
 - [1+1=4 前提パズル](https://koshinstudio.com/works/zentei/): 「1+1=4」を正しくする前提（ルール）をカードで作る、数字と論理のひらめきパズル。全300ステージと日替わりの1問。iPhone 用に App Store で配信中、ブラウザでも試せます。
 - [Tube Drift](https://koshinstudio.com/works/tube-drift/): 左右スワイプでネオンのトンネルを回して、壁ギリギリをすり抜ける3Dランゲーム。1回30秒、登録なしでスマホのブラウザからすぐ遊べる無料ゲームです。
 - [ドパガキ脱出！！](https://koshinstudio.com/works/dopagaki/): 脱出ゲームなのに謎は解かない。殴る・投げる・叫ぶで扉ごと壊して出てくる3Dブラウザゲーム。眠る見張りを起こさない壊し方を考える、全200ステージ・1000コース。
