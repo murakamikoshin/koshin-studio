@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -42,7 +42,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/works/#game" style="--i:1">Games</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/calc/" style="--i:3">Tools</a><a href="/en/about/" style="--i:4">About</a><a href="/" hreflang="ja" lang="ja" style="--i:5">日本語</a></nav>
+  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/services/" style="--i:1">Services</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/about/" style="--i:3">About</a><a href="/" hreflang="ja" lang="ja" style="--i:4">日本語</a><a href="/en/contact/" class="nav-cta" style="--i:5">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -53,19 +53,19 @@
 <!--/lang--><!--byline--><p class="note byline">Written by <a href="/en/about/#operator">Koshin</a> (web engineer and app engineer) · published 2026-10-09</p><!--/byline--><p class="lead">Development log of Torecadash / October 2026</p>
   <!--sunset--><p class="note"><strong>Toreca Dash ended its service on November 22, 2026.</strong> It is no longer available on the App Store. This article stays up as a development log.</p><!--/sunset-->
 
-  <p>I build my iOS app, Torecadash, on a 2017 Mac with Xcode 15.2. In this environment, <strong>newer versions of the Firebase iOS SDK and the AdMob (Google Mobile Ads) SDK do not build</strong>. This is which version breaks and which version I pinned, written from my hand-over notes (July 2026).</p>
-  <p class="note">The version numbers are as of July 2026. The situation may be different with the latest versions today.</p>
+  <p>I build my iOS app Torecadash on a 2017 Mac with Xcode 15.2, and on this setup <strong>recent versions of the Firebase iOS SDK and the AdMob (Google Mobile Ads) SDK won't build</strong>. Here's where each one breaks and which version I pinned, taken from my handover notes (July 2026).</p>
+  <p class="note">The version numbers are from July 2026, and things may have changed with newer releases.</p>
 
   <h2 class="rv" id="s1">The environment</h2>
   <ul>
-    <li>Mac: MacBook Pro 13-inch (2017). macOS tops out at Ventura (13.7.8) and cannot go higher.</li>
-    <li>Xcode: 15.2, the latest that runs on Ventura. It officially supports up to iOS 17.2.</li>
-    <li>My iPhone runs iOS 26, so <strong>I cannot install onto the device from the local Xcode with a cable</strong>. The only way to test on the device is to build with Xcode Cloud and distribute through TestFlight.</li>
-    <li>Locally I only check that <code>xcodebuild</code> compiles. SwiftUI previews almost never render on this Mac.</li>
+    <li>Mac: MacBook Pro 13-inch (2017). It can't go past macOS Ventura (13.7.8).</li>
+    <li>Xcode: 15.2, the newest version that runs on Ventura. Official support goes up to iOS 17.2.</li>
+    <li>My iPhone is on iOS 26, so <strong>I can't plug it in and install from my local Xcode</strong>. To test on the phone I have to build in Xcode Cloud and install through TestFlight.</li>
+    <li>Locally all I do is make sure <code>xcodebuild</code> compiles. SwiftUI previews hardly ever render on this Mac.</li>
   </ul>
 
   <h2 class="rv" id="s2">Firebase: pinned to 11.4.0</h2>
-  <p>The newer the Firebase iOS SDK, the newer the Xcode it requires. My notes recorded this:</p>
+  <p>Each new Firebase iOS SDK needs a newer Xcode. Here's what I wrote down:</p>
   <div class="scroll rv"><table>
     <tr><th>Firebase version</th><th>What happens</th></tr>
     <tr><td>12.0.0 and later</td><td>Requires a Swift 6.0 toolchain (Xcode 16.2 or later)</td></tr>
@@ -73,26 +73,26 @@
     <tr><td>11.5.0 onward</td><td>A bug in <code>FirebaseDataEncoder.swift</code> (Firebase issue #15029)</td></tr>
     <tr><td><strong>11.4.0</strong></td><td><strong>Confirmed to work reliably</strong></td></tr>
   </table></div>
-  <p>So I set the Swift Package Manager rule to <strong>Exact Version 11.4.0</strong>. Xcode keeps suggesting the latest version, and I do not follow it.</p>
-  <p>One point is easy to get confused about. Xcode Cloud (the cloud build) runs the latest Xcode, but <strong>the pinned setting is kept as it is</strong>, so cloud builds succeed without trouble. If you pin to suit the old local Xcode, the same version also builds on the newer Xcode in the cloud.</p>
+  <p>I set the Swift Package Manager rule to <strong>Exact Version 11.4.0</strong>. Xcode keeps offering the latest version, and I keep ignoring it.</p>
+  <p>This part tripped me up at first. Xcode Cloud builds with the latest Xcode, but <strong>it respects the pinned version</strong>, so cloud builds work fine. A version pinned for the old local Xcode builds on the newer Xcode in the cloud too.</p>
 
   <h2 class="rv" id="s3">AdMob: pinned to 11.5.0</h2>
-  <p>For the same reason, I <strong>pinned the AdMob SDK</strong> (<code>swift-package-manager-google-mobile-ads</code>) <strong>to 11.5.0</strong> (July 22, 2026).</p>
+  <p>I <strong>pinned the AdMob SDK</strong> (<code>swift-package-manager-google-mobile-ads</code>) <strong>to 11.5.0</strong> for the same reason (July 22, 2026).</p>
   <ul>
-    <li><strong>11.6.0 and later:</strong> The SDK depends on Apple's <code>MarketplaceKit</code>, which <strong>requires Xcode 15.3 or later</strong>. On Xcode 15.2 the build fails at link time with <code>Undefined symbols</code> errors related to MarketplaceKit.</li>
-    <li><strong>A caveat for 11.5.0:</strong> This version does not yet have the new Swift-style class names (<code>BannerView</code>, <code>RewardedAd</code>, and so on). You have to use the old names with the <code>GAD</code> prefix (<code>GADBannerView</code>, <code>GADRewardedAd</code>, <code>GADRequest</code>, <code>GADMobileAds</code>, <code>GADFullScreenContentDelegate</code>, and so on).</li>
+    <li><strong>11.6.0 and later:</strong> These depend on Apple's <code>MarketplaceKit</code>, which <strong>needs Xcode 15.3 or later</strong>. On Xcode 15.2 the build fails at the link step with MarketplaceKit <code>Undefined symbols</code> errors.</li>
+    <li><strong>A caveat for 11.5.0:</strong> This version doesn't have the newer Swift-style class names yet (<code>BannerView</code>, <code>RewardedAd</code>, and so on), so you're stuck with the old names that start with <code>GAD</code> (<code>GADBannerView</code>, <code>GADRewardedAd</code>, <code>GADRequest</code>, <code>GADMobileAds</code>, <code>GADFullScreenContentDelegate</code>, and so on).</li>
   </ul>
-  <p>When I upgrade Xcode and raise the version later, <strong>I will need to rewrite the class names, not only change the version number</strong>. I left that in my notes.</p>
+  <p>So when I eventually upgrade Xcode and bump the version, <strong>I'll have to rename the classes as well as change the version number</strong>. I wrote that in my notes.</p>
 
   <h2 class="rv" id="s4">What I would tell someone in the same situation</h2>
   <ol>
-    <li><strong>Pin with “Exact Version.”</strong> With an “up to next” rule, Xcode picks a newer version you cannot use.</li>
-    <li><strong>Write down “from which version it breaks,” with version numbers.</strong> A few months later, when you have forgotten why you pinned, the reason is still there.</li>
+    <li><strong>Use “Exact Version.”</strong> With an “up to next” rule, Xcode will grab a newer version that won't build for you.</li>
+    <li><strong>Write down the exact version where it starts breaking.</strong> Months later, when you've forgotten why you pinned it, the reason is still there.</li>
     <li><strong>The limits of your local environment can be relaxed in the cloud.</strong> You can keep testing on a real device through Xcode Cloud and TestFlight even with an old Mac. (The free tier has a monthly limit, though. See <a href="/notes/torecadash-ci/" hreflang="ja" lang="ja">builds not arriving in TestFlight</a>, in Japanese.)</li>
   </ol>
 
   <h2 class="rv" id="s5">What I have not verified</h2>
-  <p>The version numbers in this article come from my July 2026 notes. I have not checked what the Xcode 15.2 constraints look like with versions released since. The “breaks from this version” boundaries are <strong>the build results at that time</strong>.</p>
+  <p>The version numbers here come from my July 2026 notes. I have not checked how later releases behave on Xcode 15.2. Where I say a version breaks, that's <strong>what the builds did at the time</strong>.</p>
 
   <p class="note">This is the English version of <a href="/notes/xcode152-sdk/" hreflang="ja" lang="ja">the original Japanese article</a>.</p>
 
@@ -107,7 +107,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/en/" hreflang="en" lang="en">English</a><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/about/#contact" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a></nav>
+  <nav><a href="/en/works/" hreflang="en" lang="en">Works</a><a href="/en/services/" hreflang="en" lang="en">Services</a><a href="/en/notes/" hreflang="en" lang="en">Notes</a><a href="/en/calc/" hreflang="en" lang="en">Calculators</a><a href="/en/about/" hreflang="en" lang="en">About</a><a href="/en/contact/" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a><a href="/" hreflang="ja" lang="ja">日本語</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

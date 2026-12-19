@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -41,7 +41,7 @@
 <a class="skip" href="#main">本文へスキップ</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/works/#game" style="--i:1">Games</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/picks/" style="--i:3">Picks</a><a href="/calc/" style="--i:4">Tools</a><a href="/about/" style="--i:5">About</a></nav>
+  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/services/" style="--i:1">Services</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/about/" style="--i:3">About</a><a href="/contact/" class="nav-cta" style="--i:4">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -51,49 +51,49 @@
   <p class="note"><a href="/en/notes/ascii-text/" hreflang="en" lang="en">English version</a></p>
 <!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-08</p><!--/byline--><p class="lead">すし積む 開発の記録 ／ 2026年10月</p>
 
-  <p><a href="/works/sushitsumu/">すし積む</a>を、ゲームポータルのプレビューで開いたとき、「大連鎖！」の「連」の字だけが、壊れて出る、という報告がありました。ファイルを調べると、<strong>文字は、ちゃんと正しく入っていました</strong>。原因が分からないまま、「壊れても困らない形」にして、先に進んだ経緯を、コミットの記録で書きます。</p>
+  <p><a href="/works/sushitsumu/">すし積む</a>をゲームポータルのプレビューで開くと、「大連鎖！」の「連」の字だけが壊れて出るという報告がありました。ファイルを調べると<strong>文字はちゃんと正しく入っていました</strong>。原因が分からないまま「壊れても困らない形」にして先に進んだので、その経緯をコミットの記録をもとに書きます。</p>
 <!--toc-->
-  <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">「連」だけが、壊れる</a></li><li><a href="#s2">原因が分からないときの、直し方</a></li><li><a href="#s3">同じ点検で見つかった、ほかの二つ</a></li><li><a href="#s4">翌日：十四の言語で、枠に収まるか</a></li><li><a href="#s5">分かったこと</a></li></ol></nav>
+  <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">「連」だけが壊れる</a></li><li><a href="#s2">原因が分からないときの直し方</a></li><li><a href="#s3">同じ点検で見つかったほかの二つ</a></li><li><a href="#s4">翌日：十四の言語で枠に収まるか</a></li><li><a href="#s5">分かったこと</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">「連」だけが、壊れる</h2>
-  <p>報告は、CrazyGames のプレビューからでした。ゲームの中で、連鎖が起きると、画面に「大連鎖！」と出ます。その「連」が、文字として壊れて表示される。ほかの字は、普通に出ています。</p>
-  <p>まず、ゲームのファイルそのものを調べました。<strong>バイト列は、正しい</strong>ものでした。つまり、手元のファイルは壊れていません。壊れているのは、配信先に届くまでの<strong>受け渡しの途中</strong>、あるいは、配信先での読み取りのどこか、ということになります。ただ、コミットには、どこで壊れたのかは、書かれていません。<strong>原因は、特定できていません</strong>。</p>
+  <h2 class="rv" id="s1">「連」だけが壊れる</h2>
+  <p>報告は CrazyGames のプレビューからでした。ゲームの中で連鎖が起きると、画面に「大連鎖！」と出ます。その「連」だけが壊れて表示されていて、ほかの字は普通に出ていました。</p>
+  <p>まずゲームのファイルそのものを調べましたが、<strong>バイト列は正しい</strong>ものでした。手元のファイルは壊れていないので、壊れているのは配信先に届くまでの<strong>受け渡しの途中</strong>か、配信先での読み取りのどこかです。ただ、どこで壊れたのかはコミットに書かれていません。<strong>原因は特定できていません</strong>。</p>
 
-  <h2 class="rv" id="s2">原因が分からないときの、直し方</h2>
-  <p>原因の場所が、自分の手の外にあるなら、<strong>どこで壊れても、影響が出ない形</strong>にしておく、という方針にしました。</p>
+  <h2 class="rv" id="s2">原因が分からないときの直し方</h2>
+  <p>原因が自分の手の届かない所にあるなら、<strong>どこで壊れても影響が出ない形</strong>にしようと決めました。</p>
   <ul>
-    <li><strong>表示に使う文字を、ASCII だけの表記に置き換える。</strong>日本語の文字を、そのままファイルに書かず、スクリプトの文字列は <code>\uXXXX</code>、HTML の本文と属性は <code>&amp;#xXXXX;</code> の形にします。多バイトの文字が途中で壊れても、ASCII だけなら、壊れようがありません。</li>
-    <li><strong>置き換えは、道具（<code>tools/asciify.mjs</code>）に任せる。</strong>日本語のまま書き直したあとで、この道具を通せば整います。何度通しても、同じ結果になります。コメントは、読めるように日本語のまま残します（壊れても、画面には出ないからです）。</li>
-    <li><strong>書体の指定の後ろに、漢字を持つ書体を足す。</strong>書体に、その字が無くて、字が出ない、という筋道も、塞ぎました。</li>
+    <li><strong>表示に使う文字を ASCII だけの表記に置き換える。</strong>日本語の文字をそのままファイルに書かずに、スクリプトの文字列は <code>\uXXXX</code>、HTML の本文と属性は <code>&amp;#xXXXX;</code> の形にします。多バイトの文字は途中で壊れることがありますが、ASCII だけなら壊れようがありません。</li>
+    <li><strong>置き換えは道具（<code>tools/asciify.mjs</code>）に任せる。</strong>日本語のまま書き直したあとでこの道具を通せば整います。何度通しても結果は同じです。コメントは壊れても画面には出ないので、読めるように日本語のまま残しています。</li>
+    <li><strong>書体の指定の後ろに、漢字を持つ書体を足す。</strong>書体にその字が無くて表示されないというケースも、これで防ぎました。</li>
   </ul>
 
-  <h2 class="rv" id="s3">同じ点検で見つかった、ほかの二つ</h2>
+  <h2 class="rv" id="s3">同じ点検で見つかったほかの二つ</h2>
   <ul>
-    <li><strong>絵文字が、端末によって出ない。</strong>地球と携帯電話の絵文字は、端末によっては表示されません。図形（SVG）で描き直しました。</li>
-    <li><strong>連鎖中に浮かぶ文字が、重なって読めない。</strong>近い位置に出る文字は、上へ逃がすようにしました。</li>
+    <li><strong>絵文字が端末によって出ない。</strong>地球と携帯電話の絵文字は、端末によっては表示されません。図形（SVG）で描き直しました。</li>
+    <li><strong>連鎖中に浮かぶ文字が重なって読めない。</strong>近い位置に出る文字は上にずらすようにしました。</li>
   </ul>
 
-  <h2 class="rv" id="s4">翌日：十四の言語で、枠に収まるか</h2>
-  <p>このゲームは、14 の言語に対応しています。訳文は、日本語より長くなることが多く、PC の脇の柱（幅 192px）や、札の中で、溢れやすくなります。そこで、言語を順に切り替えて、読み直して、<strong>親の枠からはみ出した所と、横に流れた所を数える</strong>道具を足しました。</p>
-  <p>結果は、<strong>14 言語 × 2 画面で、はみ出しなし</strong>です。字が壊れる問題と同じで、「溢れていない」ことも、目で見るより、数えるほうが確かです。</p>
+  <h2 class="rv" id="s4">翌日：十四の言語で枠に収まるか</h2>
+  <p>このゲームは14の言語に対応しています。訳文は日本語より長くなることが多いので、PC の横の列（幅 192px）や札の中で溢れやすくなります。そこで言語を順に切り替えながら、<strong>親の枠からはみ出した所と横に流れた所を数える</strong>道具を足しました。</p>
+  <p>結果は<strong>14言語 × 2画面ではみ出しなし</strong>でした。文字化けと同じで、「溢れていない」ことも目で見るより数えたほうが確実です。</p>
 
   <h2 class="rv" id="s5">分かったこと</h2>
-  <blockquote>原因が分からないときは、原因の場所に、頼らない形にする。</blockquote>
+  <blockquote>原因が分からないときは、原因の場所に頼らない形にする。</blockquote>
   <ul>
-    <li><strong>ファイルが正しくても、画面が正しいとは限らない。</strong>途中の受け渡しや、配信先の読み取りは、自分では直せません。</li>
-    <li><strong>分からないことは、分からないと、記録しておく。</strong>今回の「連」が、なぜ壊れたのかは、いまも特定できていません。ASCII 化は、原因を直したのではなく、<strong>原因に、影響されない形にした</strong>だけです。</li>
-    <li><strong>見た目の崩れは、機械に数えさせる。</strong>14 言語を、目で全部確かめるのは、現実的ではありません。</li>
+    <li><strong>ファイルが正しくても、画面が正しいとは限らない。</strong>途中の受け渡しや配信先の読み取りは自分では直せません。</li>
+    <li><strong>分からないことは分からないと記録しておく。</strong>今回の「連」がなぜ壊れたのかは、いまも特定できていません。ASCII 化は原因を直したわけではなく、<strong>原因に影響されない形にした</strong>だけです。</li>
+    <li><strong>見た目の崩れは機械に数えさせる。</strong>14言語を目で全部確認するのは現実的ではありません。</li>
   </ul>
-  <p class="note">この記事は、コミット（2026年9月7日、9月8日）の記録から書きました。「連」が壊れた原因は、記録に残っていないため、書いていません。</p>
+  <p class="note">この記事はコミット（2026年9月7日、9月8日）の記録から書きました。「連」が壊れた原因は記録に残っていないので書いていません。</p>
 
   <div class="ad-slot" data-slot="footer" hidden></div>
 <!--/ad-->
 
   <div class="rule"></div>
-  <p class="eyebrow">この話に出てくるもの</p>
+  <p class="eyebrow">この記事に出てくるもの</p>
   <ul class="plain">
     <li><a href="/works/sushitsumu/">すし積む（作品ページ）</a>：落ち物パズルのゲーム</li>
-    <li><a href="/notes/crazygames/">CrazyGames に落ちた</a>：同じポータルの、別の記録</li>
+    <li><a href="/notes/crazygames/">CrazyGames に落ちた</a>：同じポータルについての別の記録</li>
   </ul>
   <p style="margin-top:var(--s-400)"><a class="btn" data-play="sushitsumu" href="/play/sushitsumu/">遊ぶ</a><a class="btn ghost" href="/works/sushitsumu/">作品ページへ</a></p>
 
@@ -124,7 +124,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/picks/">Picks</a><a href="/calc/">Tools</a><a href="/about/">運営者情報</a><a href="/about/#contact">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

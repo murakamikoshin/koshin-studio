@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -42,7 +42,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/works/#game" style="--i:1">Games</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/calc/" style="--i:3">Tools</a><a href="/en/about/" style="--i:4">About</a><a href="/" hreflang="ja" lang="ja" style="--i:5">日本語</a></nav>
+  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/services/" style="--i:1">Services</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/about/" style="--i:3">About</a><a href="/" hreflang="ja" lang="ja" style="--i:4">日本語</a><a href="/en/contact/" class="nav-cta" style="--i:5">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -52,38 +52,38 @@
   <p class="note"><a href="/notes/ascii-text/" hreflang="ja" lang="ja">日本語版</a></p>
 <!--/lang--><!--byline--><p class="note byline">Written by <a href="/en/about/#operator">Koshin</a> (web engineer and app engineer) · published 2026-10-09</p><!--/byline--><p class="lead">Development log of Sushi Stack / October 2026</p>
 
-  <p>When I opened <a href="/en/works/" hreflang="en" lang="en">Sushi Stack</a> in a game portal’s preview, a report said that only the character 連 in “大連鎖！” (Big Chain!) appeared broken. I checked the file and <strong>the character was stored correctly</strong>. This is how I moved on, without knowing the cause, by making it a form that does not matter if it breaks, from my commit record.</p>
+  <p>Someone reported that when <a href="/en/works/" hreflang="en" lang="en">Sushi Stack</a> was opened in a game portal's preview, just one character, 連 in “大連鎖！” (Big Chain!), showed up broken. I checked the file and <strong>the character was stored correctly</strong>. I never found the cause, so I changed the text into a form where breakage can't happen. This comes from my commit record.</p>
 
   <h2 class="rv" id="s1">Only one character breaks</h2>
-  <p>The report came from the CrazyGames preview. When a chain happens in the game, “大連鎖！” appears on screen. That one character, 連, was rendered broken. The other characters were fine.</p>
-  <p>I first checked the game file itself. <strong>The byte sequence was correct.</strong> So the file on my side was not broken. It had to break somewhere <strong>in the hand-off</strong> before it reached the portal, or somewhere in how the portal read it. The commit does not say where. <strong>I have not identified the cause.</strong></p>
+  <p>The report came from the CrazyGames preview. When you get a chain in the game, “大連鎖！” pops up, and that one character, 連, was drawn broken. Everything else was fine.</p>
+  <p>The first thing I checked was the game file. <strong>The bytes were correct</strong>, so my file wasn't the problem. It had to be breaking <strong>somewhere on the way</strong> to the portal, or in how the portal read it, and the commit doesn't say which. <strong>I have not identified the cause.</strong></p>
 
   <h2 class="rv" id="s2">How to fix something whose cause you cannot find</h2>
-  <p>If the cause is outside my hands, I decided to make a form <strong>that does not matter wherever it breaks</strong>.</p>
+  <p>If the cause is somewhere I can't touch, the next best thing is text <strong>that survives no matter where things break</strong>.</p>
   <ul>
-    <li><strong>Replace displayed text with ASCII-only notation.</strong> Do not write Japanese characters directly in the file. In scripts use <code>\uXXXX</code>, in HTML text and attributes use <code>&amp;#xXXXX;</code>. Even if multi-byte characters get corrupted midway, ASCII has nothing to corrupt.</li>
-    <li><strong>Leave the replacement to a tool (<code>tools/asciify.mjs</code>).</strong> I write in Japanese, then run the tool. It gives the same result no matter how many times I run it. Comments stay in Japanese so they stay readable (they never appear on screen).</li>
-    <li><strong>Add a font that has the kanji to the end of the font stack.</strong> That also closes the path where a font lacks the character and it does not show.</li>
+    <li><strong>Write displayed text in ASCII only.</strong> No Japanese characters go into the file directly: scripts use <code>\uXXXX</code>, and HTML text and attributes use <code>&amp;#xXXXX;</code>. Multibyte characters can get mangled along the way, but plain ASCII has nothing to mangle.</li>
+    <li><strong>Let a tool do the replacing (<code>tools/asciify.mjs</code>).</strong> I write in Japanese and then run the tool, which gives the same output however many times I run it. Comments stay in Japanese so I can still read them (they never show on screen).</li>
+    <li><strong>Add a font with the kanji at the end of the font stack.</strong> That covers the case where a font simply doesn't have the character.</li>
   </ul>
 
   <h2 class="rv" id="s3">Two other problems found in the same check</h2>
   <ul>
-    <li><strong>Emoji do not show on some devices.</strong> The globe and mobile-phone emoji are missing on some devices. I redrew them as SVG shapes.</li>
-    <li><strong>Floating text during a chain overlaps and cannot be read.</strong> Text that appears at nearby positions now moves upward to avoid overlap.</li>
+    <li><strong>Emoji don't show on some devices.</strong> The globe and mobile phone emoji were missing on some devices, so I redrew them as SVG shapes.</li>
+    <li><strong>Floating text during a chain piles up and can't be read.</strong> Text that pops up close together now shifts upward so it doesn't overlap.</li>
   </ul>
 
   <h2 class="rv" id="s4">The next day: do 14 languages fit in their boxes?</h2>
-  <p>The game supports 14 languages. Translations are often longer than the Japanese and overflow easily in the side column on PC (192 px wide) and inside cards. I added a tool that switches through the languages in turn and <strong>counts anything that sticks out of its parent box or scrolls sideways</strong>.</p>
-  <p>The result: <strong>no overflow in 14 languages × 2 screen sizes</strong>. As with broken characters, “nothing overflows” is more reliable counted than eyeballed.</p>
+  <p>The game supports 14 languages. Translations often run longer than the Japanese and spill out easily, especially in the PC side column (192 px wide) and inside cards. I added a tool that cycles through every language and <strong>counts anything that pokes out of its parent box or makes the page scroll sideways</strong>.</p>
+  <p>Result: <strong>no overflow in 14 languages × 2 screen sizes</strong>. Like the broken character, “nothing overflows” is something I trust more when it's counted than when I eyeball it.</p>
 
   <h2 class="rv" id="s5">What I learned</h2>
-  <blockquote>When you do not know the cause, stop depending on the place where the cause is.</blockquote>
+  <blockquote>If I can't find the cause, I stop relying on the part where it lives.</blockquote>
   <ul>
-    <li><strong>A correct file does not mean a correct screen.</strong> The hand-off and the portal’s reading are things I cannot fix.</li>
-    <li><strong>Write down what you do not know.</strong> I still do not know why 連 broke. ASCII escaping did not fix the cause. It only <strong>made the game unaffected by it</strong>.</li>
-    <li><strong>Have a machine count visual breakage.</strong> Checking 14 languages by eye is not realistic.</li>
+    <li><strong>A correct file doesn't guarantee a correct screen.</strong> I can't fix what happens on the way or how the portal reads the file.</li>
+    <li><strong>Write down what you don't know.</strong> I still don't know why 連 broke. Escaping to ASCII didn't fix the cause; it just <strong>made the game immune to it</strong>.</li>
+    <li><strong>Let a machine count visual breakage.</strong> Checking 14 languages by eye isn't realistic.</li>
   </ul>
-  <p class="note">This article is written from my commit record (September 7 and 8, 2026). The cause of the broken character is not in the record, so it is not written here.</p>
+  <p class="note">This article is written from my commit record (September 7 and 8, 2026). The cause of the broken character isn't in the record, so it isn't written here.</p>
 
   <p class="note">This is the English version of <a href="/notes/ascii-text/" hreflang="ja" lang="ja">the original Japanese article</a>.</p>
 
@@ -98,7 +98,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/en/" hreflang="en" lang="en">English</a><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/about/#contact" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a></nav>
+  <nav><a href="/en/works/" hreflang="en" lang="en">Works</a><a href="/en/services/" hreflang="en" lang="en">Services</a><a href="/en/notes/" hreflang="en" lang="en">Notes</a><a href="/en/calc/" hreflang="en" lang="en">Calculators</a><a href="/en/about/" hreflang="en" lang="en">About</a><a href="/en/contact/" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a><a href="/" hreflang="ja" lang="ja">日本語</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

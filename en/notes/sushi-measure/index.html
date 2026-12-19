@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -42,7 +42,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/works/#game" style="--i:1">Games</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/calc/" style="--i:3">Tools</a><a href="/en/about/" style="--i:4">About</a><a href="/" hreflang="ja" lang="ja" style="--i:5">日本語</a></nav>
+  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/services/" style="--i:1">Services</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/about/" style="--i:3">About</a><a href="/" hreflang="ja" lang="ja" style="--i:4">日本語</a><a href="/en/contact/" class="nav-cta" style="--i:5">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -52,27 +52,27 @@
   <p class="note"><a href="/notes/sushi-measure/" hreflang="ja" lang="ja">日本語版</a></p>
 <!--/lang--><!--byline--><p class="note byline">Written by <a href="/en/about/#operator">Koshin</a> (web engineer and app engineer) · published 2026-10-09</p><!--/byline--><p class="lead">Development log of Sushi Stack / October 2026</p>
 
-  <p><a href="/en/works/" hreflang="en" lang="en">Sushi Stack</a> is a falling-block puzzle where you bump the same toppings together to merge them and grow them until the tub is full. While adjusting balance, I realized <strong>my own measurement result had been wrong</strong>. What was wrong, how I found it, and how I fixed it are written with the numbers in my commits.</p>
-  <p class="note">The numbers in this article are as of September 7, 2026. After this, the sizes of the pieces were scaled by 0.8 across the board, and changed again on September 10 (the kinds of falling pieces and the shape of the tub) (written in <a href="/notes/anago/" hreflang="ja" lang="ja">the conger eel article</a>, in Japanese). They differ from today’s numbers.</p>
+  <p><a href="/en/works/" hreflang="en" lang="en">Sushi Stack</a> is a falling puzzle: drop toppings, bump matching ones together so they merge into bigger ones, and keep going until the tub fills up. While I was tuning the balance, I found out that <strong>one of my own measurements had been wrong</strong>. Below is what was off, how I caught it, and how I fixed it, using the numbers from my commits.</p>
+  <p class="note">The numbers in this article are as of September 7, 2026. After this, the sizes of the pieces were scaled by 0.8 across the board, and changed again on September 10 (the kinds of falling pieces and the shape of the tub) (written in <a href="/notes/anago/" hreflang="ja" lang="ja">the conger eel article</a>, in Japanese). So today's numbers are different.</p>
 
   <h2 class="rv" id="s1">“It settles at 89%” was wrong</h2>
-  <p>My first measurement said “the pile settles at 89% of the tub’s height.” That would mean you can stack without overflowing and never lose.</p>
-  <p>When I measured again, this was <strong>an illusion from counting the falling piece</strong>. The real pile kept rising. But it rose so slowly that <strong>even after dropping 240 pieces, only a third of the tub was filled</strong>. “A game you cannot lose” did not mean safe. It meant <strong>the pile does not grow enough to lose</strong>.</p>
+  <p>My first measurement said the pile “settles at 89% of the tub’s height.” If that were true, you could keep stacking forever without overflowing, and you'd never lose.</p>
+  <p>When I measured again, I saw that the number was <strong>off because I had counted the piece that was still falling</strong>. The pile actually kept rising, just very slowly: <strong>after 240 drops, the tub was only a third full</strong>. So you couldn't lose, but not because the game was well balanced. <strong>The pile simply never got high enough to lose</strong>.</p>
 
   <h2 class="rv" id="s2">Three causes</h2>
-  <p>The commit splits the causes into three. Each was confirmed by measurement before I removed it.</p>
+  <p>In the commit I split the problem into three causes, and I measured each one to confirm it before fixing it.</p>
   <h3>1. The size ladder went backward in three places</h3>
-  <p>When I lined up the sizes by the radius of a circle of the same area (equivalent radius), in three places the merged piece was smaller than the one before.</p>
+  <p>I lined up the pieces by equivalent radius (the radius of a circle with the same area) and found three spots where a merge gave you a smaller piece than the one before it.</p>
   <ul>
     <li>Tamago was smaller than shari</li>
     <li>Otoro was smaller than uni</li>
     <li>Anago was smaller than otoro</li>
   </ul>
-  <p>Merging produced a smaller piece than before. On the busiest path, “shari → tamago,” <strong>more than half of what I dropped vanished on the spot</strong>. So I rebuilt it as <strong>a monotonically increasing ladder</strong> with a size ratio of 1.19.</p>
+  <p>Because merges shrank things, <strong>more than half of what I dropped disappeared right away</strong> on the busiest step, “shari → tamago.” I rebuilt the sizes as <strong>a ladder that only goes up</strong>, with each step 1.19 times the last.</p>
   <h3>2. The pieces were too small for the tub</h3>
-  <p>I had used the 9:16 portrait tub directly as the drop area, so it was <strong>a vertical pit</strong> rather than a real sushi tub. I made the tub shallow enough to fit in the lower half of the screen, and drew a noren curtain (with the game name) and a plank wall in the empty space above. The deadline (past it, you lose) became the rim of the tub itself.</p>
+  <p>I had been using the whole 9:16 portrait area as the tub, so it looked more like <strong>a deep pit</strong> than a sushi tub. I made the tub shallow enough to sit in the lower half of the screen and filled the space above with a noren curtain (with the game name on it) and a plank wall. The deadline line, where you lose if the pile crosses it, is now just the rim of the tub.</p>
   <h3>3. Big pieces fell through the floor</h3>
-  <p>The physical thickness of the walls and floor was only 12, the same as how it looked, so heavier pieces <strong>tunneled</strong> through the single plank and fell out of the tub. I made the thickness 80, and also rounded the position for pieces born from a merge that sink into a wall. I also added a cleanup for spilled pieces (<code>sweepStrays</code>).</p>
+  <p>In the physics, the walls and floor were only 12 thick, same as the drawing, so heavy pieces <strong>tunneled</strong> through that one plank and dropped out of the tub. I raised the thickness to 80 and nudged merged pieces back out when they spawned inside a wall. I also added a cleanup step for anything that still spills out (<code>sweepStrays</code>).</p>
 
   <h2 class="rv" id="s3">The numbers after the fix</h2>
   <div class="scroll rv"><table>
@@ -81,11 +81,11 @@
     <tr><td>Drops until game over</td><td class="n">not reached</td><td class="n">385 (rank: journeyman)</td></tr>
     <tr><td>Score (same conditions)</td><td class="n">7,298</td><td class="n">10,658</td></tr>
   </table></div>
-  <p>The pile moves up and down in front of the rim and opens up at once with a big merge. The tension this kind of game should have appeared. The score rose because the pieces that had been falling through and vanishing came back. I verified that 9:16 holds from iPhone SE to 15 Pro Max, in landscape and on desktop, that there is no overflow or errors, and that 60 fps holds with a full tub.</p>
+  <p>Now the pile creeps up and down near the rim, then a big merge suddenly clears space, which is the kind of tension this sort of game needs. The score went up because the pieces that used to fall through the floor stay in play. I checked that the 9:16 layout holds from iPhone SE to 15 Pro Max, in landscape, and on desktop, with no overflow or errors, and that it stays at 60 fps with a full tub.</p>
 
   <h2 class="rv" id="s4">What I learned</h2>
   <blockquote>What you measure is not necessarily what you want to know.</blockquote>
-  <p>The first “89%” counted the falling piece, so it was not measuring “the height of the pile.” I want to record that <strong>when a measurement looks too good</strong>, it is better to doubt what is being counted than the number itself. After the fix, I measured the numbers again with the same method as <a href="/notes/anago/" hreflang="ja" lang="ja">the conger eel article</a> (hundreds of auto-played games).</p>
+  <p>The first “89%” included the falling piece, so it never measured the height of the pile at all. Next time <strong>a result looks too good</strong>, I'll check what's being counted before I trust the number. After the fix, I measured again the same way as in <a href="/notes/anago/" hreflang="ja" lang="ja">the conger eel article</a> (hundreds of auto-played games).</p>
   <p class="note">The numbers in this article come from my commit record (September 7, 2026).</p>
 
   <p class="note">This is the English version of <a href="/notes/sushi-measure/" hreflang="ja" lang="ja">the original Japanese article</a>.</p>
@@ -101,7 +101,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/en/" hreflang="en" lang="en">English</a><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/about/#contact" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a></nav>
+  <nav><a href="/en/works/" hreflang="en" lang="en">Works</a><a href="/en/services/" hreflang="en" lang="en">Services</a><a href="/en/notes/" hreflang="en" lang="en">Notes</a><a href="/en/calc/" hreflang="en" lang="en">Calculators</a><a href="/en/about/" hreflang="en" lang="en">About</a><a href="/en/contact/" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a><a href="/" hreflang="ja" lang="ja">日本語</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

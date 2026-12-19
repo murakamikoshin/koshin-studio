@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -42,7 +42,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/works/#game" style="--i:1">Games</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/calc/" style="--i:3">Tools</a><a href="/en/about/" style="--i:4">About</a><a href="/" hreflang="ja" lang="ja" style="--i:5">日本語</a></nav>
+  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/services/" style="--i:1">Services</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/about/" style="--i:3">About</a><a href="/" hreflang="ja" lang="ja" style="--i:4">日本語</a><a href="/en/contact/" class="nav-cta" style="--i:5">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -53,80 +53,80 @@
   <p class="note"><a href="/notes/ai-cost-cutting/" hreflang="ja" lang="ja">日本語版</a></p>
 <!--/lang--><!--byline--><p class="note byline">Written by <a href="/en/about/#operator">Koshin</a> (web engineer and app engineer) · published 2026-11-07</p><!--/byline--><p class="lead">Development log of Toreca Dash / 5 records in one place</p>
   <!--sunset--><p class="note"><strong>Toreca Dash ended its service on November 22, 2026.</strong> It is no longer available on the App Store. This article stays up as a development log.</p><!--/sunset-->
-  <p>For an app made by one person, the monthly bill matters. Toreca Dash pays for AI calls, database reads and page fetches. These are five records of <strong>measuring again before cutting</strong>, including the times “this should go down” turned out wrong.</p>
-  <p class="note">Each section was first published as a separate record (from 2026-10). Numbers and sources are as in the work logs of the time. They were gathered into one article per theme on 7 November 2026.</p>
+  <p>For an app like mine, the monthly bill matters. Toreca Dash pays for AI calls, database reads and page fetches. These five records are about <strong>measuring again before cutting</strong>, including the times I was sure something would go down and it didn't.</p>
+  <p class="note">Each section first went up as its own record (from 2026-10). Numbers and sources are as they were in the work logs at the time. I gathered them into one article per theme on 7 November 2026.</p>
 
     <nav class="toc" aria-label="Contents"><p>Contents</p><ol><li><a href="#s1">Migrating from the Claude API to the Gemini API (gemini-3.1-flash-lite)</a></li><li><a href="#s2">“It should shrink” was wrong twice</a></li><li><a href="#s3">I re-measured a “nothing can be done” assumption and scraping cost dropped to one eighth</a></li><li><a href="#s4">Firestore cost in yen</a></li><li><a href="#s5">Before cutting Gemini cost, I doubted the meter</a></li><li><a href="#s6">Key points of each</a></li></ol></nav>
   <h2 class="rv" id="s1">Migrating from the Claude API to the Gemini API (gemini-3.1-flash-lite): 16 call sites into one function</h2>
   <p class="note">Record from 2026-10-08.</p>
-<p>On the server side of my iOS app Torecadash, AI is used for things like deciding “which product an article is about.” On July 25, 2026, I <strong>fully migrated this AI from Anthropic’s Claude (Haiku 4.5) to Google’s Gemini (<code>gemini-3.1-flash-lite</code>)</strong>. What I decided, how I unified the calls, and what I added after the migration are written from my hand-over notes.</p>
+<p>The server side of my iOS app Torecadash uses AI for jobs like working out which product an article is about. On July 25, 2026, I <strong>moved all of it from Anthropic's Claude (Haiku 4.5) to Google's Gemini (<code>gemini-3.1-flash-lite</code>)</strong>. Below is what I decided, how I put the calls together, and what I added afterward, written up from my handover notes.</p>
   <p class="note">This site has a page for Torecadash (<a href="/en/works/" hreflang="en" lang="en">Works</a>). This is a development log. I do not write amounts of money.</p>
 
   <h3 class="rv" id="c1-s1">What triggered it</h3>
-  <p>According to my notes, the reason was that <strong>I reached Anthropic’s API usage limit and got an unplanned charge</strong>. Since then only Gemini has run, and I removed the Anthropic SDK and key from the code and from the secret store (Secret Manager). In a check on July 30, I confirmed there are 0 mentions of Anthropic in the code.</p>
+  <p>My notes say I <strong>hit Anthropic's API usage limit and got a charge I hadn't planned for</strong>. Only Gemini has run since then. I took the Anthropic SDK and key out of the code and out of the secret store (Secret Manager), and a check on July 30 found 0 mentions of Anthropic left in the code.</p>
 
   <h3 class="rv" id="c1-s2">How I chose the model</h3>
-  <p>I chose <code>gemini-3.1-flash-lite</code>. My notes also keep the reason for what I did not choose.</p>
+  <p>I went with <code>gemini-3.1-flash-lite</code>. My notes also say why I skipped the alternative.</p>
   <ul>
-    <li>Gemini 2.5 Flash-Lite, which is cheaper, was <strong>scheduled to be shut down on October 16, 2026</strong>, so I passed on it (according to my notes. When I reviewed the official deprecation list on October 8, 2026, this model showed “no shutdown date announced.” I have not confirmed whether the entry changed later).</li>
-    <li>The shutdown date of the one I chose, <code>gemini-3.1-flash-lite</code>, is May 7, 2027. At the time of migration (July 25) that was still about nine and a half months away.</li>
+    <li>Gemini 2.5 Flash-Lite is cheaper, but it was <strong>scheduled to be shut down on October 16, 2026</strong>, so I passed (that's from my notes; when I looked at the official deprecation list on October 8, 2026, this model said “no shutdown date announced.” I haven't checked whether that entry changed later).</li>
+    <li><code>gemini-3.1-flash-lite</code>, the one I picked, shuts down on May 7, 2027. When I migrated on July 25, that was still about nine and a half months off.</li>
   </ul>
-  <p>If you choose only by price, it will be shut down soon and you migrate again. I added “when will it be shut down” to the selection criteria.</p>
+  <p>Pick on price alone and the model may shut down soon, and then you migrate all over again. So I added the shutdown date to what I look at when choosing.</p>
 
   <h3 class="rv" id="c1-s3">16 call sites into one function</h3>
-  <p>There were 16 places that call AI (deciding the sales format, matching products, discovering listings and so on). I unified them to go through <strong>one function (<code>createGeminiInteraction</code>)</strong> at the top of <code>functions/index.js</code>. Inside it calls <code>client.interactions.create()</code> from <code>@google/genai</code>.</p>
-  <p>Callers pass arguments close to the original Anthropic form (<code>system_instruction</code>, <code>max_output_tokens</code> in <code>generation_config</code>, <code>input</code>) as they are. What comes back is text (<code>output_text</code>). I made it a form where <strong>only the inside is swapped, with almost no rewriting of callers</strong>.</p>
+  <p>AI was called from 16 places (deciding the sales format, matching products, finding listings and so on). I routed all of them through <strong>one function (<code>createGeminiInteraction</code>)</strong> at the top of <code>functions/index.js</code>, which calls <code>client.interactions.create()</code> from <code>@google/genai</code>.</p>
+  <p>Callers still pass arguments shaped much like the old Anthropic ones (<code>system_instruction</code>, <code>max_output_tokens</code> in <code>generation_config</code>, <code>input</code>), and get text back (<code>output_text</code>). That way <strong>I only swapped the inside and barely had to touch the callers</strong>.</p>
 
   <h3 class="rv" id="c1-s4">Web search had no “call count cap” setting</h3>
-  <p>In four places (discovering listings, discovering sellers, a Rakuten Books lookup and a list-price lookup), the AI does a web search. With Gemini I use <code>tools: [{type: "google_search"}]</code> (grounding with Google Search).</p>
-  <p>Here was a pitfall. Anthropic’s web search had <code>max_uses</code> (a cap on the number of searches), but <strong>Gemini has no equivalent setting</strong>, and the model searches as many times as it thinks necessary. My notes say: “the absence of this setting can itself be a cause of unexpected cost.”</p>
-  <p>So the day after migration (July 26), I added <strong>a circuit breaker with a daily counter</strong> inside <code>createGeminiInteraction</code> (up to 300 calls a day). When the limit is reached, it returns an error to the caller. In price review, I designed this error to be excluded and kept distinct from “could not find the list price” (I wrote about that in <a href="/notes/silent-failures/#s7" hreflang="ja" lang="ja">another article</a>, in Japanese).</p>
+  <p>Four of those places have the AI search the web: finding listings, finding sellers, a Rakuten Books lookup and a list-price lookup. With Gemini that's <code>tools: [{type: "google_search"}]</code> (grounding with Google Search).</p>
+  <p>This is where I got caught. Anthropic's web search had <code>max_uses</code> to cap the number of searches, but <strong>Gemini has nothing like it</strong>, so the model searches as many times as it wants. My notes put it this way: “the absence of this setting can itself be a cause of unexpected cost.”</p>
+  <p>So on July 26, the day after the migration, I added <strong>a circuit breaker with a daily counter</strong> inside <code>createGeminiInteraction</code> (300 calls a day max). Past the limit it returns an error to the caller. The price review treats that error separately and doesn't mix it up with “could not find the list price” (more on that in <a href="/notes/silent-failures/#s7" hreflang="ja" lang="ja">another article</a>, in Japanese).</p>
 
   <h3 class="rv" id="c1-s5">A switch to stop it</h3>
-  <p>I added one more thing: <code>AI_CALLS_PAUSED</code>, <strong>a switch that stops all AI calls from one place</strong>. My notes include a reflection from July 25: “I thought I had stopped the calls, but they had not actually stopped, and the automatic job running every 10 minutes kept producing errors.” I decided that when the budget is about to be exceeded, I first set this to <code>true</code> and stop right away.</p>
+  <p>I also added <code>AI_CALLS_PAUSED</code>, <strong>one switch that stops every AI call</strong>. My notes from July 25 include this: “I thought I had stopped the calls, but they had not actually stopped, and the automatic job running every 10 minutes kept producing errors.” Now, if the budget is about to run over, I set it to <code>true</code> first and everything stops immediately.</p>
 
   <h3 class="rv" id="c1-s6">A note when adding new processing</h3>
-  <p>Functions that call AI (Cloud Functions) must always have <code>secrets: ["GEMINI_API_KEY"]</code>. If you forget it, deployment succeeds and then it fails with a permission error.</p>
+  <p>Any function that calls AI (Cloud Functions) needs <code>secrets: ["GEMINI_API_KEY"]</code>. Leave it out and the deploy succeeds, then the function fails with a permission error.</p>
 
   <h3 class="rv" id="c1-s7">What I have not verified</h3>
-  <p>This article is written from the AI section of my hand-over notes. A before-and-after accuracy comparison of decisions is not part of the material. So I do not judge here whether Gemini is better or worse.</p>
+  <p>I wrote this from the AI section of my handover notes, and they don't include any before/after comparison of decision accuracy. So I'm not saying here whether Gemini does better or worse.</p>
 
   <h3 class="rv" id="c1-s8">What I learned</h3>
-  <blockquote>If you gather calls in one place, the place to stop them is one place too.</blockquote>
+  <blockquote>Put all the calls in one place and you only need one place to stop them.</blockquote>
   <ul>
-    <li><strong>Pass every call through one function.</strong> The migration, the safety limit and the stop switch can all live in that one place.</li>
-    <li><strong>Count “there is no setting” as a risk.</strong> When you move to a service with no cap on call count, build the cap on your own side.</li>
-    <li><strong>Check that the stop switch really stops.</strong> Thinking you stopped but not having stopped is the most expensive case.</li>
+    <li><strong>Send every call through one function.</strong> The migration, the safety limit and the stop switch can all live there.</li>
+    <li><strong>Treat a missing setting as a risk.</strong> If the new service has no cap on calls, build the cap yourself.</li>
+    <li><strong>Make sure the stop switch actually stops things.</strong> Thinking you've stopped when you haven't is the most expensive mistake.</li>
   </ul>
   <p class="note">This article is written from my hand-over notes (AI API information, July 25 and 26, 2026).</p>
   <h2 class="rv" id="s2">“It should shrink” was wrong twice: cutting AI calls and what I measured afterward</h2>
   <p class="note">Record from 2026-10-07.</p>
-<p>My iOS app Torecadash collects information on reservations, lotteries and first-come sales of trading cards (Pokémon, Yu-Gi-Oh!, One Piece) and notifies users. It uses an AI (Gemini) to decide “which product an article is about.” While trying to reduce calls to that AI, <strong>things I had written down as “it should shrink” were wrong twice</strong>. In order, with the numbers left in my commits:</p>
+<p>My iOS app Torecadash collects reservation, lottery and first-come sale information for trading cards (Pokémon, Yu-Gi-Oh!, One Piece) and sends notifications. It uses an AI (Gemini) to work out which product an article is about. While I was trying to cut calls to that AI, <strong>two things I'd written down as “it should shrink” turned out wrong</strong>. Here they are in order, with the numbers from my commits:</p>
   <p class="note">This is a development log of the app.</p>
 
   <h3 class="rv" id="c2-s1">What I ask the AI</h3>
-  <p>The article title (for example “30th CELEBRATION Premium Deck Set Espeon”) is matched against a list of recent product candidates (the latest 60), and <strong>the AI answers which product it is</strong>. One call is about 3,083 tokens, of which about 1,800 were the same fixed instruction text every time.</p>
+  <p>The AI gets the article title (for example “30th CELEBRATION Premium Deck Set Espeon”) and a list of recent product candidates (the latest 60), and <strong>tells me which product it is</strong>. One call is about 3,083 tokens, and about 1,800 of those were the same fixed instructions every time.</p>
 
   <h3 class="rv" id="c2-s2">First: if the title is exactly a product name, no need to ask</h3>
-  <p>If a title matches a known product name exactly, there is no need to ask the AI. When I added this “short circuit,” <strong>43% of X monitoring</strong> matched in real data. There were 0 disagreements (the short circuit’s answer differing from the AI’s). So I recorded that it should <strong>cut about 45%</strong>.</p>
-  <p>But 90 minutes after deployment, the short circuit had <strong>not fired even once</strong>. Recounting, it looked like this:</p>
+  <p>When a title exactly matches a known product name, there's no reason to ask the AI. I added this shortcut and checked it on real data: it matched <strong>43% of X monitoring</strong>, with 0 disagreements (cases where the shortcut and the AI gave different answers). So I wrote down that it should <strong>cut about 45%</strong>.</p>
+  <p>But 90 minutes after deploying, the shortcut had <strong>not fired once</strong>. When I recounted, I got this:</p>
   <div class="scroll rv"><table>
     <tr><th>Source</th><th class="n">Could short-circuit</th><th class="n">Already free before</th><th class="n">Newly saved</th></tr>
     <tr><td>X monitoring</td><td class="n">813</td><td class="n">768</td><td class="n">45 (2%)</td></tr>
     <tr><td>Others</td><td class="n">419</td><td class="n">188</td><td class="n">231 (32%)</td></tr>
   </table></div>
-  <p>Before this step, there was <strong>an already free path</strong> that checks against the official catalog. Most articles that could be short-circuited were already settled there. Adding up what is newly saved, it is <strong>about 39 calls a day, about 4.5% of the total</strong>. Not 45%, but 4.5%.</p>
-  <blockquote>The share a rule applies to and the calls it actually removes are different things.</blockquote>
-  <p>If there is a free path before it, you have to count the difference. That is what the lessons field in my commit says. The logic itself was correct and safe, so I kept it. But as an AI reduction, it was small.</p>
+  <p>There was already <strong>a free path</strong> ahead of this step that checks the official catalog, and most of the articles the shortcut could handle were settled there first. What it newly saves adds up to <strong>about 39 calls a day, about 4.5% of the total</strong>. So 4.5%, not 45%.</p>
+  <blockquote>How often a rule matches and how many calls it actually removes are two different numbers.</blockquote>
+  <p>When a free path runs first, you have to count only the difference. I wrote that in the lessons field of the commit. The logic was correct and safe, so I kept it, but it barely reduced AI calls.</p>
 
   <h3 class="rv" id="c2-s3">Second: ask in batches</h3>
-  <p>The next main idea was to <strong>combine several articles into one call</strong>, because the fixed instruction text is then paid only once. Articles of the same genre share “the latest 60,” so the merged candidate list barely grows.</p>
-  <p>In the design I took care of two things.</p>
+  <p>The next big idea was to <strong>put several articles in one call</strong>, so the fixed instructions get paid for only once. Articles in the same genre share “the latest 60,” so the combined candidate list hardly grows.</p>
+  <p>I was careful about two things in the design.</p>
   <ul>
-    <li><strong>Do not add waiting time.</strong> In measurement, a short window of a few hundred milliseconds could not batch anything (only 12 times in 24 hours did articles arrive in the same second). But waiting a few minutes would slow X monitoring’s rounds by 5 times. So I chose to “send the moment every still-running article has come to wait.” The safety cap is 20 seconds.</li>
-    <li><strong>Do not lose accuracy.</strong> When batched, the candidate list becomes the union for everyone, so an article can see other articles’ candidates. So the answer is returned as a real product ID, and I always verify that it is among that article’s own candidates. If not, I do not accept it. For an article with a missing reply, I ask again for that one alone.</li>
+    <li><strong>Don't add waiting time.</strong> When I measured, a short window of a few hundred milliseconds batched nothing (articles arrived in the same second only 12 times in 24 hours). Waiting a few minutes, on the other hand, would make X monitoring rounds 5 times slower. So the batch goes out the moment every article still being processed is waiting. The safety cap is 20 seconds.</li>
+    <li><strong>Don't lose accuracy.</strong> In a batch the candidate list is everyone's lists combined, so one article can see another's candidates. The AI answers with a real product ID, and I always check that the ID is in that article's own candidates. If it isn't, I reject it. If an article gets no answer, I ask again for just that one.</li>
   </ul>
-  <p>I measured the effect by reconstructing candidate lists from the real articles of the last two days (characters sent).</p>
+  <p>To measure the effect, I rebuilt candidate lists from the real articles of the last two days and counted characters sent.</p>
   <div class="scroll rv"><table>
     <tr><th>Batch size</th><th class="n">One by one</th><th class="n">Batched</th><th class="n">Reduction</th></tr>
     <tr><td>2</td><td class="n">21,762</td><td class="n">13,427</td><td class="n">−38%</td></tr>
@@ -136,56 +136,56 @@
   </table></div>
 
   <h3 class="rv" id="c2-s4">Third: deployed, and it never batched once</h3>
-  <p>Six hours after deployment, there were 47 product-matching calls and <strong>0 batches</strong>. Although 2 to 7 calls came in the same minute, each was asked one at a time.</p>
-  <p>The cause was the “send condition.” I had checked “number waiting ≥ number of unfinished jobs (pending),” but <strong>jobs that had come to wait were also counted in pending</strong>. X monitoring runs 32 accounts at once. If 31 had already finished, pending was 1. The moment the last one came to wait, the condition held and <strong>it was sent immediately as a single item</strong>.</p>
-  <p>The fix was to check “are there zero jobs that have not even come to wait yet.” When the number completely finished plus the number now waiting reaches the total, send. I also shortened the safety cap from 20 seconds to 6 seconds. If only one item comes, waiting 20 seconds every time would be longer than one X monitoring run (17.8 seconds measured) and delay the rounds.</p>
-  <p>During this check, the first short circuit was also reviewed. <strong>In 6 hours, 28 of 47 calls (60%)</strong> were handled without calling the AI. The short circuit was working correctly.</p>
+  <p>Six hours after deploying there had been 47 product-matching calls and <strong>0 batches</strong>. Even when 2 to 7 calls came in within the same minute, each went out on its own.</p>
+  <p>The send condition was the problem. I was checking “number waiting ≥ number of unfinished jobs (pending),” but <strong>jobs that were already waiting also counted as pending</strong>. X monitoring runs 32 accounts at once, so if 31 had already finished, pending was 1. As soon as the last one started waiting, the condition was true and <strong>it went out by itself</strong>.</p>
+  <p>I changed the check to “are there zero jobs that haven't started waiting yet,” meaning: send once finished jobs plus waiting jobs equal the total. I also cut the safety cap from 20 seconds to 6. When only one item arrives, a 20-second wait every time is longer than an entire X monitoring run (17.8 seconds measured) and would hold up the rounds.</p>
+  <p>While I was checking this, I also looked at the shortcut from earlier. <strong>Over 6 hours it handled 28 of 47 calls (60%)</strong> without the AI, so it was working fine.</p>
 
   <h3 class="rv" id="c2-s5">What I learned</h3>
   <ul>
-    <li><strong>Do not write the “share it applies to” as the amount saved.</strong> If there is a free path before it, only the difference is saved.</li>
-    <li><strong>Deploying does not mean it ran.</strong> “0 batches” was found because I recounted. If I had decided in advance that a log should say “batched,” I would have noticed sooner.</li>
-    <li>The three numbers (4.5%, −38 to 73%, 60%) are all <strong>not what I first estimated</strong>. They are numbers re-measured on real data after deployment.</li>
+    <li><strong>Don't report how often a rule matches as the amount it saves.</strong> If a free path runs first, you only save the difference.</li>
+    <li><strong>Deployed doesn't mean it ran.</strong> I only caught “0 batches” because I recounted. If I'd planned ahead for a log line saying “batched,” I'd have seen it sooner.</li>
+    <li>None of the three numbers (4.5%, −38 to 73%, 60%) are <strong>what I first estimated</strong>. I got all of them by measuring real data again after deploying.</li>
   </ul>
   <p class="note">The numbers in this article come from my commit record (September 4 and 5, 2026). I do not write amounts of money.</p>
   <h2 class="rv" id="s3">I re-measured a “nothing can be done” assumption and scraping cost dropped to one eighth</h2>
   <p class="note">Record from 2026-10-08.</p>
-<p>My iOS app Torecadash regularly visits sales pages on online shops and collects lottery and first-come sale information. Pages are fetched through an external service (Scrape.do), and <strong>each fetch setting uses a different number of credits</strong>. For one site, I re-measured something I had accepted as “it cannot be helped,” and it became <strong>3 times faster using about one eighth of the credits</strong>. This is from my commit record.</p>
+<p>My iOS app Torecadash regularly visits online shop sales pages to collect lottery and first-come sale information. Pages go through an outside service (Scrape.do), and <strong>each fetch setting costs a different number of credits</strong>. For one site I measured again something I'd written off as unavoidable, and it got <strong>3 times faster on about one eighth of the credits</strong>. This comes from my commit record.</p>
   <p class="note">This is a development log of the app. I do not write amounts of money, only numbers of credits.</p>
 
   <h3 class="rv" id="c3-s1">The reason for “it cannot be helped” was cost</h3>
-  <p>I thought the fetch interval for two sites, AEON Style Online and Amiami, could not be shortened. The reason was that fetching was expensive. In other words, <strong>a conclusion based on an old unit price</strong>. I decided to measure it again.</p>
+  <p>I'd assumed I couldn't fetch two sites, AEON Style Online and Amiami, any more often, because fetching them was expensive. That conclusion was <strong>based on an old unit price</strong>, so I measured again.</p>
 
   <h3 class="rv" id="c3-s2">Fetching the same page with three settings</h3>
-  <p>There are three levels of fetch settings: a plain fetch (1 credit), render in a browser and then fetch (render, 5 credits), and render through a stronger route (super + render, 25 credits). I fetched AEON’s list page with all three and compared contents, two pages three times each.</p>
+  <p>There are three levels: a plain fetch (1 credit), rendering in a browser before fetching (render, 5 credits), and rendering through a stronger route (super + render, 25 credits). I fetched AEON's list page with each one and compared what came back, two pages, three times each.</p>
   <div class="scroll rv"><table>
     <tr><th>Setting</th><th class="n">Credits</th><th class="n">Size (bytes)</th><th class="n">Products</th><th class="n">Prices</th></tr>
     <tr><td>Plain</td><td class="n">1</td><td class="n">649,734</td><td class="n">20</td><td class="n">25</td></tr>
     <tr><td>render</td><td class="n">5</td><td class="n">663,026</td><td class="n">20</td><td class="n">25</td></tr>
     <tr><td>super + render</td><td class="n">25</td><td class="n">669,510</td><td class="n">20</td><td class="n">25</td></tr>
   </table></div>
-  <p>All three returned <strong>exactly the same products and prices</strong>. So rendering was <strong>a complete waste</strong>. I had been paying 25 credits for something that 1 credit was enough for.</p>
+  <p>All three gave back <strong>exactly the same products and prices</strong>, so the rendering was <strong>completely wasted</strong>. I'd been paying 25 credits for something 1 credit could do.</p>
 
   <h3 class="rv" id="c3-s3">The fix</h3>
   <ul>
-    <li><strong>Try the cheap setting first.</strong> For AEON, fetch plainly first. Only when the “access is busy” page that appears at the start of a first-come sale comes back does it escalate automatically to a stronger setting.</li>
-    <li><strong>Interval from 15 minutes to 5 minutes.</strong> Every 5 minutes is 288 times a day. For 2 pages, that is 576 credits. Before, it was about 4,600 credits a day (as stated in the commit). <strong>It is 3 times faster and uses about one eighth</strong>.</li>
-    <li><strong>I applied the same measured result to Amiami.</strong> Removing rendering took one fetch from 5 credits to 1, saving about 1,200 credits a day.</li>
+    <li><strong>Try the cheap setting first.</strong> AEON now gets a plain fetch first. It only moves up to a stronger setting when it gets the “access is busy” page that shows up when a first-come sale opens.</li>
+    <li><strong>Interval from 15 minutes to 5 minutes.</strong> Every 5 minutes is 288 runs a day, so 576 credits for 2 pages. Before, it was about 4,600 credits a day (the figure in the commit). <strong>That's 3 times faster on about one eighth</strong>.</li>
+    <li><strong>I used the same measurement for Amiami.</strong> Dropping the rendering took each fetch from 5 credits to 1, which saves about 1,200 credits a day.</li>
   </ul>
-  <p>But for Amiami I <strong>kept the interval at 15 minutes</strong>. That day it had hit timeouts twice, and one run took 284 seconds. Fetching overall was getting crowded, so I decided not to touch it. What I measured was “is rendering needed,” not “is it safe to shorten the interval.”</p>
+  <p>I <strong>left Amiami's interval at 15 minutes</strong>, though. It had timed out twice that day and one run took 284 seconds. Fetching in general was getting crowded, so I didn't touch it. My measurement answered whether rendering was needed. It said nothing about whether a shorter interval was safe.</p>
 
   <h3 class="rv" id="c3-s4">What I learned</h3>
-  <blockquote>When was the number behind “it cannot be helped” measured?</blockquote>
+  <blockquote>Find out when the number behind “it cannot be helped” was measured.</blockquote>
   <ul>
-    <li><strong>Re-measure old conclusions.</strong> Unit prices, settings and how sites are built all change. “AEON cannot be helped” turned out not to be true when measured.</li>
-    <li><strong>Strong settings tend to get added “just in case.”</strong> Whether they are needed can be seen by comparing results. If the results are the same, the cheaper one is enough.</li>
-    <li><strong>When you fix one thing, check the other conditions.</strong> The same measurement fixed Amiami’s setting, but I left its interval because of a separate issue (timeouts).</li>
+    <li><strong>Measure old conclusions again.</strong> Prices, settings and the way sites are built all change. “Nothing can be done about AEON” wasn't true once I measured it.</li>
+    <li><strong>Strong settings tend to get added just in case.</strong> Comparing the results tells you if they're needed. Same result means the cheaper setting is enough.</li>
+    <li><strong>When you fix one thing, look at the other conditions too.</strong> The same measurement fixed Amiami's setting, but I left its interval alone because of a separate problem (timeouts).</li>
   </ul>
-  <p class="note">The numbers in this article come from my commit record (September 7, 2026). “4,600” is as written in the commit and is a little off from the calculation of 25 credits × 2 pages × 96 runs (every 15 minutes) = 4,800.</p>
+  <p class="note">The numbers in this article come from my commit record (September 7, 2026). “4,600” is the figure written in the commit. It's a little off from 25 credits × 2 pages × 96 runs (every 15 minutes) = 4,800.</p>
   <h2 class="rv" id="s4">Firestore cost in yen: 91% of reads came from one place, and my first cache did not work</h2>
   <p class="note">Record from 2026-10-17.</p>
-<p>The back end of my iPhone app Toreca Dash (a Japanese trading-card lottery and restock alert app) runs on Firebase’s Firestore database and a set of scheduled jobs. I had been reporting the cost of Gemini (AI) and of a scraping service in yen every day. <strong>I had not been reporting Firestore at all.</strong></p>
-  <p>On the night of 4 September 2026 I converted it to yen for the first time. It was almost the same as Gemini. This is the record of how I found that 91% of the reads came from one place, why my first cache did not work, and how I fixed it again.</p>
+<p>The back end of my iPhone app Toreca Dash (a Japanese trading-card lottery and restock alert app) runs on Firebase's Firestore database plus a set of scheduled jobs. Every day I was reporting the Gemini (AI) cost and the scraping service cost in yen. <strong>Firestore wasn't in the report at all.</strong></p>
+  <p>On the night of 4 September 2026 I put it in yen for the first time, and it was nearly as much as Gemini. Below is how I found that 91% of the reads came from one place, why my first cache didn't work, and how I fixed it properly.</p>
   <p class="note">Numbers come from my work log of 4 September 2026. Prices are the real Tokyo-region prices.</p>  <h3 class="rv" id="c4-s1">Once it was in yen, there was a cost nobody was watching</h3>
   <div class="scroll rv"><table>
     <thead><tr><th>Day</th><th>Reads</th><th>Writes</th><th>Cost per day</th></tr></thead>
@@ -195,76 +195,76 @@
       <tr><td>3 Sep</td><td><strong>4.21 million</strong></td><td>162k</td><td><strong>¥427 (about ¥12,810 a month)</strong></td></tr>
     </tbody>
   </table></div>
-  <p>The free tier is 50,000 reads a day. I was reading <strong>84 times that</strong>, and it had grown 89% in a week, growing with every new article. A cost that is not shown in yen might as well not exist: about ¥13,000 a month, and nobody noticed because it was not in the report.</p>
+  <p>The free tier is 50,000 reads a day, and I was reading <strong>84 times that</strong>. It had grown 89% in a week and kept growing with every new article. About ¥13,000 a month was going out, and nobody noticed because it wasn't in the report.</p>
 
   <h3 class="rv" id="c4-s2">A meter found it in three minutes</h3>
-  <p>I added a meter that counts which job reads which collection, and how much. The answer came as soon as it was in.</p>
+  <p>I added a meter that counts how much each job reads from each collection. The answer showed up right away.</p>
   <pre><code>8,725 reads  X monitor | products   ← 91% of the 9,593 measured
   197 reads  X monitor | news_items</code></pre>
-  <p>For each post, the X monitor asks an AI “which product is this about?”. To build the candidate list it <strong>re-read every product of the genre each time</strong>. The Pokémon genre has 693 products, so matching one post cost 693 reads. If I had searched the code, it would have taken much longer. <strong>Count before you search.</strong></p>
+  <p>For every post, the X monitor asks an AI which product it's about. To build the candidate list, it was <strong>reading every product in the genre again each time</strong>. The Pokémon genre has 693 products, so matching one post cost 693 reads. Searching the code for this would have taken me far longer. <strong>Count first, then search.</strong></p>
 
   <h3 class="rv" id="c4-s3">The first cache barely helped</h3>
-  <p>The fix sounds simple: remember the list after reading it. I first cached for 60 seconds. <strong>It barely helped.</strong></p>
-  <p>The X monitor handles up to 32 accounts <strong>at the same time</strong> (<code>Promise.all</code>). What happened was:</p>
+  <p>The fix sounds easy: keep the list after reading it once. I started with a 60-second cache, and <strong>it barely helped.</strong></p>
+  <p>The X monitor handles up to 32 accounts <strong>at the same time</strong> (<code>Promise.all</code>). Here's what was going on:</p>
   <ol>
-    <li>The first call sees “not in the cache” and starts reading.</li>
-    <li>Before it finishes, the other 31 calls also see “not in the cache”.</li>
-    <li>All of them read the same 693 products at once.</li>
+    <li>The first call finds nothing in the cache and starts reading.</li>
+    <li>Before that read finishes, the other 31 calls also find nothing in the cache.</li>
+    <li>They all read the same 693 products at once.</li>
   </ol>
-  <p>I measured one re-read every 23 seconds. A cache remembers a <strong>finished result</strong>; callers that arrive during the read have nothing to find.</p>
-  <p>The fix is to <strong>remember the pending promise, not the result</strong>. The first call stores its promise; the other 31 wait for the same one. However many calls arrive together, there is one read.</p>
+  <p>I measured one full re-read every 23 seconds. A cache holds a <strong>finished result</strong>, so calls that show up while the read is still running find nothing there.</p>
+  <p>The fix was to <strong>store the pending promise instead of the result</strong>. The first call saves its promise and the other 31 wait on that same promise. No matter how many calls arrive together, there's one read.</p>
   <pre><code>// An illustration of the idea: cache the pending promise, not the result
 cache.set(genre, { at: Date.now(), promise: loadProducts(genre) });
 // callers always await cache.get(genre).promise</code></pre>
-  <p>I added three rules with it:</p>
+  <p>I added three rules along with it:</p>
   <ul>
-    <li><strong>Drop the cache the moment a product is created or deleted.</strong> Otherwise the list shows products that no longer exist, or creates the same product twice.</li>
-    <li><strong>Another function read the same products under the same conditions.</strong> I moved both to one cache so one side does not miss it.</li>
-    <li>The cache lasts 10 minutes per genre.</li>
+    <li><strong>Drop the cache as soon as a product is created or deleted.</strong> If you don't, the list shows products that are gone, or the same product gets created twice.</li>
+    <li><strong>Another function was reading the same products with the same conditions.</strong> I put both on one cache so neither side misses an update.</li>
+    <li>Each genre's cache lasts 10 minutes.</li>
   </ul>
-  <p>Measured in a quiet period and converted to a day, <strong>5.07 million reads became 277,000</strong>.</p>
+  <p>Measured in a quiet period and scaled to a day, <strong>5.07 million reads became 277,000</strong>.</p>
 
   <h3 class="rv" id="c4-s4">Another one: reading 3,085 documents every 5 minutes and using 146</h3>
-  <p>After the product cache, the next item at the top of the meter was a job that rechecks Rakuten Books stock <strong>every 5 minutes</strong> with this query:</p>
+  <p>With the product cache in, the next thing at the top of the meter was a job that rechecks Rakuten Books stock <strong>every 5 minutes</strong> using this query:</p>
   <pre><code>news_items where saleType in ["reservation", "guerrilla"]</code></pre>
-  <p>It returned 3,085 documents and then filtered to Rakuten Books in code. Only 146 were relevant: <strong>95% was wasted</strong>. At 288 runs a day that is about 888,000 reads, roughly ¥2,400 a month.</p>
+  <p>It pulled 3,085 documents and then filtered down to Rakuten Books in code. Only 146 mattered, so <strong>95% was wasted</strong>. At 288 runs a day that's about 888,000 reads, roughly ¥2,400 a month.</p>
   <ul>
-    <li>Cache the target list (only references and ISBNs) for 2 hours.</li>
-    <li>But <strong>re-read the fields used for decisions every time</strong>, so I never write based on stale values. It is only 146 documents, so it is cheap.</li>
+    <li>I cache the target list (just references and ISBNs) for 2 hours.</li>
+    <li>The fields used for decisions still get <strong>read fresh every time</strong>, so nothing is written from stale values. That's only 146 documents, so it's cheap.</li>
   </ul>
-  <p>Reads fell from 888,000 to about 79,000 a day (−91%).</p>
+  <p>Reads went from 888,000 to about 79,000 a day (−91%).</p>
 
   <h3 class="rv" id="c4-s5">What I learned</h3>
-  <blockquote>A cost you do not show in yen does not exist.</blockquote>
+  <blockquote>If I don't see a cost in yen, I don't notice it.</blockquote>
   <ul>
-    <li><strong>Fix the meter first.</strong> A cost you do not look at can grow unnoticed.</li>
-    <li><strong>Count before searching.</strong> One “job × collection” tally showed where 91% went in three minutes.</li>
-    <li><strong>For concurrent code, cache the pending promise.</strong> A cache of finished results lets everyone who arrives together walk past it.</li>
-    <li><strong>Filter before you read.</strong> Reading everything and keeping 5% is paying to throw away 95%.</li>
-    <li><strong>Confirm final numbers the next day.</strong> “5.07 million to 277,000” was a quiet-period measurement.</li>
+    <li><strong>Fix the meter first.</strong> Costs nobody looks at can grow quietly.</li>
+    <li><strong>Count before searching.</strong> A single “job × collection” tally showed me where 91% went in three minutes.</li>
+    <li><strong>In concurrent code, cache the pending promise.</strong> If you only cache finished results, everyone who arrives at the same moment walks right past the cache.</li>
+    <li><strong>Filter before you read.</strong> Reading everything to keep 5% means paying for the 95% you throw away.</li>
+    <li><strong>Check the final numbers the next day.</strong> “5.07 million to 277,000” came from a quiet period.</li>
   </ul>
   <h2 class="rv" id="s5">Before cutting Gemini cost, I doubted the meter: price, breakdown and cache were all wrong, and the cache threshold changed when I re-measured</h2>
   <p class="note">Record from 2026-10-17.</p>
-<p>My iPhone app Toreca Dash uses Google’s Gemini (AI) to classify posts and match products. You pay for what you use, so I have worked on the cost several times. This is the record of two of those rounds.</p>
+<p>My iPhone app Toreca Dash uses Google's Gemini (AI) to classify posts and match products. It's pay as you go, so I've gone after the cost more than once. Two of those rounds are written up here.</p>
   <ul>
-    <li><strong>4 September:</strong> before cutting anything I checked the measurement, and <strong>all three parts were broken</strong>.</li>
-    <li><strong>16 October:</strong> I re-measured when the cache works, and <strong>it disagreed with my September conclusion</strong>.</li>
+    <li><strong>4 September:</strong> before cutting anything I checked the measurements, and <strong>all three parts were broken</strong>.</li>
+    <li><strong>16 October:</strong> I measured again when the cache kicks in, and <strong>the result didn't match what I'd concluded in September</strong>.</li>
   </ul>
   <p class="note">Numbers come from my work logs of 4 September and 16 October 2026. The model is gemini-3.1-flash-lite.</p>  <h3 class="rv" id="c5-s1">Three parts of the meter were broken</h3>
-  <p>I was asked to cut cost. The first thing I did was not cutting, but checking whether the numbers were right. Cutting with a broken meter means cutting the wrong things. I found three faults.</p>
+  <p>I'd been asked to cut cost, but the first thing I did was check whether the numbers were even right. If the meter is broken you end up cutting the wrong things. I found three problems.</p>
   <div class="scroll rv"><table>
     <thead><tr><th>Fault</th><th>What happened</th></tr></thead>
     <tbody>
-      <tr><td>Wrong prices</td><td>The code used $0.10 input and $0.40 output per million tokens. The real prices are <strong>$0.25 and $1.50</strong>, so cost was <strong>under-reported by about 2.6×</strong>.</td></tr>
-      <tr><td>Labels collapsed</td><td>The per-purpose tally read a key that does not exist (<code>params.system</code>; the real one is <code>system_instruction</code>). <strong>31 purposes were merged into one lump</strong>, so I could never see which prompt was expensive.</td></tr>
-      <tr><td>Cache not counted</td><td>31% of input was cache hits at 1/10 the price, but everything was counted at full price, <strong>about 40% too high</strong>.</td></tr>
+      <tr><td>Wrong prices</td><td>The code had $0.10 input and $0.40 output per million tokens. The actual prices are <strong>$0.25 and $1.50</strong>, so cost was <strong>under-reported by about 2.6×</strong>.</td></tr>
+      <tr><td>Labels collapsed</td><td>The per-purpose tally read a key that doesn't exist (<code>params.system</code>; the real one is <code>system_instruction</code>). <strong>31 purposes ended up in one lump</strong>, so I couldn't tell which prompt was expensive.</td></tr>
+      <tr><td>Cache not counted</td><td>31% of input was cache hits billed at 1/10 the price, but everything was counted at full price, which made it <strong>about 40% too high</strong>.</td></tr>
     </tbody>
   </table></div>
-  <p>One more thing: the “second most expensive” item, “(outside jobs)” at ¥195 a day, was not a production problem. It was <strong>me running things by hand</strong>. When judging production, exclude manual runs.</p>
-  <p>With the meter fixed, the cost was about ¥606 a day (¥18,168 a month); minus the cache, about ¥13,200 a month. Nearly all of it was <strong>input tokens</strong>: the instructions and candidate lists I resend every time.</p>
+  <p>Also, the “second most expensive” item, “(outside jobs)” at ¥195 a day, wasn't a production problem at all. That was <strong>me running things by hand</strong>. Manual runs need to be left out when you judge production.</p>
+  <p>With the meter fixed, it came to about ¥606 a day (¥18,168 a month), or about ¥13,200 a month after the cache discount. Almost all of it was <strong>input tokens</strong>, meaning the instructions and candidate lists I send again on every call.</p>
 
   <h3 class="rv" id="c5-s2">September: the cache starts above about 8,000 tokens</h3>
-  <p>Gemini discounts repeated long prompts (implicit caching) from the second call, at 1/10 the price for the cached part. I sent the same instruction three times at different lengths.</p>
+  <p>Gemini gives a discount on long prompts it has seen before (implicit caching), starting from the second call, and the cached part costs 1/10. I sent the same instruction three times at different lengths.</p>
   <div class="scroll rv"><table>
     <thead><tr><th>Prompt length (input tokens)</th><th>Cached tokens</th></tr></thead>
     <tbody>
@@ -273,10 +273,10 @@ cache.set(genre, { at: Date.now(), promise: loadProducts(genre) });
       <tr><td>17,070</td><td>12,263</td></tr>
     </tbody>
   </table></div>
-  <p>The conclusion then was “it works above about 8,000 tokens”. Effective tokens are <strong>input − 0.9 × cached</strong>. Padding a prompt to reach the threshold <strong>costs more</strong>: stretching 4,200 tokens to 8,500 gives 4,814 effective tokens, more than before. The cache only pays off for prompts that are already large.</p>
+  <p>My conclusion at the time was that it kicks in above about 8,000 tokens. You pay for <strong>input − 0.9 × cached</strong> effective tokens, so padding a prompt up to the threshold <strong>costs more</strong>: stretching 4,200 tokens to 8,500 leaves 4,814 effective tokens, which is more than you started with. The cache only helps prompts that are big to begin with.</p>
 
   <h3 class="rv" id="c5-s3">October: the threshold was about 4,000 tokens</h3>
-  <p>I measured again with the production key, this time through the interactions API. The result differed from September.</p>
+  <p>I measured again with the production key, this time going through the interactions API, and got a different answer.</p>
   <div class="scroll rv"><table>
     <thead><tr><th>Prompt length (input tokens)</th><th>Cached tokens</th></tr></thead>
     <tbody>
@@ -285,38 +285,38 @@ cache.set(genre, { at: Date.now(), promise: loadProducts(genre) });
       <tr><td>7,017</td><td>4,076</td></tr>
     </tbody>
   </table></div>
-  <p>It worked from about 4,000 tokens, in chunks of about 2,038 tokens. September said 8,000, October said 4,000. <strong>I have not found out why.</strong> A difference in how I measured or a change on the service side are possibilities, but I do not know which. What I do know is that <strong>the cache threshold is not a fixed fact; re-measure it</strong>.</p>
-  <p>My production prompts were 1,000 to 2,500 tokens, so the fixed part never reached the threshold and <strong>hits were 0 all day</strong>. Input is almost all of the cost (output about 1%), so a working cache looked like a big saving.</p>
+  <p>This time it worked from about 4,000 tokens, in chunks of about 2,038 tokens. September said 8,000 and October said 4,000, and <strong>I haven't found out why.</strong> Maybe I measured differently, maybe the service changed; I don't know which. What I can say is that <strong>the cache threshold isn't a fixed number, so measure it again</strong>.</p>
+  <p>My production prompts ran 1,000 to 2,500 tokens. The fixed part never got near the threshold, and <strong>hits were 0 all day</strong>. Since input is nearly the whole bill (output is about 1%), getting the cache to work looked like a big win.</p>
 
   <h3 class="rv" id="c5-s4">Padding the prompt shifted 9% of the answers</h3>
-  <p>I tried stretching the prompt to about 2,300 tokens with “notes that do not affect the judgement”. I compared old and new answers on 90 real cases.</p>
+  <p>I tried padding the prompt to about 2,300 tokens with “notes that do not affect the judgement,” then compared old and new answers on 90 real cases.</p>
   <ul>
-    <li><strong>8 answers (9%) differed</strong>, between “other”, “lottery” and “first-come sale”.</li>
-    <li>At about 2,600 tokens it <strong>still did not hit the cache</strong>.</li>
+    <li><strong>8 answers (9%) changed</strong>, moving between “other”, “lottery” and “first-come sale”.</li>
+    <li>Even at about 2,600 tokens it <strong>still didn't hit the cache</strong>.</li>
   </ul>
-  <p>It lowers accuracy and does not even get cache hits, so I <strong>withdrew it</strong> and never shipped it. Text that “does not matter” still changes an AI’s answers. Do not add it without checking.</p>
+  <p>So it hurt accuracy and didn't even get cache hits. I <strong>pulled it</strong> before it ever shipped. Text that supposedly “does not matter” still moves an AI's answers, so I don't add any without testing first.</p>
 
   <h3 class="rv" id="c5-s5">What is left</h3>
-  <p>On real data the biggest single item is product matching: on average 7,151 input tokens, 297 times a day, about ¥83. Narrowing candidates, batching and skipping the AI when the title equals the product name are already in. Going further means <strong>fewer candidates, that is, less accuracy</strong>, so I left it.</p>
-  <p>If I cut more, it will be by shortening prompts, checking agreement on real data one at a time, and not chasing the cache with padding.</p>
+  <p>On real data, product matching is the biggest single item: 7,151 input tokens on average, 297 calls a day, about ¥83. Narrower candidate lists, batching, and skipping the AI when the title equals the product name are all in place already. Cutting further would mean <strong>fewer candidates, which means worse accuracy</strong>, so I stopped there.</p>
+  <p>If I do cut more, I'll shorten prompts and check agreement on real data each time. I won't pad prompts to chase the cache again.</p>
 
   <h3 class="rv" id="c5-s6">What I learned</h3>
-  <blockquote>Before cutting cost, doubt the tool you cut it with.</blockquote>
+  <blockquote>Check the meter before you trust what it says about cost.</blockquote>
   <ul>
-    <li><strong>Do not write prices from memory.</strong> Check the official price page. The 2.6× under-report was a copied price.</li>
-    <li><strong>Print one real breakdown and look at it.</strong> 31 purposes collapsed into one still add up to the right total.</li>
-    <li><strong>Check that your own work is not in production numbers.</strong></li>
-    <li><strong>Re-measure conditions.</strong> September’s 8,000 was October’s 4,000.</li>
-    <li><strong>Test “harmless” changes on real data.</strong> 90 cases showed a 9% shift.</li>
+    <li><strong>Don't write prices from memory.</strong> Look at the official price page. The 2.6× under-report came from a copied price.</li>
+    <li><strong>Print one real breakdown and actually read it.</strong> Even with 31 purposes collapsed into one, the total still came out right, so the total alone told me nothing.</li>
+    <li><strong>Make sure your own manual runs aren't mixed into production numbers.</strong></li>
+    <li><strong>Measure the conditions again.</strong> The 8,000 I got in September was 4,000 in October.</li>
+    <li><strong>Test “harmless” changes on real data.</strong> 90 cases were enough to show a 9% shift.</li>
   </ul>
 
   <h2 class="rv" id="s6">Key points of each</h2>
   <ul>
-    <li><a href="#s1">Migrating from the Claude API to the Gemini API (gemini-3.1-flash-lite)</a>: Moving an iOS app backend from Claude Haiku 4.5 to Gemini 3.1 Flash-Lite: choosing by deprecation date, one wrapper, a search cap breaker, a kill switch.</li>
-    <li><a href="#s2">“It should shrink” was wrong twice</a>: Reducing calls to an AI in a trading-card app: a predicted 45% cut was 4.5%, and batching ran zero times after deploy. What I found by recounting, with numbers.</li>
-    <li><a href="#s3">I re-measured a “nothing can be done” assumption and scraping cost dropped to one eighth</a>: I believed two sites could not be fetched more often because of cost. Comparing three Scrape.do settings showed rendering was wasted: 3x faster, 1/8 the credits.</li>
-    <li><a href="#s4">Firestore cost in yen</a>: Seen in yen for the first time, Firestore cost about ¥13,000 a month, close to Gemini. 91% of reads were a product list re-read for every post. A 60-second cache failed because 32 jobs ran at once; caching the pending promise fixed it.</li>
-    <li><a href="#s5">Before cutting Gemini cost, I doubted the meter</a>: The cost meter was broken in three places (prices under-reported 2.6×, 31 purposes merged, cache uncounted). The cache threshold was about 8,000 tokens in September and about 4,000 in October. Padding the prompt shifted 9% of answers.</li>
+    <li><a href="#s1">Migrating from the Claude API to the Gemini API (gemini-3.1-flash-lite)</a>: How I moved an iOS app backend from Claude Haiku 4.5 to Gemini 3.1 Flash-Lite. I picked the model by its shutdown date, put every call behind one wrapper, and added a search cap and a kill switch.</li>
+    <li><a href="#s2">“It should shrink” was wrong twice</a>: Cutting AI calls in a trading-card app. A cut I predicted at 45% came out at 4.5%, and batching ran zero times after deploy. What recounting showed, with numbers.</li>
+    <li><a href="#s3">I re-measured a “nothing can be done” assumption and scraping cost dropped to one eighth</a>: I thought two sites couldn't be fetched more often because it cost too much. Comparing three Scrape.do settings showed the rendering was wasted, and fetching got 3x faster on 1/8 the credits.</li>
+    <li><a href="#s4">Firestore cost in yen</a>: Once I put it in yen, Firestore came to about ¥13,000 a month, close to Gemini. 91% of reads were one product list being read again for every post. A 60-second cache didn't help because 32 jobs ran at once; caching the pending promise did.</li>
+    <li><a href="#s5">Before cutting Gemini cost, I doubted the meter</a>: The cost meter was wrong in three places (prices under-reported 2.6×, 31 purposes merged, cache not counted). The cache threshold measured about 8,000 tokens in September and about 4,000 in October, and padding the prompt changed 9% of answers.</li>
   </ul>
   <p class="note">This is the English version of <a href="/notes/ai-cost-cutting/" hreflang="ja" lang="ja">the original Japanese article</a>.</p>
   <p>More development logs, by theme: <a href="/en/notes/" hreflang="en" lang="en">Notes</a>. About the app: <a href="/en/works/torecadash/" hreflang="en" lang="en">Toreca Dash</a>.</p>
@@ -326,7 +326,7 @@ cache.set(genre, { at: Date.now(), promise: loadProducts(genre) });
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/en/" hreflang="en" lang="en">English</a><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/about/#contact" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a></nav>
+  <nav><a href="/en/works/" hreflang="en" lang="en">Works</a><a href="/en/services/" hreflang="en" lang="en">Services</a><a href="/en/notes/" hreflang="en" lang="en">Notes</a><a href="/en/calc/" hreflang="en" lang="en">Calculators</a><a href="/en/about/" hreflang="en" lang="en">About</a><a href="/en/contact/" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a><a href="/" hreflang="ja" lang="ja">日本語</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

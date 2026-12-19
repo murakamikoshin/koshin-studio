@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -41,7 +41,7 @@
 <a class="skip" href="#main">本文へスキップ</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/works/#game" style="--i:1">Games</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/picks/" style="--i:3">Picks</a><a href="/calc/" style="--i:4">Tools</a><a href="/about/" style="--i:5">About</a></nav>
+  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/services/" style="--i:1">Services</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/about/" style="--i:3">About</a><a href="/contact/" class="nav-cta" style="--i:4">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -51,9 +51,9 @@
   <p class="note"><a href="/en/notes/anime-db/" hreflang="en" lang="en">English version</a></p>
 <!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-08</p><!--/byline--><p class="lead">ガチアニメ診断 開発の記録 ／ 2026年10月</p>
 
-  <p><a href="/works/shindananime/">ガチアニメ診断</a>は、「運命の1作」を、<strong>6,000 作を超えるデータベース</strong>の中から選びます。この 6,000 作は、どこから来て、どう絞られたのか。診断のデータの作り方を、リポジトリのコミットと、いまのデータの実際の数字で書きます。</p>
+  <p><a href="/works/shindananime/">ガチアニメ診断</a>は、<strong>6,000 作を超えるデータベース</strong>から「運命の1作」を選びます。この 6,000 作をどこから集めて、どう絞ったのかを、リポジトリのコミットといまのデータの数字をもとに書きます。</p>
 <!--toc-->
-  <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">材料は三つ</a></li><li><a href="#s2">残す基準は、「軸を決める手がかり」</a></li><li><a href="#s3">残った 6,091 作の中身</a></li><li><a href="#s4">この作り方の弱いところ</a></li><li><a href="#s5">分かったこと</a></li></ol></nav>
+  <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">材料は三つ</a></li><li><a href="#s2">残すかどうかは「軸を決める手がかり」で決める</a></li><li><a href="#s3">残った 6,091 作の中身</a></li><li><a href="#s4">この作り方の弱いところ</a></li><li><a href="#s5">分かったこと</a></li></ol></nav>
 <!--/toc-->
   <h2 class="rv" id="s1">材料は三つ</h2>
   <ul>
@@ -61,22 +61,22 @@
     <li><strong>Filmarks</strong>（映画・アニメのレビューサービス）のアニメ：7,247 件。</li>
     <li><strong>手元の名作一覧</strong>：約 500 作。</li>
   </ul>
-  <p>同じ作品は、一つにまとめます。まとめたあとの件数は <strong>16,177 件</strong>です。ここから、診断に使えるものだけを残します。</p>
+  <p>同じ作品は一つにまとめて、まとめたあとは <strong>16,177 件</strong>になりました。ここから診断に使えるものだけを残します。</p>
 
-  <h2 class="rv" id="s2">残す基準は、「軸を決める手がかり」</h2>
-  <p>診断は、作品を 6 つの軸（世界観、後味、構成、サブテイスト、視覚、視聴スタイル）で表して、あなたの答えとの近さで選びます。だから、作品ごとに、「軸を決める手がかり」が、十分にある必要があります。</p>
-  <p>手がかりは、レビューに出てくる言葉の数から見積もっています（レビューの本文は残さず、言葉の数だけを数えます）。「作画崩壊」「泣けなかった」のような、けなす言い方や打ち消しは、数えません。「神作画」を、二重に数えることもしません。この「手がかりの多さ」を 0〜1 で出して、<strong>0.25 未満の作品は、落とします</strong>。</p>
-  <p>ほかにも、TV シリーズの続きや番外の劇場版（ドラえもんやコナンの映画など）は、既定で外しています。単発のオリジナル映画は、残しています。</p>
+  <h2 class="rv" id="s2">残すかどうかは「軸を決める手がかり」で決める</h2>
+  <p>診断は作品を 6 つの軸（世界観、後味、構成、サブテイスト、視覚、視聴スタイル）で表して、答えとの近さで選びます。なので作品ごとに、軸を決める手がかりが十分に必要です。</p>
+  <p>手がかりはレビューに出てくる言葉の数から見積もっています（レビューの本文は保存せず、言葉の数だけ数えます）。「作画崩壊」「泣けなかった」のようなけなす言い方や打ち消しは数えませんし、「神作画」を二重に数えることもしません。この手がかりの多さを 0〜1 で出して、<strong>0.25 未満の作品は落とします</strong>。</p>
+  <p>ほかに、TV シリーズの続きや番外の劇場版（ドラえもんやコナンの映画など）も最初から外しています。単発のオリジナル映画は残しています。</p>
   <div class="scroll rv"><table>
     <tr><th></th><th class="n">件数</th><th class="n">割合</th></tr>
     <tr><td>まとめたあとの作品</td><td class="n">16,177</td><td class="n">100%</td></tr>
     <tr><td>手がかり不足で落とした</td><td class="n">10,086</td><td class="n">62.3%</td></tr>
     <tr><td>残った（データベース）</td><td class="n">6,091</td><td class="n">37.7%</td></tr>
   </table></div>
-  <p><strong>6 割以上の作品は、手がかりが足りずに落ちました。</strong>さらに、診断は、どの軸の値も中立に近い（絶対値が 0.15 以下）作品も使いません。これで 17 作が外れて、診断が実際に使うのは <strong>6,074 作</strong>です。</p>
+  <p><strong>6 割以上の作品は手がかりが足りずに落ちました。</strong>さらに、どの軸の値も真ん中に近い（絶対値が 0.15 以下）作品も診断では使いません。これで 17 作が外れるので、実際に使うのは <strong>6,074 作</strong>です。</p>
 
   <h2 class="rv" id="s3">残った 6,091 作の中身</h2>
-  <p>データは 2026年9月25日に作ったものを、10月8日にあらためて数えました。</p>
+  <p>2026年9月25日に作ったデータを、10月8日に数え直しました。</p>
   <div class="scroll rv"><table>
     <tr><th>出どころ</th><th class="n">作品数</th></tr>
     <tr><td>Annict と Filmarks の両方に載っている</td><td class="n">4,354</td></tr>
@@ -91,7 +91,7 @@
     <tr><td>0.4〜0.6</td><td class="n">1,148</td><td class="n">18.8%</td></tr>
     <tr><td>0.25〜0.4（ぎりぎり）</td><td class="n">916</td><td class="n">15.0%</td></tr>
   </table></div>
-  <p>手がかりの多さの中央値は 0.92 です。ただ、15% は、基準ぎりぎりで通った作品です。この作品の「軸の値」は、他より、確からしさが低いことになります。</p>
+  <p>手がかりの多さの中央値は 0.92 です。ただ 15% は基準ぎりぎりで通った作品なので、その軸の値はほかより当てにならないと思ってください。</p>
   <div class="scroll rv"><table>
     <tr><th>放送の年代</th><th class="n">作品数</th></tr>
     <tr><td>2020年代</td><td class="n">2,591</td></tr>
@@ -102,19 +102,19 @@
     <tr><td>1970年代</td><td class="n">83</td></tr>
     <tr><td>1960年代</td><td class="n">20</td></tr>
   </table></div>
-  <p>2000 年以降の作品が <strong>90.5%</strong> を占めます。古い作品は、レビューの言葉が少ない傾向があり、基準を満たしにくいのだと考えています（これは推測で、確かめてはいません）。画像のある作品は 5,632 作（92.5%）です。</p>
+  <p>2000 年以降の作品が <strong>90.5%</strong> を占めています。古い作品はレビューの言葉が少なめで、基準に届きにくいのだと思います（これは推測で、確かめてはいません）。画像がある作品は 5,632 作（92.5%）です。</p>
 
   <h2 class="rv" id="s4">この作り方の弱いところ</h2>
   <ul>
-    <li><strong>新しい作品と、よく語られる作品に偏ります。</strong>レビューの言葉が多い作品ほど残ります。古い作品や、あまり語られない作品は、落ちやすいはずです。診断には、「古い作品をどれだけ下げるか」を決める年代の質問がありますが、そもそもの母数が、新しい作品に寄っています。</li>
-    <li><strong>手がかりの数は、「好み」ではなく「語られた量」です。</strong>言葉の数から 6 軸を見積もる方法は、粗い近似です。</li>
-    <li><strong>データは、作った時点のものです。</strong>新しい作品は、毎期、足す必要があります。</li>
+    <li><strong>新しい作品とよく語られる作品に偏ります。</strong>レビューの言葉が多い作品ほど残るので、古い作品やあまり語られない作品は落ちやすいはずです。診断には古い作品をどれだけ下げるかを決める年代の質問がありますが、そもそも母数が新しい作品に寄っています。</li>
+    <li><strong>手がかりの数が表しているのは、どれだけ語られたかです。</strong>好みそのものではないので、言葉の数から 6 軸を見積もるのはかなり大ざっぱなやり方です。</li>
+    <li><strong>データは作った時点のものです。</strong>新しい作品は毎期足していかないといけません。</li>
   </ul>
 
   <h2 class="rv" id="s5">分かったこと</h2>
-  <blockquote>「6,000 作」の大半は、「16,000 作から、手がかりのあるものを残した」結果だった。</blockquote>
-  <p>「全アニメに対応」と言いたくなりますが、実際は、6 割以上を、手がかり不足で落としています。落とした数と、残した基準を、数字で書いておくことが、診断の正直さにつながる、と考えています。</p>
-  <p class="note">この記事の数字は、診断のデータ（2026年9月25日作成、10月8日に再集計）から取りました。作品名や、レビューの内容、評価の点数は、載せていません。</p>
+  <blockquote>「6,000 作」は、16,000 作から手がかりのあるものだけを残した数だった。</blockquote>
+  <p>「全アニメに対応」と言いたくなりますが、実際は 6 割以上を手がかり不足で落としています。落とした数と残した基準を数字で書いておくのが、診断として誠実なやり方だと思っています。</p>
+  <p class="note">この記事の数字は診断のデータ（2026年9月25日作成、10月8日に再集計）から取りました。作品名やレビューの内容、評価の点数は載せていません。</p>
 
   <div class="ad-slot" data-slot="footer" hidden></div>
 <!--/ad-->
@@ -154,7 +154,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/picks/">Picks</a><a href="/calc/">Tools</a><a href="/about/">運営者情報</a><a href="/about/#contact">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

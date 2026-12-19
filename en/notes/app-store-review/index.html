@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -42,7 +42,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/works/#game" style="--i:1">Games</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/calc/" style="--i:3">Tools</a><a href="/en/about/" style="--i:4">About</a><a href="/" hreflang="ja" lang="ja" style="--i:5">日本語</a></nav>
+  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/services/" style="--i:1">Services</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/about/" style="--i:3">About</a><a href="/" hreflang="ja" lang="ja" style="--i:4">日本語</a><a href="/en/contact/" class="nav-cta" style="--i:5">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -53,75 +53,75 @@
   <p class="note"><a href="/notes/app-store-review/" hreflang="ja" lang="ja">日本語版</a></p>
 <!--/lang--><!--byline--><p class="note byline">Written by <a href="/en/about/#operator">Koshin</a> (web engineer and app engineer) · published 2026-11-07</p><!--/byline--><p class="lead">Development log of Toreca Dash / 2 records in one place</p>
   <!--sunset--><p class="note"><strong>Toreca Dash ended its service on November 22, 2026.</strong> It is no longer available on the App Store. This article stays up as a development log.</p><!--/sunset-->
-  <p>The first time you submit an app to the App Store, review stops you a few times. These are two records of where Toreca Dash actually got stuck: being asked for more information rather than rejected, and the four rejections after that.</p>
-  <p class="note">Each section was first published as a separate record (from 2026-10). Numbers and sources are as in the work logs of the time. They were gathered into one article per theme on 7 November 2026.</p>
+  <p>The first time you submit an app to the App Store, review will stop you a few times. These two records cover where Toreca Dash actually got stuck: first a request for more information instead of a rejection, then the four things that blocked it after that.</p>
+  <p class="note">Each section first went up as its own record (from 2026-10). Numbers and sources are as they were in the work logs at the time. I gathered them into one article per theme on 7 November 2026.</p>
 
     <nav class="toc" aria-label="Contents"><p>Contents</p><ol><li><a href="#s1">App Store review sent “Guideline 2.1 Information Needed”</a></li><li><a href="#s2">Four things that stopped my iOS app before App Review</a></li><li><a href="#s3">Key points of each</a></li></ol></nav>
   <h2 class="rv" id="s1">App Store review sent “Guideline 2.1 Information Needed”: the six things Apple asked for</h2>
   <p class="note">Record from 2026-10-08.</p>
-<p>I submitted my iOS app, Torecadash, to App Review for the first time on October 6 (4:24 a.m. Pacific time). What came back was not a rejection but an email saying <strong>“additional information is needed.”</strong> This is a summary of what Apple asked for.</p>
+<p>I sent my iOS app Torecadash to App Review for the first time on October 6 (4:24 a.m. Pacific time). It wasn't rejected. Instead I got an email saying <strong>“additional information is needed.”</strong> Here's what Apple asked for.</p>
   <p class="note">I do not write the review result in this article. I will add it once there is one.</p>
 
   <h3 class="rv" id="c1-s1">What arrived</h3>
-  <p>It was Guideline 2.1 “Information Needed — New App Submissions.” The reason given was that <strong>this developer account has little review history</strong>. Apple wanted more information so it could understand the app well enough to finish the review. It was not a finding that the app is defective.</p>
+  <p>The email was Guideline 2.1 “Information Needed — New App Submissions.” The stated reason was that <strong>my developer account doesn't have much review history</strong>, so Apple wanted more information to understand the app and finish the review. It wasn't saying anything was wrong with the app.</p>
 
   <h3 class="rv" id="c1-s2">The six things requested</h3>
-  <p>I was asked to reply in App Store Connect and also to put the same content in the “App Review Information” notes field. The six items (summarized):</p>
+  <p>They asked me to reply in App Store Connect and to put the same content in the “App Review Information” notes field. Here are the six items, summarized:</p>
   <ol>
-    <li><strong>A screen recording on a physical device.</strong> On a device with the latest OS, starting from launching the app, show the normal flow of use. If there are account registration, login and deletion, user-generated content (including the report and block mechanisms), or paid features, include those too.</li>
-    <li><strong>The purpose of the app and its intended users.</strong> What problem it solves and what value it provides.</li>
-    <li><strong>How to start using the main features.</strong> If login is required, the credentials or sample files.</li>
+    <li><strong>A screen recording on a physical device.</strong> Use a device on the latest OS, start from launching the app, and walk through normal use. If the app has account registration, login and deletion, user-generated content (with the report and block features), or paid features, show those too.</li>
+    <li><strong>The purpose of the app and its intended users.</strong> What problem it solves and what it gives people.</li>
+    <li><strong>How to get started with the main features.</strong> If login is required, the credentials or sample files.</li>
     <li><strong>A list of the external services used.</strong> Data providers, authentication, payments, AI, and so on.</li>
-    <li><strong>Differences in features or content by region.</strong> If there are none, say that it works the same in every region.</li>
-    <li><strong>Proof of rights</strong> if the app deals with a highly regulated field or third-party protected material.</li>
+    <li><strong>Differences in features or content by region.</strong> If there aren't any, say it works the same everywhere.</li>
+    <li><strong>Proof of rights</strong> if the app is in a heavily regulated field or uses protected material from someone else.</li>
   </ol>
-  <p>The email also included a list of common problems: bugs and crashes on a real device, a demo account if login is required, screenshots that show actual use, submitting in-app purchase products together with the app, and so on.</p>
+  <p>The email also listed common problems, such as bugs and crashes on a real device, missing demo accounts when login is required, screenshots that don't show the app in use, and in-app purchase products not submitted along with the app.</p>
 
   <h3 class="rv" id="c1-s3">How it connects to what I fixed before</h3>
-  <p>The first item mentions account deletion and reporting user-generated content. These overlap with what I had <a href="/notes/app-store-review/#s2" hreflang="ja" lang="ja">fixed before submitting</a> (Japanese). Account deletion removed map posts too and revoked the Sign in with Apple token. Posts had a banned-word check and a report-review queue. I had also already drafted the review notes: the main features work without login, where deletion is, reporting of posts, and what Pro includes.</p>
-  <p>So <strong>the mechanisms existed, but I lacked something to show them.</strong> The screen recording in item 1 is exactly that.</p>
+  <p>The first item mentions account deletion and reporting user-generated content. I'd already dealt with those <a href="/notes/app-store-review/#s2" hreflang="ja" lang="ja">before submitting</a> (Japanese). Deleting an account also removed the user's map posts and revoked the Sign in with Apple token, and posts went through a banned-word check and a report review queue. I'd even drafted the review notes already: the main features work without login, where to find deletion, how to report posts, and what Pro includes.</p>
+  <p>So <strong>the features were there, but I had nothing that showed them working.</strong> The screen recording in item 1 fills exactly that gap.</p>
 
   <h3 class="rv" id="c1-s4">What I learned</h3>
-  <blockquote>In a first review, you have to show the reviewer that it works.</blockquote>
+  <blockquote>On a first review, the reviewer needs to see it working.</blockquote>
   <ul>
-    <li>The recording on a physical device is explicitly required to start <strong>from launching the app</strong>.</li>
-    <li>Put <strong>the same content</strong> in the notes field as in the reply. You can reuse it for the next submission.</li>
-    <li>Before submitting, check that you can answer the six questions yourself. If the answers come quickly, you save one round trip with review.</li>
+    <li>The recording on a real device has to start <strong>from launching the app</strong>. They say so explicitly.</li>
+    <li>Put <strong>the same content</strong> in the notes field as in your reply, and you can reuse it next time you submit.</li>
+    <li>Before you submit, see if you can answer the six questions yourself. If you can answer them quickly, you skip a round trip with review.</li>
   </ul>
   <p class="note">This article summarizes the email I received. It does not include the submission ID or other identifiers.</p>
   <h2 class="rv" id="s2">Four things that stopped my iOS app before App Review: iPad screenshots, ITMS-91064, account deletion, reporting posts</h2>
   <p class="note">Record from 2026-10-08.</p>
-<p>When I tried to submit my iOS app Torecadash to App Review, <strong>I was stopped before submitting several times</strong>: things caught by Apple’s automated checks, things caught on the submission screen, and things I found by checking against the guidelines. From my commit record, here are four.</p>
+<p>When I tried to send my iOS app Torecadash to App Review, <strong>I got stopped several times before I could even submit</strong>. Some were caught by Apple's automated checks, some by the submission screen, and some I found by checking the guidelines myself. Here are four of them, from my commit record.</p>
   <p class="note">The result of review is not included in this article.</p>
 
   <h3 class="rv" id="c2-s1">1. I was asked for iPad screenshots</h3>
-  <p>When I tried to submit for review in App Store Connect, it stopped me with “You must upload a screenshot for 13-inch iPad displays.” The project settings had been iPhone and iPad (1,2) from the beginning.</p>
-  <p>But there was no sign that I had built it with iPad in mind. Device checks and layout adjustments were all on iPhone. <strong>Submitting it unverified as “iPad supported” was a risk</strong>, so I changed it to iPhone only (1).</p>
+  <p>When I went to submit in App Store Connect, it stopped me with “You must upload a screenshot for 13-inch iPad displays.” The project had been set to iPhone and iPad (1,2) from the start.</p>
+  <p>But I'd never actually built it with iPad in mind. All my device testing and layout work was on iPhone. <strong>Shipping it as “iPad supported” without testing was risky</strong>, so I switched it to iPhone only (1).</p>
 
   <h3 class="rv" id="c2-s2">2. “Invalid Binary” in the automated check (ITMS-91064)</h3>
-  <p>Build 877 was rejected by Apple’s automated review as an “invalid binary.” The cause was in the privacy manifest (<code>PrivacyInfo.xcprivacy</code>): <strong>I had written that it tracks (<code>NSPrivacyTracking=true</code>), but the list of tracking domains (<code>NSPrivacyTrackingDomains</code>) was empty</strong>. Apple’s check rejects this combination as a contradiction.</p>
-  <p>The app shows AdMob ads (banner, native, app-open) personalized after ATT consent. It does track, so “true” was correct. What needed fixing was the empty domain list. But Google does not publish an official list of domains for AdMob. So I added widely used ad-serving domains (<code>googlesyndication.com</code>, <code>googleadservices.com</code>, <code>doubleclick.net</code>, <code>google.com</code>). I confirmed that a Release build passes.</p>
+  <p>Apple's automated review rejected build 877 as an “invalid binary.” The problem was in the privacy manifest (<code>PrivacyInfo.xcprivacy</code>): <strong>it said the app tracks (<code>NSPrivacyTracking=true</code>), but the list of tracking domains (<code>NSPrivacyTrackingDomains</code>) was empty</strong>. Apple's check treats that combination as a contradiction and rejects it.</p>
+  <p>The app shows AdMob ads (banner, native, app-open) that are personalized after ATT consent. It really does track, so “true” was right, and the empty domain list was the thing to fix. Google doesn't publish an official list of AdMob domains, so I added the commonly used ad domains (<code>googlesyndication.com</code>, <code>googleadservices.com</code>, <code>doubleclick.net</code>, <code>google.com</code>) and checked that a Release build passed.</p>
 
   <h3 class="rv" id="c2-s3">3. Account deletion (Guideline 5.1.1(v))</h3>
-  <p>An app that lets you create an account must let you delete it from within the app. The deletion also removes the user’s map posts (sighting reports) and their related data (owner, reports, flags, thanks). For people signed in with Apple, the app re-authenticates with Apple, then deletes on the server and revokes the token. I also matched the explanation in the settings screen and the privacy policy to the real behavior.</p>
-  <p>In addition, <strong>deleting the account does not cancel a subscription</strong>. I added this to the settings text and to the deletion confirmation screen (as a review requirement).</p>
+  <p>If an app lets you create an account, you have to be able to delete it inside the app. Deleting also removes the user's map posts (sighting reports) and the data tied to them (owner, reports, flags, thanks). For Sign in with Apple users, the app re-authenticates with Apple, deletes on the server, and revokes the token. I also updated the settings screen text and the privacy policy to match what actually happens.</p>
+  <p>Also, <strong>deleting the account doesn't cancel a subscription</strong>. Review requires you to say so, so I added it to the settings text and to the deletion confirmation screen.</p>
 
   <h3 class="rv" id="c2-s4">4. User-generated posts (Guideline 1.2)</h3>
-  <p>Map posts can be written freely by users. Until then there were only format checks such as length and coordinate range, and nothing that rejected by content. So I added a simple banned-word check to three free-text fields (shop name, product name, note). If it matches, the post is created but starts in a pending-review state.</p>
-  <p>One more thing. Reports of posts would go unnoticed unless I myself remembered the admin screen’s URL and opened it. I added the count of items pending review to my daily operations notice so they are not overlooked.</p>
+  <p>Users can write whatever they like in map posts. Until then I only checked format (length, coordinate range), and nothing looked at content. I added a simple banned-word check to the three free-text fields (shop name, product name, note). If a post matches, it still gets created, but it starts out pending review.</p>
+  <p>There was another gap. Nobody would see reports on posts unless I remembered the admin screen's URL and went there. So I added the number of items waiting for review to my daily operations notice, so they don't get missed.</p>
 
   <h3 class="rv" id="c2-s5">What I learned</h3>
-  <blockquote>Review is not something you fail after submitting; half of it is found by checking before you submit.</blockquote>
+  <blockquote>Half of review happens before you submit, when you check things yourself.</blockquote>
   <ul>
-    <li>Of the four, two (iPad, ITMS-91064) were stopped by a machine. The other two (deletion, posts) I found by reading the guidelines and checking myself.</li>
-    <li>“Do not submit what is unverified” was faster and safer than “support everything” (the iPad case).</li>
+    <li>Two of the four (iPad, ITMS-91064) were caught by a machine. I found the other two (deletion, posts) by reading the guidelines and checking.</li>
+    <li>Not shipping anything I hadn't tested was quicker and safer than trying to support everything (the iPad case).</li>
   </ul>
   <p class="note">This article is written from my commit record (September 16 to October 6, 2026).</p>
 
   <h2 class="rv" id="s3">Key points of each</h2>
   <ul>
-    <li><a href="#s1">App Store review sent “Guideline 2.1 Information Needed”</a>: My first App Store submission got a request for more information (Guideline 2.1), not a rejection. The six things Apple asked for and how they connect to earlier fixes.</li>
-    <li><a href="#s2">Four things that stopped my iOS app before App Review</a>: Before submitting an iOS app, four things stopped me: iPad screenshots, ITMS-91064, account deletion (5.1.1(v)) and user-content reporting (1.2), and how I fixed each.</li>
+    <li><a href="#s1">App Store review sent “Guideline 2.1 Information Needed”</a>: My first App Store submission came back with a request for more information (Guideline 2.1) instead of a rejection. The six things Apple asked for, and how they tie in with fixes I'd already made.</li>
+    <li><a href="#s2">Four things that stopped my iOS app before App Review</a>: Four things blocked my iOS app before submission: iPad screenshots, ITMS-91064, account deletion (5.1.1(v)) and reporting user content (1.2). How I fixed each one.</li>
   </ul>
   <p class="note">This is the English version of <a href="/notes/app-store-review/" hreflang="ja" lang="ja">the original Japanese article</a>.</p>
   <p>More development logs, by theme: <a href="/en/notes/" hreflang="en" lang="en">Notes</a>. About the app: <a href="/en/works/torecadash/" hreflang="en" lang="en">Toreca Dash</a>.</p>
@@ -131,7 +131,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/en/" hreflang="en" lang="en">English</a><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/about/#contact" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a></nav>
+  <nav><a href="/en/works/" hreflang="en" lang="en">Works</a><a href="/en/services/" hreflang="en" lang="en">Services</a><a href="/en/notes/" hreflang="en" lang="en">Notes</a><a href="/en/calc/" hreflang="en" lang="en">Calculators</a><a href="/en/about/" hreflang="en" lang="en">About</a><a href="/en/contact/" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a><a href="/" hreflang="ja" lang="ja">日本語</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

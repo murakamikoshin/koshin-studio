@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -41,7 +41,7 @@
 <a class="skip" href="#main">本文へスキップ</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/works/#game" style="--i:1">Games</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/picks/" style="--i:3">Picks</a><a href="/calc/" style="--i:4">Tools</a><a href="/about/" style="--i:5">About</a></nav>
+  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/services/" style="--i:1">Services</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/about/" style="--i:3">About</a><a href="/contact/" class="nav-cta" style="--i:4">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -52,41 +52,41 @@
 <!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-08</p><!--/byline--><p class="lead">トレカダッシュ 開発の記録 ／ 2026年10月</p>
   <!--sunset--><p class="note"><strong>トレカダッシュは、2026年11月22日にサービスを終了しました。</strong>App Store での配信も止めています。この記事は、開発の記録として残しています。</p><!--/sunset-->
 
-  <p>iOS アプリ「トレカダッシュ」の開発で、「TestFlight に新しいビルドが来ない」という不具合が起きました。最初に出した原因は<strong>間違っていました</strong>。どこで間違えて、どう気づいて、本当の原因は何だったのか。HANDOFF（開発の引き継ぎ記録）とコミットに残っている数字で書きます。</p>
-  <p class="note">このサイトには、トレカダッシュの作品ページはまだありません。ここに書くのは、開発の記録です。</p>
+  <p>iOS アプリ「トレカダッシュ」の開発中に、「TestFlight に新しいビルドが来ない」という不具合が起きました。最初に出した原因は<strong>間違っていました</strong>。どこで間違えてどう気づいたか、本当の原因が何だったかを、HANDOFF（開発の引き継ぎ記録）とコミットに残っている数字をもとに書きます。</p>
+  <p class="note">このサイトにはトレカダッシュの作品ページはまだありません。ここに書くのは開発の記録です。</p>
 <!--toc-->
-  <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">最初の診断：「[ci skip] が原因」</a></li><li><a href="#s2">時系列が合わなかった</a></li><li><a href="#s3">なぜ493回も回ったのか</a></li><li><a href="#s4">直し方は、印ではなく設定</a></li><li><a href="#s5">分かったこと</a></li></ol></nav>
+  <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">最初の診断：「[ci skip] が原因」</a></li><li><a href="#s2">時系列が合わなかった</a></li><li><a href="#s3">なぜ493回も回ったのか</a></li><li><a href="#s4">印は使わず、設定で直した</a></li><li><a href="#s5">分かったこと</a></li></ol></nav>
 <!--/toc-->
   <h2 class="rv" id="s1">最初の診断：「[ci skip] が原因」</h2>
-  <p>9月2日、「9/1 以降のビルドがない」という報告がありました。最初に出した診断は、<strong>コミットメッセージに付けていた <code>[ci skip]</code> が、ビルドを止めている</strong>というものです。文書だけの変更で、Xcode Cloud の無料枠（月25時間）を使わないように付けていた印でした。診断と一緒に、「<code>[ci skip]</code> を使うな」という規則も作りました。</p>
+  <p>9月2日に「9/1 以降のビルドがない」という報告がありました。最初の診断は、<strong>コミットメッセージに付けていた <code>[ci skip]</code> がビルドを止めている</strong>というものでした。この印は、文書だけの変更で Xcode Cloud の無料枠（月25時間）を使わないように付けていた印です。診断と一緒に「<code>[ci skip]</code> を使うな」というルールも作りました。</p>
 
   <h2 class="rv" id="s2">時系列が合わなかった</h2>
   <p>App Store Connect の Xcode Cloud を見ると、こう出ていました。</p>
   <blockquote>利用上限に達しました。上限は更新日の9月8日にリセットされます。</blockquote>
-  <p>過去30日の使用状況は、<strong>493ビルド・28時間14分</strong>。無料枠は月25時間なので、使い切っていました。</p>
-  <p>最初の診断が違うと分かった決め手は、<strong>時系列</strong>です。<code>[ci skip]</code> を付けたコミットは、9月2日の3件だけ。ビルドが止まったのは9月1日です。<strong>原因が結果より後に起きている</strong>ので、原因になりえません。しかも、作った規則は、枠が足りない状況では逆効果でした。</p>
+  <p>過去30日の使用状況は<strong>493ビルド・28時間14分</strong>でした。無料枠は月25時間なので、使い切っていたことになります。</p>
+  <p>最初の診断が違うと分かったのは<strong>時系列</strong>を見たときです。<code>[ci skip]</code> を付けたコミットは9月2日の3件だけで、ビルドが止まったのは9月1日でした。<strong>原因のほうが結果より後に起きている</strong>ので、これは原因になりません。しかも作ったルールは、枠が足りない状況だとむしろ逆効果でした。</p>
 
   <h2 class="rv" id="s3">なぜ493回も回ったのか</h2>
-  <p>ワークフローの開始条件が「任意のファイルが変更された場合」でした。過去30日のコミットを数えると、こうです。</p>
+  <p>ワークフローの開始条件が「任意のファイルが変更された場合」になっていました。過去30日のコミットを数えるとこうなります。</p>
   <div class="scroll rv"><table>
     <tr><th>過去30日</th><th class="n">件数</th></tr>
     <tr><td>全コミット</td><td class="n">1,146</td></tr>
     <tr><td>うち、iOS アプリに触ったもの</td><td class="n">219（19%）</td></tr>
     <tr><td>Xcode Cloud が回したビルド</td><td class="n">493（1回あたり平均3.4分）</td></tr>
   </table></div>
-  <p>つまり、<strong>8割は、サーバー側のコードや文書しか変わっていないのに、iOS アプリをまるごとビルドしていた</strong>ことになります。さらに「クリーンビルド」にチェックが入っていて、毎回キャッシュを使わず、一回が最大限に長くなる設定でした。</p>
+  <p><strong>8割はサーバー側のコードや文書しか変わっていないのに、iOS アプリをまるごとビルドしていた</strong>ことになります。さらに「クリーンビルド」にチェックが入っていたので、毎回キャッシュを使わず、ビルドが毎回いちばん長くなる設定でした。</p>
 
-  <h2 class="rv" id="s4">直し方は、印ではなく設定</h2>
+  <h2 class="rv" id="s4">印は使わず、設定で直した</h2>
   <ol>
-    <li>開始条件を、ファイルとフォルダのカスタムルールにして、iOS アプリのフォルダと Xcode のプロジェクトだけに絞る。</li>
-    <li>クリーンビルドのチェックを外す。</li>
+    <li>開始条件をファイルとフォルダのカスタムルールに変えて、iOS アプリのフォルダと Xcode のプロジェクトだけに絞りました。</li>
+    <li>クリーンビルドのチェックを外しました。</li>
   </ol>
-  <p>HANDOFF の見込みでは、これでビルドは 493回から約94回、時間は28時間から月に約5.4時間になります。これは見込みの計算で、設定を直したあとの実測ではありません。</p>
+  <p>HANDOFF の見込みだと、これでビルドは493回から約94回に、時間は28時間から月約5.4時間に減ります。これは見込みの計算で、設定を直したあとに実測した数字ではありません。</p>
 
   <h2 class="rv" id="s5">分かったこと</h2>
-  <blockquote>その原因で説明がつくか、時系列で確かめてから決める。</blockquote>
-  <p>最初の診断は、「それらしい」原因を見つけたところで止まっていました。結果より後に起きたことは、原因になれません。この確認は、診断を出す前なら一分で済みます。HANDOFF の §183 には、「この診断は間違っていた」という注意書きを付けて、記録として残してあります。</p>
-  <p class="note">この記事の数字は、HANDOFF とコミット（2026年9月2日）の記録から取りました。</p>
+  <blockquote>原因を決める前に、その原因で時系列の説明がつくかを確認するようにしました。</blockquote>
+  <p>最初の診断は、それっぽい原因を見つけたところで止まっていました。結果より後に起きたことは原因になりません。この確認は診断を出す前なら一分で済みます。HANDOFF の §183 には「この診断は間違っていた」という注意書きを付けて、記録として残しています。</p>
+  <p class="note">この記事の数字は HANDOFF とコミット（2026年9月2日）の記録から取りました。</p>
 
   <div class="ad-slot" data-slot="footer" hidden></div>
 <!--/ad-->
@@ -94,8 +94,8 @@
   <div class="rule"></div>
   <p class="eyebrow">この話に出てくるもの</p>
   <ul class="plain">
-    <li><a href="/notes/ai-cost-cutting/#s2">「減るはず」が、二度外れた</a>：同じアプリの、数え直した記録</li>
-    <li><a href="/notes/sushi-measure/">「山は89%で落ち着く」は誤りだった</a>：自分の測定が間違っていた、別の記録</li>
+    <li><a href="/notes/ai-cost-cutting/#s2">「減るはず」が、二度外れた</a>：同じアプリで数え直した記録</li>
+    <li><a href="/notes/sushi-measure/">「山は89%で落ち着く」は誤りだった</a>：自分の測定が間違っていた別の記録</li>
   </ul>
 
 <!--related-->
@@ -125,7 +125,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/picks/">Picks</a><a href="/calc/">Tools</a><a href="/about/">運営者情報</a><a href="/about/#contact">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

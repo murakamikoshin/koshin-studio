@@ -12,15 +12,15 @@
 
 Development log of Sushi Stack / October 2026
 
-  Sushi Stack (https://koshinstudio.com/en/works/) has an online ranking. It runs on Cloudflare Workers and D1 (a database), within the free tier. I halved how much of the free tier this ranking server uses. What I counted and what I changed are written with the measured values in my commits.
+  Sushi Stack (https://koshinstudio.com/en/works/) has an online ranking. It runs on Cloudflare Workers and D1 (a database) and stays inside the free tier. I cut the share of the free tier this ranking server uses in half. Below is what I counted and what I changed, using the measured values from my commits.
 
 ## The free tier is shared
 
-  Cloudflare’s free tier is per account. All Workers and D1 databases in the account share it. If other projects live there too, it is best to keep the ranking thin. My commit also says that from September 1, 2026, D1 really refuses queries at this limit. The limit is on “rows read,” 5 million a day.
+  Cloudflare’s free tier is per account, and every Worker and D1 database in the account draws from it. If other projects share the account, the ranking should use as little as it can. My commit also notes that from September 1, 2026, D1 really refuses queries at this limit. The limit is 5 million “rows read” a day.
 
-## What happens when one person plays
+## What one play costs
 
-  For the most ordinary flow, “one person plays once, submits a score, and views the ranking once,” I counted calls to the server and rows read. I counted by actually running the Worker with node:sqlite in place of D1.
+  I took the most common flow, where a player plays once, submits a score and looks at the ranking once, and counted the server calls and rows read. To get the counts I ran the actual Worker with node:sqlite standing in for D1.
 
      | Before | After
 
@@ -30,37 +30,37 @@ Development log of Sushi Stack / October 2026
 
     Rows written | 1 | 1
 
-  The ceiling is rows read. Dividing 5 million rows by the rows per person gives how many people can play within the free tier. Before: 5,000,000 ÷ 421 ≈ 11,876 people (the commit says “about 11,000,” a little off from the division). After: 5,000,000 ÷ 221 ≈ 22,624 people (about 22,000 in the commit). By either count, the daily ceiling roughly doubled.
+  Rows read is what hits the ceiling first. Divide 5 million rows by the rows each player uses and you get how many people can play per day within the free tier. Before: 5,000,000 ÷ 421 ≈ 11,876 people (the commit says “about 11,000,” a little off from the division). After: 5,000,000 ÷ 221 ≈ 22,624 people (about 22,000 in the commit). Either way you count it, the daily ceiling roughly doubled.
 
 ## Two changes
 
 ### 1. Count the rank on the server
 
-  Before, the game fetched the top-100 list twice and looked for itself in it. I changed it so the server counts the rank and returns it. The counting is a COUNT that cuts off after a fixed number of top rows (SCAN). The higher you are, the fewer rows are read.
+  The game used to fetch the top-100 list twice and search it for the player’s own entry. Now the server works out the rank and sends it back. It uses a COUNT that stops after a fixed number of top rows (SCAN), so the higher you rank, the fewer rows it reads.
 
 ### 2. Remove the preflight call
 
-  I made /submit, which sends the score, accept text/plain. The content is still JSON. But when sent with this type, the browser does not send the preflight check call (OPTIONS). One call is gone.
+  I made /submit, the endpoint that receives the score, accept text/plain. The body is still JSON, but with that content type the browser skips the preflight call (OPTIONS), which saves one call.
 
-  The shared database on the artifact side has no mechanism to count rank. That side still counts in the game as before. Only when submit returns null does it fetch the list.
+  The shared database used on the artifact side can't count ranks, so there the game still works it out itself like before. It only fetches the list when submit returns null.
 
 ## What I verified
 
-- Submitting two people to an empty ranking gives 1st and 2nd.
+- Two submissions to an empty ranking come back as 1st and 2nd.
 
-- In a ranking of 500 people, the server-counted rank (including “outside the top 100”) comes out correctly.
+- With 500 people in the ranking, the rank from the server is correct, including “outside the top 100.”
 
-- Tampered score submissions are still rejected as before, in both Japanese and English.
+- Tampered scores still get rejected like before, in both Japanese and English.
 
 ## What I learned
 
-> What you count is not money but calls and rows.
+> On the free tier, the thing to watch is calls and rows.
 
-- A free-tier limit is the one that runs out first. Here it was rows read, not the number of calls.
+- The limit that matters is whichever runs out first. Here that was rows read, not the number of calls.
 
-- Measure one “ordinary play.” I could say “half” because I fixed one flow of a person playing and counted it.
+- Measure one “ordinary play.” I can say “half” only because I picked one fixed flow and counted it before and after.
 
-- The same free-tier story is in the 10-second stopwatch ranking article (https://koshinstudio.com/notes/stopwatch-rank/) (in Japanese). There it was the number of writes (1,000 a day on KV).
+- I ran into the same free-tier issue in the 10-second stopwatch ranking article (https://koshinstudio.com/notes/stopwatch-rank/) (in Japanese). That time the limit was writes (1,000 a day on KV).
 
   The numbers in this article come from my commit record (September 7, 2026). The free-tier limits (such as 5 million rows a day) are as stated in the commit.
 

@@ -12,33 +12,33 @@
 
 Development log of Sushi Stack / October 2026
 
-  I submitted Sushi Stack (https://koshinstudio.com/en/works/), my merge puzzle game, to the browser-game portal CrazyGames, and it was rejected. The only reason given was that “overall quality does not meet expectations.” So I captured the game myself and looked for the problem. I found four. This is written from my commit record.
+  I submitted Sushi Stack (https://koshinstudio.com/en/works/), my merge puzzle game, to the browser-game portal CrazyGames, and it was rejected. The only reason given was that “overall quality does not meet expectations.” So I recorded the game myself, went looking, and found four problems. I wrote this up from my commit record.
 
 ## When no reason is given
 
-  “Quality” does not tell me what is wrong. The commit notes say that once I actually recorded the game, I recognized the problems. A reviewer plays for a few minutes and judges from what is on the screen. So I decided to look at the same screen the reviewer saw.
+  “Quality” doesn't tell you what's wrong. My commit notes say the problems only became obvious once I recorded the game and watched it back. A reviewer plays for a few minutes and judges whatever is on the screen, so I wanted to see that same screen.
 
 ## The four I found
 
 ### 1. A black line across the screen
 
-  The darkening effect for the background left the edge where the wall meets the floor, so a black straight line ran across the screen and a vertical seam showed at the rim of the tub. It looked broken. I blended the boundary and changed the edge fade from a straight cut to a curve.
+  The darkening effect for the background left the edge where the wall meets the floor, so a black straight line ran across the screen and a vertical seam showed at the rim of the tub, which made the whole thing look broken. I blended the boundary and made the edge fade curve off instead of stopping in a straight cut.
 
 ### 2. On a wide screen, the play area was only 30%
 
-  On a wide screen the play area took 30% of the screen and the rest was just dark. I put the evolution chain (what merges into what) on the left. In a merge game it is the first thing players look for, and I had hidden it inside the encyclopedia.
+  On a wide screen the play area used 30% of the width and everything else was empty dark space. I moved the evolution chain (what merges into what) into the left side. Players of merge games look for that first, and I'd tucked it away inside the encyclopedia.
 
-### 3. The silhouettes of unlocked tiers were invisible
+### 3. You couldn't see the silhouettes of tiers you hadn't reached
 
-  Tiers not yet reached are shown as silhouettes. But I drew dark brown silhouettes on a dark background, so they could not be seen. I made it possible to pass a lighter silhouette.
+  Tiers you haven't reached yet show up as silhouettes. I had drawn them dark brown on a dark background, so you couldn't see them at all. Now the code can take a lighter silhouette color.
 
 ### 4. Tension never happened
 
-  The fourth was heavier than looks. Measured with auto-play, one game was a median of 594 moves, about 7.5 minutes, and my commit says “30 minutes for a human.” The tub never filled up, so the dangerous moments never came. In the few minutes a reviewer spends, tension never occurred even once.
+  This one went deeper than looks. With auto-play, the median game took 594 moves, about 7.5 minutes, and my commit says “30 minutes for a human.” The tub never got close to full, so the dangerous moments never came, and a reviewer playing for a few minutes would never feel any pressure at all.
 
-## The fix: measure, then choose
+## How I fixed it: measuring first
 
-  I decided not to touch the size or area ratio of each tier, since that would damage the feeling of merging into something bigger. I used auto-play to find places I could change without losing that feeling. I also gave my balance-testing tool a way to swap sizes and the spawn distribution from outside, and ran candidates in bulk to compare.
+  I left the size and area ratio of each tier alone, because changing them would weaken the feel of merging into something bigger. Instead I used auto-play to find what I could change without hurting that. I let my balance-testing tool take sizes and the spawn distribution as outside settings, then ran a batch of candidates and compared them.
 
     What changed | Before | After
 
@@ -54,12 +54,12 @@ Development log of Sushi Stack / October 2026
 
     Leftover width when two gold tubs sit side by side | 0 px | 36 px
 
-  Now two gold tubs fit side by side, so a gold-tub merge (merging gold tubs together) works in real play. The logic had been there before, but it never happened once in 300 games. A game is half as long, so scores also dropped by about 20% (auto-play median from 59,305 to 46,529). I recalculated the ranking thresholds.
+  Two gold tubs now fit side by side, so a gold-tub merge (merging gold tubs together) can actually happen in play. The code for it already existed, but it hadn't triggered once in 300 games. Games are about half as long now, and scores fell by roughly 20% (auto-play median went from 59,305 to 46,529), so I recalculated the ranking thresholds.
 
 ## What I learned
 
-> “Low quality” was four separate problems.
-  Two were about appearance, one about where information was placed, and one about the substance of play. When no reason is given, the first thing to do is look at the screen the other person saw. For someone who plays for a few minutes, tension that builds over 30 minutes does not exist.
+> “Low quality” turned out to be four separate problems.
+  Two were visual, one was about where information sat on the screen, and one was about the game itself. If a rejection comes with no reason, I'd start by looking at the screen the other person saw. Tension that only builds after 30 minutes means nothing to someone who plays for a few.
 
   This article is written from my commit record (September 10, 2026). The result of a re-review is not included.
 

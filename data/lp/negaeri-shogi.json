@@ -1,7 +1,7 @@
 {
  "ja": {
   "name": "寝返り将棋",
-  "lead": "挟まれた駒は、敵に寝返る。<br>寝返った駒は、出世する。",
+  "lead": "挟まれた駒は敵に寝返ります。<br>寝返った駒はその場で成ります。",
   "cta": [
    {
     "label": "遊ぶ（無料）",
@@ -52,42 +52,42 @@
     "h": "ルールの要点",
     "html": [
      "<ul>",
-     "<li>駒は、玉・歩・飛・角の4種類。動きは本将棋と同じです。</li>",
-     "<li>毎ターン、<strong>打つ</strong>（持ち駒を置く。ここで挟みが起きる）か、<strong>動かす</strong>（盤上の駒を動かす。挟みは起きない）かを選びます。</li>",
-     "<li><strong>盤の端も、挟みの終わり</strong>として数えます。端に追い込まれた駒は、まとめて寝返ります。</li>",
-     "<li><strong>玉は、裏返りません。</strong>自分の玉のとなりの駒も、寝返りません。玉のまわりが、守りの場所になります。</li>",
-     "<li>相手の玉を取ったら勝ちです。動かせる手がなければパス。両方がパスなら、盤の上の駒が多いほうが勝ちです。</li>",
+     "<li>駒は玉・歩・飛・角の4種類で、動きは本将棋と同じです。</li>",
+     "<li>毎ターン<strong>打つ</strong>（持ち駒を置く。ここで挟みが起きる）か<strong>動かす</strong>（盤上の駒を動かす。挟みは起きない）かを選びます。</li>",
+     "<li><strong>盤の端も挟みの終わり</strong>として数えます。端に追い込まれた駒はまとめて寝返ります。</li>",
+     "<li><strong>玉は裏返りません。</strong>自分の玉のとなりの駒も寝返らないので、玉のまわりは守りの場所になります。</li>",
+     "<li>相手の玉を取ったら勝ちです。動かせる手がなければパスになり、両方がパスなら盤の上の駒が多いほうが勝ちます。</li>",
      "</ul>",
-     "<p>遊ぶ画面の「遊び方」で、短い手引きも見られます。図と実際の数値でのくわしい説明と、勝ちやすい打ち方は、<a href=\"/works/negaeri-shogi/guide\">寝返り将棋 遊び方とコツ</a>にまとめました。</p>"
+     "<p>遊ぶ画面の「遊び方」でも短い説明を見られます。図と実際の数値を使ったくわしい説明と勝ちやすい打ち方は、<a href=\"/works/negaeri-shogi/guide\">寝返り将棋 遊び方とコツ</a>にまとめました。</p>"
     ]
    },
    {
     "h": "作りについて",
     "html": [
-     "<p>ルールの判定は、1か所にだけ書いてあります。画面と、オンライン対戦のサーバーは、そこから同じコードを読んでいるので、盤の状態が食い違いません。サーバーは、受け取った手を必ずそこで確かめ、端末が言う局面や時間、勝敗は信用しません。</p>",
-     "<p>画面は日本語と英語で、スマートフォンの縦持ちで遊べるように作りました。AI は、端末の中の別のスレッドで、先を読んで探索します。</p>",
-     "<p>数値（持ち駒の数や玉のまわりの決まりなど）は、AI 同士の対局で測って決めました。人どうしの対局での釣り合いは、まだ十分には確かめられていません。遊んでみて、先手か後手が有利すぎると感じたら、教えてください。</p>"
+     "<p>ルールの判定は1か所にだけ書いてあります。画面もオンライン対戦のサーバーも同じコードを使うので、盤の状態が食い違いません。サーバーは受け取った手を必ずそのコードで確認し、端末が送ってくる局面や時間、勝敗は信用しません。</p>",
+     "<p>画面は日本語と英語に対応していて、スマートフォンの縦持ちで遊べるように作りました。AI は端末の中の別スレッドで先の手を読んで探索します。</p>",
+     "<p>数値（持ち駒の数や玉のまわりの決まりなど）は AI 同士の対局で測って決めました。人どうしの対局でのバランスは、まだ十分には確かめられていません。遊んでみて先手か後手が有利すぎると感じたら教えてください。</p>"
     ]
    },
    {
-    "h": "預かるもの",
+    "h": "保存するデータ",
     "html": [
-     "<p>オンライン対戦を遊ぶと、<strong>名前（既定は「名無し」）、レーティング、勝敗の数、対局の記録</strong>を、こちらのサーバーに預かります。登録の画面はなく、端末に作られる ID で本人を見分けます。くわしくは<a href=\"/privacy/\">プライバシーポリシー</a>に書いています。AI 対戦と2人対戦は、何も預かりません。</p>"
+     "<p>オンライン対戦を遊ぶと、<strong>名前（既定は「名無し」）・レーティング・勝敗の数・対局の記録</strong>をサーバーに保存します。登録の画面はなく、端末に作られる ID で本人を見分けます。くわしくは<a href=\"/privacy/\">プライバシーポリシー</a>に書いています。AI 対戦と2人対戦では、サーバーに何も保存しません。</p>"
     ]
    }
   ],
   "faq": [
    {
     "q": "無料ですか？登録は要りますか？",
-    "a": "無料で、登録の画面はありません。オンライン対戦では、端末に作られる ID で本人を見分けます。"
+    "a": "無料で、登録の画面もありません。オンライン対戦では端末に作られる ID で本人を見分けます。"
    },
    {
     "q": "将棋を知らなくても遊べますか？",
-    "a": "駒は玉・歩・飛・角の4種類で、動きは本将棋と同じです。遊ぶ画面の「遊び方」に短い手引きがあり、2人（同じ端末）で交代に遊びながら覚えることもできます。"
+    "a": "駒は玉・歩・飛・角の4種類で、動きは本将棋と同じです。遊ぶ画面の「遊び方」に短い説明があります。2人（同じ端末）で交代に遊びながら覚えることもできます。"
    },
    {
-    "q": "オンライン対戦で、何が保存されますか？",
-    "a": "名前（既定は「名無し」）、レーティング、勝敗の数、対局の記録を、こちらのサーバーに預かります。くわしくは<a href=\"/privacy/\">プライバシーポリシー</a>に書いています。"
+    "q": "オンライン対戦では何が保存されますか？",
+    "a": "名前（既定は「名無し」）・レーティング・勝敗の数・対局の記録をサーバーに保存します。くわしくは<a href=\"/privacy/\">プライバシーポリシー</a>に書いています。"
    }
   ],
   "title": "寝返り将棋｜挟むと駒が寝返る、6×6の将棋ボードゲーム（無料・AI対戦・オンライン対戦）",
@@ -97,27 +97,27 @@
   "feats": [
    {
     "icon": "swap",
-    "h": "将棋の駒で、オセロのように挟む",
-    "p": "持ち駒を空きマスに打つと、8方向で挟んだ相手の駒が裏返って、自分の駒になります。"
+    "h": "将棋の駒でオセロのように挟む",
+    "p": "持ち駒を空きマスに打つと、8方向で挟んだ相手の駒が裏返って自分の駒になります。"
    },
    {
     "icon": "lightning",
     "h": "寝返った駒は成る",
-    "p": "裏返った駒は同時に成り、動ける範囲が広がります。その動きでさらに挟めば、続けて裏返る連鎖です。"
+    "p": "裏返った駒は同時に成って、動ける範囲が広がります。その動きでさらに挟めると続けて裏返り、連鎖になります。"
    },
    {
     "icon": "robot",
     "h": "AI 対戦（弱・中・強）",
-    "p": "端末の中で先を読む AI が相手。登録も通信も要りません。"
+    "p": "端末の中で先を読む AI と対戦できます。登録も通信も要りません。"
    },
    {
     "icon": "users",
     "h": "オンライン対戦",
-    "p": "待っている人と組まれ、持ち時間は各3分＋1手ごとに5秒。勝敗でレーティングが上下し、順位表に載ります。"
+    "p": "待っている人とマッチングされます。持ち時間は各3分＋1手ごとに5秒です。勝敗でレーティングが上下して順位表に載ります。"
    }
   ],
   "tagline": [
-   "一手で、",
+   "一手で",
    "\n",
    "盤の色が",
    "がらりと",
@@ -126,32 +126,32 @@
   "steps": [
    {
     "h": "打つか、動かすか",
-    "p": "毎ターン、持ち駒を打つ（ここで挟みが起きる）か、盤上の駒を動かすかを選びます。"
+    "p": "毎ターン、持ち駒を打つ（ここで挟みが起きる）か盤上の駒を動かすかを選びます。"
    },
    {
-    "h": "挟んで、寝返らせる",
+    "h": "挟んで寝返らせる",
     "p": "盤の端も挟みの終わりとして数えます。玉と、玉のとなりの駒は寝返りません。"
    },
    {
     "h": "玉を取れば勝ち",
-    "p": "動かせる手がなければパス。両方がパスなら、盤の上の駒が多いほうが勝ちです。"
+    "p": "動かせる手がなければパスです。両方がパスなら盤の上の駒が多いほうが勝ちます。"
    }
   ],
   "final": {
-   "h": "挟んで、裏返して、出世させろ。",
-   "p": "無料。AI とも、知らない誰かとも対戦できます。"
+   "h": "挟んで寝返らせて、玉を取ろう。",
+   "p": "無料です。AI ともオンラインの相手とも対戦できます。"
   },
   "about": {
-   "h": "6×6 の盤で、将棋とオセロを混ぜた",
+   "h": "6×6 の盤で将棋とオセロを混ぜたゲーム",
    "p": [
-    "6×6 の小さな盤で、将棋の駒を使って、オセロのように挟みます。持ち駒を空きマスに打つと、縦・横・斜めの8方向で、相手の駒を挟んだぶんだけ裏返って、自分の駒になります。",
-    "裏返った駒は、同時に<strong>成ります</strong>（歩はと金、飛は竜、角は馬）。成った駒は、動ける範囲が広がります。その新しい動きで、さらに挟みが成り立てば、続けて裏返る。これが<strong>連鎖</strong>です。一手で盤の様子が、がらりと変わります。"
+    "6×6 の小さな盤で、将棋の駒を使ってオセロのように挟みます。持ち駒を空きマスに打つと、縦・横・斜めの8方向で挟んだ相手の駒が裏返って自分の駒になります。",
+    "裏返った駒は同時に<strong>成ります</strong>（歩はと金、飛は竜、角は馬）。成った駒は動ける範囲が広がるので、その新しい動きでさらに挟めると続けて裏返ります。これを<strong>連鎖</strong>と呼んでいます。一手で盤の様子ががらりと変わります。"
    ]
   }
  },
  "en": {
   "name": "Negaeri Shogi",
-  "lead": "Captured pieces switch sides.<br>And when they switch, they get promoted.",
+  "lead": "Sandwiched pieces switch sides.<br>When they switch, they are promoted too.",
   "cta": [
    {
     "label": "Play now (free)",
@@ -194,7 +194,7 @@
   ],
   "sections": [
    {
-    "h": "Rules in short",
+    "h": "The main rules",
     "html": [
      "<ul>",
      "<li>Four kinds of pieces: king, pawn, rook and bishop. They move as in shogi.</li>",
@@ -210,7 +210,7 @@
    {
     "h": "About the balance",
     "html": [
-     "<p>The numbers (how many pieces each side holds, the king’s protection) were tuned by AI self-play. Balance in human-versus-human games has not been verified yet. If one side feels too strong, please tell me.</p>"
+     "<p>The numbers (how many pieces each side holds, the king’s protection) were set by having the AI play against itself. The balance in games between people has not been checked enough yet. If one side feels too strong, please tell me.</p>"
     ]
    }
   ],
@@ -237,17 +237,17 @@
    {
     "icon": "lightning",
     "h": "Flipped pieces promote",
-    "p": "A flipped piece promotes at once and moves farther. If its new moves sandwich more pieces, they flip too: a chain."
+    "p": "A flipped piece is promoted on the spot and can move farther. If its new moves sandwich more pieces, those flip too, and that makes a chain."
    },
    {
     "icon": "robot",
     "h": "AI opponents",
-    "p": "Three levels of AI that think ahead on your device. No signup and no connection needed."
+    "p": "There are three AI levels. The AI thinks ahead on your device, so you need no signup and no connection."
    },
    {
     "icon": "users",
     "h": "Online matches",
-    "p": "Get matched with someone waiting. Three minutes each plus five seconds a move, with ratings and a leaderboard."
+    "p": "You are matched with someone who is waiting. Each player gets three minutes plus five seconds a move. Wins and losses change your rating, and there is a leaderboard."
    }
   ],
   "tagline": [
@@ -274,13 +274,13 @@
    }
   ],
   "final": {
-   "h": "Sandwich, flip, promote.",
+   "h": "Sandwich pieces and take the king.",
    "p": "Free. Play the AI or someone online."
   },
   "about": {
-   "h": "Shogi meets Othello on a 6×6 board",
+   "h": "Shogi mixed with Othello on a 6×6 board",
    "p": [
-    "A small 6×6 board and shogi pieces, played like Reversi: drop a piece from your hand so that it sandwiches your opponent’s pieces in a line, and the sandwiched pieces flip to your side. Every piece that flips is also <strong>promoted</strong> (pawn to tokin, rook to dragon, bishop to horse). A promoted piece moves in new ways, so it can create new sandwiches, and the flips <strong>chain</strong>. A single move can change the whole board."
+    "It is played on a small 6×6 board with shogi pieces, and you flip pieces like in Reversi. Drop a piece from your hand so that it sandwiches your opponent’s pieces in a line, and those pieces flip to your side. Every piece that flips is also <strong>promoted</strong> (pawn to tokin, rook to dragon, bishop to horse). A promoted piece moves in new ways, so it can make new sandwiches and the flips <strong>chain</strong>. One move can change the whole board."
    ]
   }
  }

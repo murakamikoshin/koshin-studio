@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -41,7 +41,7 @@
 <a class="skip" href="#main">本文へスキップ</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/works/#game" style="--i:1">Games</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/picks/" style="--i:3">Picks</a><a href="/calc/" style="--i:4">Tools</a><a href="/about/" style="--i:5">About</a></nav>
+  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/services/" style="--i:1">Services</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/about/" style="--i:3">About</a><a href="/contact/" class="nav-cta" style="--i:4">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -51,22 +51,22 @@
   <p class="note"><a href="/en/notes/comment-services/" hreflang="en" lang="en">English version</a></p>
 <!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-08</p><!--/byline--><p class="lead">比べたもの ／ 2026年10月</p>
 
-  <p>このサイトのコメント欄は、giscus です。「コメントを開く」を押すまで、外部のサイトに接続しない形にしてあります。そのほかの選択肢は、どうなっているのか。<strong>公式の説明と、公式のリポジトリ</strong>だけを読んで、並べました。実際に使って比べたのは、giscus だけです。</p>
-  <p class="note">2026 年 10 月 8 日に確認した内容です。サービスの状況は変わります。使う前に、出典で確かめてください。</p>
+  <p>このサイトのコメント欄は giscus で、「コメントを開く」を押すまで外部のサイトに接続しない形にしてあります。ほかの選択肢がどうなっているのか、<strong>公式の説明と公式のリポジトリ</strong>だけを読んで並べました。実際に使って比べたのは giscus だけです。</p>
+  <p class="note">2026 年 10 月 8 日に確認した内容です。サービスの状況は変わるので、使う前に出典で確認してください。</p>
 <!--toc-->
-  <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">早見表：知りたいことから探す</a></li><li><a href="#s2">どこに保存されて、誰が書けるか</a></li><li><a href="#s3">広告・追跡の公式の記述</a></li><li><a href="#s4">続いているか：更新の状況</a></li><li><a href="#s5">日本語・スパム対策・重さ</a></li><li><a href="#s6">このサイトが giscus で気をつけたこと</a></li><li><a href="#s7">分かったこと</a></li><li><a href="#s8">確認できなかったこと</a></li><li><a href="#s9">出典（すべて 2026 年 10 月 8 日に確認）</a></li></ol></nav>
+  <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">早見表：知りたいことから探す</a></li><li><a href="#s2">どこに保存されて、誰が書けるか</a></li><li><a href="#s3">広告・追跡の公式の記述</a></li><li><a href="#s4">続いているか（更新の状況）</a></li><li><a href="#s5">日本語・スパム対策・重さ</a></li><li><a href="#s6">このサイトが giscus で気をつけたこと</a></li><li><a href="#s7">分かったこと</a></li><li><a href="#s8">確認できなかったこと</a></li><li><a href="#s9">出典（すべて 2026 年 10 月 8 日に確認）</a></li></ol></nav>
 <!--/toc-->
   <h2 class="rv" id="s1">早見表：知りたいことから探す</h2>
-  <p>先に、答えだけを並べます。くわしい情報と出典は、あとの節にあります。</p>
+  <p>まず答えだけ並べます。くわしい情報と出典は後の節にあります。</p>
   <div class="scroll rv"><table>
     <tr><th>知りたいこと</th><th>公式から言えること</th></tr>
-    <tr><td>広告や追跡を、入れたくない</td><td>giscus・utterances・Cusdis・Remark42 は、公式に追跡・広告が無いと書いている。Disqus の無料版は、広告で運営されている</td></tr>
-    <tr><td>サーバーを、自分で持ちたくない</td><td>giscus（GitHub Discussions）と utterances（GitHub Issues）は、GitHub に保存される。どちらも、書くには GitHub のアカウントが要る</td></tr>
-    <tr><td>ログインなしで、書いてほしい</td><td>Cusdis はログイン不要だが、終了している。Remark42 は、設定で匿名の投稿ができる（自前のサーバーが要る）</td></tr>
-    <tr><td>続いているものだけに、絞りたい</td><td>最近の更新を確認できたのは、giscus（2026-05-26）と Remark42（2026-09-14）。utterances・Staticman・Commento は更新停止の疑い、Cusdis は終了</td></tr>
-    <tr><td>日本語の画面がほしい</td><td>giscus と Remark42 に、日本語の翻訳ファイルがある。ほかは、確認できなかった</td></tr>
+    <tr><td>広告や追跡を入れたくない</td><td>giscus・utterances・Cusdis・Remark42 は、追跡・広告が無いと公式に書いている。Disqus の無料版は広告で運営されている</td></tr>
+    <tr><td>サーバーを自分で持ちたくない</td><td>giscus（GitHub Discussions）と utterances（GitHub Issues）は GitHub に保存される。どちらも書くには GitHub のアカウントが要る</td></tr>
+    <tr><td>ログインなしで書いてほしい</td><td>Cusdis はログイン不要だが終了している。Remark42 は設定で匿名の投稿ができる（自前のサーバーが要る）</td></tr>
+    <tr><td>続いているものだけに絞りたい</td><td>最近の更新を確認できたのは、giscus（2026-05-26）と Remark42（2026-09-14）。utterances・Staticman・Commento は更新停止の疑い、Cusdis は終了</td></tr>
+    <tr><td>日本語の画面がほしい</td><td>giscus と Remark42 に日本語の翻訳ファイルがある。ほかは確認できなかった</td></tr>
   </table></div>
-  <p class="note">表の中の内容は、2026 年 10 月 8 日に公式ページとリポジトリで確認したものです。「更新停止の疑い」は、公式な終了の宣言ではありません。</p>
+  <p class="note">表の中の内容は 2026 年 10 月 8 日に公式ページとリポジトリで確認したものです。「更新停止の疑い」は公式な終了の宣言ではありません。</p>
 
 <h2 class="rv" id="s2">どこに保存されて、誰が書けるか</h2>
   <div class="scroll rv"><table>
@@ -77,27 +77,27 @@
     <tr><td>Remark42</td><td>自分で用意するサーバー（組み込みのデータ保存）</td><td>各種ログイン（Google・GitHub など）、メール、設定で匿名も可</td><td>無料（MIT）。サーバーの費用は自分持ち</td></tr>
     <tr><td>Cusdis</td><td>自分で用意するサーバー（PostgreSQL など）</td><td>ログイン不要</td><td>OSS（GPL-3.0）</td></tr>
     <tr><td>Staticman</td><td>GitHub・GitLab のリポジトリにファイルとして保存</td><td>確認できなかった</td><td>OSS（MIT）。自分で運用</td></tr>
-    <tr><td>Commento</td><td>自分で用意するサーバー（PostgreSQL）</td><td>ログインや SSO に対応。匿名は確認できなかった</td><td>自前でホストする版は無料のソフトウェア。クラウド版は、無料では提供されないと README にある</td></tr>
+    <tr><td>Commento</td><td>自分で用意するサーバー（PostgreSQL）</td><td>ログインや SSO に対応。匿名は確認できなかった</td><td>自前でホストする版は無料のソフトウェア。クラウド版は無料では提供されないと README にある</td></tr>
   </table></div>
 
 
   <h2 class="rv" id="s3">広告・追跡の公式の記述</h2>
   <ul>
-    <li><strong>giscus・utterances：</strong>どちらも「追跡も広告も無い」と公式に書いています。ただし、giscus のコメントを開けば、GitHub に接続するので、GitHub 側の扱いは別です。</li>
-    <li><strong>Disqus：</strong>無料版は広告で運営されています。公式のヘルプに、Cookie で広告主のサイトの訪問を記録すること、Cookie ID などを広告のパートナーや関連会社と共有すること、「sold or shared（売る、または共有する）」という記述があります。<strong>導入すると、同意の管理や、広告まわりの表記が、いちばん重くなる</strong>と読めます（公式ポリシー上の扱いまでは、調べていません）。</li>
+    <li><strong>giscus・utterances：</strong>どちらも「追跡も広告も無い」と公式に書いています。ただ、giscus のコメントを開けば GitHub に接続するので、GitHub 側での扱いは別の話になります。</li>
+    <li><strong>Disqus：</strong>無料版は広告で運営されています。公式のヘルプには、Cookie で広告主のサイトへの訪問を記録すること、Cookie ID などを広告のパートナーや関連会社と共有すること、「sold or shared（売る、または共有する）」という記述があります。<strong>導入すると同意の管理や広告まわりの表記がいちばん重くなる</strong>と読めます（公式ポリシー上の扱いまでは調べていません）。</li>
     <li><strong>Cusdis：</strong>「Cookie をまったく使わない」と README にあります。</li>
-    <li><strong>Remark42・Commento：</strong>「ユーザーを追跡しない」「広告は無い」といった記述が、公式にあります。</li>
+    <li><strong>Remark42・Commento：</strong>「ユーザーを追跡しない」「広告は無い」といった記述が公式にあります。</li>
   </ul>
 
-  <h2 class="rv" id="s4">続いているか：更新の状況</h2>
-  <p>コメント欄は、一度入れると長く使います。止まっていないかは、大事な点です。</p>
+  <h2 class="rv" id="s4">続いているか（更新の状況）</h2>
+  <p>コメント欄は一度入れると長く使うので、開発が止まっていないかは大事です。</p>
   <div class="scroll rv"><table>
     <tr><th>サービス</th><th>公式のリポジトリ・ページで確認したこと</th><th>判断</th></tr>
-    <tr><td>giscus</td><td>正式なリリース番号は無く、「rolling-release」と明記。最新の更新履歴は 2026-05-26。「GitHub 側の変更で、機能が壊れることがある」と警告あり</td><td>活発</td></tr>
+    <tr><td>giscus</td><td>正式なリリース番号は無く、「rolling-release」と明記。最新の更新履歴は 2026-05-26。「GitHub 側の変更で機能が壊れることがある」と警告あり</td><td>活発</td></tr>
     <tr><td>Remark42</td><td>最新は v1.17.1（2026-09-14）</td><td>活発</td></tr>
     <tr><td>utterances</td><td>最後のコミットは 2022-02-12。リリースなし。アーカイブはされていない</td><td><strong>更新停止の疑い</strong>（終了の宣言は無い）</td></tr>
     <tr><td>Staticman</td><td>最後のコミットは 2020-07-06。リリースは 2016 年の v1.0.0 のみ</td><td><strong>更新停止の疑い</strong>（終了の公式な宣言は確認できなかった）</td></tr>
-    <tr><td>Commento</td><td>最後のタグは v1.8.0（2020-04）、最後のコミットは 2021-02-28。クラウド版のサイトと説明のページが、すべて 404</td><td><strong>停止の疑い</strong>（公式な終了の告知は確認できなかった）</td></tr>
+    <tr><td>Commento</td><td>最後のタグは v1.8.0（2020-04）、最後のコミットは 2021-02-28。クラウド版のサイトと説明のページがすべて 404</td><td><strong>停止の疑い</strong>（公式な終了の告知は確認できなかった）</td></tr>
     <tr><td>Cusdis</td><td>リポジトリは 2026-07-17 にアーカイブ。README に「deprecated（非推奨）」</td><td><strong>終了</strong>と見てよい</td></tr>
     <tr><td>Disqus</td><td>サービスは稼働中（料金のヘルプの日付は 2025-04-30）</td><td>稼働中</td></tr>
   </table></div>
@@ -105,30 +105,30 @@
 
   <h2 class="rv" id="s5">日本語・スパム対策・重さ</h2>
   <ul>
-    <li><strong>日本語の画面：</strong>giscus と Remark42 には、日本語の翻訳ファイルがあります。ほかは、確認できませんでした。</li>
-    <li><strong>スパム対策：</strong>giscus は「GitHub 上でモデレートできる」とだけ書いていて、スパム対策の記述はありません。Disqus は基本の無料版にもスパムフィルターがあります。Cusdis は、管理者が承認してから表示します。</li>
-    <li><strong>重さ：</strong>数字を出していたのは、Cusdis（約 5kb の gzip）だけでした。giscus は、コメントの読み込みを遅らせるオプションがあります。utterances は「軽い」と書いていますが、数字は無し。</li>
+    <li><strong>日本語の画面：</strong>giscus と Remark42 には日本語の翻訳ファイルがあります。ほかは確認できませんでした。</li>
+    <li><strong>スパム対策：</strong>giscus は「GitHub 上でモデレートできる」とだけ書いていて、スパム対策の記述はありません。Disqus は基本の無料版にもスパムフィルターがあります。Cusdis は管理者が承認してから表示します。</li>
+    <li><strong>重さ：</strong>数字を出していたのは Cusdis（約 5kb の gzip）だけでした。giscus にはコメントの読み込みを遅らせるオプションがあります。utterances は「軽い」と書いていますが、数字は出していません。</li>
   </ul>
 
   <h2 class="rv" id="s6">このサイトが giscus で気をつけたこと</h2>
-  <p>giscus の公式は、「追跡も広告も無い」と書いています。それでも、このサイトでは、<strong>「コメントを開く」を押すまで、giscus と GitHub に接続しない</strong>ようにしました。読むだけの人の通信を増やさないためと、読み込みを軽くするためです。接続する条件は、<a href="/privacy/">プライバシーのページ</a>に書いています。</p>
+  <p>giscus の公式は「追跡も広告も無い」と書いています。それでもこのサイトでは、<strong>「コメントを開く」を押すまで giscus と GitHub に接続しない</strong>ようにしました。読むだけの人の通信を増やしたくなかったのと、読み込みを軽くしたかったからです。接続する条件は<a href="/privacy/">プライバシーのページ</a>に書いています。</p>
 
   <h2 class="rv" id="s7">分かったこと</h2>
-  <blockquote>機能の表より、「いま、続いているか」。</blockquote>
+  <blockquote>機能の表より、いまも続いているかどうか。</blockquote>
   <ul>
-    <li><strong>止まったサービスが、意外に多い。</strong>調べた 7 つのうち、4 つ（Cusdis・Staticman・Commento・utterances）は、終了か、更新停止の疑いがありました。</li>
-    <li><strong>無料のサービスは、広告や追跡で払うことがある。</strong>Disqus の無料版が、そうです。</li>
-    <li><strong>書くのに GitHub のアカウントが要る</strong>方式（giscus・utterances）は、読者を、開発に近い人に絞ります。記事の読者によっては、そこが合わないこともあります。</li>
+    <li><strong>止まったサービスが思ったより多い。</strong>調べた 7 つのうち 4 つ（Cusdis・Staticman・Commento・utterances）は、終了しているか更新停止の疑いがありました。</li>
+    <li><strong>無料のサービスは広告や追跡で払うことがある。</strong>Disqus の無料版がそうです。</li>
+    <li><strong>書くのに GitHub のアカウントが要る</strong>方式（giscus・utterances）だと、書ける人が開発に近い人に絞られます。記事の読者によってはそこが合わないこともあります。</li>
   </ul>
 
   <h2 class="rv" id="s8">確認できなかったこと</h2>
   <ul>
-    <li>Disqus：公式の料金ページ（本文が JavaScript で描かれ、読めなかった。価格は、ヘルプ記事のもの）、投稿者のアカウントの条件、日本語の画面、保存先の明記、読み込みの重さ</li>
+    <li>Disqus：公式の料金ページ（本文が JavaScript で描かれていて読めなかった。価格はヘルプ記事のもの）、投稿者のアカウントの条件、日本語の画面、保存先の明記、読み込みの重さ</li>
     <li>utterances：日本語の画面、スパム対策</li>
     <li>Cusdis：クラウド版の料金、対応する言語の一覧</li>
     <li>Staticman：投稿者の条件、Akismet などのスパム対策、広告・追跡の記述、終了の公式な宣言</li>
     <li>Commento：クラウド版の現状と料金、日本語の画面、終了の公式な告知</li>
-    <li>AdSense の公式ポリシーでの、コメント欄の扱い（調べていません）</li>
+    <li>AdSense の公式ポリシーでのコメント欄の扱い（調べていません）</li>
   </ul>
 
   <h2 class="rv" id="s9">出典（すべて 2026 年 10 月 8 日に確認）</h2>
@@ -144,7 +144,7 @@
     <li><a href="https://gitlab.com/commento/commento" rel="noopener" target="_blank">Commento：リポジトリ（GitLab）</a></li>
   </ul>
 
-  <p class="note">公式ページは、要約を通して読んだ箇所があります。Disqus の価格は、公式ヘルプの記事（2025-04-30 版）の原文で、2026-10-08 に確かめました。Disqus 自身の料金ページは、本文が JavaScript で描かれていて読めなかったので、現行の価格は、そちらで確かめてください。</p>
+  <p class="note">公式ページは要約を通して読んだ箇所があります。Disqus の価格は、公式ヘルプの記事（2025-04-30 版）の原文で 2026-10-08 に確認しました。Disqus 自身の料金ページは本文が JavaScript で描かれていて読めなかったので、現行の価格はそちらで確認してください。</p>
 
 
 <!--related-->
@@ -174,7 +174,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/picks/">Picks</a><a href="/calc/">Tools</a><a href="/about/">運営者情報</a><a href="/about/#contact">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

@@ -1,7 +1,7 @@
 {
  "ja": {
   "name": "Tube Drift",
-  "lead": "ネオンのトンネルを、指で回す。<br>壁ギリギリをすり抜けろ。",
+  "lead": "ネオンのトンネルを指で回して<br>壁ギリギリをすり抜けろ。",
   "cta": [
    {
     "label": "遊ぶ（無料）",
@@ -40,7 +40,7 @@
    {
     "h": "作りについて",
     "html": [
-     "<p>3D の描画には three.js を使い、ゲーム全体が<strong>HTML ファイル1枚</strong>に収まる小さなつくりです。BGM もその場で合成していて、コンボや FEVER に合わせて曲の厚みが変わります。</p>",
+     "<p>3D の描画には three.js を使っていて、ゲーム全体が<strong>HTML ファイル1枚</strong>に収まっています。BGM もその場で合成していて、コンボや FEVER に合わせて曲の厚みが変わります。</p>",
      "<p style=\"margin-top:40px\">"
     ]
    }
@@ -48,15 +48,15 @@
   "faq": [
    {
     "q": "無料ですか？",
-    "a": "無料です。インストールも登録もいりません。ハイスコアやジェムは、お使いの端末の中だけに保存されます。"
+    "a": "無料です。インストールも登録もいりません。ハイスコアやジェムは端末の中だけに保存されます。"
    },
    {
     "q": "どの端末で遊べますか？",
-    "a": "iPhone・Android のブラウザで遊べます。パソコンでも動きますが、スワイプ操作のため、スマホの縦画面がいちばん快適です。"
+    "a": "iPhone・Android のブラウザで遊べます。パソコンでも動きますが、スワイプで操作するのでスマホの縦画面がいちばん遊びやすいです。"
    },
    {
     "q": "音は出ますか？",
-    "a": "BGM と効果音が出ます。画面右下のボタンでいつでも切り替えられます。音声ファイルは持たず、その場で作っています。"
+    "a": "BGM と効果音が出ます。画面右下のボタンでいつでも切り替えられます。音声ファイルは使わず、その場で作っています。"
    }
   ],
   "title": "Tube Drift｜スワイプで遊ぶ3Dランゲーム（無料） — Koshin Studio",
@@ -67,12 +67,12 @@
    {
     "icon": "lightning",
     "h": "壁ギリギリで稼ぐ",
-    "p": "壁のすぐそばをすり抜けるとニアミスのボーナス。連続で決めるとコンボがつながり、倍率は最大×8まで上がります。"
+    "p": "壁のすぐそばをすり抜けるとニアミスのボーナスが入ります。続けて決めるとコンボがつながって、倍率は最大×8まで上がります。"
    },
    {
     "icon": "fire",
     "h": "FEVER で2倍",
-    "p": "コンボが10に届くと FEVER。約7秒間、スコアが2倍になります。攻めるか守るかの判断が腕の見せどころです。"
+    "p": "コンボが10に届くと FEVER に入って、約7秒間スコアが2倍になります。攻めるか守るかは自分しだいです。"
    },
    {
     "icon": "sparkle",
@@ -82,20 +82,20 @@
    {
     "icon": "calendar-check",
     "h": "毎日のミッション",
-    "p": "日替わりで3つ。「1回でスコア1500」「ニアミス8回」「コンボ12」など。達成するとジェムがもらえます。"
+    "p": "日替わりで3つ出ます。「1回でスコア1500」「ニアミス8回」「コンボ12」などで、達成するとジェムがもらえます。"
    }
   ],
   "tagline": [
    "1回",
    "30秒。",
    "\n",
-   "壁の切れ目へ、",
+   "壁の切れ目に",
    "滑り込め。"
   ],
   "steps": [
    {
     "h": "縦持ちで開く",
-    "p": "インストールも登録もなし。ページを開けば、すぐ始まります。"
+    "p": "インストールも登録も要りません。ページを開けばすぐ始まります。"
    },
    {
     "h": "左右にスワイプ",
@@ -103,24 +103,24 @@
    },
    {
     "h": "スコアを伸ばす",
-    "p": "壁に当たれば終わり。ニアミスとコンボで、少しずつ自己ベストを伸ばしていきます。"
+    "p": "壁に当たると終わりです。ニアミスとコンボで少しずつ自己ベストを伸ばしていきます。"
    }
   ],
   "final": {
-   "h": "通勤の合間に、1回だけ。",
+   "h": "通勤の合間に1回だけ。",
    "p": "無料で、ブラウザですぐ遊べます。"
   },
   "about": {
-   "h": "まっすぐ奥へ伸びる、3Dのランゲーム",
+   "h": "ネオンのトンネルを飛ぶ3Dのランゲーム",
    "p": [
-    "Tube Drift は、まっすぐ奥へ伸びるネオンのトンネルを飛ぶ<strong>3Dのランゲーム</strong>です。操作は左右のスワイプだけ。指でトンネルをぐるりと回して、迫ってくる壁の切れ目へ機体を滑り込ませます。",
-    "壁に当たれば終わり。1回はだいたい30秒で、スコアを少しずつ伸ばしていく遊びなので、通勤の合間にも、寝る前の一回にも向いています。"
+    "Tube Drift は、まっすぐ奥へ伸びるネオンのトンネルを飛ぶ<strong>3Dのランゲーム</strong>です。操作は左右のスワイプだけで、指でトンネルをぐるりと回して、迫ってくる壁の切れ目へ機体を滑り込ませます。",
+    "壁に当たると終わりです。1回はだいたい30秒で、スコアを少しずつ伸ばしていく遊びなので、通勤の合間や寝る前の一回に向いています。"
    ]
   }
  },
  "en": {
   "name": "Tube Drift",
-  "lead": "Spin a neon tunnel with your finger.<br>Slip past the walls with nothing to spare.",
+  "lead": "Spin a neon tunnel with your finger.<br>Slip past the walls as close as you can.",
   "cta": [
    {
     "label": "Play now (free)",
@@ -174,7 +174,7 @@
    },
    {
     "q": "Is there sound?",
-    "a": "Yes, music and effects, with a toggle at the bottom right. There are no audio files; everything is synthesized on the spot."
+    "a": "Yes, music and effects, with a toggle at the bottom right. There are no audio files. Everything is synthesized on the spot."
    }
   ],
   "title": "Tube Drift: a free 3D swipe runner for your browser | Koshin Studio",
@@ -190,12 +190,12 @@
    {
     "icon": "fire",
     "h": "FEVER doubles it",
-    "p": "Reach a 10 combo to trigger FEVER: about seven seconds of double score. Push or play safe, your call."
+    "p": "Reach a 10 combo to trigger FEVER: about seven seconds of double score. Whether to push or play safe is up to you."
    },
    {
     "icon": "sparkle",
-    "h": "Gems unlock themes",
-    "p": "Your total gems unlock new looks: sunset, deep sea, jade and white night."
+    "h": "Gems open new themes",
+    "p": "As your gem total grows you get new themes: sunset, deep sea, jade and white night."
    },
    {
     "icon": "calendar-check",
@@ -229,12 +229,12 @@
   ],
   "final": {
    "h": "One more run.",
-   "p": "Free, right in your browser."
+   "p": "Free, in your browser."
   },
   "about": {
    "h": "A 3D runner down a neon tunnel",
    "p": [
-    "Tube Drift is a <strong>3D endless runner</strong> where you fly down a neon tunnel. The only control is a left-right swipe: spin the tunnel around your finger and slide the ship through the gaps in the walls rushing toward you.",
+    "Tube Drift is a <strong>3D endless runner</strong> where you fly down a neon tunnel. You only swipe left and right: spin the tunnel with your finger and slide the ship through the gaps in the walls coming at you.",
     "Hit a wall and the run is over. A run lasts about 30 seconds, so it fits a commute or one last round before bed."
    ]
   }

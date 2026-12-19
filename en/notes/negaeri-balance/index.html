@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -42,7 +42,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/works/#game" style="--i:1">Games</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/calc/" style="--i:3">Tools</a><a href="/en/about/" style="--i:4">About</a><a href="/" hreflang="ja" lang="ja" style="--i:5">日本語</a></nav>
+  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/services/" style="--i:1">Services</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/about/" style="--i:3">About</a><a href="/" hreflang="ja" lang="ja" style="--i:4">日本語</a><a href="/en/contact/" class="nav-cta" style="--i:5">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -53,20 +53,20 @@
 <!--/lang--><!--byline--><p class="note byline">Written by <a href="/en/about/#operator">Koshin</a> (web engineer and app engineer) · published 2026-10-17</p><!--/byline--><p class="lead">Development log of Negaeri Shogi / September 2026</p>
 
   <p><a href="/en/works/negaeri-shogi/">Negaeri Shogi</a> is a shogi-style game on a 6×6 board played a bit like Othello. Pieces you sandwich defect to your side and are promoted at the same time. If the new moves of a promoted piece create another sandwich, the flips continue. That is a <strong>chain</strong>.</p>
-  <p>The rules come down to about ten numbers. I did not set them by feel. I <strong>ran dozens of AI-vs-AI games per candidate and measured</strong>. Only one change really worked; most of the others broke the game. I keep the ways they broke here.</p>
-  <p class="note">The numbers come from the measurement log in the game’s README (as of 13 September 2026). They are AI-vs-AI results. Balance between human players has not been verified enough yet.</p>  <h2 class="rv" id="s1">What I measured, and how</h2>
-  <p>The AI is a home-made alpha-beta search. I made depth-3 AIs play each other and counted:</p>
+  <p>The rules come down to about ten numbers, and I didn't pick them by feel. For each candidate I <strong>ran dozens of AI-vs-AI games and measured</strong> what happened. Only one change really worked, and most of the others broke the game in some way. This page records how they broke.</p>
+  <p class="note">The numbers come from the measurement log in the game’s README (as of 13 September 2026). These are AI-vs-AI results. Balance between human players has not been verified enough yet.</p>  <h2 class="rv" id="s1">What I measured, and how</h2>
+  <p>The AI is an alpha-beta search I wrote for this game. I had two depth-3 AIs play each other and counted these:</p>
   <ul>
-    <li><strong>Share of drops that cause a flip.</strong> If low, most moves do nothing.</li>
-    <li><strong>Average game length.</strong> Too short means a one-sided game.</li>
+    <li><strong>Share of drops that cause a flip.</strong> When it's low, most moves don't do anything.</li>
+    <li><strong>Average game length.</strong> Very short games usually mean one side ran away with it.</li>
     <li><strong>First player’s win rate.</strong> Closer to 50% is fairer.</li>
-    <li><strong>Share of games with a chain of 3 or more.</strong> Chains are the point of the game.</li>
-    <li><strong>Lead changes.</strong> Too few: whoever is ahead early wins. Too many: it flips every move and feels random.</li>
+    <li><strong>Share of games with a chain of 3 or more.</strong> Chains are what the game is about.</li>
+    <li><strong>Lead changes.</strong> With too few, whoever gets ahead early just wins. With too many, the lead swaps every move and it feels random.</li>
   </ul>
-  <p>Candidates were compared at 40 games each; final numbers use 100 games. Anyone can re-run it with the README commands (<code>npm run report</code>, <code>npm run sweep</code>).</p>
+  <p>I compared candidates at 40 games each and used 100 games for the final numbers. You can re-run all of it with the README commands (<code>npm run report</code>, <code>npm run sweep</code>).</p>
 
-  <h2 class="rv" id="s2">The first rules barely did anything</h2>
-  <p>At first a sandwich only worked along the directions a piece can move in shogi. In AI-vs-AI games, <strong>only 2% of drops caused a flip</strong>. Games lasted 16 moves and the first player won 71%. A flipping game where almost nothing flipped.</p>
+  <h2 class="rv" id="s2">The first rules hardly flipped anything</h2>
+  <p>At first a sandwich only counted along the directions a piece can move in shogi. In AI-vs-AI games <strong>only 2% of drops caused a flip</strong>, games lasted 16 moves, and the first player won 71%. For a game built around flipping, almost nothing flipped.</p>
   <div class="scroll rv"><table>
     <thead><tr><th>Stage</th><th>Drops that flip</th><th>Avg. moves</th><th>First player wins</th></tr></thead>
     <tbody>
@@ -78,10 +78,10 @@
       <tr><td><strong>Board edge counts as the end of a sandwich</strong></td><td><strong>81%</strong></td><td>53</td><td>59%</td></tr>
     </tbody>
   </table></div>
-  <p>The first player’s win rate jumps 71%, 33%, 47%, 59% because each rule change moved the advantage somewhere else. Every change needed a fresh measurement.</p>
+  <p>The first player’s win rate jumps around (71%, 33%, 47%, 59%) because each rule change shifted the advantage somewhere else, so I had to measure again after every change.</p>
 
-  <h2 class="rv" id="s3">The change that mattered: the edge is an anchor</h2>
-  <p>If a run of enemy pieces ends at the edge of the board, it counts as sandwiched. Pieces pushed against the edge defect together. This took flipping drops from 42% to <strong>81%</strong>. Compared with other ideas at 40 games each:</p>
+  <h2 class="rv" id="s3">The change that mattered: using the edge as an anchor</h2>
+  <p>If a run of enemy pieces ends at the edge of the board, I count it as sandwiched, so pieces pushed up against the edge all defect together. That took flipping drops from 42% to <strong>81%</strong>. Here it is next to the other ideas, at 40 games each:</p>
   <div class="scroll rv"><table>
     <thead><tr><th>Idea</th><th>Flips per move</th><th>Games with a 3+ chain</th><th>Lead changes</th></tr></thead>
     <tbody>
@@ -93,24 +93,24 @@
       <tr><td>Piece-count result at 60 moves</td><td>0.69</td><td>3%</td><td>4.8</td></tr>
     </tbody>
   </table></div>
-  <p>Promoting the dropped piece too adds flips, but lead changes rise to 9.9 and the lead flips nearly every move, which thins out the shogi side of the game. I left it out (one setting turns it on).</p>
+  <p>Also promoting the dropped piece adds more flips, but lead changes go up to 9.9 and the lead swaps nearly every move, which waters down the shogi part of the game. I left it out, though one setting turns it on.</p>
 
   <h2 class="rv" id="s4">What I tried and dropped</h2>
   <div class="scroll rv"><table>
     <thead><tr><th>Idea</th><th>What happened</th></tr></thead>
     <tbody>
-      <tr><td>Off-direction sandwiches reach only 1 square</td><td>Games with a 3+ chain fell from 95% to <strong>13%</strong>. The reach of a sandwich was the engine of chains.</td></tr>
+      <tr><td>Off-direction sandwiches reach only 1 square</td><td>Games with a 3+ chain fell from 95% to <strong>13%</strong>. How far a sandwich reaches is what drives chains.</td></tr>
       <tr><td>5×5 board</td><td>Flips per move rose from 2.88 to 5.99, but the first player won <strong>70%</strong>. Games were short (35 moves).</td></tr>
-      <tr><td>Remove the king guard</td><td>Games ended in <strong>17 moves</strong> on average and the first player won <strong>95%</strong>. Guards defect at once and the king is left bare.</td></tr>
+      <tr><td>Remove the king guard</td><td>Games ended in <strong>17 moves</strong> on average and the first player won <strong>95%</strong>. Guards defect right away and the king is left exposed.</td></tr>
       <tr><td>Chain limit of 8</td><td>Almost identical (2.86 vs 2.88 flips per move). The limit of 5 hardly mattered.</td></tr>
-      <tr><td>Dropped piece promoted by a big flip</td><td>More flips, but 9.9 lead changes: it flips every move.</td></tr>
+      <tr><td>Dropped piece promoted by a big flip</td><td>More flips, but 9.9 lead changes, so the lead swaps every move.</td></tr>
       <tr><td>Piece-count result at 60 moves</td><td>Games with a 3+ chain fell to <strong>3%</strong>.</td></tr>
     </tbody>
   </table></div>
-  <p>The most useful row was <strong>“a limit of 8 changes nothing.”</strong> Raising the limit sounds like it should add chains. Measured, the result barely moved, so the limit of 5 was not doing much. I was about to tune a number that did not matter.</p>
+  <p>The most useful row turned out to be <strong>“a limit of 8 changes nothing.”</strong> You'd expect a higher limit to give more chains, but the result barely moved, which means the limit of 5 wasn't doing much either. I had been about to spend time tuning a number that didn't matter.</p>
 
   <h2 class="rv" id="s5">Pieces next to your king never defect</h2>
-  <p>In this game <strong>a piece next to your own king does not defect</strong>. Removing that rule is the third row above: 17 moves on average and a 95% first-player win. Guards defected in a single move and the king was taken early. It is one plain sentence in the rules, and the game does not work without it.</p>
+  <p>In this game <strong>a piece next to your own king does not defect</strong>. Taking that rule out is the third row in the table above: games averaged 17 moves and the first player won 95%. The guards defected in one move and the king fell early. It's a single short line in the rules, but the game falls apart without it.</p>
 
   <h2 class="rv" id="s6">Current numbers (100 AI-vs-AI games, depth 3)</h2>
   <div class="scroll rv"><table>
@@ -129,10 +129,10 @@
       <tr><td>First player’s win rate</td><td>61%</td></tr>
     </tbody>
   </table></div>
-  <p>The board changes hands again and again and stays close to the end, yet it is not luck: <strong>a depth-3 AI beat a depth-2 AI in 20 of 24 games</strong> (as first or second player). 98% of games end by taking the king, so sandwiching stays a means and the shogi goal stays the goal.</p>
+  <p>The board keeps changing hands and games stay close until late, but it isn't luck: <strong>a depth-3 AI beat a depth-2 AI in 20 of 24 games</strong>, playing both first and second. 98% of games end with the king taken, so sandwiching is still just a tool and winning is still about the king, like in shogi.</p>
 
-  <h2 class="rv" id="s7">Still unsolved: the first player’s edge</h2>
-  <p>In the final measurement the first player won 61% (59% in an earlier, separate measurement). That is 11 points from 50%. I tried five handicap setups and found none clearly better.</p>
+  <h2 class="rv" id="s7">Not solved yet: the first player’s edge</h2>
+  <p>In the final measurement the first player won 61% (an earlier, separate run gave 59%), which is 11 points off 50%. I tried five handicap setups and none was clearly better.</p>
   <div class="scroll rv"><table>
     <thead><tr><th>Handicap</th><th>First player wins</th></tr></thead>
     <tbody>
@@ -143,16 +143,16 @@
       <tr><td>Extra pawn in hand for the first player and extra pawn on the board for the second</td><td>27%</td></tr>
     </tbody>
   </table></div>
-  <p>Pieces come in whole units, and <strong>the same “one pawn” is worth very different amounts depending on where it is placed</strong>: a point-symmetric addition moved the result by +5 points in one case and −34 in the other. Adding up small pieces cannot tune it to 50%.</p>
-  <p>In online play, matchmaking gives the first move to the lower-rated player, which partly cancels the gap. That is not a fix. Games between humans are still to be checked.</p>
+  <p>You can only add whole pieces, and <strong>the same “one pawn” is worth very different amounts depending on where it is placed</strong>. A point-symmetric addition moved the result by +5 points one way and −34 the other. Piling up small pieces won't get it to 50%.</p>
+  <p>Online, matchmaking gives the first move to the lower-rated player, which offsets part of the gap. I don't count that as a fix. I still need to check games between humans.</p>
 
   <h2 class="rv" id="s8">What I learned</h2>
-  <blockquote>Half the changes that felt like good ideas broke the game when I measured them.</blockquote>
+  <blockquote>About half of the changes I thought were good ideas broke the game once I measured them.</blockquote>
   <ul>
-    <li><strong>Build the measuring tool first.</strong> Being able to run AI-vs-AI games automatically is what let me compare six ideas under the same conditions.</li>
-    <li><strong>Some numbers do nothing.</strong> The chain limit gave the same result at 5 and at 8.</li>
-    <li><strong>Ideas that break the point of the game only show up in measurement.</strong> “Reach one square” looked like it would restore each piece’s character; it cut chains from 95% to 13%.</li>
-    <li><strong>Say what is not fixed.</strong> The first-player gap is still 61%.</li>
+    <li><strong>Build the measuring tool first.</strong> Because AI-vs-AI games ran automatically, I could compare six ideas under the same conditions.</li>
+    <li><strong>Some numbers don't do anything.</strong> The chain limit gave the same result at 5 and at 8.</li>
+    <li><strong>You only see an idea breaking the game when you measure it.</strong> “Reach one square” looked like it would bring back each piece’s character, but it cut chains from 95% to 13%.</li>
+    <li><strong>Be upfront about what isn't fixed.</strong> The first player still wins 61%.</li>
   </ul>
   <p class="note">This is the English version of <a href="/notes/negaeri-balance/" hreflang="ja" lang="ja">the original Japanese article</a>. Numbers come from the README measurement log (13 September 2026). <a href="/en/works/negaeri-shogi/">Negaeri Shogi</a> is free to play in the browser.</p>
 
@@ -168,7 +168,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/en/" hreflang="en" lang="en">English</a><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/about/#contact" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a></nav>
+  <nav><a href="/en/works/" hreflang="en" lang="en">Works</a><a href="/en/services/" hreflang="en" lang="en">Services</a><a href="/en/notes/" hreflang="en" lang="en">Notes</a><a href="/en/calc/" hreflang="en" lang="en">Calculators</a><a href="/en/about/" hreflang="en" lang="en">About</a><a href="/en/contact/" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a><a href="/" hreflang="ja" lang="ja">日本語</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

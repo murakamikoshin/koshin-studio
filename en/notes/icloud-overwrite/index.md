@@ -14,49 +14,49 @@ Development log of the Toreca Dash app / August 2026
 
   Toreca Dash ended its service on November 22, 2026. It is no longer available on the App Store. This article stays up as a development log.
 
-  My iPhone app Toreca Dash has a record of applications that users build up themselves: which lotteries they entered and how they turned out. It is a personal record built by hand, and once lost it cannot be recovered.
+  My iPhone app Toreca Dash has a record of applications that users build up themselves: which lotteries they entered and how they turned out. People type it in by hand, so if it's lost there's no getting it back.
 
-  On 23 August 2026 I read a file I had not yet reviewed (1,076 lines) and found a path where this record could vanish entirely. It began with trusting a function’s name.
+  On 23 August 2026 I went through a file I hadn't reviewed yet (1,076 lines) and found a path where this record could vanish entirely. The bug came from code that trusted a function's name.
 
   Written from my work log of 23 August 2026.
 
-## The name says “if newer”; the body compares nothing
+## The name says “if newer,” but nothing gets compared
 
-  The function that syncs with iCloud was named loadFromICloudIfNewer: “load from iCloud if it is newer”. But the body never checked whether anything was newer; whenever iCloud changed, it replaced everything with that content.
+  The function that syncs with iCloud was called loadFromICloudIfNewer, meaning “load from iCloud if it is newer”. The body never checked whether anything was newer, though. Any time iCloud changed, it replaced everything with that content.
 
-  What can happen:
+  Here's how that can go wrong:
 
 - Device A has 20 records (and so does iCloud).
 
-- Device B is installed fresh. iCloud’s first sync is asynchronous, so just after launch the records may be empty.
+- The app is freshly installed on device B. iCloud's first sync runs in the background, so right after launch the records can be empty.
 
-- On device B, one record is added, and saving overwrites iCloud with [1 record].
+- Someone adds one record on device B, and saving it overwrites iCloud with [1 record].
 
 - Device A receives the change notice and goes from 20 records to 1 (19 lost).
 
-  The code had an export/import feature, described as being “to prevent all data vanishing when you change phones”. The author knew this area was fragile.
+  The code also had an export/import feature whose comment said it was “to prevent all data vanishing when you change phones”. So whoever wrote it knew this part was fragile.
 
-## The fix: compare update times, and never overwrite with empty
+## How I fixed it: compare update times and refuse empty overwrites
 
-- Store an update time (entriesUpdatedAt) on both device and iCloud, and import only when the other side is newer, so the function does what its name says.
+- Both the device and iCloud now store an update time (entriesUpdatedAt), and the app imports only when the other side is newer. The function finally does what its name says.
 
-- Even for old data with no time yet, always prevent overwriting with empty content.
+- Old data that has no timestamp yet is covered too: the app will always prevent overwriting with empty content.
 
-- On the first restore on a new device, inherit iCloud’s time.
+- The first restore on a new device takes over iCloud's timestamp.
 
 ## What I learned
 
-> A function’s name may state the spec, but the body may not match.
+> A function's name can promise something its body never does.
 
-- Do not trust names; read the body. “IfNewer” compared nothing.
+- I read the body now, whatever the name says. “IfNewer” compared nothing.
 
-- Be extra suspicious of writes to data that cannot be recovered. A record built by hand does not come back.
+- I'm extra careful with writes to data that can't be recovered. Records people typed in by hand don't come back.
 
-- “Empty” is a dangerous value. Make “never overwrite with empty” the last line of defence.
+- “Empty” is a dangerous value. Refusing to overwrite with empty is my last safety net.
 
-- First sync is asynchronous. Empty right after launch does not mean no data.
+- First sync is asynchronous. An empty list right after launch doesn't mean there's no data.
 
-- Read the unreviewed files. Large, old files hide the most.
+- Unreviewed files deserve a read. The big old ones hide the most.
 
   This is the English version of the original Japanese article (https://koshinstudio.com/notes/icloud-overwrite/).
 

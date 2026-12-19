@@ -12,29 +12,29 @@
 
 Development log of Sushi Stack / October 2026
 
-  The sound of Sushi Stack (https://koshinstudio.com/en/works/) uses not a single audio file. Japanese instruments are synthesized on the spot with the browser’s audio feature (WebAudio). The problem was that I had no way to listen while I was building it. So I measured the waveform and adjusted the volume. This is written with the numbers left in my commits.
+  The sound of Sushi Stack (https://koshinstudio.com/en/works/) doesn't use any audio files. The Japanese instruments are synthesized live with the browser’s audio API (WebAudio). The catch was that I couldn't listen to anything while building it, so I measured the waveforms and set the volumes from those. The numbers below are the ones recorded in my commits.
 
 ## Why no audio files
 
-  Using external libraries or audio files would break the form where the game is delivered as one file (and works offline). So I synthesized the koto (plucked), taiko, hyoshigi (wooden clappers) and kane (gong) from WebAudio parts and composed the music in the yo scale (a Japanese scale).
+  The game ships as a single file and works offline, and external libraries or audio files would break that. So I built the koto (plucked), taiko, hyoshigi (wooden clappers) and kane (gong) out of WebAudio nodes and wrote the music in the yo scale, a Japanese pentatonic scale.
 
-- BGM: played by a look-ahead scheduler built on eighth notes. Its thickness changes in four steps with how full the tub is; the more dangerous it gets, the more taiko drums are added.
+- BGM: a look-ahead scheduler plays it in eighth notes. It gets fuller in four steps as the tub fills, adding more taiko the closer you are to losing.
 
-- Sound effects: the number and weight of sounds stack up in this order: merge, chain, otoro, spiny lobster / golden, golden with golden.
+- Sound effects: they get more layered and heavier in this order: merge, chain, otoro, spiny lobster / golden, golden with golden.
 
-- I added a celebratory phrase for ranking up and for beating a personal best. There is a sound on/off button, and the setting stays on the device.
+- Ranking up or beating your best score plays a short celebration phrase. There's a button to turn sound off, and the device remembers it.
 
 ## I cannot listen, so I measure the waveform
 
-  The balance of volume is something you would normally decide by ear. But in this work I could not listen. So I swapped the same synthesis functions onto a render-only audio part (OfflineAudioContext), wrote the sound out as a waveform, and measured the maximum amplitude (peak).
+  Normally you'd balance volume by ear, but I had no way to hear the output. Instead I ran the same synthesis functions through OfflineAudioContext, which only renders, exported each sound as a waveform, and measured its peak amplitude.
 
-  The initial state was this:
+  Here's where things started:
 
-- The jackpot sound peaked at 1.18. Above 1.0 the sound clips and distorts.
+- The jackpot sound peaked at 1.18. Anything over 1.0 clips and distorts.
 
-- The merge sound was 0.072. It was buried in the BGM and could not be heard.
+- The merge sound peaked at 0.072, so quiet the BGM drowned it out.
 
-  After adjusting, the sound effects lined up like stairs below the BGM peak of 0.179.
+  After tuning, the effects step up neatly from just below the BGM peak of 0.179.
 
     Sound | Peak
 
@@ -50,11 +50,11 @@ Development log of Sushi Stack / October 2026
 
     Jackpot | 0.81
 
-  The distortion is gone, and I can confirm with numbers the order “the more rewarding the sound, the louder.” But whether it sounds pleasant to the ear cannot be told by this method.
+  The distortion is gone, and the numbers confirm that bigger rewards get louder sounds. What this method can't tell me is whether it actually sounds nice.
 
 ## I re-drew the ranks from measurements, too
 
-  The same day I reviewed the rank thresholds. I ran auto-play 12 times and took the score distribution:
+  That same day I went over the rank thresholds. I ran auto-play 12 times and looked at the scores:
 
     Mode | Score range | Moves placed
 
@@ -62,25 +62,25 @@ Development log of Sushi Stack / October 2026
 
     Menu | 20,992 to 46,395 | 171 to 306
 
-  With the earlier criterion (legend = 30,000 points), an auto-play with no strategy reached the top rank. So I moved the thresholds above that (0 / 4,000 / 10,000 / 18,000 / 30,000 / 50,000 / 85,000). Menu scores come out about 1.8 times higher, so I stretched them by the same ratio. Both auto-plays now stop at “journeyman,” and from head chef up, it depends on skill.
+  Under the old thresholds (legend = 30,000 points), auto-play with no strategy at all made the top rank. I raised them past that (0 / 4,000 / 10,000 / 18,000 / 30,000 / 50,000 / 85,000), and since Menu scores run about 1.8 times higher, I scaled its thresholds by the same amount. Auto-play now tops out at “journeyman” in both modes, and head chef and above take real skill.
 
-  The next day I ran 120 games and measured the distribution (apprentice 6%, journeyman 32%, head chef 40%, master 14%, legend 8%). Auto-play is better than people, so it does not fall into the bottom two ranks. Those two are a layout meant to matter when humans play.
+  The next day I ran 120 games to see how the ranks spread out (apprentice 6%, journeyman 32%, head chef 40%, master 14%, legend 8%). Auto-play plays better than most people, so it never lands in the bottom two ranks; those are there for human players.
 
 ## I also changed how chains are shown
 
-- I added the chain bonus to Omakase as well. Under the same conditions, the score nearly doubles.
+- Omakase now gets the chain bonus too, which nearly doubles the score under the same conditions.
 
-- A 3-chain happened more than 20 times in a game and had no value. I now show the center-screen notice from 4-chain (2- and 3-chains only get floating text and sound).
+- 3-chains happened over 20 times a game, so announcing them meant nothing. The big notice in the middle of the screen now starts at 4-chain; 2- and 3-chains just get floating text and a sound.
 
 ## What I learned
 
 > Even if you cannot listen, you can measure.
 
-- Decide with numbers what you cannot decide by feel. Both the audio balance and the ranks were built on measurements.
+- When I can't judge something by feel, I use numbers. The audio balance and the ranks both came from measurements.
 
-- Being measurable is different from being verified. A waveform tells me whether there is distortion and the order of loudness. It does not tell me whether it is pleasant.
+- Measuring something isn't the same as checking it. A waveform shows distortion and which sound is louder, but not whether it sounds good.
 
-- Test a “criterion” against something that should break it. A criterion that let a strategy-less auto-play reach the top rank was not working as a criterion.
+- Throw something at a threshold that ought to fail it. If auto-play with no strategy can hit the top rank, the threshold isn't doing its job.
 
   The numbers in this article come from my commit record (September 7 and 8, 2026). The sizes of the pieces changed after those days (the conger eel article (https://koshinstudio.com/notes/anago/), in Japanese), so the current score ranges and thresholds differ from what is written here.
 

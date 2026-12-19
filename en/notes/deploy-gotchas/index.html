@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -42,7 +42,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/works/#game" style="--i:1">Games</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/calc/" style="--i:3">Tools</a><a href="/en/about/" style="--i:4">About</a><a href="/" hreflang="ja" lang="ja" style="--i:5">日本語</a></nav>
+  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/services/" style="--i:1">Services</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/about/" style="--i:3">About</a><a href="/" hreflang="ja" lang="ja" style="--i:4">日本語</a><a href="/en/contact/" class="nav-cta" style="--i:5">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -52,36 +52,36 @@
   <p class="note"><a href="/notes/deploy-gotchas/" hreflang="ja" lang="ja">日本語版</a></p>
 <!--/lang--><!--byline--><p class="note byline">Written by <a href="/en/about/#operator">Koshin</a> (web engineer and app engineer) · published 2026-10-09</p><!--/byline--><p class="lead">Development log of Koshin Studio / October 2026</p>
 
-  <p>This site is assembled from HTML and deployed to Cloudflare Pages. In a single day in September, four incidents of the “works on my machine, breaks when deployed” kind followed one another. This is written in order, from my commit record.</p>
+  <p>This site is assembled from HTML and deployed to Cloudflare Pages. One day in September I hit four “works on my machine, breaks when deployed” problems, one after another. Here they are in order, taken from my commit record.</p>
 
   <h2 class="rv" id="s1">1. I fixed it, but the old version kept running</h2>
-  <p>I fixed how the logo bursts, but returning visitors still saw the old motion. The cause was that the <strong>file names of <code>style.css</code> and <code>motion.js</code> did not change</strong>. A browser that had loaded them once held them for a day. My own screen was always fresh after a deploy, so I did not notice.</p>
-  <p>The fix is to append a mark made from the file’s contents (the first 8 hex digits of its sha1) to the name, like <code>style.css?v=19008d13</code>. When the contents change, it is fetched as a different file. I added the same mark to the font. When I rebuilt the font with more characters and a browser held the old one, characters did not render (tofu boxes).</p>
-  <p>Since names now change, I extended the cache lifetime from 1 day to <strong>30 days</strong>. I checked that rebuilding does not add marks, and that the same contents give the same mark.</p>
+  <p>I fixed the way the logo bursts, but returning visitors kept seeing the old animation. The <strong>file names of <code>style.css</code> and <code>motion.js</code> did not change</strong>, so any browser that had loaded them once kept its copy for a day. My own screen always had the fresh files after a deploy, which is why I missed it.</p>
+  <p>The fix was to add a tag built from the file's contents (the first 8 hex digits of its sha1) to the name, like <code>style.css?v=19008d13</code>. If the contents change, the browser sees a new file and fetches it. I did the same for the font, because when I rebuilt it with more characters, browsers still holding the old one showed empty boxes (tofu) instead of text.</p>
+  <p>With names changing on every edit, I could raise the cache lifetime from 1 day to <strong>30 days</strong>. I also checked that a rebuild doesn't stack extra tags and that identical contents always get the same tag.</p>
 
   <h2 class="rv" id="s2">2. Contents multiplied every time I rebuilt</h2>
-  <p>On the Sushi Stack page, the breadcrumb list had grown to <strong>14 items</strong>. The build of this site works by rewriting finished HTML. Before inserting, it “removes” the previous insertion. If <strong>the removing side does not match</strong>, things pile up on every build.</p>
+  <p>The breadcrumb list on the Sushi Stack page had grown to <strong>14 items</strong>. My build rewrites finished HTML: it removes whatever it inserted last time, then inserts again. When <strong>the removal step fails to match</strong>, copies pile up with every build.</p>
   <ul>
-    <li>Breadcrumbs: the removing regular expression only looked for <code>class="crumbs"</code> and did not match the real element, which had an <code>aria-label</code>.</li>
-    <li>RSS <code>link</code>: there was no removing side at all, so it was added every time.</li>
+    <li>Breadcrumbs: the regular expression for removal only looked for <code>class="crumbs"</code>, and the real element also had an <code>aria-label</code>, so it never matched.</li>
+  <li>RSS <code>link</code>: nothing removed it at all, so a new one got added each time.</li>
   </ul>
-  <p>I made a machine find incidents of the same shape. The main check is to <strong>build twice and report any page that differs by even one character</strong>. It also checks that the header band, footer, body, breadcrumbs and headings are not duplicated. Right after adding it, the RSS case was caught.</p>
+  <p>I wrote a check to catch this kind of bug automatically. Mainly it will <strong>build twice and report any page that differs by even one character</strong>, and it also looks for duplicated headers, footers, bodies, breadcrumbs and headings. It caught the RSS bug as soon as I added it.</p>
 
   <h2 class="rv" id="s3">3. I had committed a symlink that points into my own environment</h2>
-  <p><code>tools/node_modules</code> was <strong>a symbolic link pointing inside this environment</strong>. Once it was in git, other machines had no target for it, and counting files for the deploy (wrangler) stopped. It actually stopped. I removed it from tracking, and added a check that reports any symlink among tracked files.</p>
+  <p><code>tools/node_modules</code> was <strong>a symbolic link pointing inside this environment</strong>. Once it was committed, it pointed at nothing on any other machine, and the deploy tool (wrangler) got stuck while counting files. That really did happen. I untracked it and added a check that flags any symlink in the tracked files.</p>
 
   <h2 class="rv" id="s4">4. It worked only on my machine</h2>
-  <p>My machine has images that are not in git, and leftovers from earlier builds. Because of those, <strong>things work only locally and give a 404 once deployed</strong>. The favicon of the play pages was exactly that.</p>
-  <p>So I added a check that copies only the committed contents to another place, rebuilds there, and loads every page. Files I decided not to ship (those listed in <code>.assetsignore</code>) are dropped from the copy in the same way. In that run, 8 files were dropped and none was missing on the 12 pages.</p>
+  <p>My machine has images that aren't in git, plus leftovers from earlier builds. Thanks to those, <strong>things work only locally and give a 404 once deployed</strong>. The favicon on the play pages was one of these.</p>
+  <p>So I added a check that copies only what's committed into a separate folder, rebuilds it there and loads every page. Files I chose not to ship (the ones in <code>.assetsignore</code>) get left out of the copy the same way they are on deploy. On that run 8 files were left out, and nothing was missing on any of the 12 pages.</p>
 
   <h2 class="rv" id="s5">What I learned</h2>
-  <blockquote>The least trustworthy thing is my own machine.</blockquote>
+  <blockquote>My own machine was the thing I should have trusted least.</blockquote>
   <ul>
-    <li><strong>A file whose name does not change never delivers its new contents.</strong> Put a mark of the contents in the name.</li>
-    <li><strong>Rebuild accidents are found by “do it twice, is it the same?”</strong> The first result always looks clean.</li>
-    <li><strong>What is on your machine and what you ship are different.</strong> Check from a fresh clone.</li>
+    <li><strong>If a file keeps the same name, browsers keep the old contents.</strong> I put a tag of the contents in the name now.</li>
+  <li><strong>I find rebuild bugs by building twice and comparing.</strong> The first build always looks fine.</li>
+  <li><strong>What's on my machine isn't what I ship.</strong> I check from a fresh clone.</li>
   </ul>
-  <p>I did not notice any of the four myself. <strong>They were found only after I added checks.</strong> Walking through the pages did not reveal them.</p>
+  <p>I didn't spot any of the four by clicking through the site. <strong>They were found only after I added checks.</strong></p>
   <p class="note">This article is written from my commit record (September 8, 2026).</p>
 
   <p class="note">This is the English version of <a href="/notes/deploy-gotchas/" hreflang="ja" lang="ja">the original Japanese article</a>.</p>
@@ -97,7 +97,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/en/" hreflang="en" lang="en">English</a><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/about/#contact" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a></nav>
+  <nav><a href="/en/works/" hreflang="en" lang="en">Works</a><a href="/en/services/" hreflang="en" lang="en">Services</a><a href="/en/notes/" hreflang="en" lang="en">Notes</a><a href="/en/calc/" hreflang="en" lang="en">Calculators</a><a href="/en/about/" hreflang="en" lang="en">About</a><a href="/en/contact/" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a><a href="/" hreflang="ja" lang="ja">日本語</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

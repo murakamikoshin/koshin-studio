@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -41,7 +41,7 @@
 <a class="skip" href="#main">本文へスキップ</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/works/#game" style="--i:1">Games</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/picks/" style="--i:3">Picks</a><a href="/calc/" style="--i:4">Tools</a><a href="/about/" style="--i:5">About</a></nav>
+  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/services/" style="--i:1">Services</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/about/" style="--i:3">About</a><a href="/contact/" class="nav-cta" style="--i:4">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -51,35 +51,35 @@
   <p class="note"><a href="/en/notes/rank-verify-mismatch/" hreflang="en" lang="en">English version</a></p>
 <!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-23</p><!--/byline--><p class="lead">すし積む 開発の記録 ／ 2026年10月</p>
 
-  <p>ブラウザゲーム「<a href="/works/">すし積む</a>」には、オンラインの番付（ランキング）があります。この番付が、<strong>普通に遊んで終わらせても、載らなくなっていました</strong>。画面には、「記録の辻褄が合わなかったため、載せられませんでした」と出ます。原因は、<strong>ゲームの数字を変えたのに、サーバーの検算の数字を直していなかった</strong>ことでした。しかも、直したと思ったあとにも、もう一つ残っていました。</p>
-  <p class="note">この記事は、2026 年 10 月 23 日の作業と、リポジトリのコミットから書いています。</p>
+  <p>ブラウザゲーム「<a href="/works/">すし積む</a>」にはオンラインの番付（ランキング）があります。この番付に、<strong>普通に遊んで終わらせても載らなくなっていました</strong>。画面には「記録の辻褄が合わなかったため、載せられませんでした」と出ます。原因は<strong>ゲームの数字を変えたのに、サーバーの検算の数字を直していなかった</strong>ことで、直したと思ったあとにももう一つ残っていました。</p>
+  <p class="note">この記事は、2026 年 10 月 23 日の作業とリポジトリのコミットから書いています。</p>
 <!--toc-->
-  <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">番付の検算は、何をしているのか</a></li><li><a href="#s2">一つ目：金の桶の褒美が 8,000 のままだった</a></li><li><a href="#s3">二つ目：降ってくるネタが、3 種のままだった</a></li><li><a href="#s4">注意書きがあったのに、起きた</a></li><li><a href="#s5">ゲームを実際に動かして、確かめた</a></li><li><a href="#s6">分かったこと</a></li></ol></nav>
+  <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">番付の検算は何をしているのか</a></li><li><a href="#s2">一つ目：金の桶の褒美が 8,000 のままだった</a></li><li><a href="#s3">二つ目：降ってくるネタが 3 種のままだった</a></li><li><a href="#s4">注意書きがあったのに起きた</a></li><li><a href="#s5">ゲームを実際に動かして確かめた</a></li><li><a href="#s6">分かったこと</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">番付の検算は、何をしているのか</h2>
-  <p>誰でも書き込める番付は、点を書き換えた偽の記録が入りがちです。そこで、遊んだときの<strong>手順（いつ、何を落とし、何が合体したか）を、点と一緒にサーバーへ送り</strong>、サーバーが点を数え直して、申告と合わなければ載せない作りにしています（<code>server/verify.js</code>）。</p>
-  <p>物理演算（ネタがどう転がったか）までは再現しません。無料の枠の CPU 時間（1 回の呼び出しで 10 ミリ秒）に収まらないからです。代わりに、「帳尻」だけを見ます。</p>
+  <h2 class="rv" id="s1">番付の検算は何をしているのか</h2>
+  <p>誰でも書き込める番付には、点を書き換えた偽の記録が入りがちです。そこで遊んだときの<strong>手順（いつ何を落として何が合体したか）を点と一緒にサーバーへ送り</strong>、サーバーが点を数え直して、申告と合わなければ載せない作りにしています（<code>server/verify.js</code>）。</p>
+  <p>物理演算（ネタがどう転がったか）までは、無料枠の CPU 時間（1 回の呼び出しで 10 ミリ秒）に収まらないので再現しません。代わりに次のような帳尻だけを見ています。</p>
   <ul>
-    <li>出題の並び：種（乱数の元）から作り直した並びと、落としたネタが一致するか</li>
-    <li>在庫：同じネタが二つ無いのに、合体していないか</li>
-    <li>得点：書き留めた出来事から足し直して、申告と一致するか</li>
-    <li>間合い：落とす間隔、連鎖の親、注文の中身が、決まりの範囲か</li>
+    <li>出題の並び：種（乱数の元）から作り直した並びと落としたネタが一致するか</li>
+    <li>在庫：同じネタが二つ無いのに合体していないか</li>
+    <li>得点：書き留めた出来事から足し直して申告と一致するか</li>
+    <li>間合い：落とす間隔、連鎖の親、注文の中身が決まりの範囲に入っているか</li>
   </ul>
-  <p>この方式の弱点は、<strong>ゲーム側の数字と、サーバー側の数字が、一つでもずれると、正しい記録まで弾く</strong>ことです。</p>
+  <p>この方式だと、<strong>ゲーム側とサーバー側の数字が一つでもずれると、正しい記録まで弾いてしまいます</strong>。</p>
 
   <h2 class="rv" id="s2">一つ目：金の桶の褒美が 8,000 のままだった</h2>
-  <p>9 月 10 日に、「W 金の桶」（金の桶を二つ作って合体させる）に手が届くように、遊びの長さと褒美を調整しました。このとき、金の桶同士の合体で入る点（<code>GOLDEN_BONUS</code>）を、<strong>8,000 から 25,000 に上げました</strong>（コミット <code>174bb2b</code>）。検算の側は、8,000 のままでした。</p>
+  <p>9 月 10 日に、「W 金の桶」（金の桶を二つ作って合体させる）に手が届くように遊びの長さと褒美を調整しました。このとき金の桶同士の合体で入る点（<code>GOLDEN_BONUS</code>）を<strong>8,000 から 25,000 に上げました</strong>が（コミット <code>174bb2b</code>）、検算の側は 8,000 のままでした。</p>
   <div class="scroll rv"><table>
     <thead><tr><th></th><th>ゲーム（<code>index.html</code>）</th><th>検算（<code>verify.js</code>）</th></tr></thead>
     <tbody>
       <tr><td>金の桶同士の合体</td><td>+25,000</td><td>+8,000</td></tr>
     </tbody>
   </table></div>
-  <p>金の桶を二つ作って合体させた遊びは、ゲームが 25,000 を足し、サーバーが 8,000 で数えるので、<strong>必ず食い違います</strong>。W 金の桶まで届いた、一番良い記録だけが載らない状態でした。この件を直して（コミット <code>2753293</code>）、番付サーバーに反映しました。</p>
+  <p>金の桶を二つ作って合体させると、ゲームは 25,000 を足し、サーバーは 8,000 で数えるので<strong>必ず食い違います</strong>。W 金の桶まで届いた一番良い記録だけが載らない状態でした。これを直して（コミット <code>2753293</code>）番付サーバーに反映しました。</p>
 
-  <h2 class="rv" id="s3">二つ目：降ってくるネタが、3 種のままだった</h2>
-  <p>直したあとで、「普通に遊んで、すぐ終わったときも載らなかった」と報告がありました。金の桶に届いていない遊びです。一つ目では説明がつきません。</p>
-  <p>調べると、同じ 9 月 10 日のコミット（<code>6ebabc3</code>）で、<strong>降ってくるネタを 3 種から 5 種に増やして</strong>いました。シャリ・玉子・エビに、サーモンとマグロを足し、重みをつけて引く形です（<code>ROLL_W = [1, 1, 2, 3, 2]</code>）。検算の側は、「3 種から、同じ確率で引く」のままでした。</p>
+  <h2 class="rv" id="s3">二つ目：降ってくるネタが 3 種のままだった</h2>
+  <p>直したあとで「普通に遊んで、すぐ終わったときも載らなかった」と報告がありました。金の桶に届いていない遊びなので、一つ目では説明がつきません。</p>
+  <p>調べると、同じ 9 月 10 日のコミット（<code>6ebabc3</code>）で<strong>降ってくるネタを 3 種から 5 種に増やして</strong>いました。シャリ・玉子・エビにサーモンとマグロを足して、重みをつけて引く形です（<code>ROLL_W = [1, 1, 2, 3, 2]</code>）。検算の側は 3 種から同じ確率で引くままでした。</p>
   <div class="scroll rv"><table>
     <thead><tr><th></th><th>ゲーム</th><th>検算</th></tr></thead>
     <tbody>
@@ -87,23 +87,23 @@
       <tr><td>1 手ごとの引き方</td><td>乱数 1 つで、重みの合計を超えるまで引き算</td><td>乱数 1 つに 3 を掛けて切り捨て</td></tr>
     </tbody>
   </table></div>
-  <p>種から作り直した出題の並びが、ほぼ毎回ずれます。ずれた最初の一手で、「出題が合わない」と弾かれます。つまり、<strong>9 月 10 日以降のゲームでは、金の桶に届かなくても、普通に遊んだ記録のほぼ全部が弾かれる</strong>はずでした。W 金の桶の件は、本命の影に隠れていた二つ目の食い違いでした。</p>
-  <p>何人が載せられなかったかは、数えられません。サーバーのコードには、弾いた回数を数える仕組みが、ありませんでした。</p>
+  <p>これだと種から作り直した出題の並びがほぼ毎回ずれて、ずれた最初の一手で「出題が合わない」と弾かれます。<strong>9 月 10 日以降のゲームでは、金の桶に届かなくても普通に遊んだ記録のほぼ全部が弾かれていた</strong>はずです。W 金の桶の件は、こちらの影に隠れていたもう一つの食い違いでした。</p>
+  <p>何人が載せられなかったかは分かりません。サーバーのコードに弾いた回数を数える仕組みが無かったからです。</p>
 
-  <h2 class="rv" id="s4">注意書きがあったのに、起きた</h2>
-  <p><code>verify.js</code> の冒頭には、最初から、こう書いてありました。</p>
+  <h2 class="rv" id="s4">注意書きがあったのに起きた</h2>
+  <p><code>verify.js</code> の冒頭には、最初からこう書いてありました。</p>
   <blockquote><p>ここの定数は index.html と同じ値でなければならない。片方だけ触ると正しい記録が弾かれるので、必ず両方を直すこと。</p></blockquote>
-  <p>注意書きは、あったのです。それでも、9 月 10 日の 14:05 から 14:34 までの約 30 分に、ゲームの調整のコミットを 5 つ重ねていて、その中に検算の修正は入っていませんでした。<strong>書いておくだけでは、守れません</strong>。そこで、守れない前提で、<strong>機械に見張らせる</strong>ことにしました。</p>
-  <p><code>tools/verify-sync.mjs</code> は、次の二つを調べます。</p>
+  <p>注意書きはあったのに、9 月 10 日の 14:05 から 14:34 までの約 30 分でゲームの調整のコミットを 5 つ重ねていて、その中に検算の修正は入っていませんでした。<strong>書いておくだけでは守れない</strong>と分かったので、<strong>機械に見張らせる</strong>ことにしました。</p>
+  <p><code>tools/verify-sync.mjs</code> では次の二つを調べます。</p>
   <ul>
-    <li>点に関わる定数（合体の点・金の桶の褒美・連鎖の上限・落とす間隔など）と、式（連鎖の倍率・注文の褒美）が、ゲームと検算で同じか</li>
-    <li>ゲームの <code>rollItem()</code> と、検算の <code>makeRoller()</code> に、同じ種を 6 つ与え、2,000 手ずつ出題させて、並びが一致するか</li>
+    <li>点に関わる定数（合体の点・金の桶の褒美・連鎖の上限・落とす間隔など）と式（連鎖の倍率・注文の褒美）が、ゲームと検算で同じか</li>
+    <li>ゲームの <code>rollItem()</code> と検算の <code>makeRoller()</code> に同じ種を 6 つ与えて 2,000 手ずつ出題させ、並びが一致するか</li>
   </ul>
-  <p>直す前のコードで走らせると、金の桶の褒美の食い違いと、出題の並びの食い違い（6 種すべて）を、どちらも検出しました。直したあとは、12,000 手すべてが一致しました。一括検査（<code>tools/check.mjs</code>）の最初にも入れてあります。</p>
-  <p class="note">定数を見比べるだけの検査では、二つ目（出題の重み）は、見つかりませんでした。数字ではなく、<strong>引き方そのもの</strong>が変わっていたからです。実際に動かして比べる検査にして、初めて拾えました。</p>
+  <p>直す前のコードで走らせると、金の桶の褒美の食い違いと出題の並びの食い違い（6 種すべて）をどちらも検出しました。直したあとは 12,000 手すべてが一致しています。一括検査（<code>tools/check.mjs</code>）の最初にも入れました。</p>
+  <p class="note">定数を見比べるだけの検査では、二つ目（出題の重み）は見つかりませんでした。変わっていたのが<strong>引き方そのもの</strong>だったので、実際に動かして比べる検査にして初めて拾えました。</p>
 
-  <h2 class="rv" id="s5">ゲームを実際に動かして、確かめた</h2>
-  <p>見比べる検査が通っても、「実際に出てくる記録が通る」ことの証明にはなりません。そこで、釣り合いを測る道具（ゲームを仮想の時計で早送りして、機械に遊ばせるもの）で、<strong>実際のゲームが書き出した記録を、検算に通して</strong>みました。</p>
+  <h2 class="rv" id="s5">ゲームを実際に動かして確かめた</h2>
+  <p>見比べる検査が通っても、実際に出てくる記録が通るとは限りません。そこでバランスを測る道具（ゲームを仮想の時計で早送りして機械に遊ばせるもの）を使って、<strong>実際のゲームが書き出した記録を検算に通して</strong>みました。</p>
   <div class="scroll rv"><table>
     <thead><tr><th>モード</th><th>遊んだ数</th><th>検算</th><th>点の範囲</th></tr></thead>
     <tbody>
@@ -111,17 +111,17 @@
       <tr><td>ご注文</td><td>4</td><td>4 件とも通った</td><td>81,857 〜 166,105</td></tr>
     </tbody>
   </table></div>
-  <p>8 件とも、点の数え直しまで一致しました。そのうえで、番付サーバーを再び反映し、<strong>私が公開中のゲームで普通に遊んで、番付に載ることを確認しました</strong>。</p>
-  <p class="note">機械に遊ばせた 8 件は、W 金の桶までは届いていません。金の桶同士の合体を通る経路は、定数の見比べだけで確かめています。実際の記録では、確かめていません。</p>
+  <p>8 件とも点の数え直しまで一致しました。そのうえで番付サーバーにもう一度反映して、<strong>公開中のゲームを自分で普通に遊び、番付に載ることを確認しました</strong>。</p>
+  <p class="note">機械に遊ばせた 8 件は W 金の桶までは届いていません。金の桶同士の合体を通る経路は定数の見比べだけで確かめていて、実際の記録では確かめていません。</p>
 
   <h2 class="rv" id="s6">分かったこと</h2>
   <ul>
-    <li><strong>二つの場所に同じ数字を持つなら、片方を変えた時に、もう片方が壊れる。</strong>注意書きでは、足りませんでした。</li>
-    <li><strong>「直った」と思っても、直ったのは一つだけかもしれない。</strong>報告された症状（金の桶に届かなくても載らない）が、直した原因で説明できるか、確かめてから「直った」と言うべきでした。</li>
-    <li><strong>弾いた回数を数えていなかった。</strong>何人に起きたかが分からないのは、サーバーが「弾いた」ことを黙っていたからです。次は、弾いた理由（出題・得点など）を数えて、増えたら気づける形にしたいと思っています。</li>
-    <li><strong>見比べる検査は、実際に動かして比べる検査にする。</strong>数字の一致だけでは、引き方の違いを拾えませんでした。</li>
+    <li><strong>二つの場所に同じ数字を持つと、片方を変えたときにもう片方が壊れる。</strong>注意書きでは足りませんでした。</li>
+    <li><strong>直ったと思っても、直ったのは一つだけかもしれない。</strong>報告された症状（金の桶に届かなくても載らない）が直した原因で説明できるかを確かめてから、直ったと言うべきでした。</li>
+    <li><strong>弾いた回数を数えていなかった。</strong>サーバーが弾いたことを記録していなかったので、何人に起きたかが分かりません。次は弾いた理由（出題・得点など）を数えて、増えたら気づけるようにしたいと思っています。</li>
+    <li><strong>見比べるだけでなく、実際に動かして比べる。</strong>数字の一致だけでは引き方の違いを拾えませんでした。</li>
   </ul>
-  <p>似た話は、<a href="/notes/ranking-free-tier/">番付の無料枠を半分にした記録</a>や、<a href="/notes/stopwatch-rank/">10 秒ゲームのランキングを公平にした記録</a>にも書いています。</p>
+  <p>似た話は<a href="/notes/ranking-free-tier/">番付の無料枠を半分にした記録</a>や<a href="/notes/stopwatch-rank/">10 秒ゲームのランキングを公平にした記録</a>にも書いています。</p>
 
 
 <!--related-->
@@ -151,7 +151,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/picks/">Picks</a><a href="/calc/">Tools</a><a href="/about/">運営者情報</a><a href="/about/#contact">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

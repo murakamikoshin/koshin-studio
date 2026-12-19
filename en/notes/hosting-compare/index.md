@@ -12,13 +12,13 @@
 
 A comparison / October 2026
 
-  This site and the systems around my iOS app run on Cloudflare (see my article on deploy pitfalls (https://koshinstudio.com/notes/deploy-gotchas/) and my article on free tiers (https://koshinstudio.com/notes/ranking-free-tier/), both in Japanese). How do the other hosts compare? I read only the official pricing, limits and terms pages and lined them up. I have not used the other hosts to compare in practice.
+  This site and the systems around my iOS app run on Cloudflare (see my article on deploy pitfalls (https://koshinstudio.com/notes/deploy-gotchas/) and my article on free tiers (https://koshinstudio.com/notes/ranking-free-tier/), both in Japanese). I wanted to know how the other hosts stack up, so I read only the official pricing, limits and terms pages and put them side by side. I have not used the other hosts to compare in practice.
 
-  This is what I confirmed on October 8, 2026. Pricing changes often (Vercel and Netlify have announced recent changes). Check the sources before deciding.
+  This is what I confirmed on October 8, 2026. Pricing changes a lot (Vercel and Netlify have both announced changes recently), so check the sources before you decide.
 
-## Quick table: look up what you want to know
+## Quick lookup table
 
-  The answers first. The numbers and sources are in the sections below.
+  Short answers up front. The numbers and sources are further down.
 
     What you want to know | What the official pages say
 
@@ -32,25 +32,25 @@ A comparison / October 2026
 
     I want an official statement about speed from Japan | Cloudflare (locations in Tokyo, Osaka, Fukuoka and Naha) and Vercel (Tokyo and Osaka compute regions) had one. There are no latency numbers anywhere.
 
-  The contents of the table were confirmed on the official pages on October 8, 2026. “I could not find it” does not mean “you can.”
+  I checked everything in the table against the official pages on October 8, 2026. When I say I couldn't find something, that doesn't mean it's allowed.
 
-## First, the most important one: are ads allowed?
+## Are ads allowed?
 
-  Can you put ads or affiliate links on a free plan? If you are thinking of earning from your site, this was the main dividing line.
+  Can you put ads or affiliate links on a free plan? If you hope to make money from your site, this is where the hosts differ most.
 
     Service | What the official pages say
 
     Vercel | Hobby is for non-commercial, personal use only. Commercial examples explicitly include “hosting ads such as Google AdSense” and “sites whose main purpose is affiliate links.” To show ads, you need Pro or above.
 
-    GitHub Pages | It states that use as “free hosting for running an online business,” e-commerce and commercial SaaS are not allowed. Donation buttons are tolerated. I could not confirm anything explicit about ads.
+    GitHub Pages | It says you can't use it as “free hosting for running an online business,” or for e-commerce or commercial SaaS. Donation buttons are tolerated. I could not confirm anything explicit about ads.
 
     Cloudflare | In the terms I read, I found no restriction on commercial use or ads on the free plan (this means nothing is stated, not that it is explicitly allowed).
 
-    Netlify | I found no restriction on commercial use or ads in the terms of use or the agreement. However, it states that free allowances can change or end, and service can be suspended without notice.
+    Netlify | I found no restriction on commercial use or ads in the terms of use or the agreement. It does say free allowances can change or end, and that service can be suspended without notice.
 
     Firebase Hosting | The Firebase terms page I retrieved had no restriction on commercial use or ads (I did not read the full body of the terms).
 
-  “I could not find it” does not mean “you may put ads.” When in doubt, asking the provider is the safe way.
+  Not finding a rule doesn't mean ads are fine. If you're unsure, ask the provider.
 
 ## Free tiers
 
@@ -58,13 +58,13 @@ A comparison / October 2026
 
     Cloudflare (Pages / Workers static assets) | Requests for static files are “free and unlimited.” Builds: 500 a month (Pages). Requests that run a Worker: 100,000 a day (Workers Free). I could not confirm a bandwidth limit.
 
-    Netlify (Free) | A hard limit of 300 credits a month. When used up, all projects stop. Bandwidth costs 20 credits per GB, a production deploy 15 credits each. Previews cost 0.
+    Netlify (Free) | A hard limit of 300 credits a month. Once they're used up, every project stops. Bandwidth costs 20 credits per GB, a production deploy 15 credits each. Previews cost 0.
 
-    Vercel (Hobby) | Up to 100 GB transfer, 1 million CDN requests and 1 million function invocations. Beyond that you are usually locked out for about 30 days. Up to 100 deployments a day.
+    Vercel (Hobby) | Up to 100 GB transfer, 1 million CDN requests and 1 million function invocations. Go past that and you're usually locked out for about 30 days. Up to 100 deployments a day.
 
     GitHub Pages | Bandwidth is a soft limit of 100 GB a month. Builds are a soft limit of 10 an hour.
 
-    Firebase Hosting (free) | 10 GB storage, 10 GB transfer a month. When reached, the site is disabled until next month (it comes back right away if you switch to a paid plan).
+    Firebase Hosting (free) | 10 GB storage, 10 GB transfer a month. Hit that and the site is off until next month (switching to a paid plan brings it back right away).
 
 ## Number and size of files
 
@@ -90,23 +90,23 @@ A comparison / October 2026
 
 - Firebase: firebase.json. The first matching rule is used.
 
-- GitHub Pages: Nothing on the pages I read, so I could not confirm.
+- GitHub Pages: The pages I read didn't mention it, so I could not confirm.
 
 ## Preview deploys and speed from Japan
 
 - Previews: Cloudflare, Netlify and Vercel create them automatically for each pull request or branch. Firebase has “preview channels,” which expire in 7 days by default and 30 days at most. I could not confirm this for GitHub Pages.
 
-- Speed from Japan: Only Cloudflare (locations in Tokyo, Osaka, Fukuoka and Naha) and Vercel (Tokyo and Osaka as compute regions; the default for functions is US East) had an official statement about Japan. No latency numbers were written anywhere.
+- Speed from Japan: Only Cloudflare (locations in Tokyo, Osaka, Fukuoka and Naha) and Vercel (Tokyo and Osaka as compute regions, with US East as the default for functions) said anything official about Japan. None of them gave latency numbers.
 
 ## What I learned
 
-> “Free to host” and “free to earn” are different things.
+> A host can be free to use and still forbid you from earning on it.
 
-- If you plan to show ads, read the terms first. If the terms stop you after you have put the site there, you have to move.
+- If you plan to show ads, read the terms first. Finding out after you've moved in means moving again.
 
-- They stop differently. When you reach a limit, some sites stop (Netlify, Firebase) and some only have soft limits (GitHub Pages).
+- Hitting a limit plays out differently. Some hosts take the site down (Netlify, Firebase), and some only have soft limits (GitHub Pages).
 
-- Config files differ by service. Even for the same _redirects, the number you can write and the scope it affects differ. That is where moving costs effort.
+- Config files differ by service. Even with the same _redirects file, how many rules you get and what they apply to vary, and that's what makes moving a chore.
 
 ## What I could not confirm
 
@@ -148,7 +148,7 @@ A comparison / October 2026
 
 - Firebase Hosting: usage quotas and pricing (https://firebase.google.com/docs/hosting/usage-quotas-pricing)
 
-  I read some of the official pages through summaries (the numbers have not been checked against the originals character by character). Please check the Netlify credits and Vercel limits against the original text in particular.
+  I read some of the official pages through summaries (the numbers have not been checked against the originals character by character). The Netlify credits and Vercel limits especially are worth checking against the original text.
 
   This is the English version of the original Japanese article (https://koshinstudio.com/notes/hosting-compare/).
 

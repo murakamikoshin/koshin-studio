@@ -14,15 +14,15 @@ Toreca Dash / Comparison / October 2026
 
   Toreca Dash ended its service on November 22, 2026. It is no longer available on the App Store. This article stays up as a development log.
 
-  In Japan, new Pokémon Card Game boxes and other popular trading cards are often sold by lottery (抽選, chūsen): you enter at a store or online shop before a deadline, and only winners can buy. Several apps and sites track these lotteries, pre-orders and restocks. This article puts Toreca Dash and four others side by side on the same items, for anyone looking for a Japanese TCG lottery app.
+  In Japan, new Pokémon Card Game boxes and other popular trading cards are often sold by lottery (抽選, chūsen): you enter at a store or online shop before a deadline, and only winners can buy. A handful of apps and sites keep track of these lotteries, pre-orders and restocks. If you're looking for a Japanese TCG lottery app, this page compares Toreca Dash with four others on the same points.
 
-  Disclosure first: I (Koshin) am the developer of Toreca Dash. This is not a neutral third-party comparison. For the other services I wrote only what their official pages and App Store pages said when I checked on October 23, 2026, and marked anything not stated as “not stated.” I also wrote Toreca Dash’s weak points.
+  Disclosure first: I (Koshin) am the developer of Toreca Dash. So this isn't a neutral comparison. For the other services, I only wrote what their official pages and App Store pages said when I checked on October 23, 2026, and if something wasn't mentioned I marked it “not stated.” Toreca Dash’s weak points are listed too.
 
-  For readers outside Japan: all five services cover stores in Japan, and their information is mostly in Japanese. Most lotteries require a Japanese address or in-store pickup, and some stores require a membership. They are most useful if you live in Japan, are visiting, or use a proxy-buying service.
+  For readers outside Japan: all five services cover stores in Japan, and nearly everything is in Japanese. Most lotteries need a Japanese address or in-store pickup, and some stores only let members enter. They're most useful if you live in Japan, are visiting, or go through a proxy buying service.
 
-  Record of Toreca Dash on this site: Toreca Dash (https://koshinstudio.com/en/works/torecadash/)
+  Toreca Dash's page on this site: Toreca Dash (https://koshinstudio.com/en/works/torecadash/)
 
-## Short answer: which one to pick
+## Which one to pick
 
 - You follow games other than Pokémon (Yu-Gi-Oh!, One Piece, Gundam and more) or want iPhone push alerts → Toreca Dash (15 games; ended on November 22, 2026)
 
@@ -34,7 +34,7 @@ Toreca Dash / Comparison / October 2026
 
 - You want to find card shops nearby → Toreca no Chizu (lottery listings and alerts: not stated)
 
-  You can combine them, for example Toreca Dash for lottery alerts and another app for prices.
+  You can also mix them, say Toreca Dash for lottery alerts and a different app for prices.
 
 ## The five, compared
 
@@ -58,127 +58,127 @@ Toreca Dash / Comparison / October 2026
 
       Price | Free + in-app purchase (Pro: ¥480/month, ¥3,800/year, ¥9,800 lifetime) | Not stated | Free + paid ad removal | Free + Pro (¥800/month, ¥7,800/year) | No user pricing stated
 
-  Sources: each service’s official page and App Store page, checked on October 23, 2026 (Pokeka Tracker’s price, web version and lottery map on November 30, 2026). Services change, so check the official page before you rely on them.
+  Sources: each service’s official page and App Store page, checked on October 23, 2026 (Pokeka Tracker’s price, web version and lottery map on November 30, 2026). These services change, so check the official page before relying on any of this.
 
 ## Toreca Dash: strengths
 
 ### 1. It covers 15 card games
 
-  Pokémon Card Game, Yu-Gi-Oh!, ONE PIECE Card Game, Union Arena, Lorcana, Duel Masters, Dragon Ball, Gundam, Magic: The Gathering, Weiß Schwarz, Detective Conan, hololive, Digimon, Haikyu!! VABACA and Palworld. Among the four I looked at, none published more games. If you collect several games, you do not need separate apps.
+  Pokémon Card Game, Yu-Gi-Oh!, ONE PIECE Card Game, Union Arena, Lorcana, Duel Masters, Dragon Ball, Gundam, Magic: The Gathering, Weiß Schwarz, Detective Conan, hololive, Digimon, Haikyu!! VABACA and Palworld. None of the four others I looked at listed more games. If you collect for several games, one app covers them all.
 
 Genre filters with counts. Scroll down for all 15
 
 ### 2. A map of stores running lotteries now
 
-  The app’s map tab has a mode for stores with open lotteries. It shows a pin for each store that currently accepts lottery or pre-order entries; tapping a pin opens that store’s lottery article.
+  The map tab has a mode that shows stores with open lotteries. Every store currently taking lottery or pre-order entries gets a pin, and tapping one opens that store’s lottery article.
 
-- Entries past their deadline, or not yet open, are not shown on the map (the code says so).
+- Lotteries that have closed or haven't opened yet don't appear on the map (that's how the code is written).
 
-- Only stores whose location could be determined are pinned. Others appear only in the feed.
+- A store only gets a pin if its location is known. The rest show up in the feed only.
 
-- In “sightings” on the same screen, users can post restocks and lotteries they saw in a store. Posts disappear after 12 hours.
+- On the same screen, “sightings” lets users post restocks and lotteries they spotted in a store. Posts vanish after 12 hours.
 
-  Among the services I checked, I found no other that shows “where lotteries are open right now” on a map (Toreca no Chizu is a shop finder, with no lottery listings stated).
+  I didn't find any other service among these that maps where lotteries are open right now (Toreca no Chizu is a shop finder and doesn't mention lottery listings).
 
 Stores with open lotteries. The number on a pin is how many entries are open thereTap a pin for that store’s lotteries and deadlines, with directions
 
 ### 3. No sign-in needed
 
-  The feed, alerts and calendar work without signing in. Sign in with Apple is needed only to post on the map and for the daily fortune.
+  You can use the feed, alerts and calendar without an account. Sign in with Apple is only needed for posting on the map and for the daily fortune.
 
 ### 4. Deadline calendar and entry log
 
-  A lottery does not end when you enter: there is a results date and a purchase deadline. The app lays out deadlines on a calendar and lets you record the results of lotteries you entered, so you do not forget whether you applied.
+  Entering is only the first step, since there's also a results date and a purchase deadline to keep track of. The app puts deadlines on a calendar and lets you log how each lottery went, so you don't lose track of what you entered.
 
 ### 5. Many sources
 
-  A server automatically collects official sites, online shops, aggregator sites and public posts on X. What it collects and how much, including the failures, is in the article on crawling aggregator sites (https://koshinstudio.com/en/notes/crawl-monitoring/#s1) and the article on a crawl returning zero results (https://koshinstudio.com/en/notes/silent-failures/#s4).
+  A server pulls in listings from official sites, online shops, aggregator sites and public posts on X. I wrote about what it collects and how much, failures included, in the article on crawling aggregator sites (https://koshinstudio.com/en/notes/crawl-monitoring/#s1) and the article on a crawl returning zero results (https://koshinstudio.com/en/notes/silent-failures/#s4).
 
 ## Toreca Dash: weaknesses
 
-- iPhone only. I distribute only the iPhone version on the App Store. There is no browser or Android version. It needs iOS 17.2 or later.
+- iPhone only. It's only on the App Store, with no browser or Android version, and it needs iOS 17.2 or later.
 
-- On the free plan, first-come and surprise-sale alerts arrive about 15 minutes late. Getting them fastest needs Pro (paid): ¥480/month, ¥3,800/year or ¥9,800 lifetime (as shown on the App Store).
+- On the free plan, first-come and surprise-sale alerts arrive about 15 minutes late. To get them right away you need Pro, which costs ¥480/month, ¥3,800/year or ¥9,800 lifetime (per the App Store).
 
-- It shows ads. Removing them takes a ¥480 one-time purchase or Pro.
+- It has ads. You can remove them with a ¥480 one-time purchase or with Pro.
 
-- Few ratings yet. The App Store rating is 5.0, but from 2 ratings. That tells you little.
+- Hardly any ratings. It has 5.0 on the App Store, but from only 2 ratings, so that doesn't mean much.
 
-- Dedicated apps go deeper on prices. Toreca Dash has collection and profit tracking (Pro), but it does not match an app built around prices, such as Pokeka Tracker.
+- Price apps do prices better. Toreca Dash has collection and profit tracking (Pro), but an app built around prices, like Pokeka Tracker, goes much further.
 
-- Only public information. Lotteries shown only to a store’s members, or announced only to LINE friends, can be missed. Always check the store’s official page before entering.
+- Public information only. It can miss lotteries that a store only shows to members or only announces to its LINE friends. Check the store’s official page before you enter.
 
-- It is an unofficial app by an individual developer, not affiliated with any card game’s rights holders or with the stores.
+- It's an unofficial app with no connection to any card game’s rights holders or to the stores.
 
 ## Toreget
 
   Official site (cardchusen.com) (https://cardchusen.com/)
 
-  A website that gathers card lottery, pre-order, stock and restock information. Its official page lists 6 games: Dragon Ball, Yu-Gi-Oh!, Pokémon, One Piece, Weiß Schwarz and Duel Masters. Alerts go through LINE, with daily lottery reminders. You can filter by prefecture and browse a list of stores.
+  Toreget is a website that collects card lotteries, pre-orders, stock and restocks. Its official page lists 6 games: Dragon Ball, Yu-Gi-Oh!, Pokémon, One Piece, Weiß Schwarz and Duel Masters. Alerts come through LINE, including a daily lottery reminder, and you can filter by prefecture or browse a store list.
 
-  Good for people who do not want to install an app, Android users, and anyone who prefers LINE alerts. Points to note: no app is mentioned, and no map is mentioned. Pricing was not stated.
+  Good for people who'd rather not install an app, Android users, or anyone who likes getting alerts in LINE. Points to note: the site doesn't mention an app or a map, and it doesn't give pricing.
 
-  The operating company also publishes surveys of lottery win rates (for example a September 2026 press release comparing win rates between stores). Win-rate statistics look like Toreget’s strength.
+  The company behind it also puts out surveys on lottery win rates (for example, a September 2026 press release comparing stores). Those win rate numbers seem to be what sets Toreget apart.
 
 ## NowPokeca
 
   App Store page (https://apps.apple.com/us/app/-/id6469001897)
 
-  An iPhone app that watches Pokémon card sales and sends a push alert when an online shop starts selling (or taking pre-orders). It has a list of lottery sales and per-store alert settings. Free; removing ads is paid ($1.99 on the US store).
+  NowPokeca is an iPhone app that watches for Pokémon card sales and sends a push alert when an online shop starts selling or taking pre-orders. It has a list of lottery sales and lets you set alerts per store. The app is free, and removing ads costs extra ($1.99 on the US store).
 
-  Good for people who only follow Pokémon cards and want to start free. Points to note: it is Pokémon-focused, with no other games mentioned. It had one App Store rating and is made by an individual developer.
+  Good for people who only collect Pokémon cards and want something free to start with. Points to note: it's all about Pokémon and doesn't mention other games. It had one App Store rating, and it's made by an individual developer.
 
 ## Pokeka Tracker
 
   App Store page (https://apps.apple.com/jp/app/id6450254728)
 
-  An app centered on Pokémon card prices: daily price updates, PSA 10 and PSA 9 prices, unrealized profit or loss from what you paid, price alerts and lottery alerts, a lottery map (nearby lotteries and the map are Pro), card scanning, and widgets. It also covers One Piece card prices. Lotteries are also listed on its web lottery page (https://web.pokeka.app/lottery), with no sign-up needed.
+  Pokeka Tracker is built around Pokémon card prices. It has daily price updates, PSA 10 and PSA 9 prices, unrealized profit or loss from what you paid, price alerts and lottery alerts, a lottery map (nearby lotteries and the map are Pro), card scanning, and widgets. One Piece card prices are covered too. You can also see lotteries on its web lottery page (https://web.pokeka.app/lottery), with no sign-up needed.
 
-  Good for people who want to track the value and profit of their collection. Points to note: Pro is relatively expensive (¥800/month, ¥7,800/year on the Japanese App Store, checked on November 30, 2026). It needs iOS 18.0 or later.
+  Good for people who want to keep an eye on what their collection is worth. Points to note: Pro costs more than the others (¥800/month, ¥7,800/year on the Japanese App Store, checked on November 30, 2026). It needs iOS 18.0 or later.
 
 ## Toreca no Chizu (trading card map)
 
   Official site (torecamap.co.jp) (https://torecamap.co.jp/)
 
-  A web portal for finding trading card shops nearby, with stock search, market prices and tournament information. You pick an area on a map and filter by “open now,” “buys cards,” “parking,” “duel space” and more. I could not find lottery listings or alerts on the page (its columns do explain how individual stores run lotteries).
+  Toreca no Chizu is a web portal for finding card shops near you, plus stock search, market prices and tournament info. You choose an area on a map and filter by “open now,” “buys cards,” “parking,” “duel space” and so on. I couldn't find lottery listings or alerts on it (though its columns do explain how some stores run their lotteries).
 
-  Good for finding card shops themselves. To follow lotteries, you would combine it with another service.
+  Good for finding the shops themselves. For lotteries you'd need another service alongside it.
 
 ## FAQ
 
 ### Which shows the most TCG lottery information in one place?
 
-  By number of games, Toreca Dash with 15 was the most among those I checked. For Pokémon only, every service covers it. Choose by your device (iPhone or not) and how you want alerts (an app or LINE).
+  Going by number of games, Toreca Dash had the most of the ones I checked, with 15. If you only care about Pokémon, they all cover it, so pick based on your phone (iPhone or not) and where you want alerts (an app or LINE).
 
 ### Is there a free app for Pokémon card lottery alerts in Japan?
 
-  Toreca Dash (on the free plan, first-come alerts are about 15 minutes late), NowPokeca (free) and Toreget (LINE; pricing not stated) all seemed usable for free. What is free can change.
+  Toreca Dash (on the free plan, first-come alerts are about 15 minutes late), NowPokeca (free) and Toreget (LINE; pricing not stated) all looked usable for free, though that can change.
 
 ### Can I find stores running lotteries on a map?
 
-  Yes, in Toreca Dash’s map tab, in the open-lotteries mode. Pokeka Tracker also has a lottery map (nearby lotteries and the map are Pro). To just find card shops, Toreca no Chizu works.
+  Yes: Toreca Dash’s map tab has an open-lotteries mode. Pokeka Tracker has a lottery map too (nearby lotteries and the map are Pro). If you just want card shops, Toreca no Chizu does that.
 
 ### Do they cover Yu-Gi-Oh! and One Piece lotteries?
 
-  Toreca Dash (15 games) and Toreget (6 games) both do. NowPokeca is for Pokémon.
+  Both Toreca Dash (15 games) and Toreget (6 games) cover them. NowPokeca only does Pokémon.
 
 ### Is anything available on Android?
 
-  Toreget is a website, so it works in any browser. Pokeka Tracker’s web lottery page also works in a browser. Toreca Dash is iPhone only.
+  Toreget is a website, so any browser works, and so does Pokeka Tracker’s web lottery page. Toreca Dash is iPhone only.
 
 ### How can I raise my chance of winning?
 
-  No app changes the win rate itself. What an app can do is reduce missed deadlines and increase the number of stores you enter. One survey found large differences in win rates between stores (Toreget’s data). From the odds and the number of entries, the chance of winning at least once can be computed with the lottery win chance calculator (https://koshinstudio.com/en/calc/lottery/).
+  No app can change the odds. What it can do is help you miss fewer deadlines and enter at more stores. One survey (Toreget’s data) found big differences in win rates from store to store. If you know the odds and how many times you're entering, you can work out your chance of winning at least once with the lottery win chance calculator (https://koshinstudio.com/en/calc/lottery/).
 
 ## How I checked, and the limits of this article
 
-- Checked on October 23, 2026 (Pokeka Tracker’s price, web version and lottery map were corrected on November 30, 2026, after its developer contacted me; I checked them on the App Store and its site). I opened each official page and App Store page and wrote down what they said. I did not use each service to measure alert speed or misses.
+- Checked on October 23, 2026 (Pokeka Tracker’s price, web version and lottery map were corrected on November 30, 2026, after its developer contacted me; I checked them on the App Store and its site). I went through each official page and App Store page and noted what they said. I did not use the services to test how fast alerts arrive or what they miss.
 
-- “Not found among those I checked” does not mean “does not exist.” There are other apps and sites for card lotteries.
+- If I say I didn't find something among these, that does not mean it doesn't exist. There are other card lottery apps and sites out there.
 
-- Toreca Dash details come from its app description, its code and its App Store page.
+- The Toreca Dash details come from its app description, its code and its App Store page.
 
-- If you spot a mistake, please tell me via the contact page (https://koshinstudio.com/en/about/#contact). I will check and fix it.
+- If you find a mistake, let me know through the contact page (https://koshinstudio.com/en/about/#contact). and I'll look into it and fix it.
 
   This is the English version of the original Japanese article (https://koshinstudio.com/notes/tcg-lottery-app-compare/).
 

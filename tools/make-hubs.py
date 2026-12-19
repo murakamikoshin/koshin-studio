@@ -16,8 +16,8 @@ foot0 = src[src.index('</main>') + len('</main>'):]
 foot0 = re.sub(r'<footer class="site">.*?</footer>', '<footer class="site"><div class="wrap"></div></footer>', foot0, flags=re.S)
 
 T = {
- 'en': dict(title='Koshin Studio — free browser games and tools', desc='Koshin Studio is a one-person studio making free browser games and small tools, and writing down what it measures. Play in your browser, no install or sign-up.',
-  lead='A one-person studio. I build browser games and small apps, and write down what I measure.', h_play='Play', 
+ 'en': dict(title='Koshin Studio — free browser games and tools', desc='Koshin Studio makes free browser games and small tools, and writing down what it measures. Play in your browser, no install or sign-up.',
+  lead='I build browser games and small apps, and write down what I measure.', h_play='Play', 
   sushi=('Sushi Stack', 'A falling-block puzzle: collide matching sushi toppings to grow them, all the way up to the golden sushi tub. Available in 14 languages, opens in your browser language.'),
   nega=('Negaeri Shogi', 'A 6×6 board game. Pieces you sandwich defect to your side and get promoted, and chains flip many at once. Local, vs AI, and online with ratings. The game is in English and Japanese.'),
   stop=('Stop at 10 seconds', 'Count ten seconds in your head and stop. Best of three; the smaller the error, the stronger you are. No setup, no sign-up. The interface is in Japanese.'),

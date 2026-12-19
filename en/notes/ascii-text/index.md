@@ -12,47 +12,47 @@
 
 Development log of Sushi Stack / October 2026
 
-  When I opened Sushi Stack (https://koshinstudio.com/en/works/) in a game portal’s preview, a report said that only the character 連 in “大連鎖！” (Big Chain!) appeared broken. I checked the file and the character was stored correctly. This is how I moved on, without knowing the cause, by making it a form that does not matter if it breaks, from my commit record.
+  Someone reported that when Sushi Stack (https://koshinstudio.com/en/works/) was opened in a game portal's preview, just one character, 連 in “大連鎖！” (Big Chain!), showed up broken. I checked the file and the character was stored correctly. I never found the cause, so I changed the text into a form where breakage can't happen. This comes from my commit record.
 
 ## Only one character breaks
 
-  The report came from the CrazyGames preview. When a chain happens in the game, “大連鎖！” appears on screen. That one character, 連, was rendered broken. The other characters were fine.
+  The report came from the CrazyGames preview. When you get a chain in the game, “大連鎖！” pops up, and that one character, 連, was drawn broken. Everything else was fine.
 
-  I first checked the game file itself. The byte sequence was correct. So the file on my side was not broken. It had to break somewhere in the hand-off before it reached the portal, or somewhere in how the portal read it. The commit does not say where. I have not identified the cause.
+  The first thing I checked was the game file. The bytes were correct, so my file wasn't the problem. It had to be breaking somewhere on the way to the portal, or in how the portal read it, and the commit doesn't say which. I have not identified the cause.
 
 ## How to fix something whose cause you cannot find
 
-  If the cause is outside my hands, I decided to make a form that does not matter wherever it breaks.
+  If the cause is somewhere I can't touch, the next best thing is text that survives no matter where things break.
 
-- Replace displayed text with ASCII-only notation. Do not write Japanese characters directly in the file. In scripts use \uXXXX, in HTML text and attributes use &#xXXXX;. Even if multi-byte characters get corrupted midway, ASCII has nothing to corrupt.
+- Write displayed text in ASCII only. No Japanese characters go into the file directly: scripts use \uXXXX, and HTML text and attributes use &#xXXXX;. Multibyte characters can get mangled along the way, but plain ASCII has nothing to mangle.
 
-- Leave the replacement to a tool (tools/asciify.mjs). I write in Japanese, then run the tool. It gives the same result no matter how many times I run it. Comments stay in Japanese so they stay readable (they never appear on screen).
+- Let a tool do the replacing (tools/asciify.mjs). I write in Japanese and then run the tool, which gives the same output however many times I run it. Comments stay in Japanese so I can still read them (they never show on screen).
 
-- Add a font that has the kanji to the end of the font stack. That also closes the path where a font lacks the character and it does not show.
+- Add a font with the kanji at the end of the font stack. That covers the case where a font simply doesn't have the character.
 
 ## Two other problems found in the same check
 
-- Emoji do not show on some devices. The globe and mobile-phone emoji are missing on some devices. I redrew them as SVG shapes.
+- Emoji don't show on some devices. The globe and mobile phone emoji were missing on some devices, so I redrew them as SVG shapes.
 
-- Floating text during a chain overlaps and cannot be read. Text that appears at nearby positions now moves upward to avoid overlap.
+- Floating text during a chain piles up and can't be read. Text that pops up close together now shifts upward so it doesn't overlap.
 
 ## The next day: do 14 languages fit in their boxes?
 
-  The game supports 14 languages. Translations are often longer than the Japanese and overflow easily in the side column on PC (192 px wide) and inside cards. I added a tool that switches through the languages in turn and counts anything that sticks out of its parent box or scrolls sideways.
+  The game supports 14 languages. Translations often run longer than the Japanese and spill out easily, especially in the PC side column (192 px wide) and inside cards. I added a tool that cycles through every language and counts anything that pokes out of its parent box or makes the page scroll sideways.
 
-  The result: no overflow in 14 languages × 2 screen sizes. As with broken characters, “nothing overflows” is more reliable counted than eyeballed.
+  Result: no overflow in 14 languages × 2 screen sizes. Like the broken character, “nothing overflows” is something I trust more when it's counted than when I eyeball it.
 
 ## What I learned
 
-> When you do not know the cause, stop depending on the place where the cause is.
+> If I can't find the cause, I stop relying on the part where it lives.
 
-- A correct file does not mean a correct screen. The hand-off and the portal’s reading are things I cannot fix.
+- A correct file doesn't guarantee a correct screen. I can't fix what happens on the way or how the portal reads the file.
 
-- Write down what you do not know. I still do not know why 連 broke. ASCII escaping did not fix the cause. It only made the game unaffected by it.
+- Write down what you don't know. I still don't know why 連 broke. Escaping to ASCII didn't fix the cause; it just made the game immune to it.
 
-- Have a machine count visual breakage. Checking 14 languages by eye is not realistic.
+- Let a machine count visual breakage. Checking 14 languages by eye isn't realistic.
 
-  This article is written from my commit record (September 7 and 8, 2026). The cause of the broken character is not in the record, so it is not written here.
+  This article is written from my commit record (September 7 and 8, 2026). The cause of the broken character isn't in the record, so it isn't written here.
 
   This is the English version of the original Japanese article (https://koshinstudio.com/notes/ascii-text/).
 

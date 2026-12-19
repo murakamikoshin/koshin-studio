@@ -19,10 +19,16 @@ args = sys.argv[1:]
 base = 'HEAD'
 if args[:1] == ['--base']:
     base, args = args[1], args[2:]
+# --built: build.mjs が入れる部分（帯・脚・関連の読みもの・言語の切り替え・目次）を比べない
+built = False
+if args[:1] == ['--built']:
+    built, args = True, args[1:]
+STRIP = r'<!--(related|lang|toc)-->[\s\S]*?<!--/\1-->|<header class="site">[\s\S]*?</header>|<footer class="site">[\s\S]*?</footer>|<a class="skip"[^>]*>[^<]*</a>'
 
 PROTECT = r'<(pre|code|script|style|svg)\b[\s\S]*?</\1>'
 
 def facts(html):
+    if built: html = re.sub(STRIP, '', html)
     i = html.find('<body')
     head, body = html[:i], html[i:]
     prot = [m.group(0) for m in re.finditer(PROTECT, body)]

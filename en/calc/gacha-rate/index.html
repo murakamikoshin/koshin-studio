@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -41,7 +41,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/works/#game" style="--i:1">Games</a><a href="/en/notes/" style="--i:2">Notes</a><a href="/en/calc/" aria-current="page" style="--i:3">Tools</a><a href="/en/about/" style="--i:4">About</a><a href="/" hreflang="ja" lang="ja" style="--i:5">日本語</a></nav>
+  <nav aria-label="Main"><a href="/en/works/" aria-current="page" style="--i:0">Works</a><a href="/en/services/" style="--i:1">Services</a><a href="/en/notes/" style="--i:2">Notes</a><a href="/en/about/" style="--i:3">About</a><a href="/" hreflang="ja" lang="ja" style="--i:4">日本語</a><a href="/en/contact/" class="nav-cta" style="--i:5">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -50,7 +50,7 @@
   <div class="rule"></div>
   <p class="lead">From the drop rate, how many pulls until you get it?</p>
 
-  <p>Enter the <strong>drop rate (%)</strong>. You get how many pulls it takes: the average, and the numbers within which 50%, 90% and 99% of people succeed. It also supports <strong>how many you want</strong> and a <strong>pity</strong> (guaranteed on the N-th pull).</p>
+  <p>Enter the <strong>drop rate (%)</strong> and you'll see how many pulls it takes on average, plus the counts by which 50%, 90% and 99% of people get it. You can also set <strong>how many you want</strong> and a <strong>pity</strong> (guaranteed on the N-th pull).</p>
 
   <form class="calc" id="calc" onsubmit="return false">
     <label>Drop rate (%)<input type="number" id="p" min="0.001" max="100" step="any" value="3" inputmode="decimal"></label>
@@ -63,16 +63,16 @@
   <div class="calc-out" id="out" aria-live="polite"></div>
 
   <h2 class="rv">How it works</h2>
-  <p>Without a pity, the number of pulls until the first success follows a geometric distribution with probability <em>p</em>; for <em>k</em> copies the average is <em>k ÷ p</em>. With a pity at <em>N</em>, the <em>N</em>-th pull is guaranteed and the count restarts after a hit. A drop rate of 3% does not mean “guaranteed within 33 pulls”: after 100 pulls about 5% of people still have nothing.</p>
+  <p>Without a pity, the number of pulls until the first success follows a geometric distribution with probability <em>p</em>; for <em>k</em> copies the average is <em>k ÷ p</em>. With a pity at <em>N</em>, the <em>N</em>-th pull is guaranteed and the count starts over after a hit. A 3% rate doesn't mean you'll get it within 33 pulls. After 100 pulls, about 5% of people still have nothing.</p>
 
   <h2 class="rv">When this does not apply</h2>
   <ul>
-    <li>Use the published rate as it is. The calculator cannot know whether the published rate is accurate.</li>
-    <li>It assumes each pull is independent. Games whose rate rises as you pull (soft pity) are not supported.</li>
-    <li>Pity here means “guaranteed on pull N, then the count restarts.” Exchange systems and carry-over pity are not included.</li>
+    <li>It takes the published rate at face value. It has no way of knowing if that rate is accurate.</li>
+    <li>It treats every pull as independent, so games where the rate goes up as you pull (soft pity) aren't covered.</li>
+    <li>Pity here means “guaranteed on pull N, then the count restarts.” Exchange systems and pity that carries over aren't included.</li>
   </ul>
 
-  <p class="note">To collect every type, use the <a href="/en/calc/gacha/">completion calculator</a>.</p>
+  <p class="note">If you want to collect every type, use the <a href="/en/calc/gacha/">completion calculator</a>.</p>
 
   <script src="/calc/i18n.js" defer></script>
   <script src="/calc/gacha-rate/rate.js" defer></script>
@@ -83,7 +83,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/en/" hreflang="en" lang="en">English</a><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/about/#contact" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a></nav>
+  <nav><a href="/en/works/" hreflang="en" lang="en">Works</a><a href="/en/services/" hreflang="en" lang="en">Services</a><a href="/en/notes/" hreflang="en" lang="en">Notes</a><a href="/en/calc/" hreflang="en" lang="en">Calculators</a><a href="/en/about/" hreflang="en" lang="en">About</a><a href="/en/contact/" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a><a href="/" hreflang="ja" lang="ja">日本語</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

@@ -1,11 +1,11 @@
 # Koshin Studio
 
-> なんでも、ひとりで挑戦する。作って、試して、書く。 個人で、ゲーム・アプリ・診断を作って、試して、書いているスタジオです。記事は、実際に作って測ったことと、公式ページだけで比べた結果（出典と確認日つき）を書いています。確認できなかったことは、確認できなかったと書きます。
+> なんでも挑戦する。作って、試して、書く。 ゲーム・アプリ・診断を作って、試して、書いているスタジオです。記事は、実際に作って測ったことと、公式ページだけで比べた結果（出典と確認日つき）を書いています。確認できなかったことは、確認できなかったと書きます。
 
 サイト: https://koshinstudio.com/
 全文: https://koshinstudio.com/llms-full.txt
 
-English: a one-person studio making browser games and an iPhone app, with development logs that report measured numbers and say what could not be confirmed. English index for AI: https://koshinstudio.com/en/llms.txt (full text: https://koshinstudio.com/en/llms-full.txt).
+English: a studio making browser games and an iPhone app, with development logs that report measured numbers and say what could not be confirmed. English index for AI: https://koshinstudio.com/en/llms.txt (full text: https://koshinstudio.com/en/llms-full.txt).
 
 ## Notes（制作の記録。各記事の Markdown 版は、URL の末尾を index.md にした所）
 - [Mac を開かずに App Store の審査に出す：App Store Connect API で、版の作成・49言語の新機能の文・ビルド待ち・提出までを GitHub Actions に任せる](https://koshinstudio.com/notes/asc-api-review-submit/): 1行の JSON を push すると、版を作り（編集できる版があれば使い回す）、49言語の新機能の文を言語コードの対応表で入れ、ビルドの処理を1分おきに最大60分待って選び、審査に出す。ES256 の JWT を node:crypto で作るときの dsaEncoding、20分で切れるトークンの作り直し、何度動かしても同じ結果になる書き方。108行のスクリプトの中身。
@@ -46,12 +46,12 @@ English: a one-person studio making browser games and an iPhone app, with develo
 - [商品名の照合で起きた8つの失敗：英語とカタカナ、セット商品の分け方、公式カタログ、誤字の増殖](https://koshinstudio.com/notes/tcg-product-matching/): トレカの抽選記事を「どの商品の話か」に結びつける処理で起きた8つの失敗。英語表記とカタカナ、9種セットの分割、公式カタログからの商品作成、誤字の増殖、弾いた値の漏れ。
 - [エラーを出さずに壊れていた7つの事例：本物の抽選を捨てる・読めていない・失敗を握りつぶす](https://koshinstudio.com/notes/silent-failures/): エラーが出ないまま、本物のデータを捨てていた、読めていなかった7つの実例。正規表現、年のない日付、切れたAIの返事、t.co の中継、案内ページ、try? で捨てた失敗、fail-open。
 - [データの不具合を直すときの7つの教訓：すでにあるデータ・一括処理の事故・重複の数え方・通知の関門](https://koshinstudio.com/notes/data-repair/): データの不具合を直すときに踏んだ7つの記録。関門を直しても既存データは直らない、後から掃除が入口の不具合を隠す、一括処理の事故、重複の数え方、通知は取り消せない。
-- [App Store 審査で止まったこと：はじめての提出の「Guideline 2.1 Information Needed」と、4つのリジェクト](https://koshinstudio.com/notes/app-store-review/): 個人開発の iOS アプリを App Store に出すときに止まった記録。はじめての提出で来た Guideline 2.1 Information Needed の6項目と、iPad のスクリーンショットなど4つのリジェクト。
+- [App Store 審査で止まったこと：はじめての提出の「Guideline 2.1 Information Needed」と、4つのリジェクト](https://koshinstudio.com/notes/app-store-review/): iOS アプリを App Store に出すときに止まった記録。はじめての提出で来た Guideline 2.1 Information Needed の6項目と、iPad のスクリーンショットなど4つのリジェクト。
 - [「山は89%で落ち着く」は誤りだった：測定のほうが間違っていた話](https://koshinstudio.com/notes/sushi-measure/): すし積むのバランスを測りなおしたら、前の測定が落下中のネタを数えていた。大きさの階段の逆行、縦穴の桶、床のすり抜け。三つの原因と直したあとの数字。
 - [広告の間隔を、回数ではなく時間で測る](https://koshinstudio.com/notes/adgap/): 「5プレイに一本」をやめて「前の広告から7分」に変えた理由と、変えたあとの動きの記録。書きながら、一戦の長さが分かっていないことに気づいた。
 - [Python の splitlines() で JSONL が壊れる：犯人は U+2028（見えない改行文字）](https://koshinstudio.com/notes/u2028/): JSONL を splitlines() で読むと、あらすじ中の U+2028 で行が割れて JSON が壊れる。実データ（7,255行と7,247件、U+2028 は8個）で確かめて、split("\n") に直した記録。
 - [診断を12問にしたら、結果はどこまで変わるのか](https://koshinstudio.com/notes/shindan12/): 50問の診断を12問から始められるようにした。短くして結果は変わらないのか、作り物の回答者1,000人で測った記録。タイプはほぼ同じ、運命の1作はかなり変わる。
-- [AI と Firestore の費用を、測り直して削った5つの記録：Gemini の計器・読み取りの91%・取得の費用](https://koshinstudio.com/notes/ai-cost-cutting/): 個人開発のアプリで、AI（Claude・Gemini）と Firestore、取得の費用を削った5つの記録。削る前に計器を疑い、円で出して、どこに使われているかを数えた。
+- [AI と Firestore の費用を、測り直して削った5つの記録：Gemini の計器・読み取りの91%・取得の費用](https://koshinstudio.com/notes/ai-cost-cutting/): アプリで、AI（Claude・Gemini）と Firestore、取得の費用を削った5つの記録。削る前に計器を疑い、円で出して、どこに使われているかを数えた。
 - [穴子がデカすぎた話](https://koshinstudio.com/notes/anago/): 落ち物パズルの最後の一手に、どうしても届かない。勘で直す前に、自動プレイで三百戦以上の統計を取って原因を突き止めた記録。
 
 ## Picks（比べたもの・買ったもの）
@@ -63,25 +63,25 @@ English: a one-person studio making browser games and an iPhone app, with develo
 - [ポケモン「へんしんが苦手なメタモン!」のチャームを買ったら、質感がまるでおはじきだった](https://koshinstudio.com/notes/ditto-charm/): コンプリートセットで買ったメタモンのチャームは、想像より厚く、質感は全種まるでおはじきだった。買う前の想像と、実物の差。
 
 ## Tools（計算機）
-- [ガチャのコンプリート計算機](https://koshinstudio.com/calc/gacha/): 全種類をそろえるのに、何回・何円かかるか。平均と、9 割の人が揃う回数、コンプリートセットとの損得まで。
-- [ガチャの当たり確率・天井計算機](https://koshinstudio.com/calc/gacha-rate/): 排出率から、何回で当たるか。欲しい個数と天井（○回で確定）にも対応。
-- [トレカの BOX・パックの単価換算計算機](https://koshinstudio.com/calc/box-price/): BOX やセットの値段を 1 パックあたりに直して、定価と比べる。ジャンルごとの 1 BOX のパック数（179 件の出品から数えた実測）つき。
-- [抽選の当選確率計算機](https://koshinstudio.com/calc/lottery/): 倍率と応募の回数から、ひとつ以上当たる確率を出す。応募先ごとに確率が違っても使える。トレカの抽選販売の考え方つき。
+- [ガチャのコンプリート計算機](https://koshinstudio.com/calc/gacha/): 全種類をそろえるまでに何回・何円かかるかを出します。平均、9割の人がそろう回数、コンプリートセットとどちらが得かまで分かります。
+- [ガチャの当たり確率・天井計算機](https://koshinstudio.com/calc/gacha-rate/): 排出率から何回で当たるかを出します。欲しい個数と天井（○回で確定）にも対応しています。
+- [トレカの BOX・パックの単価換算計算機](https://koshinstudio.com/calc/box-price/): BOX やセットの値段を 1 パックあたりに直して定価と比べます。ジャンルごとの 1 BOX のパック数（179 件の出品から数えた実測）つき。
+- [抽選の当選確率計算機](https://koshinstudio.com/calc/lottery/): 倍率と応募の回数から、ひとつ以上当たる確率を出します。応募先ごとに確率が違っても使えます。
 
 ## Works（作ったもの）
-- [なぞってラン](https://koshinstudio.com/works/nazotterun/): 止まらない棒人間の足元に、指で道を描き続ける iPhone・iPad のランゲーム。全80ステージ、毎日変わるエンドレスと世界ランキング、最大4人で走れる「みんなで遊ぶ」。App Store で配信中。
-- [ベストアンサーを当てろ！](https://koshinstudio.com/works/best-answer/): 相談サイト風の質問と4つの回答から、質問者が選んだベストアンサーを当てるブラウザゲーム。正しい回答が選ばれるとは限らない。ランダム5問のチャレンジと、連続正解のエンドレス。
-- [1+1=4 前提パズル](https://koshinstudio.com/works/zentei/): 「1+1=4」を正しくする前提（ルール）をカードで作る、数字と論理のひらめきパズル。全300ステージと日替わりの1問。iPhone 用に App Store で配信中、ブラウザでも試せます。
-- [Tube Drift](https://koshinstudio.com/works/tube-drift/): 左右スワイプでネオンのトンネルを回して、壁ギリギリをすり抜ける3Dランゲーム。1回30秒、登録なしでスマホのブラウザからすぐ遊べる無料ゲームです。
-- [ドパガキ脱出！！](https://koshinstudio.com/works/dopagaki/): 脱出ゲームなのに謎は解かない。殴る・投げる・叫ぶで扉ごと壊して出てくる3Dブラウザゲーム。眠る見張りを起こさない壊し方を考える、全200ステージ・1000コース。
-- [弾幕メーカー](https://koshinstudio.com/works/danmaku-maker/): 弾幕ステージを自分で作って投稿し、世界中のプレイヤーが作ったステージを遊べる iPhone・iPad の弾幕ゲーム。発射台は最大16個、遊び方は4つ。10言語対応、App Store で配信中。
-- [還る世界](https://koshinstudio.com/works/kaeru-sekai/): 灰色に枯れた世界に光の種をまいて緑をよみがえらせる3Dの景色ゲーム。谷・島・砂漠・火山など番号ごとに違う世界が生まれ、人を住まわせて100年を見届けられます。
-- [すし積む](https://koshinstudio.com/works/sushitsumu/): シャリから始めて、同じネタ同士をぶつけて育てる落ち物パズル。行き着く先は金のすし桶。ブラウザだけで遊べます。
-- [10秒ピッタリで止めろ！](https://koshinstudio.com/works/stopwatch10/): 頭の中で10秒を数えて止めるだけ。3回勝負で、1回あたりの誤差が小さいほど強い。導入も登録も要らず、開いた瞬間に始まります。
-- [ガチアニメ診断](https://koshinstudio.com/works/shindananime/): 12問から6つの軸に分解して、あなたのアニメタイプと、6千作を超えるデータベースから今いちばん刺さる運命の1作を選ぶ診断。回答は端末の中だけで計算します。
-- [トレカダッシュ](https://koshinstudio.com/works/torecadash/): トレカの抽選・予約・先着販売の情報を、店舗やジャンルごとにまとめて通知する iPhone アプリ。締切カレンダーと応募の記録つき。2026年11月22日にサービスを終了しました。
-- [寝返り将棋](https://koshinstudio.com/works/negaeri-shogi/): 挟まれた駒は敵に寝返り、出世する。6×6の盤で、持ち駒を打って挟み、連鎖で一気に裏返す。AI 対戦と、レーティングつきのオンライン対戦。
-- [ドラフト会議ごっこ](https://koshinstudio.com/works/draft-party/): 選手の能力を見て指名して、被ったらくじ引き。数年後の成績や選手の人生まで見られる、みんなで遊ぶ無料のドラフトゲーム（ドラフトシミュレーター）。
+- [なぞってラン](https://koshinstudio.com/works/nazotterun/): 止まらない棒人間の足元に指で道を描き続ける iPhone・iPad のランゲーム。全80ステージのほか、毎日変わるエンドレスと世界ランキング、最大4人で走れる「みんなで遊ぶ」があります。App Store で配信中。
+- [ベストアンサーを当てろ！](https://koshinstudio.com/works/best-answer/): 相談サイト風の質問と4つの回答から、質問者が選んだベストアンサーを当てるブラウザゲーム。正しい回答が選ばれるとは限りません。ランダム5問のチャレンジと、連続正解を狙うエンドレスがあります。
+- [1+1=4 前提パズル](https://koshinstudio.com/works/zentei/): 「1+1=4」を正しくする前提（ルール）をカードで作る、数字と論理のひらめきパズル。全300ステージと日替わりの1問があります。iPhone 用に App Store で配信中で、ブラウザでも試せます。
+- [Tube Drift](https://koshinstudio.com/works/tube-drift/): 左右スワイプでネオンのトンネルを回して、壁ギリギリをすり抜ける3Dランゲーム。1回30秒で、登録なしでスマホのブラウザからすぐ遊べる無料ゲームです。
+- [ドパガキ脱出！！](https://koshinstudio.com/works/dopagaki/): 脱出ゲームなのに謎は解きません。殴る・投げる・叫ぶで扉ごと壊して出る3Dブラウザゲームです。眠っている見張りを起こさない壊し方を考えます。全200ステージ・1000コース。
+- [弾幕メーカー](https://koshinstudio.com/works/danmaku-maker/): 弾幕ステージを自分で作って投稿できて、世界中のプレイヤーが作ったステージも遊べる iPhone・iPad の弾幕ゲーム。発射台は最大16個、遊び方は4つあります。10言語対応で App Store で配信中。
+- [還る世界](https://koshinstudio.com/works/kaeru-sekai/): 灰色に枯れた世界に光の種をまいて緑をよみがえらせる3Dの景色ゲーム。谷・島・砂漠・火山など番号ごとに違う世界ができます。人を住まわせて100年を見届けられます。
+- [すし積む](https://koshinstudio.com/works/sushitsumu/): シャリから始めて同じネタ同士をぶつけて育てる落ち物パズル。金のすし桶を目指します。ブラウザだけで遊べます。
+- [10秒ピッタリで止めろ！](https://koshinstudio.com/works/stopwatch10/): 頭の中で10秒を数えて止めるゲーム。3回勝負で、1回あたりの誤差の小ささを競います。インストールも登録も要らず、開いたらすぐ始まります。
+- [ガチアニメ診断](https://koshinstudio.com/works/shindananime/): 12問から答えられるアニメ診断。好みを6つの軸で測ってアニメタイプを出し、6千作を超えるデータベースからいまの自分に合う運命の1作を選びます。回答は端末の中だけで計算します。
+- [トレカダッシュ](https://koshinstudio.com/works/torecadash/): トレカの抽選・予約・先着販売の情報を店舗やジャンルごとにまとめて通知する iPhone アプリ。締切カレンダーと応募の記録がついています。2026年11月22日にサービスを終了しました。
+- [寝返り将棋](https://koshinstudio.com/works/negaeri-shogi/): 挟まれた駒は敵に寝返って出世します。6×6の盤で持ち駒を打って挟み、連鎖で一気に裏返します。AI 対戦と、レーティングつきのオンライン対戦があります。
+- [ドラフト会議ごっこ](https://koshinstudio.com/works/draft-party/): 選手の能力を見て指名して、被ったらくじ引きをします。数年後の成績や選手の人生まで見られる、みんなで遊ぶ無料のドラフトゲーム（ドラフトシミュレーター）です。
 
 ## ガチアニメ診断のガイド
 - [ガイド](https://koshinstudio.com/anime/): 診断の仕組みと 64 タイプ
@@ -90,6 +90,8 @@ English: a one-person studio making browser games and an iPhone app, with develo
 - [64 タイプ一覧](https://koshinstudio.com/anime/types/)
 
 ## English (en)
+- [Services](https://koshinstudio.com/en/services/): What Koshin Studio builds: iPhone apps, browser games and web apps, websites and automation, with starting prices.
+- [Contact](https://koshinstudio.com/en/contact/): Contact Koshin Studio by email about app, game and website work, corrections to an article, or questions.
 - [The same report for the third time: a SwiftUI button responded only on its text, and my two earlier “fixes” did nothing](https://koshinstudio.com/en/notes/swiftui-hit-area/): The “Won” and “Lost” buttons responded only on the text. Two earlier fixes (modifier order) did not work; I built the look inside a ButtonStyle and replaced six places. A mail-order article with coordinates had the same kind of root.
 - [A function named “load from iCloud if newer” compared nothing: a 20-record history could become 1](https://koshinstudio.com/en/notes/icloud-overwrite/): The iCloud sync function never checked whether data was newer and replaced everything. A fresh device with an empty state could overwrite another device’s 20 records with 1. I added update-time comparison and never overwrite with empty.
 - [With no ads, 25 real-device checks were blocked: test ads in developer mode only, and no hard-coded prize names](https://koshinstudio.com/en/notes/test-ads/): Before ads were served, 25 of 163 real-device checklist items could not be verified. In developer mode only, the app switches to Google’s test ad units. Prize names are read from one setting and never hard-coded, including in the checklist.
@@ -103,7 +105,7 @@ English: a one-person studio making browser games and an iPhone app, with develo
 - [Tube Drift](https://koshinstudio.com/en/works/tube-drift/): Tube Drift is a free 3D browser runner. Swipe left and right to spin the neon tunnel and slip past walls by a hair. 30-second runs, no install or sign-up.
 - [Sushi Stack](https://koshinstudio.com/en/works/sushitsumu/): Sushi Stack is a free browser merge puzzle. Drop rice, merge matching toppings up 11 tiers to reach the golden sushi tub. Online ranking, 14 languages, no install or sign-up.
 - [Stop at exactly 10 seconds!](https://koshinstudio.com/en/works/stopwatch10/): A free browser game: press start and count ten seconds in your head, with no numbers or sound on screen. Three modes, millisecond precision, and a fair daily ranking.
-- [About Koshin Studio](https://koshinstudio.com/en/about/): Koshin Studio is a one-person studio making free browser games and small apps, and writing down what it measures. How I work, how articles are written, the tools I use, and how to contact me.
+- [About Koshin Studio](https://koshinstudio.com/en/about/): Koshin Studio makes free browser games and small apps, and writing down what it measures. How I work, how articles are written, the tools I use, and how to contact me.
 - [Firebase 12 does not work with Xcode 15.2 (Swift 6.0 required): why I pinned Firebase 11.4.0 and AdMob 11.5.0](https://koshinstudio.com/en/notes/xcode152-sdk/): On an old Mac stuck on Xcode 15.2, newer Firebase and AdMob SDKs fail to build. Which versions break, which I pinned (Firebase 11.4.0, AdMob 11.5.0), and why.
 - [iOS app freezes and is killed (0x8BADF00D): a SwiftUI computed property ran on every redraw](https://koshinstudio.com/en/notes/torecadash-watchdog/): An iOS app was force-quit by the watchdog (0x8BADF00D). A SwiftUI computed property re-filtered and re-sorted 951 articles on the main thread every body evaluation.
 - [Python splitlines() breaks JSONL: the culprit was U+2028, an invisible line separator](https://koshinstudio.com/en/notes/u2028/): Python splitlines() broke a JSONL file because 2 of 7,247 records contained U+2028 (LINE SEPARATOR). Why it happens and the one-line fix: split on the newline only.

@@ -1,7 +1,7 @@
 {
  "ja": {
   "name": "弾幕メーカー",
-  "lead": "弾幕ステージを、自分で作る。<br>世界の誰かが作ったステージを、避けきる。",
+  "lead": "弾幕ステージを自分で作って投稿できます。<br>世界中の人が作ったステージも遊べます。",
   "cta": [
    {
     "label": "App Store で開く",
@@ -57,40 +57,40 @@
     "h": "作る",
     "html": [
      "<ul>",
-     "<li>放射・渦巻き・自機狙い・雨・首ふり扇などの弾幕パターンから選び、<strong>発射台を最大 16 個</strong>まで置けます。色・速さ・間隔・角度・パターンの向きを、自由に変えられます。</li>",
-     "<li>ボスの大きさと見た目、雑魚の姿、撃ち方、BGM、弾や背景の見た目も、ステージごとに決められます。</li>",
-     "<li>ループ再生のプレビューで、作りながら弾の動きをその場で確かめられます。</li>",
-     "<li>「弾幕作成モード」（買い切り）では、指で線を描くと、弾がその線の上を、描いた速さで進む、自分だけの弾幕が作れます。</li>",
-     "<li><strong>投稿するには、作者本人がクリアすること</strong>が条件です。「作れるけど誰もクリアできない」ステージは、出回りません。</li>",
-     "<li>ボスは、見た目と専用の技、覚醒の演出がそろったパーツです。ボスを置くのは作る側の買い切り（1体 400 円）で、そのステージは誰でも無料で遊べます。</li>",
+     "<li>放射・渦巻き・自機狙い・雨・首ふり扇などの弾幕パターンを選んで、<strong>発射台を最大 16 個</strong>まで置けます。色・速さ・間隔・角度・パターンの向きも変えられます。</li>",
+     "<li>ボスの大きさと見た目・雑魚の姿・撃ち方・BGM・弾や背景の見た目もステージごとに決められます。</li>",
+     "<li>ループ再生のプレビューがあるので、作りながら弾の動きを確認できます。</li>",
+     "<li>「弾幕作成モード」（買い切り）では指で線を描いて弾幕を作れます。弾は描いた線の上を描いた速さで進みます。</li>",
+     "<li><strong>投稿するには作者本人がクリアすること</strong>が条件です。なので「作れるけど誰もクリアできない」ステージは出回りません。</li>",
+     "<li>ボスは見た目と専用の技、覚醒の演出がセットになったパーツです。ボスを置くには作る側の買い切り（1体 400 円）が必要ですが、そのステージは誰でも無料で遊べます。</li>",
      "</ul>",
-     "<p>遊び方・避けるコツ・投稿のルールは、<a href=\"/works/danmaku-maker/guide\">弾幕メーカー 遊び方と攻略</a>にまとめました。弾幕のパターンが、どういう計算で動いているのかは、<a href=\"/notes/danmaku-patterns/\">弾幕パターンの作り方の記事</a>に、動く見本つきで書きました。</p>"
+     "<p>遊び方・避けるコツ・投稿のルールは<a href=\"/works/danmaku-maker/guide\">弾幕メーカー 遊び方と攻略</a>にまとめました。弾幕のパターンがどういう計算で動いているかは、<a href=\"/notes/danmaku-patterns/\">弾幕パターンの作り方の記事</a>に動く見本つきで書いています。</p>"
     ]
    },
    {
     "h": "遊び合う",
     "html": [
      "<ul>",
-     "<li>「スワイプ弾幕」では、世界のステージの見どころが次々に流れてきます。スワイプで次へ進みながら、上限のない点数を世界ランキングで競えます。</li>",
-     "<li>世界のステージを「人気」「新着」「高難度」「急上昇」から探せます。クリア条件での絞り込みや、ステージ名での検索もできます。</li>",
+     "<li>「スワイプ弾幕」では世界のステージの見どころが次々に流れてきます。スワイプで次へ進みながら点数を稼ぎます。点数に上限はなく、世界ランキングで競えます。</li>",
+     "<li>世界のステージを「人気」「新着」「高難度」「急上昇」から探せます。クリア条件での絞り込みやステージ名での検索もできます。</li>",
      "<li>ステージ ID で検索したり、URL で友達に送ったりできます。</li>",
      "<li>クリアタイムやダメージのランキングがあります。</li>",
-     "<li>いいね、挑戦数、クリア率で、ステージの人気や難しさが一目で分かります。</li>",
-     "<li>はじめに遊べる、公式のサンプルステージが 30 本以上あります（易しい順）。</li>",
+     "<li>いいね・挑戦数・クリア率が出るので、ステージの人気や難しさが分かります。</li>",
+     "<li>最初に遊べる公式のサンプルステージが 30 本以上あります（易しい順）。</li>",
      "</ul>"
     ]
    },
    {
     "h": "料金と広告",
     "html": [
-     "<p>ダウンロードは無料で、<strong>課金しなくても、すべてのステージを遊べます</strong>。課金は、ステージを作る側の追加（撃ち方・弾幕パック・見た目・弾幕作成モード）と、広告の削除で、どれも買い切りです。全部入りの「永久買い切りパック」もあります。</p>",
-     "<p>広告は、被弾したあとの「その場から復活」（1 プレイ 1 回）と、メニュー画面の下のバナーです。ステージを始めるたびに広告が出ることはありません。</p>"
+     "<p>ダウンロードは無料で、<strong>課金しなくてもすべてのステージを遊べます</strong>。課金があるのはステージを作る側の追加（撃ち方・弾幕パック・見た目・弾幕作成モード）と広告の削除で、どれも買い切りです。全部入りの「永久買い切りパック」もあります。</p>",
+     "<p>広告が出るのは、被弾したあとの「その場から復活」（1 プレイ 1 回）とメニュー画面の下のバナーです。ステージを始めるたびに広告が出ることはありません。</p>"
     ]
    },
    {
     "h": "作りについて",
     "html": [
-     "<p>画面は SwiftUI、プレイ画面は SpriteKit で作っています。弾の動きの計算は、画面から切り離した Swift のパッケージにまとめていて、同じ計算で、公式ステージをボットに自動で遊ばせて、クリアできるかを確かめています。投稿・ランキングの裏側は Firebase です。</p>",
+     "<p>画面は SwiftUI、プレイ画面は SpriteKit で作っています。弾の動きの計算は画面から切り離して Swift のパッケージにまとめました。同じ計算を使ってボットに公式ステージを自動で遊ばせ、クリアできるかを確認しています。投稿とランキングのサーバー側は Firebase です。</p>",
      "<p class=\"note\">アプリのサポート・利用規約・プライバシーポリシー：<a href=\"https://danmaku-maker.web.app/ja/support\" rel=\"noopener\">サポート</a> ／ <a href=\"https://danmaku-maker.web.app/ja/terms\" rel=\"noopener\">利用規約</a> ／ <a href=\"https://danmaku-maker.web.app/ja/privacy\" rel=\"noopener\">プライバシーポリシー</a>（アプリ専用のページです）</p>"
     ]
    }
@@ -98,23 +98,23 @@
   "faq": [
    {
     "q": "どこで手に入りますか？",
-    "a": "App Store で配信している、iPhone・iPad 向けのゲームです。このページの「App Store で開く」から入れます。Android 版は、ありません。インストールせずに試せる<a href=\"/works/danmaku-maker/try/\">ブラウザ版のお試し</a>（無料・登録なし）があります。"
+    "a": "iPhone・iPad 向けのゲームで、App Store で配信しています。このページの「App Store で開く」から入れられます。Android 版はありません。インストールせずに試せる<a href=\"/works/danmaku-maker/try/\">ブラウザ版のお試し</a>（無料・登録なし）もあります。"
    },
    {
     "q": "ログインは必要ですか？",
-    "a": "遊ぶだけなら、ログインは要りません。ステージの投稿・いいね・通報には、Apple でサインインが必要です。"
+    "a": "遊ぶだけならログインは要りません。ステージの投稿・いいね・通報には Apple でサインインが必要です。"
    },
    {
     "q": "課金しないと遊べないステージはありますか？",
-    "a": "ありません。課金で増えるのは、ステージを作るときに使える弾幕や見た目です。課金した人が作ったステージも、誰でも遊べます。"
+    "a": "ありません。課金で増えるのはステージを作るときに使える弾幕や見た目です。課金した人が作ったステージも誰でも遊べます。"
    },
    {
     "q": "ボスを買っていないと、ボスのステージは遊べませんか？",
-    "a": "遊べます。ボスを買うのは、そのボスを置いてステージを作る側だけです。誰が作ったボスのステージも、無料で遊べます。"
+    "a": "遊べます。ボスを買うのは、そのボスを置いてステージを作る側だけです。誰が作ったボスのステージも無料で遊べます。"
    },
    {
-    "q": "英語など、ほかの言語でも遊べますか？",
-    "a": "はい。画面は 10 の言語（日本語・英語・中国語の簡体字と繁体字・韓国語・スペイン語・フランス語・ドイツ語・ポルトガル語・ロシア語）に対応していて、世界中のプレイヤーが作ったステージを、同じ一覧で遊べます。iOS 17.0 以降で動きます。"
+    "q": "英語などほかの言語でも遊べますか？",
+    "a": "はい。画面は 10 の言語（日本語・英語・中国語の簡体字と繁体字・韓国語・スペイン語・フランス語・ドイツ語・ポルトガル語・ロシア語）に対応しています。世界中のプレイヤーが作ったステージが同じ一覧に並びます。iOS 17.0 以降で動きます。"
    }
   ],
   "title": "弾幕メーカー｜弾幕を自分で作って遊ぶ弾幕作成ゲーム（iPhone・無料のブラウザ版あり）",
@@ -123,61 +123,60 @@
   "feats": [
    {
     "icon": "pencil-simple-line",
-    "h": "弾幕を、自分で組む",
-    "p": "放射・渦巻き・自機狙い・雨などのパターンを選んで、発射台を最大16個。色・速さ・角度を変えながら、ループ再生のプレビューでその場で確かめられます。"
+    "h": "弾幕を自分で組む",
+    "p": "放射・渦巻き・自機狙い・雨などのパターンを選んで、発射台を最大16個まで置けます。色・速さ・角度を変えるとループ再生のプレビューですぐ確認できます。"
    },
    {
     "icon": "globe-hemisphere-east",
     "h": "世界のステージに投稿",
-    "p": "自分でクリアしたステージだけが投稿できます。世界中の人が作ったステージを、人気・新着・高難度・急上昇から探して遊べます。"
+    "p": "投稿できるのは自分でクリアしたステージだけです。世界中の人が作ったステージは人気・新着・高難度・急上昇から探せます。"
    },
    {
     "icon": "trophy",
     "h": "ランキングで競う",
-    "p": "ステージごとに、クリアタイムやダメージのランキング。いいね・挑戦数・クリア率で、人気と難しさが一目で分かります。"
+    "p": "ステージごとにクリアタイムやダメージのランキングがあります。いいね・挑戦数・クリア率で人気と難しさが分かります。"
    },
    {
     "icon": "hand-swipe-right",
     "h": "スワイプ弾幕",
-    "p": "世界のステージの見どころが、次々に流れてくるモード。スワイプで次へ進み、上限のない点数で世界ランキングに挑みます。"
+    "p": "世界のステージの見どころが次々に流れてくるモードです。スワイプで次へ進み、上限のない点数を世界ランキングで競います。"
    },
    {
     "icon": "crown",
     "h": "覚醒するボス",
-    "p": "ボスは見た目と専用の技がそろったパーツ。段階が進むと姿を変え、技も強くなります。ボスのステージは誰でも無料で遊べます。"
+    "p": "ボスは見た目と専用の技がセットになったパーツです。段階が進むと姿が変わり、技も強くなります。ボスのステージは誰でも無料で遊べます。"
    }
   ],
   "tagline": [
-   "作るのは、",
-   "あなた。",
+   "自分で作った",
+   "弾幕を",
    "\n",
-   "避けるのは、",
-   "世界の",
-   "誰か。"
+   "世界中の人が",
+   "避ける。"
   ],
   "steps": [
    {
     "h": "エディタで作る",
-    "p": "パターンを選んで発射台を置き、ボスや雑魚、BGM、背景まで決めます。プレビューで弾の動きを見ながら直せます。"
+    "p": "パターンを選んで発射台を置き、ボスや雑魚・BGM・背景まで決めます。プレビューで弾の動きを見ながら直せます。"
    },
    {
     "h": "自分でクリアする",
-    "p": "投稿の条件は、作者本人がクリアすること。誰もクリアできないステージは出回りません。"
+    "p": "投稿するには作者本人がクリアする必要があります。誰もクリアできないステージは出回りません。"
    },
    {
     "h": "世界に投稿する",
-    "p": "世界のステージの一覧に並び、ランキングが動き出します。ステージ ID や URL で、友達にも送れます。"
+    "p": "世界のステージの一覧に並び、ランキングが始まります。ステージ ID や URL で友達にも送れます。"
    }
   ],
   "final": {
-   "h": "あなたの弾幕を、世界が遊ぶ。",
-   "p": "ダウンロードは無料です。まずはブラウザ版で、弾幕づくりを試すこともできます。"
+   "h": "作った弾幕を世界中の人に遊んでもらおう。",
+   "p": "ダウンロードは無料です。まずブラウザ版で弾幕づくりを試すこともできます。"
   },
   "about": {
-   "h": "弾幕を「避ける」だけで終わらせない",
+   "h": "弾幕を作って投稿して遊び合う",
    "p": [
-    "弾幕シューティングの「ステージ」を、自分で作って投稿し、世界中のプレイヤーが作ったステージを遊べるゲームです。遊ぶのは、画面のどこでもドラッグするだけ。指で自機が隠れない、相対移動の操作です。決められた時間を生き残る、ボスを倒す、などのクリア条件があります。",
-    "遊び方は 4 つです。<strong>耐えきる</strong>（時間まで生き残る）、<strong>ボスを倒す</strong>（自動ショットで HP を削りきる）、<strong>ダメージ勝負</strong>、<strong>ボス連戦</strong>（中ボス → 雑魚だけ → 大ボスのように、場面を順に組む）。"
+    "弾幕シューティングのステージを自分で作って投稿できて、世界中のプレイヤーが作ったステージも遊べるゲームです。操作は画面のどこかをドラッグするだけです。相対移動なので指で自機が隠れません。決められた時間を生き残る、ボスを倒すなどのクリア条件があります。",
+    "遊び方は 4 つあります。<strong>耐えきる</strong>（時間まで生き残る）、<strong>ボスを倒す</strong>（自動ショットで HP を削りきる）、<strong>ダメージ勝負</strong>、<strong>ボス連戦</strong>（中ボス → 雑魚だけ → 大ボスのように場面を順に組む）です。"
    ]
   }
  },
@@ -239,32 +238,32 @@
     "h": "Create",
     "html": [
      "<ul>",
-     "<li>Pick bullet patterns such as ring, spiral, aimed, rain and sweeping fan, and place <strong>up to 16 emitters</strong>. Tune color, speed, interval, angle and pattern direction.</li>",
-     "<li>Choose the boss size and look, minion looks, shot style, music, and bullet and background looks for each stage.</li>",
-     "<li>Looping previews show your bullets in action while you edit.</li>",
+     "<li>Pick bullet patterns such as ring, spiral, aimed, rain and sweeping fan, and place <strong>up to 16 emitters</strong>. You can change color, speed, interval, angle and pattern direction.</li>",
+     "<li>For each stage you also set the boss size and look, how the minions look, the shot style, the music, and the look of the bullets and background.</li>",
+     "<li>A looping preview shows how the bullets move while you edit.</li>",
      "<li>With Pattern Maker (one-time purchase), draw a line with your finger and bullets follow it at the speed you drew.</li>",
-     "<li><strong>To publish, you must clear your own stage.</strong> Impossible stages never go out.</li>",
+     "<li><strong>To publish a stage, you have to clear it yourself.</strong> That keeps impossible stages out.</li>",
      "</ul>",
-     "<p>How to play, how to dodge and the publishing rules are in the <a href=\"/en/works/danmaku-maker/guide\" hreflang=\"en\" lang=\"en\">Danmaku Maker guide</a>. How the patterns are calculated is explained, with live demos, in <a href=\"/en/notes/danmaku-patterns/\" hreflang=\"en\" lang=\"en\">how bullet-hell patterns work</a>.</p>"
+     "<p>How to play, how to dodge and the publishing rules are in the <a href=\"/en/works/danmaku-maker/guide\" hreflang=\"en\" lang=\"en\">Danmaku Maker guide</a>. The math behind the patterns is in <a href=\"/en/notes/danmaku-patterns/\" hreflang=\"en\" lang=\"en\">how bullet-hell patterns work</a>, with live demos.</p>"
     ]
    },
    {
     "h": "Play together",
     "html": [
      "<ul>",
-     "<li>Browse world stages by Popular, New, Hard and Rising; filter by clear condition or search by stage name.</li>",
+     "<li>Browse world stages by Popular, New, Hard and Rising. You can also filter by clear condition or search by stage name.</li>",
      "<li>Search by stage ID and share stages by link.</li>",
-     "<li>Rankings for clear time and damage.</li>",
+     "<li>There are rankings for clear time and damage.</li>",
      "<li>Likes, attempts and clear rate show how popular and how hard a stage is.</li>",
-     "<li>30+ official sample stages to start with, from easy to hard.</li>",
+     "<li>There are 30+ official sample stages to start with, ordered from easy to hard.</li>",
      "</ul>"
     ]
    },
    {
     "h": "Price and ads",
     "html": [
-     "<p>Free to download, and <strong>every stage can be played without paying</strong>. Purchases add creation tools (shot styles, pattern packs, looks, Pattern Maker) and remove ads; all are one-time. A Lifetime Pack includes everything.</p>",
-     "<p>Ads appear when you choose to revive after being hit (once per play) and as a banner at the bottom of the menu. There is no ad at the start of every stage.</p>"
+     "<p>The game is free to download, and <strong>every stage can be played without paying</strong>. Purchases add creation tools (shot styles, pattern packs, looks, Pattern Maker) or remove ads, and each one is a one-time purchase. The Lifetime Pack includes everything.</p>",
+     "<p>Ads appear when you choose to revive after being hit (once per play) and as a banner at the bottom of the menu. Starting a stage does not show an ad.</p>"
     ]
    },
    {
@@ -306,27 +305,28 @@
    {
     "icon": "trophy",
     "h": "Compete on rankings",
-    "p": "Every stage has rankings for clear time or damage, plus likes, attempts and clear rate so you can tell what is hard."
+    "p": "Each stage has a ranking for clear time or damage. Likes, attempts and clear rate show how popular and how hard it is."
    },
    {
     "icon": "hand-swipe-right",
     "h": "Swipe mode",
-    "p": "The best moments of world stages stream in one after another. Swipe to the next and chase an uncapped score on the world ranking."
+    "p": "Highlights from world stages come up one after another. Swipe to go to the next one. The score has no cap and goes on the world ranking."
    },
    {
     "icon": "crown",
     "h": "Bosses that awaken",
-    "p": "Bosses come with their own look and signature moves, and change form as the fight goes on. Boss stages are free for everyone to play."
+    "p": "Each boss has its own look and its own moves, and changes form as the fight goes on. Boss stages are free for everyone to play."
    }
   ],
   "tagline": [
-   "You",
-   "make",
-   "it.",
+   "Make",
+   "a",
+   "stage.",
    "\n",
-   "Someone,",
-   "somewhere,",
-   "dodges",
+   "See",
+   "who",
+   "can",
+   "clear",
    "it."
   ],
   "steps": [
@@ -336,21 +336,21 @@
    },
    {
     "h": "Clear it yourself",
-    "p": "You can only publish a stage you have cleared. Impossible stages never go public."
+    "p": "You can only publish a stage you have cleared, so impossible stages don’t get out."
    },
    {
     "h": "Publish it",
-    "p": "It joins the world list and the rankings start moving. Share it with a stage ID or a link."
+    "p": "It shows up in the world list and gets its own rankings. You can share it by stage ID or link."
    }
   ],
   "final": {
-   "h": "Your bullet hell, played by the world.",
+   "h": "Make a stage and let people play it.",
    "p": "Free to download. You can also try stage building in your browser first."
   },
   "about": {
-   "h": "More than dodging",
+   "h": "Build stages and play what others built",
    "p": [
-    "A bullet-hell (danmaku) shooter where you build stages, publish them, and play stages made by players around the world. To play, drag anywhere on the screen: movement is relative, so your finger never hides your ship. Survive until time runs out, defeat the boss, and so on.",
+    "Danmaku Maker is a bullet hell (danmaku) shooter where you build stages, publish them, and play stages made by players around the world. To move, drag anywhere on the screen. Movement is relative, so your finger doesn’t cover your ship. Each stage has a clear condition, such as surviving until time runs out or defeating the boss.",
     "There are four ways to play: <strong>survive</strong>, <strong>defeat the boss</strong> (auto-fire chips away its HP), <strong>damage race</strong>, and <strong>boss rush</strong> (chain scenes such as mid-boss → minions only → final boss)."
    ]
   }

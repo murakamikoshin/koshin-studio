@@ -22,6 +22,9 @@ landing-page-design、MIT。写しを同じフォルダに置いてある）。
   使える名前は `data/icons.json`
 - 作品ページ（`/works/<名前>/` と英語版）は LP の形。**手で直さず**、`data/lp/<名前>.json` を直して
   `node tools/works-lp.mjs <名前>` → `node build.mjs`。トレカダッシュ（配信終了）だけは手書きのまま
+- 表紙・Services・Contact（日英）は `python3 tools/biz-pages.py` が書く。料金の目安・代表作・進め方・質問はその中の表を直す
+- 文章の決まりは `.claude/skills/koshinstudio-design/WRITING.md`。直したら `python3 tools/text-guard.py <ファイル>` で数字・リンク・コードが変わっていないかを見る
+- 帯は Works / Services / Notes / About / Contact。計算機は Works の「ツール」、Picks は Notes の下（URL はそのまま）
 - 共有カードは `FORCE=1 OG_BASE=http://localhost:8800 node tools/ogimages.mjs`（手元でサイトを配っておくと書体が載る）
 
 ---

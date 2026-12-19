@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -41,7 +41,7 @@
 <a class="skip" href="#main">本文へスキップ</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/works/#game" style="--i:1">Games</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/picks/" style="--i:3">Picks</a><a href="/calc/" style="--i:4">Tools</a><a href="/about/" style="--i:5">About</a></nav>
+  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/services/" style="--i:1">Services</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/about/" style="--i:3">About</a><a href="/contact/" class="nav-cta" style="--i:4">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -52,21 +52,21 @@
 <!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-08</p><!--/byline--><p class="lead">トレカダッシュ 開発の記録 ／ 2026年10月</p>
   <!--sunset--><p class="note"><strong>トレカダッシュは、2026年11月22日にサービスを終了しました。</strong>App Store での配信も止めています。この記事は、開発の記録として残しています。</p><!--/sunset-->
 
-  <p>iOS アプリ「トレカダッシュ」は、2017 年の古い Mac で、Xcode 15.2 を使って作っています。この環境では、Firebase の iOS SDK と、AdMob（Google Mobile Ads）の SDK を、<strong>新しい版にすると、ビルドできません</strong>。どの版から使えなくなって、どの版に固定したのか。開発の引き継ぎ記録（2026年7月）に残っている内容で書きます。</p>
-  <p class="note">このサイトには、トレカダッシュの作品ページがあります（<a href="/works/torecadash/">トレカダッシュ</a>）。ここに書くのは、開発の記録です。版の番号は、2026 年 7 月の時点のもので、いまの最新版では、事情が違うかもしれません。</p>
+  <p>iOS アプリ「トレカダッシュ」は、2017年の古い Mac で Xcode 15.2 を使って作っています。この環境だと、Firebase の iOS SDK と AdMob（Google Mobile Ads）の SDK は<strong>新しいバージョンにするとビルドできません</strong>。どのバージョンから使えなくなって、どのバージョンに固定したのかを、開発の引き継ぎ記録（2026年7月）に残っている内容をもとに書きます。</p>
+  <p class="note">このサイトにはトレカダッシュの作品ページがあります（<a href="/works/torecadash/">トレカダッシュ</a>）。ここに書くのは開発の記録です。バージョン番号は2026年7月時点のものなので、今の最新版では事情が違うかもしれません。</p>
 <!--toc-->
-  <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">開発の環境</a></li><li><a href="#s2">Firebase：11.4.0 に固定した</a></li><li><a href="#s3">AdMob：11.5.0 に固定した</a></li><li><a href="#s4">同じ環境の人に、伝えたいこと</a></li><li><a href="#s5">確認できていないこと</a></li></ol></nav>
+  <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">開発の環境</a></li><li><a href="#s2">Firebase：11.4.0 に固定した</a></li><li><a href="#s3">AdMob：11.5.0 に固定した</a></li><li><a href="#s4">同じ環境の人へ</a></li><li><a href="#s5">確認できていないこと</a></li></ol></nav>
 <!--/toc-->
   <h2 class="rv" id="s1">開発の環境</h2>
   <ul>
-    <li>Mac：MacBook Pro 13 インチ（2017）。macOS は、Ventura（13.7.8）が上限で、これ以上は上げられません。</li>
-    <li>Xcode：15.2（Ventura で使える最新版）。正式に対応するのは、iOS 17.2 までです。</li>
-    <li>実機の iPhone は、iOS 26。そのため、<strong>ケーブルで、手元の Xcode から、実機に書き込むことはできません</strong>。実機での確認は、Xcode Cloud を通して、TestFlight に配信する経路だけです。</li>
-    <li>手元では、<code>xcodebuild</code> でコンパイルが通るかを確かめます。SwiftUI のプレビューは、この Mac では、ほぼ表示されません。</li>
+    <li>Mac：MacBook Pro 13インチ（2017）。macOS は Ventura（13.7.8）が上限で、これ以上は上げられません。</li>
+    <li>Xcode：15.2（Ventura で使える最新版）。正式に対応しているのは iOS 17.2 までです。</li>
+    <li>実機の iPhone は iOS 26 です。なので<strong>手元の Xcode からケーブルで実機に書き込むことはできません</strong>。実機で確認するには、Xcode Cloud から TestFlight に配信するしかありません。</li>
+    <li>手元では <code>xcodebuild</code> でコンパイルが通るかを確認します。SwiftUI のプレビューはこの Mac ではほぼ表示されません。</li>
   </ul>
 
   <h2 class="rv" id="s2">Firebase：11.4.0 に固定した</h2>
-  <p>Firebase の iOS SDK は、版が上がるほど、新しい Xcode を要求します。記録には、次のように残っています。</p>
+  <p>Firebase の iOS SDK は、バージョンが上がるほど新しい Xcode を必要とします。記録にはこう残っています。</p>
   <div class="scroll rv"><table>
     <tr><th>Firebase の版</th><th>起きること</th></tr>
     <tr><td>12.0.0 以降</td><td>Swift 6.0 のツールチェーン（Xcode 16.2 以降）が必須</td></tr>
@@ -74,26 +74,26 @@
     <tr><td>11.5.0 〜</td><td><code>FirebaseDataEncoder.swift</code> のバグ（Firebase の Issue #15029）</td></tr>
     <tr><td><strong>11.4.0</strong></td><td><strong>安定して動くことを確認</strong></td></tr>
   </table></div>
-  <p>そこで、Swift Package Manager の指定を、<strong>Exact Version（その版ぴったり）で 11.4.0</strong> にしました。Xcode は、最新の版を提案してきますが、それには従いません。</p>
-  <p>ここで、混乱しやすい点があります。Xcode Cloud（クラウド側のビルド）は、最新の Xcode で動きます。ただ、<strong>固定の設定はそのまま維持される</strong>ので、クラウド側でも、問題なくビルドが成功しています。つまり、手元の古い Xcode に合わせて固定しておけば、クラウド側の新しい Xcode でも、同じ版で通ります。</p>
+  <p>そこで Swift Package Manager の指定を<strong>Exact Version（そのバージョンぴったり）で 11.4.0</strong> にしました。Xcode は最新版を提案してきますが、それには従いません。</p>
+  <p>少し混乱しやすいのが Xcode Cloud（クラウド側のビルド）です。こちらは最新の Xcode で動きますが、<strong>固定の設定はそのまま使われる</strong>ので、クラウド側でも問題なくビルドできています。手元の古い Xcode に合わせて固定しておけば、クラウドの新しい Xcode でも同じバージョンで通ります。</p>
 
   <h2 class="rv" id="s3">AdMob：11.5.0 に固定した</h2>
-  <p>AdMob の SDK（<code>swift-package-manager-google-mobile-ads</code>）も、同じ理由で、<strong>11.5.0 に固定</strong>しました（2026 年 7 月 22 日）。</p>
+  <p>AdMob の SDK（<code>swift-package-manager-google-mobile-ads</code>）も同じ理由で<strong>11.5.0 に固定</strong>しました（2026年7月22日）。</p>
   <ul>
-    <li><strong>11.6.0 以降：</strong>Apple 純正の <code>MarketplaceKit</code> に依存するようになり、<strong>Xcode 15.3 以降が必須</strong>になります。Xcode 15.2 では、リンクのときに、<code>Undefined symbols</code>（MarketplaceKit 関連）のエラーで、ビルドが失敗します。</li>
-    <li><strong>11.5.0 の注意：</strong>この版の SDK には、Swift らしい新しいクラス名（<code>BannerView</code>、<code>RewardedAd</code> など）が、まだありません。<code>GAD</code> の接頭辞が付いた、古い名前（<code>GADBannerView</code>、<code>GADRewardedAd</code>、<code>GADRequest</code>、<code>GADMobileAds</code>、<code>GADFullScreenContentDelegate</code> など）を使う必要があります。</li>
+    <li><strong>11.6.0 以降：</strong>Apple 純正の <code>MarketplaceKit</code> に依存するようになって、<strong>Xcode 15.3 以降が必須</strong>になります。Xcode 15.2 だとリンクの段階で <code>Undefined symbols</code>（MarketplaceKit 関連）のエラーが出てビルドが失敗します。</li>
+    <li><strong>11.5.0 の注意：</strong>このバージョンの SDK には、Swift らしい新しいクラス名（<code>BannerView</code>、<code>RewardedAd</code> など）がまだありません。<code>GAD</code> の接頭辞が付いた古い名前（<code>GADBannerView</code>、<code>GADRewardedAd</code>、<code>GADRequest</code>、<code>GADMobileAds</code>、<code>GADFullScreenContentDelegate</code> など）を使います。</li>
   </ul>
-  <p>将来、Xcode を新しくして、版を上げるときは、<strong>版の番号だけでなく、クラス名の書き換えも、必要</strong>になります。記録に、そう書き残してあります。</p>
+  <p>将来 Xcode を新しくしてバージョンを上げるときは、<strong>バージョン番号に加えてクラス名の書き換えも必要</strong>になります。このことも記録に書き残しています。</p>
 
-  <h2 class="rv" id="s4">同じ環境の人に、伝えたいこと</h2>
+  <h2 class="rv" id="s4">同じ環境の人へ</h2>
   <ol>
-    <li><strong>固定は、「Exact Version」で。</strong>「この版以降」の指定のままだと、Xcode が、使えない新しい版を、選んでしまいます。</li>
-    <li><strong>「どの版から壊れるか」を、版の番号で書いておく。</strong>数か月後に、自分が、なぜ固定したかを忘れても、理由が分かります。</li>
-    <li><strong>手元の環境の制約は、クラウドでは、緩められる。</strong>実機の確認は、Xcode Cloud と TestFlight を通せば、古い Mac でも続けられます（ただし、無料枠には、上限があります。<a href="/notes/torecadash-ci/">TestFlight にビルドが来ない件</a>を、参考にしてください）。</li>
+    <li><strong>固定は「Exact Version」にします。</strong>「このバージョン以降」の指定のままだと、Xcode が使えない新しいバージョンを選んでしまいます。</li>
+    <li><strong>どのバージョンから壊れるかを、番号で書いておきます。</strong>数か月後になぜ固定したのかを忘れても、理由が分かります。</li>
+    <li><strong>手元の環境の制約は、クラウドを使えばある程度ゆるくなります。</strong>実機での確認は、Xcode Cloud と TestFlight を通せば古い Mac でも続けられます（ただし無料枠には上限があります。<a href="/notes/torecadash-ci/">TestFlight にビルドが来ない件</a>も参考にしてください）。</li>
   </ol>
 
   <h2 class="rv" id="s5">確認できていないこと</h2>
-  <p>この記事の版の番号は、2026 年 7 月の記録のものです。その後に出た版で、Xcode 15.2 の制約が、どうなっているかは、確かめていません。「この版以降は使えない」という境目は、<strong>その時点での、ビルドの結果</strong>です。</p>
+  <p>この記事のバージョン番号は2026年7月の記録のものです。その後に出たバージョンで Xcode 15.2 の制約がどうなっているかは確かめていません。「このバージョン以降は使えない」という境目は、<strong>その時点でのビルドの結果</strong>です。</p>
 
   <div class="ad-slot" data-slot="footer" hidden></div>
 <!--/ad-->
@@ -101,8 +101,8 @@
   <div class="rule"></div>
   <p class="eyebrow">この話に出てくるもの</p>
   <ul class="plain">
-    <li><a href="/notes/torecadash-ci/">TestFlight にビルドが来ない：Xcode Cloud の月25時間を使い切っていた</a>：同じ環境の、Xcode Cloud の記録</li>
-    <li><a href="/notes/itms-91064/">ITMS-91064「無効なバイナリ」</a>：AdMob まわりの、別の記録</li>
+    <li><a href="/notes/torecadash-ci/">TestFlight にビルドが来ない：Xcode Cloud の月25時間を使い切っていた</a>：同じ環境での Xcode Cloud の記録</li>
+    <li><a href="/notes/itms-91064/">ITMS-91064「無効なバイナリ」</a>：AdMob まわりの別の記録</li>
   </ul>
 
 <!--related-->
@@ -132,7 +132,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/picks/">Picks</a><a href="/calc/">Tools</a><a href="/about/">運営者情報</a><a href="/about/#contact">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

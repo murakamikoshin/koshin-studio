@@ -1,7 +1,7 @@
 {
  "ja": {
   "name": "還る世界",
-  "lead": "色を失った世界に、光の種をまく。<br>緑が戻ったら、人を住まわせて100年を見届ける。",
+  "lead": "灰色に枯れた世界に光の種をまいて緑を戻します。<br>緑が戻ったら人を住まわせて100年を見届けます。",
   "cta": [
    {
     "label": "遊ぶ（無料）",
@@ -52,22 +52,22 @@
    {
     "h": "世界は番号で決まる",
     "html": [
-     "<p>世界は1から99999までの番号から作られます。谷、草原、フィヨルド、砂漠、島、火山、群島、雪原。同じ番号なら、だれが開いても同じ世界になります。番号つきのリンクを送れば、相手も同じ世界で遊べます。何も選ばなければ、その日の世界が出ます。</p>",
-     "<p>ときどき、めずらしい世界に当たります。桜が咲きそろう世界、空の色がおかしい世界、天を衝く一本岩が立つ世界、巨大なカルデラ、湖だらけの世界。家の作りも土地に合わせて変わり、北の国の赤い木の家、白い壁と青い丸屋根、日干し煉瓦の家が建ちます。</p>"
+     "<p>世界は1から99999までの番号から作られます。種類は谷・草原・フィヨルド・砂漠・島・火山・群島・雪原です。同じ番号ならだれが開いても同じ世界になるので、番号つきのリンクを送れば相手も同じ世界で遊べます。何も選ばなければその日の世界が出ます。</p>",
+     "<p>ときどきめずらしい世界に当たります。桜が咲きそろう世界、空の色がおかしい世界、とても高い一本岩が立つ世界、巨大なカルデラ、湖だらけの世界などです。家の作りも土地に合わせて変わります。北の国の赤い木の家、白い壁と青い丸屋根の家、日干し煉瓦の家が建ちます。</p>"
     ]
    },
    {
-    "h": "歩いて、撮る",
+    "h": "歩いて写真を撮る",
     "html": [
-     "<p>「歩く」を押すと、世界の中を一人称で歩けます。スマートフォンは画面の左側で歩き、右側で見回します。パソコンは WASD で歩き、ドラッグで見回します。足元の草は風で揺れ、村では人が行き交います。</p>",
-     "<p>家に近づくと、中に入れます。暖炉の火、食卓、棚の壺。家ごとに暮らしている人数が違います。シャッターを押すと、その場面を写真に残せます。</p>"
+     "<p>「歩く」を押すと世界の中を一人称視点で歩けます。スマートフォンは画面の左側で歩いて右側で見回します。パソコンは WASD で歩いてドラッグで見回します。足元の草は風で揺れ、村では人が行き交います。</p>",
+     "<p>家に近づくと中に入れます。中には暖炉の火や食卓、棚の壺があり、家ごとに暮らしている人数が違います。シャッターを押すとその場面を写真に残せます。</p>"
     ]
    },
    {
     "h": "作りについて",
     "html": [
-     "<p>景色はすべて、その場で計算して描いています。地形はノイズを重ねて作り、世界の種類ごとに山、入り江、砂丘、台地、火口の作り方を変えています。地面の色は、高さと傾きと「緑の戻り具合」から一画素ずつ決めています。空は大気の散乱を計算し、雲が流れ、水面は周りの景色を映します。</p>",
-     "<p>スマートフォンでも動くように、端末の速さを見ながら描く細かさを自動で下げています。表示が重いときは、少し待つと軽くなります。</p>"
+     "<p>景色はすべてその場で計算して描いています。地形はノイズを重ねて作り、世界の種類ごとに山・入り江・砂丘・台地・火口の作り方を変えています。地面の色は高さと傾きと「緑の戻り具合」から一画素ずつ決めています。空は大気の散乱を計算して描いていて、雲が流れ、水面には周りの景色が映ります。</p>",
+     "<p>スマートフォンでも動くように、端末の速さに合わせて描く細かさを自動で下げています。表示が重いときは少し待つと軽くなります。</p>"
     ]
    }
   ],
@@ -78,73 +78,73 @@
    },
    {
     "q": "友達と同じ世界で遊べますか？",
-    "a": "遊べます。世界は番号から作られ、同じ番号ならだれが開いても同じ世界になります。番号つきのリンクを送れば、相手も同じ世界で遊べます。"
+    "a": "遊べます。世界は番号から作られていて、同じ番号ならだれが開いても同じ世界になります。番号つきのリンクを送れば相手も同じ世界で遊べます。"
    },
    {
     "q": "操作は？",
-    "a": "スマートフォンは画面の左側で歩き、右側で見回します。パソコンは WASD で歩き、ドラッグで見回します。"
+    "a": "スマートフォンは画面の左側で歩いて右側で見回します。パソコンは WASD で歩いてドラッグで見回します。"
    },
    {
     "q": "表示が重いときは？",
-    "a": "端末の速さを見ながら、描く細かさを自動で下げています。少し待つと軽くなります。"
+    "a": "端末の速さに合わせて描く細かさを自動で下げています。少し待つと軽くなります。"
    }
   ],
   "title": "還る世界｜灰色の世界を緑に戻す3D箱庭ゲーム（無料・ブラウザ）",
   "description": "灰色に枯れた世界に光の種をまいて、緑をよみがえらせる無料の3D景色ゲーム。谷・島・フィヨルド・砂漠・火山など、番号ごとに違う世界が生まれ、ときどきめずらしい世界に当たります。人を住まわせて100年を見届け、歩いて写真を撮れます。",
-  "proof": "無料・登録なし。スマホでもパソコンでも、ブラウザで動きます",
+  "proof": "無料・登録なし。スマホでもパソコンでもブラウザで動きます",
   "proofIcon": "browser",
   "feats": [
    {
     "icon": "plant",
-    "h": "種をまくと、緑が戻る",
-    "p": "地面をタップすると光の種が落ち、そこから緑が広がります。種は10粒。どこにまくかで、戻る速さが変わります。"
+    "h": "種をまくと緑が戻る",
+    "p": "地面をタップすると光の種が落ちて、そこから緑が広がります。種は10粒で、まく場所によって緑の戻る速さが変わります。"
    },
    {
     "icon": "house-line",
     "h": "村が育つ",
-    "p": "住む人の数を選ぶと、家と畑が増え、道がつながり、やがて教会や塔が建ちます。多すぎれば、景色はまた灰色に。"
+    "p": "住む人の数を選ぶと家と畑が増えて道がつながり、やがて教会や塔が建ちます。人が多すぎると景色はまた灰色に戻ります。"
    },
    {
     "icon": "mountains",
     "h": "世界は番号で決まる",
-    "p": "1から99999までの番号から、谷・草原・フィヨルド・砂漠・島・火山などが生まれます。同じ番号なら、だれが開いても同じ世界です。"
+    "p": "1から99999までの番号から谷・草原・フィヨルド・砂漠・島・火山などの世界ができます。同じ番号ならだれが開いても同じ世界です。"
    },
    {
     "icon": "film-strip",
-    "h": "歩いて、撮る",
-    "p": "一人称で世界の中を歩いて、家の中まで入れます。シャッターで、その場面を写真に残せます。"
+    "h": "歩いて写真を撮る",
+    "p": "一人称視点で世界の中を歩けて、家の中にも入れます。シャッターを押すとその場面を写真に残せます。"
    }
   ],
   "tagline": [
    "灰色の",
-   "世界に、",
+   "世界に",
    "\n",
-   "もう一度、",
-   "緑を。"
+   "種をまいて",
+   "緑を戻す。"
   ],
   "steps": [
    {
     "h": "種をまく",
-    "p": "灰色の地面をタップして、10粒の光の種をまきます。"
+    "p": "灰色の地面をタップして10粒の光の種をまきます。"
    },
    {
     "h": "人を住まわせる",
-    "p": "緑が戻ったら、住む人の数を選びます。何人までなら持つのかは、遊んで確かめてください。"
+    "p": "緑が戻ったら住む人の数を選びます。何人まで持つのかは遊んで確かめてください。"
    },
    {
     "h": "100年を見届ける",
-    "p": "昼と夜がめぐり、村が育っていくのを見守ります。歩いて見て回ることもできます。"
+    "p": "昼と夜が繰り返されて村が育っていくのを眺めます。歩いて見て回ることもできます。"
    }
   ],
   "final": {
-   "h": "今日の世界は、どんな景色か。",
-   "p": "何も選ばなければ、その日の世界が出ます。無料、ブラウザですぐ。"
+   "h": "今日の世界を見てみてください。",
+   "p": "何も選ばなければその日の世界が出ます。無料で、ブラウザですぐ遊べます。"
   },
   "about": {
-   "h": "枯れた景色を、よみがえらせる",
+   "h": "枯れた景色に緑を戻す",
    "p": [
-    "はじめの景色は、草も木も枯れて灰色です。地面をタップすると光の種が落ち、そこから緑が広がります。種は10粒。どこにまくかで、戻る速さが変わります。種が尽きても、緑の縁はゆっくり広がり続けます。",
-    "緑が戻ったら、住む人の数を選びます。少なければ、家と畑が増え、道がつながり、やがて村の真ん中に教会や塔が建ちます。夜には窓に灯りがともります。多すぎれば、緑が削られ、景色はまた灰色に戻っていきます。何人までなら持つのかは、遊んで確かめてください。"
+    "最初は草も木も枯れていて、景色は灰色です。地面をタップすると光の種が落ちて、そこから緑が広がります。種は10粒で、まく場所によって緑の戻る速さが変わります。種がなくなっても緑の縁はゆっくり広がり続けます。",
+    "緑が戻ったら住む人の数を選びます。少なければ家と畑が増えて道がつながり、やがて村の真ん中に教会や塔が建ちます。夜には窓に灯りがともります。多すぎると緑が削られて、景色はまた灰色に戻っていきます。何人まで持つのかは遊んで確かめてください。"
    ]
   }
  },
@@ -202,11 +202,11 @@
     "h": "A world from a number",
     "html": [
      "<p>Each world is generated from a number between 1 and 99,999: valleys, meadows, fjords, deserts, islands, volcanoes, archipelagos and snowfields. The same number always makes the same world, for anyone. Send a link with the number and a friend can play the same world. If you pick nothing, you get the world of the day.</p>",
-     "<p>Sometimes you land on a rare one: a world in full cherry blossom, a world with a strange sky, a single rock spire piercing the clouds, a huge caldera, a land of lakes. Houses follow the land too: red wooden houses of the north, white walls with blue domes, sun-dried brick.</p>"
+     "<p>Sometimes you land on a rare one: a world in full cherry blossom, a world with a strange sky, a single very tall rock spire, a huge caldera, a land of lakes. The houses change with the land too: red wooden houses in the north, white walls with blue domes, or sun-dried brick.</p>"
     ]
    },
    {
-    "h": "Walk, and take photos",
+    "h": "Walk and take photos",
     "html": [
      "<p>Press “walk” (歩く) to walk through the world in first person. On a phone, the left side of the screen moves and the right side looks around. On a computer, WASD moves and dragging looks around. Grass sways in the wind underfoot, and people come and go in the village.</p>",
      "<p>Get close to a house and you can go inside: a fire in the hearth, a dining table, jars on a shelf. Each house has a different number of people living in it. Press the shutter to keep the scene as a photo.</p>"
@@ -247,7 +247,7 @@
    {
     "icon": "house-line",
     "h": "A village grows",
-    "p": "Choose how many people settle. Houses, fields, roads and in time a church or tower appear. Too many, and the land turns gray again."
+    "p": "Choose how many people settle. Houses, fields and roads appear, and later a church or a tower. With too many people the land turns gray again."
    },
    {
     "icon": "mountains",
@@ -256,8 +256,8 @@
    },
    {
     "icon": "film-strip",
-    "h": "Walk, and take photos",
-    "p": "Walk the world in first person, step inside houses, and press the shutter to keep the moment."
+    "h": "Walk and take photos",
+    "p": "Walk through the world in first person and step inside houses. Press the shutter to save the scene as a photo."
    }
   ],
   "tagline": [
@@ -278,11 +278,11 @@
    },
    {
     "h": "Settle people",
-    "p": "When the green is back, choose how many people move in. How many the land can hold is yours to find out."
+    "p": "When the green is back, choose how many people move in. Play to find out how many the land can hold."
    },
    {
     "h": "Watch a century",
-    "p": "Day and night turn as the village grows. You can walk around and look."
+    "p": "Day and night pass while the village grows. You can also walk around and look."
    }
   ],
   "final": {
@@ -290,10 +290,10 @@
    "p": "If you pick nothing, you get the world of the day. Free, in your browser."
   },
   "about": {
-   "h": "Bring a withered land back to life",
+   "h": "Turn a withered land green again",
    "p": [
-    "The first view is gray: grass and trees have withered. Tap the ground and a seed of light falls, and green spreads from there. You have 10 seeds. Where you plant them changes how fast the world recovers. Even after the seeds run out, the edge of the green keeps creeping outward.",
-    "When the green is back, you choose how many people will live there. With few, houses and fields multiply, roads connect, and in time a church or a tower rises in the middle of the village. At night the windows light up. With too many, the green is worn away and the land turns gray again. How many it can hold is for you to find out."
+    "At the start everything is gray, with the grass and trees withered. Tap the ground and a seed of light falls, and green spreads from there. You have 10 seeds. Where you plant them changes how fast the world recovers. Even after the seeds run out, the edge of the green keeps creeping outward.",
+    "When the green is back, you choose how many people will live there. With few, houses and fields multiply, roads connect, and in time a church or a tower rises in the middle of the village. At night the windows light up. With too many, the green is worn away and the land turns gray again. Play to find out how many it can hold."
    ]
   }
  }

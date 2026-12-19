@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -42,7 +42,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/works/#game" style="--i:1">Games</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/calc/" style="--i:3">Tools</a><a href="/en/about/" style="--i:4">About</a><a href="/" hreflang="ja" lang="ja" style="--i:5">日本語</a></nav>
+  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/services/" style="--i:1">Services</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/about/" style="--i:3">About</a><a href="/" hreflang="ja" lang="ja" style="--i:4">日本語</a><a href="/en/contact/" class="nav-cta" style="--i:5">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -52,23 +52,23 @@
   <p class="note"><a href="/notes/match-percent/" hreflang="ja" lang="ja">日本語版</a></p>
 <!--/lang--><!--byline--><p class="note byline">Written by <a href="/en/about/#operator">Koshin</a> (web engineer and app engineer) · published 2026-10-09</p><!--/byline--><p class="lead">Development log of the Anime Type Diagnosis / October 2026</p>
 
-  <p>At the end, the <a href="/en/works/shindananime/" hreflang="en" lang="en">Hardcore Anime Type Diagnosis</a> shows “the one anime of fate” and two runners-up. Each has a number like “match 82%.” At one point this number <strong>disagreed with the ranking</strong>: “a title at 80% was chosen over a title at 82%.” I have re-measured how large the disagreement was, and I am writing it down.</p>
+  <p>At the end, the <a href="/en/works/shindananime/" hreflang="en" lang="en">Hardcore Anime Type Diagnosis</a> shows “the one anime of fate” and two runners-up. Each one comes with a number like “match 82%.” For a while that number <strong>disagreed with the ranking</strong>, so you could get “a title at 80% was chosen over a title at 82%.” I went back and measured how often that happened, and this is the write-up.</p>
 
-  <h2 class="rv" id="s1">The number and the ranking used different yardsticks</h2>
-  <p>The quiz measures taste on 6 axes and computes a “closeness” (cosine similarity) for each title. But the final order is not decided by closeness alone. It is ordered by <strong>closeness × 0.82 plus the title’s rating (stars), popularity, era and taste elements (<code>total</code>)</strong>.</p>
-  <p>However, the match percentage on screen was built from <strong>closeness alone</strong>. The order was by the total and the display by closeness: two yardsticks. A title could rank first by total but have a lower closeness than second place. Then the screen showed “1st 80%, 2nd 82%.”</p>
+  <h2 class="rv" id="s1">The number and the ranking were measured differently</h2>
+  <p>The quiz measures your taste on 6 axes and works out a “closeness” (cosine similarity) for each title. Closeness alone doesn't decide the final order, though. Titles are sorted by <strong>closeness × 0.82 plus the title’s rating (stars), popularity, era and taste elements (<code>total</code>)</strong>.</p>
+  <p>The match percentage on screen, on the other hand, came from <strong>closeness alone</strong>. So the order used the total while the display used closeness. A title could come first on the total and still have lower closeness than the one in second, and then the screen would say “1st 80%, 2nd 82%.”</p>
 
   <h2 class="rv" id="s2">The fix</h2>
-  <p>I changed it so the percentage comes from the same <code>total</code> as the order (September 25, 2026). The same day I fixed another contradiction in the display. Even when an axis bar’s value was exactly 0, it showed “leans X 50%.” It said it leaned when it did not. I made the minimum 51%.</p>
+  <p>On September 25, 2026 I switched the percentage to come from the same <code>total</code> that sets the order. That day I also fixed a smaller contradiction: when an axis bar sat at exactly 0, it still said “leans X 50%,” which claims a lean that isn't there. Now the lowest it shows is 51%.</p>
 
-  <h2 class="rv" id="s3">How big was the disagreement? Measure it</h2>
-  <p>The commit of the time does not keep the proportion. So I measured with the same <strong>1,000 synthetic respondents</strong> (answering all 50 questions) as in <a href="/notes/shindan12/" hreflang="ja" lang="ja">the 12-question article</a> (in Japanese). For the top 3 titles, I compare how the screen display would look in three ways.</p>
+  <h2 class="rv" id="s3">How often did they disagree?</h2>
+  <p>The commit from back then doesn't record how often it happened, so I measured it with the same <strong>1,000 synthetic respondents</strong> (answering all 50 questions) as in <a href="/notes/shindan12/" hreflang="ja" lang="ja">the 12-question article</a> (in Japanese). For the top 3 titles I compared how the screen would look under each display method:</p>
   <ul>
     <li><strong>Old:</strong> integer % computed from closeness.</li>
     <li><strong>Middle:</strong> integer % computed from <code>total</code>.</li>
     <li><strong>Now:</strong> % to one decimal place computed from <code>total</code>.</li>
   </ul>
-  <p>I counted two things. “<strong>Reversal</strong>” is when the 1st place % is lower than the 2nd or 3rd place %. “<strong>Tie</strong>” is when 1st and 2nd look like the same %. Answer noise is small (0.3), medium (0.5) and large (0.8).</p>
+  <p>I counted a “<strong>Reversal</strong>” when 1st place showed a lower % than 2nd or 3rd, and a “<strong>Tie</strong>” when 1st and 2nd showed the same %. I ran it with small (0.3), medium (0.5) and large (0.8) answer noise.</p>
   <div class="scroll rv"><table>
     <tr><th>Display</th><th>Answer noise</th><th class="n">Reversal</th><th class="n">1st and 2nd tied</th></tr>
     <tr><td rowspan="3">Old (closeness, integer)</td><td>Small</td><td class="n">40.3%</td><td class="n">14.1%</td></tr>
@@ -81,22 +81,22 @@
     <tr><td>Medium</td><td class="n">0.0%</td><td class="n">3.9%</td></tr>
     <tr><td>Large</td><td class="n">0.0%</td><td class="n">3.8%</td></tr>
   </table></div>
-  <p><strong>With the old display, the top three were shown in reversed order for 35 to 40% of respondents.</strong> By this calculation about 2 in 5 people saw “the chosen first place is lower than the runner-up.”</p>
+  <p><strong>With the old display, the top three were shown in reversed order for 35 to 40% of respondents.</strong> That works out to roughly 2 in 5 people seeing their top pick scored below a runner-up.</p>
 
-  <h2 class="rv" id="s4">Fixing it produced another problem</h2>
-  <p>Computing from the total made reversals 0%. But with integer percentages, <strong>1st and 2nd looking like the same %</strong> rose to around 30%. The top has titles with close totals. Rounding to integers erases the difference and they gather on the same number.</p>
-  <p>So I changed the display to <strong>one decimal place</strong> (like 99.6%). Ties dropped to about 4%. It does not reach 0% because sometimes the totals really differ by less than 0.1%.</p>
+  <h2 class="rv" id="s4">The fix caused a new problem</h2>
+  <p>Using the total brought reversals down to 0%. With whole-number percentages, though, the share where <strong>1st and 2nd look like the same %</strong> went up to around 30%. The titles near the top tend to have close totals, and rounding to integers wipes out the gap so they land on the same number.</p>
+  <p>I changed the display to <strong>one decimal place</strong> (like 99.6%), and ties fell to about 4%. They don't hit 0% because sometimes the totals really are less than 0.1% apart.</p>
 
-  <h2 class="rv" id="s5">Weak points of this measurement</h2>
+  <h2 class="rv" id="s5">Limits of this measurement</h2>
   <ul>
-    <li><strong>The respondents are synthetic.</strong> Real people answer differently.</li>
-    <li><strong>“Old” is a reconstruction: today’s ordering with the old display method applied.</strong> I did not run the code of that time. At the time, ratings and taste boosts had no cap, and the results may have differed.</li>
-    <li>What I measured is only “does the display agree with the ranking,” not “is the ranking right for that person.”</li>
+    <li><strong>The respondents are synthetic.</strong> Real people won't answer the same way.</li>
+    <li><strong>“Old” is a reconstruction: today’s ordering with the old display method applied.</strong> I didn't run the code from back then. Ratings and taste boosts had no cap at that point, so the real numbers may have been different.</li>
+    <li>This only checks whether the display agrees with the ranking. Whether the ranking suits the person is a separate question I didn't measure.</li>
   </ul>
 
   <h2 class="rv" id="s6">What I learned</h2>
   <blockquote>Make the number you show from the same yardstick you used to sort.</blockquote>
-  <p>It sounds obvious, but as calculations were added, only the order changed and the displayed number was left behind. Another point: <strong>rounding can erase a difference in rank</strong>. Where differences are small, just adding one digit brings back the visible order.</p>
+  <p>Obvious when you say it, but as I added more to the calculation, only the order got updated and the displayed number stayed on the old formula. The other lesson is that <strong>rounding can erase a difference in rank</strong>. When the gaps are small, showing one more digit is enough to make the order visible again.</p>
   <p class="note">The numbers in this article were measured on October 8, 2026 with 1,000 synthetic respondents (random numbers fixed). The commit record of that time is September 25, 2026.</p>
 
   <p class="note">This is the English version of <a href="/notes/match-percent/" hreflang="ja" lang="ja">the original Japanese article</a>.</p>
@@ -112,7 +112,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/en/" hreflang="en" lang="en">English</a><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/about/#contact" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a></nav>
+  <nav><a href="/en/works/" hreflang="en" lang="en">Works</a><a href="/en/services/" hreflang="en" lang="en">Services</a><a href="/en/notes/" hreflang="en" lang="en">Notes</a><a href="/en/calc/" hreflang="en" lang="en">Calculators</a><a href="/en/about/" hreflang="en" lang="en">About</a><a href="/en/contact/" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a><a href="/" hreflang="ja" lang="ja">日本語</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

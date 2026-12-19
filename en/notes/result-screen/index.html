@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -42,7 +42,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/works/#game" style="--i:1">Games</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/calc/" style="--i:3">Tools</a><a href="/en/about/" style="--i:4">About</a><a href="/" hreflang="ja" lang="ja" style="--i:5">日本語</a></nav>
+  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/services/" style="--i:1">Services</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/about/" style="--i:3">About</a><a href="/" hreflang="ja" lang="ja" style="--i:4">日本語</a><a href="/en/contact/" class="nav-cta" style="--i:5">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -52,45 +52,45 @@
   <p class="note"><a href="/notes/result-screen/" hreflang="ja" lang="ja">日本語版</a></p>
 <!--/lang--><!--byline--><p class="note byline">Written by <a href="/en/about/#operator">Koshin</a> (web engineer and app engineer) · published 2026-10-09</p><!--/byline--><p class="lead">Development log of the Anime Type Diagnosis / October 2026</p>
 
-  <p>The result screen of the <a href="/en/works/shindananime/" hreflang="en" lang="en">Hardcore Anime Type Diagnosis</a> shows the cover of your title of fate and “where to watch” buttons. When I first built it, both the buttons and the images <strong>showed things that differed from reality</strong>. I recounted with my own data how large the difference was, and I am writing it down.</p>
+  <p>The result screen of the <a href="/en/works/shindananime/" hreflang="en" lang="en">Hardcore Anime Type Diagnosis</a> shows the cover of your title of fate and “where to watch” buttons. In the first version, both the buttons and the images <strong>showed things that differed from reality</strong>. I went back to my data to count how far off they were.</p>
 
   <h2 class="rv" id="s1">The streaming buttons were the same two for every title</h2>
-  <p>In the first version, the streaming buttons on the result screen were <strong>only DMM TV and U-NEXT</strong>, the same two for any title. Pressing a button goes to that service’s search page. But the title is not necessarily available there.</p>
-  <p>The quiz data includes, for each title, “which services stream it” (Filmarks streaming information). Of 6,091 titles, <strong>4,489 (73.7%)</strong> have this. Counting whether the two buttons of that time really pointed to a place where you can watch, for these 4,489:</p>
+  <p>At first the result screen had streaming buttons for <strong>only DMM TV and U-NEXT</strong>, the same two for every title. A button takes you to that service’s search page, but the title isn't always on that service.</p>
+  <p>The quiz data records which services stream each title (from Filmarks streaming information), and <strong>4,489 (73.7%)</strong> of the 6,091 titles have it. For those 4,489, I checked whether the two old buttons actually led somewhere you could watch:</p>
   <div class="scroll rv"><table>
     <tr><th>The two buttons of that time</th><th class="n">Titles</th><th class="n">Share</th></tr>
     <tr><td>Both point to a place you can watch</td><td class="n">3,192</td><td class="n">71.1%</td></tr>
     <tr><td>At least one points to a place you cannot watch</td><td class="n">1,297</td><td class="n">28.9%</td></tr>
     <tr><td>&nbsp;&nbsp;of which both are places you cannot watch</td><td class="n">295</td><td class="n">6.6%</td></tr>
   </table></div>
-  <p>For one title in three or four, pressing the button did not find the title. It ended in “page not found.”</p>
+  <p>For roughly one title in three or four, the button didn't find the title and you ended up on “page not found.”</p>
 
-  <h2 class="rv" id="s2">The fix: narrow by real availability</h2>
+  <h2 class="rv" id="s2">The fix: only show services that have the title</h2>
   <ul>
-    <li>I <strong>increased the services from 2 to 12</strong> (Netflix, Prime Video, Disney+, U-NEXT, Hulu, DMM TV, ABEMA, d Anime Store, FOD, TELASA, Lemino, Bandai Channel). I opened the search URLs in a browser to check them.</li>
-    <li>Buttons are made <strong>only for services in that title’s availability</strong>.</li>
-    <li>But showing all of them would stretch the result card too tall. I sort by major services first (priority Netflix, Prime Video, Disney+, U-NEXT, Hulu) and show <strong>only the top 3</strong>.</li>
-    <li>For titles with unknown availability (the remaining 26.3%), there is no way to check, so I show the top 3 by popularity as before.</li>
+    <li>I <strong>increased the services from 2 to 12</strong> (Netflix, Prime Video, Disney+, U-NEXT, Hulu, DMM TV, ABEMA, d Anime Store, FOD, TELASA, Lemino, Bandai Channel). I opened each search URL in a browser to check it worked.</li>
+    <li>A title gets buttons <strong>only for services in that title’s availability</strong>.</li>
+    <li>Showing every one would make the result card too tall, so I put the big services first (in the order Netflix, Prime Video, Disney+, U-NEXT, Hulu) and show <strong>only the top 3</strong>.</li>
+    <li>For titles with unknown availability (the other 26.3%) I can't check, so they get the 3 most popular services like before.</li>
   </ul>
-  <p>Along the way I noticed that DMM TV’s search URL returned 404 (I changed <code>/vod/search/</code> to <code>/vod/list/</code>).</p>
-  <p class="note">Availability is as of the time the data was collected. Streaming changes, so a title may not still be there when you press the button.</p>
+  <p>While doing this I noticed DMM TV’s search URL was returning 404 (I changed <code>/vod/search/</code> to <code>/vod/list/</code>).</p>
+  <p class="note">Availability is as of when the data was collected. Streaming lineups change, so a title may be gone by the time you press the button.</p>
 
-  <h2 class="rv" id="s3">The same thing was happening with images</h2>
-  <p>Some cover images were wrong or did not appear.</p>
+  <h2 class="rv" id="s3">The images had the same problem</h2>
+  <p>Some cover images were wrong, and some didn't show up at all.</p>
   <ul>
-    <li><strong>http images do not appear.</strong> The quiz is served over https. If an image URL is <code>http://</code>, the browser blocks it as mixed content. (One official site had no certificate at all.) I treat http images as “none” and fill from an https image that comes later.</li>
-    <li><strong>Placeholder pictures were shown as real.</strong> “No image” placeholders and generic images shared by an official site are not the actual art. I now reject them.</li>
-    <li><strong>Logos got mixed in.</strong> Filmarks’ sharing image is a 240×240 square, and if the poster is not square, the company’s logo is put in the margin. I changed it to prefer another image embedded in the page (260×364, kept in the poster ratio). After re-fetching all 7,247 entries, the number using a poster-ratio image rose to 4,477 (89 are still in the old shape).</li>
-    <li><strong>No image at all.</strong> Most of the cause was that Annict and Filmarks split titles differently, so matching titles failed. By filling from images of the same series, the share with an image went <strong>from 77% to 86%</strong>.</li>
+    <li><strong>http images do not appear.</strong> The quiz is served over https, so the browser blocks any <code>http://</code> image as mixed content. (One official site had no certificate at all.) I now treat http images as missing and use a later https image instead.</li>
+    <li><strong>Placeholder pictures were shown as real.</strong> “No image” placeholders and generic images an official site reuses everywhere aren't the actual art, so I reject them now.</li>
+    <li><strong>Logos got mixed in.</strong> Filmarks’ sharing image is a 240×240 square, and when the poster isn't square they fill the margin with their logo. I switched to preferring another image on the page (260×364, which keeps the poster ratio). After fetching all 7,247 entries again, 4,477 use a poster-ratio image (89 are still the old shape).</li>
+    <li><strong>No image at all.</strong> Mostly this was because Annict and Filmarks split titles differently, so the titles didn't match up. Borrowing images from the same series took the share with an image <strong>from 77% to 86%</strong>.</li>
   </ul>
-  <p>In the end, <strong>92.5%</strong> of the 6,091 titles used by the quiz have an image.</p>
+  <p>Now <strong>92.5%</strong> of the 6,091 titles in the quiz have an image.</p>
 
   <h2 class="rv" id="s4">What I learned</h2>
-  <blockquote>On a result screen, trust is decided less by looks than by “what happens when I press it.”</blockquote>
+  <blockquote>People trust a result screen based on what happens when they tap it, more than on how it looks.</blockquote>
   <ul>
-    <li><strong>Showing the same thing to everyone is easy, but wrong nearly 3 times in 10.</strong> Look at the real situation (availability) and narrow.</li>
-    <li><strong>Decide what to show when you “don’t know.”</strong> For the 26.3% with unknown availability, I fell back to the normal top 3.</li>
-    <li><strong>Reject what is not the real thing.</strong> Placeholders, generic images and images with a logo are worse than a blank, I decided.</li>
+    <li><strong>Showing the same thing to everyone is easy, but wrong nearly 3 times in 10.</strong> Check the real data (availability) and filter on it.</li>
+    <li><strong>Decide what to show when you “don’t know.”</strong> For the 26.3% with unknown availability I fall back to the usual top 3.</li>
+    <li><strong>Reject what is not the real thing.</strong> I decided a blank is better than a placeholder, a generic image or one with a logo on it.</li>
   </ul>
   <p class="note">The shares in this article were counted on the quiz data (6,091 titles) as of October 8, 2026. The image counts come from the commit record (September 25, 2026).</p>
 
@@ -107,7 +107,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/en/" hreflang="en" lang="en">English</a><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/about/#contact" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a></nav>
+  <nav><a href="/en/works/" hreflang="en" lang="en">Works</a><a href="/en/services/" hreflang="en" lang="en">Services</a><a href="/en/notes/" hreflang="en" lang="en">Notes</a><a href="/en/calc/" hreflang="en" lang="en">Calculators</a><a href="/en/about/" hreflang="en" lang="en">About</a><a href="/en/contact/" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a><a href="/" hreflang="ja" lang="ja">日本語</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

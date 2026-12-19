@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -40,7 +40,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="Main"><a href="/en/works/" aria-current="page" style="--i:0">Works</a><a href="/en/works/#game" style="--i:1">Games</a><a href="/en/notes/" style="--i:2">Notes</a><a href="/en/calc/" style="--i:3">Tools</a><a href="/en/about/" style="--i:4">About</a><a href="/" hreflang="ja" lang="ja" style="--i:5">日本語</a></nav>
+  <nav aria-label="Main"><a href="/en/works/" aria-current="page" style="--i:0">Works</a><a href="/en/services/" style="--i:1">Services</a><a href="/en/notes/" style="--i:2">Notes</a><a href="/en/about/" style="--i:3">About</a><a href="/" hreflang="ja" lang="ja" style="--i:4">日本語</a><a href="/en/contact/" class="nav-cta" style="--i:5">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -49,39 +49,39 @@
   <div class="rule"></div>
 <!--lang-->
   <p class="note"><a href="/works/danmaku-maker/guide" hreflang="ja" lang="ja">日本語版</a></p>
-<!--/lang-->  <p class="lead">Dodge, defeat, build, and send it to a friend.</p>
-  <p>Danmaku Maker is an iPhone and iPad game where you build bullet-hell (danmaku) stages and play stages made by people around the world. This guide covers how to play, how to dodge better, and the rules for building and publishing stages, using the app’s real values.</p>
+<!--/lang-->  <p class="lead">Dodge bullets, beat bosses, build your own stages and send them to friends.</p>
+  <p>Danmaku Maker is an iPhone and iPad game where you build bullet-hell (danmaku) stages and play stages made by people around the world. Here I go over how to play, some dodging tips, and the rules for building and publishing stages. The numbers are the actual values the app uses.</p>
   <p><a class="btn" href="https://apps.apple.com/app/id6824245206" rel="noopener">Open in the App Store</a> <a class="btn ghost" href="/en/works/danmaku-maker/try/" hreflang="en" lang="en">Try it in your browser (free)</a></p>
 
   <h2 class="rv" id="s1">Controls</h2>
-  <p>Drag anywhere on the screen and your ship moves by the same amount (<strong>relative movement</strong>). You never touch the ship itself, so your finger never hides it. In boss fights, your ship fires automatically.</p>
+  <p>Drag anywhere on the screen and your ship moves by the same amount (<strong>relative movement</strong>). Since you never touch the ship, your finger doesn't cover it. In boss fights it fires on its own.</p>
 
   <h2 class="rv" id="s2">Four ways to play</h2>
   <ul>
     <li><strong>Survive</strong>: last the set time without being hit.</li>
     <li><strong>Defeat the boss</strong>: chip the boss’s HP to zero with auto-fire.</li>
-    <li><strong>Damage race</strong>: the boss has infinite HP; survive to the time limit and your total damage is recorded.</li>
+    <li><strong>Damage race</strong>: the boss has infinite HP. Survive until time runs out and your total damage is recorded.</li>
     <li><strong>Boss rush</strong>: play scenes in order (mid-boss → minions only → final boss, and so on).</li>
   </ul>
-  <p>Some stages give you <strong>lives</strong> (1 to 5). Each hit costs one and removes that bullet. There are no invincibility frames after a hit. At zero, you fail.</p>
+  <p>Some stages give you <strong>lives</strong> (1 to 5). Each hit costs one life and removes that bullet. You don't get invincibility frames after a hit, and when you run out, you fail.</p>
 
   <h2 class="rv" id="s3">How to dodge better</h2>
   <h3>The hitbox is smaller than it looks</h3>
-  <p>You are hit only when <strong>a bullet’s center comes within 5.5 px of your ship’s center</strong>. Bullets are drawn with a 6 px colored radius, so a visual graze does not count. Gaps are wider than they look.</p>
+  <p>You are hit only when <strong>a bullet’s center comes within 5.5 px of your ship’s center</strong>. Bullets are drawn with a 6 px colored radius, so just brushing one on screen doesn't count, and the gaps are wider than they look.</p>
   <h3>Check whether aimed shots are odd or even</h3>
-  <p>With an <strong>odd</strong> number of aimed bullets, the middle one comes straight at where you are, so standing still gets you hit; keep drifting sideways. With an <strong>even</strong> number, where you stand is exactly a gap, so stay put instead of panicking.</p>
+  <p>With an <strong>odd</strong> number of aimed bullets, the middle one comes straight at you, so if you stand still you'll get hit. Keep drifting sideways. With an <strong>even</strong> number, the spot you're on is right in a gap, so stay put and don't panic.</p>
   <h3>For rotating rings, get between the arms</h3>
-  <p>When a ring pattern rotates, each bullet still flies straight. Step between two arms and shift slowly with the rotation. In a true spiral the bullets themselves curve, and the arms sweep around toward you, so move outward early.</p>
+  <p>In a rotating ring, each bullet still flies in a straight line. Get between two arms and drift slowly with the rotation. In a true spiral the bullets themselves curve and the arms sweep around toward you, so move outward early.</p>
   <h3>Lure homing bullets, then sidestep</h3>
-  <p>Homing bullets can only turn for <strong>2.5 seconds</strong> after they are fired. Instead of running around, let them come close and then step sideways; they cannot turn sharply enough.</p>
+  <p>Homing bullets can only turn for <strong>2.5 seconds</strong> after they are fired. Don't run around. Let them get close and then step sideways, because they can't turn that sharply.</p>
   <h3>Use boss phase changes to reset</h3>
-  <p>As the boss loses HP it moves from phase 1 to 2 to 3, and <strong>every bullet on screen disappears at the moment the phase changes</strong>. Use that instant to move back to a safe spot.</p>
-  <p>The math behind each pattern, with live demos, is in <a href="/en/notes/danmaku-patterns/" hreflang="en" lang="en">how bullet-hell patterns work</a>.</p>
+  <p>As the boss loses HP it moves from phase 1 to 2 to 3, and <strong>every bullet on screen disappears at the moment the phase changes</strong>. That's your chance to get back to a safe spot.</p>
+  <p>If you want the math behind each pattern (with live demos), see <a href="/en/notes/danmaku-patterns/" hreflang="en" lang="en">how bullet-hell patterns work</a>.</p>
 
   <h2 class="rv" id="s4">Revives and rankings</h2>
   <ul>
     <li>After a hit you can <strong>revive</strong> on the spot by watching an ad, <strong>once per play</strong> (free and unlimited with the Remove Ads purchase).</li>
-    <li><strong>Clears that used a revive do not count toward rankings or clear counts.</strong> Go without one for records.</li>
+    <li><strong>Clears that used a revive do not count toward rankings or clear counts.</strong> If you're going for a record, don't revive.</li>
     <li>Rankings list plays made with the shot style the stage’s creator chose.</li>
     <li>The name shown in rankings and comments is the same across all stages.</li>
   </ul>
@@ -89,31 +89,31 @@
   <h2 class="rv" id="s5">Building a stage</h2>
   <ol>
     <li>Choose the clear condition: survive, defeat the boss, damage race or boss rush.</li>
-    <li>Place emitters (<strong>up to 16</strong>). For each, set the pattern, color, speed, interval, angle, and when it starts and stops firing. A live preview shows the motion as you edit.</li>
+    <li>Place emitters (<strong>up to 16</strong>). Each one gets its own pattern, color, speed, interval and angle, plus when it starts and stops firing. You can watch a live preview while you edit.</li>
     <li>Choose the boss’s look and size, minions, music, and the look of bullets and background.</li>
-    <li><strong>Clear it yourself in a test play.</strong> Any change means clearing it again.</li>
+    <li><strong>Clear it yourself in a test play.</strong> If you change anything, you have to clear it again.</li>
   </ol>
-  <p>Stages save automatically, and you can play and edit them any time without publishing. In boss fights, emitters stick to the boss, and you can assign emitters to each phase.</p>
-  <p>With Pattern Maker (a one-time purchase), draw a line with your finger and bullets follow it at the speed you drew.</p>
+  <p>Stages save automatically, and you can play and edit them whenever you like without publishing. In boss fights the emitters stay attached to the boss, and you can give each phase its own emitters.</p>
+  <p>Pattern Maker (a one-time purchase) lets you draw a line with your finger, and bullets follow it at the speed you drew it.</p>
 
   <h2 class="rv" id="s6">Publishing rules</h2>
   <ul>
     <li>Publishing, liking and reporting need Sign in with Apple. Playing does not.</li>
-    <li><strong>Only stages the creator has cleared</strong> appear in the world list. Stages you have not cleared can still be shared with people who have the link, without appearing in the list.</li>
-    <li>You can publish <strong>5 stages a day</strong> to the world (counted in Japan time). Each ad you watch adds one more. With Remove Ads or the Lifetime Pack there is no daily limit (apart from a separate anti-spam cap of 30 a day). Link-only stages do not count.</li>
+    <li><strong>Only stages the creator has cleared</strong> appear in the world list. You can still share a stage you haven't cleared by link. It just won't show up in the list.</li>
+    <li>You can publish <strong>5 stages a day</strong> to the world (counted in Japan time). Watching an ad gives you one more. With Remove Ads or the Lifetime Pack there is no daily limit (apart from a separate anti-spam cap of 30 a day). Link-only stages do not count.</li>
     <li>Stages made with purchased patterns can be played by everyone without buying anything.</li>
-    <li>You can remove a published stage later. Its rankings, comments and likes are removed with it.</li>
+    <li>You can take a published stage down later, and its rankings, comments and likes go with it.</li>
   </ul>
 
   <h2 class="rv" id="s7">FAQ</h2>
   <h3>Are any stages locked behind a purchase?</h3>
-  <p>No. Purchases add patterns and looks for building stages. Stages made with paid items can be played by everyone.</p>
+  <p>No. Purchases only add patterns and looks for building. Anyone can play stages made with paid items.</p>
   <h3>Can I play on Android or a computer?</h3>
   <p>The app is iPhone and iPad only. There is a free <a href="/en/works/danmaku-maker/try/" hreflang="en" lang="en">browser trial</a> (no sign-up) for phones and computers.</p>
   <h3>Which languages does it support?</h3>
   <p>The app is fully translated into 10 languages, and stages from players worldwide appear in the same lists.</p>
   <h3>A stage seems impossible. Any tips?</h3>
-  <p>Every published stage has been cleared by its creator. Hold still for a moment, check whether the bullets are odd or even and whether they rotate or curve, and then decide how to move.</p>
+  <p>Its creator has cleared every published stage, so it can be done. Hold still for a second, see whether the bullets are odd or even and whether they rotate or curve, then work out how to move.</p>
 
   <p class="note">This is the English version of <a href="/works/danmaku-maker/guide" hreflang="ja" lang="ja">the Japanese guide</a>.</p>
   <p style="margin-top:var(--s-500)"><a class="btn" href="https://apps.apple.com/app/id6824245206" rel="noopener">Open in the App Store</a></p>
@@ -122,7 +122,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/en/" hreflang="en" lang="en">English</a><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/about/#contact" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a></nav>
+  <nav><a href="/en/works/" hreflang="en" lang="en">Works</a><a href="/en/services/" hreflang="en" lang="en">Services</a><a href="/en/notes/" hreflang="en" lang="en">Notes</a><a href="/en/calc/" hreflang="en" lang="en">Calculators</a><a href="/en/about/" hreflang="en" lang="en">About</a><a href="/en/contact/" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a><a href="/" hreflang="ja" lang="ja">日本語</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

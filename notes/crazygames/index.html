@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -41,7 +41,7 @@
 <a class="skip" href="#main">本文へスキップ</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/works/#game" style="--i:1">Games</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/picks/" style="--i:3">Picks</a><a href="/calc/" style="--i:4">Tools</a><a href="/about/" style="--i:5">About</a></nav>
+  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/services/" style="--i:1">Services</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/about/" style="--i:3">About</a><a href="/contact/" class="nav-cta" style="--i:4">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -51,28 +51,28 @@
   <p class="note"><a href="/en/notes/crazygames/" hreflang="en" lang="en">English version</a></p>
 <!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-08</p><!--/byline--><p class="lead">すし積む 開発の記録 ／ 2026年10月</p>
 
-  <p><a href="/works/sushitsumu/">すし積む</a>を、ブラウザゲームのポータル CrazyGames に出したところ、審査に落ちました。理由は、「全体の品質が期待に達していない」としか書かれていません。そこで、自分で撮って、探しました。見つかったのは、四つです。コミットに残っている記録で書きます。</p>
+  <p><a href="/works/sushitsumu/">すし積む</a>をブラウザゲームのポータル CrazyGames に出したら、審査に落ちました。理由は「全体の品質が期待に達していない」としか書かれていません。そこで自分で画面を撮って原因を探したら、四つ見つかりました。コミットに残っている記録をもとに書きます。</p>
 <!--toc-->
   <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">理由が書かれていないとき</a></li><li><a href="#s2">見つかった四つ</a></li><li><a href="#s3">直し方：測ってから選ぶ</a></li><li><a href="#s4">分かったこと</a></li></ol></nav>
 <!--/toc-->
   <h2 class="rv" id="s1">理由が書かれていないとき</h2>
-  <p>「品質」と言われても、どこが悪いのか分かりません。コミットには、「実際に撮ってみると、心当たりがあった」とあります。審査する人は、数分だけ触って、画面を見て判断します。その人の目に映った画面を、自分でも撮って見ることにしました。</p>
+  <p>「品質」と言われても、どこが悪いのか分かりません。コミットには「実際に撮ってみると、心当たりがあった」とあります。審査する人は数分だけ触って、画面を見て判断します。なので、その人の目に映った画面を自分でも撮って見てみました。</p>
 
   <h2 class="rv" id="s2">見つかった四つ</h2>
   <h3>1. 画面を横切る黒い直線</h3>
-  <p>背景を暗くする処理が、壁から床に変わる線をそのまま残していて、<strong>画面を横切る黒い直線</strong>と、桶の縁の<strong>縦の継ぎ目</strong>が出ていました。壊れて見えます。境目を溶かして、端の消し方を直線から曲線に変えました。</p>
+  <p>背景を暗くする処理が壁から床に変わる線をそのまま残していて、<strong>画面を横切る黒い直線</strong>と桶の縁の<strong>縦の継ぎ目</strong>が出ていました。これだと壊れて見えます。境目をなじませて、端の消し方を直線から曲線に変えました。</p>
 
-  <h3>2. 広い画面で、遊ぶ場所が30%しかない</h3>
-  <p>広い画面で、遊ぶ場所が画面の30%しか占めておらず、残りは暗いだけの場所でした。そこで、左に<strong>段の並び</strong>（何が何に育つか）を立てました。合体するゲームで、最初に探されるものを、図鑑の中にしまっていたのです。</p>
+  <h3>2. 広い画面で遊ぶ場所が30%しかない</h3>
+  <p>広い画面だと、遊ぶ場所が画面の30%しかなく、残りは暗いだけでした。そこで左側に<strong>段の並び</strong>（何が何に育つか）を置きました。合体するゲームでは最初にこれが探されるのに、図鑑の中にしまい込んでいました。</p>
 
-  <h3>3. まだ出していない段の影が、見えない</h3>
-  <p>まだ出していない段は、影で置いてあります。ところが、暗い所に焦茶の影を描いていたので、見えていませんでした。明るい影を渡せるようにしました。</p>
+  <h3>3. まだ出していない段の影が見えない</h3>
+  <p>まだ出していない段は影で置いてあります。ところが暗い所に焦茶の影を描いていたので、見えていませんでした。明るい影を指定できるようにしました。</p>
 
-  <h3>4. 緊張が、一度も起きない</h3>
-  <p>四つ目は、見た目より重い原因でした。自動プレイで測ると、一戦は<strong>中央値 594 手、7分半</strong>。コミットには「人が遊べば30分」とあります。桶がいつまでも埋まらず、<strong>危ない場面が最後まで来ない</strong>。審査で数分触られる間に、緊張が一度も起きていませんでした。</p>
+  <h3>4. 緊張が一度も起きない</h3>
+  <p>四つ目は見た目より重い問題でした。自動プレイで測ると、一戦は<strong>中央値 594 手、7分半</strong>。コミットには「人が遊べば30分」とあります。桶がいつまでも埋まらないので、<strong>危ない場面が最後まで来ません</strong>。審査で数分触られる間に、緊張する場面が一度もありませんでした。</p>
 
   <h2 class="rv" id="s3">直し方：測ってから選ぶ</h2>
-  <p>ここでは、段の寸法と面積比は触らないと決めました。合体して大きくなる感じを損なわずに直せる所を、自動プレイで測って選んでいます。釣り合いを測る道具にも、寸法と、出るネタの割り振りを外から差し替える窓を足して、候補をまとめて回して比べました。</p>
+  <p>段の寸法と面積比は触らないと決めて、合体して大きくなる感じを損なわずに直せる所を自動プレイで測って選びました。バランスを測る道具にも、寸法と出るネタの割り振りを外から差し替えられる口を足して、候補をまとめて回して比べています。</p>
   <div class="scroll rv"><table>
     <tr><th>変えたもの</th><th class="n">前</th><th class="n">後</th></tr>
     <tr><td>降ってくるネタ</td><td class="n">3種</td><td class="n">5種（サーモン・マグロを追加）</td></tr>
@@ -82,18 +82,18 @@
     <tr><td>穴子→伊勢海老の面積比</td><td class="n">1.76</td><td class="n">1.40</td></tr>
     <tr><td>金の桶が二つ並ぶときの余り</td><td class="n">0px</td><td class="n">36px</td></tr>
   </table></div>
-  <p>金の桶が二つ並べるようになって、<strong>W 金の桶</strong>（金の桶同士の合体）が、実戦で成り立つようになりました。この処理は前からあったのに、300戦で一度も出ていませんでした。一戦が半分の長さになったので、点も2割ほど下がりました（自動プレイの中央値 59,305 から 46,529）。番付のしきい値は取り直しています。</p>
+  <p>金の桶が二つ並べるようになったので、<strong>W 金の桶</strong>（金の桶同士の合体）が実戦で起きるようになりました。この処理は前からあったのに、300戦で一度も出ていませんでした。一戦が半分の長さになったぶん、点も2割ほど下がりました（自動プレイの中央値 59,305 から 46,529）。番付のしきい値は取り直しています。</p>
 
   <h2 class="rv" id="s4">分かったこと</h2>
-  <blockquote>「品質が低い」は、四つの別々の問題だった。</blockquote>
-  <p>うち二つは「見た目」、一つは「情報の置き場所」、最後の一つは「遊びの中身」でした。理由が書かれていないとき、最初にやることは、<strong>相手が見た画面を、自分でも見ること</strong>だと思います。数分しか触らない人にとって、30分かけて育つ緊張は、存在しないのと同じでした。</p>
-  <p class="note">この記事は、コミット（2026年9月10日）の記録から書きました。再審査の結果は、ここには書いていません。</p>
+  <blockquote>「品質が低い」の中身は、四つの別々の問題だった。</blockquote>
+  <p>二つは見た目、一つは情報の置き場所、最後の一つは遊びの中身の問題でした。理由が書かれていないときは、まず<strong>相手が見た画面を自分でも見る</strong>のがいいと思います。数分しか触らない人には、30分かけて高まる緊張は無いのと同じでした。</p>
+  <p class="note">この記事はコミット（2026年9月10日）の記録から書きました。再審査の結果はここには書いていません。</p>
 
   <div class="ad-slot" data-slot="footer" hidden></div>
 <!--/ad-->
 
   <div class="rule"></div>
-  <p class="eyebrow">この話に出てくるもの</p>
+  <p class="eyebrow">この記事に出てくるもの</p>
   <ul class="plain">
     <li><a href="/works/sushitsumu/">すし積む（作品ページ）</a>：落ち物パズルのゲーム</li>
     <li><a href="/notes/anago/">穴子がデカすぎた話</a>：寸法を測って直した、このひとつ前の記録</li>
@@ -127,7 +127,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/picks/">Picks</a><a href="/calc/">Tools</a><a href="/about/">運営者情報</a><a href="/about/#contact">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -42,7 +42,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/works/#game" style="--i:1">Games</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/calc/" style="--i:3">Tools</a><a href="/en/about/" style="--i:4">About</a><a href="/" hreflang="ja" lang="ja" style="--i:5">日本語</a></nav>
+  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/services/" style="--i:1">Services</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/about/" style="--i:3">About</a><a href="/" hreflang="ja" lang="ja" style="--i:4">日本語</a><a href="/en/contact/" class="nav-cta" style="--i:5">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -53,20 +53,20 @@
   <p class="note"><a href="/notes/scheduled-jobs/" hreflang="ja" lang="ja">日本語版</a></p>
 <!--/lang--><!--byline--><p class="note byline">Written by <a href="/en/about/#operator">Koshin</a> (web engineer and app engineer) · published 2026-11-07</p><!--/byline--><p class="lead">Development log of Toreca Dash / 9 records in one place</p>
   <!--sunset--><p class="note"><strong>Toreca Dash ended its service on November 22, 2026.</strong> It is no longer available on the App Store. This article stays up as a development log.</p><!--/sunset-->
-  <p>Behind Toreca Dash, hundreds of jobs run hourly and daily. It is a place full of bugs nobody notices: jobs that stopped, and jobs that run far too often. These are nine things that happened with scheduled jobs and server operations, and how they were fixed, in the order they happened.</p>
-  <p class="note">Each section was first published as a separate record (from 2026-10). Numbers and sources are as in the work logs of the time. They were gathered into one article per theme on 7 November 2026.</p>
+  <p>Behind Toreca Dash, hundreds of jobs run every hour and every day. Bugs pile up there without anyone noticing, like jobs that quietly stopped or jobs running far more often than they should. Below are nine problems I ran into with scheduled jobs and server operations, and how I fixed them, in the order they happened.</p>
+  <p class="note">Each section was first published as a separate record (from 2026-10). Numbers and sources come from the work logs at the time. I combined them into one article per theme on 7 November 2026.</p>
 
     <nav class="toc" aria-label="Contents"><p>Contents</p><ol><li><a href="#s1">Moving from Cloud Functions to a ¥4,300 server</a></li><li><a href="#s2">A secret token was in the logs in plain text</a></li><li><a href="#s3">I fixed a timeout three times and it did not stop</a></li><li><a href="#s4">“Automate everything that can be”</a></li><li><a href="#s5">“The server went down and I cannot recover it” was wrong</a></li><li><a href="#s6">Checks that logged “deferred to next run” had never run</a></li><li><a href="#s7">Before widening concurrency slots</a></li><li><a href="#s8">Four things from a full sweep of 61 audits</a></li><li><a href="#s9">Every deploy re-ran the daily jobs</a></li><li><a href="#s10">Key points of each</a></li></ol></nav>
   <h2 class="rv" id="s1">Moving from Cloud Functions to a ¥4,300 server: ¥3,700 a day, Yahoo! failing in the EEA, and five traps</h2>
   <p class="note">Record from 2026-10-17.</p>
-<p>The back end of my iPhone app Toreca Dash originally ran on Google Cloud Functions (billed per function for the time it runs). When the free trial ended on 16 August 2026, from 17 August it cost <strong>about ¥3,700 a day</strong> (about ¥106,000 a month).</p>
-  <p>This article records how I moved that code <strong>almost unchanged</strong> to a server (VPS) at about ¥4,300 a month: what I decided, what I corrected later, and the traps.</p>
-  <p class="note">Numbers come from my work log of 20 August 2026. I do not include server addresses or connection details.</p>  <h3 class="rv" id="c1-s1">Why move: waiting time was billed too</h3>
-  <p>About 97% of the Cloud Functions bill was CPU time (vCPU seconds). But nearly all of my functions just <strong>wait for scraping targets and AI replies</strong>, and that waiting was billed in full.</p>
-  <p>On a flat-rate server that structural waste disappears.</p>
-  <p>I also considered Cloudflare Workers. The Firestore admin SDK does not run there and hundreds of places would need rewriting to another API, so I dropped it. On a VPS the current code runs as is.</p>
+<p>The back end of my iPhone app Toreca Dash started out on Google Cloud Functions, which bills each function for the time it runs. The free trial ended on 16 August 2026, and from 17 August it was costing <strong>about ¥3,700 a day</strong> (about ¥106,000 a month).</p>
+  <p>I moved that code, <strong>almost unchanged</strong>, to a server (VPS) that costs about ¥4,300 a month. This section covers what I decided, what I had to correct later and the traps I fell into.</p>
+  <p class="note">Numbers come from my work log of 20 August 2026. Server addresses and connection details are left out.</p>  <h3 class="rv" id="c1-s1">Why move: I was paying for waiting time</h3>
+  <p>About 97% of the Cloud Functions bill was CPU time (vCPU seconds), yet nearly all of my functions spend their time <strong>waiting for scraping targets and AI replies</strong>. I was paying full price for all that waiting.</p>
+  <p>On a server with a flat monthly price, that waste goes away.</p>
+  <p>I looked at Cloudflare Workers too, but the Firestore admin SDK doesn't run there, and I'd have had to rewrite hundreds of call sites for another API. On a VPS the existing code just runs.</p>
 
-  <h3 class="rv" id="c1-s2">What I chose, and where I first got it wrong</h3>
+  <h3 class="rv" id="c1-s2">What I picked, and what I got wrong the first time</h3>
   <div class="scroll rv"><table>
     <thead><tr><th>Item</th><th>Details</th></tr></thead>
     <tbody>
@@ -76,140 +76,140 @@
       <tr><td>Price</td><td>€26.99 a month (about ¥4,300)</td></tr>
     </tbody>
   </table></div>
-  <p>I first built it in Helsinki (€5.99 a month). <strong>Then I rebuilt it.</strong></p>
-  <p>The reason: Yahoo! Shopping’s API <strong>blocks access from the EEA and the UK</strong>. Calling it from Helsinki returned not the API response but a notice page, “For customers in the European Economic Area and the UK”, with HTTP 403. <strong>All 15 genres failed.</strong> It is a legal geo-block, not bot detection, so retrying never helps. From Singapore it returns HTTP 200 normally.</p>
-  <p>I deleted the Helsinki server; it had cost €0.02 (about ¥3).</p>
-  <p>Hetzner’s pricing gives a <strong>€7 a month discount only in three European locations</strong>. The cheapest line (CX) is sold only in Europe. So “cheap location = EEA = Yahoo! dies”. Do not go back to Europe for the price.</p>
-  <p>Singapore also helped by being closer to Japanese sites: the Pokémon card new-arrival check went <strong>from 52.7 seconds to 15.8 seconds (3.3× faster)</strong>.</p>
+  <p>My first build was in Helsinki (€5.99 a month). <strong>Then I rebuilt it.</strong></p>
+  <p>Yahoo! Shopping’s API <strong>blocks access from the EEA and the UK</strong>. From Helsinki, instead of an API response I got a notice page titled “For customers in the European Economic Area and the UK” with HTTP 403. <strong>All 15 genres failed.</strong> This is a legal geo-block rather than bot detection, so retrying never helps. From Singapore it returns HTTP 200 as usual.</p>
+  <p>I deleted the Helsinki server, which had cost me €0.02 (about ¥3).</p>
+  <p>Hetzner gives a <strong>€7 a month discount only in three European locations</strong>, and its cheapest line (CX) is only sold in Europe. So the cheap locations are all in the EEA, where Yahoo! doesn't work. Note to self: don't move back to Europe to save money.</p>
+  <p>Singapore is also closer to Japanese sites, which helped. The Pokémon card new-arrival check went <strong>from 52.7 seconds to 15.8 seconds (3.3× faster)</strong>.</p>
 
-  <h3 class="rv" id="c1-s3">Run the code unchanged: intercept <code>require</code></h3>
-  <p>I wrote a runner (<code>runner.js</code>). <strong>The original code (<code>index.js</code>) is not changed at all.</strong></p>
-  <p>Instead of copying 132 schedules by hand, I intercept <code>require</code> and replace <code>firebase-functions</code> with my own, making the calls that register schedules just add to a list. Then I load the original code, and all definitions are collected automatically. The counts collected:</p>
+  <h3 class="rv" id="c1-s3">Running the code unchanged by intercepting <code>require</code></h3>
+  <p>I wrote a runner (<code>runner.js</code>). <strong>The original code (<code>index.js</code>) stays exactly as it was.</strong></p>
+  <p>Rather than copy 132 schedules by hand, I intercept <code>require</code> and swap in my own <code>firebase-functions</code>, where the calls that register schedules just add an entry to a list. Loading the original code then collects every definition automatically. Here's what it collected:</p>
   <pre><code>132 scheduled jobs / 256 HTTP endpoints / 9 Firestore triggers</code></pre>
-  <p>Not copying by hand was right. One schedule is written as the <strong>template string</strong> <code>`every ${X_CHECK_INTERVAL_MINUTES} minutes`</code>. Copying by eye would have got it wrong. I matched all 132 mechanically and confirmed they agree.</p>
-  <p>The 9 Firestore triggers (functions that fire when data changes) do not fire on the VPS. I left them on Cloud Functions (they are event-driven and cost almost nothing). The 256 HTTP endpoints stay there too, because the app and admin page call them.</p>
+  <p>Skipping the hand copy paid off. One schedule is written as the <strong>template string</strong> <code>`every ${X_CHECK_INTERVAL_MINUTES} minutes`</code>, which I would have copied wrong by eye. I compared all 132 with a script and they all matched.</p>
+  <p>The 9 Firestore triggers (functions that fire when data changes) can't fire on the VPS, so I left them on Cloud Functions, where they cost almost nothing since they only run on events. The 256 HTTP endpoints also stayed there, because the app and the admin page call them.</p>
 
-  <h3 class="rv" id="c1-s4">Five traps I hit in the move</h3>
+  <h3 class="rv" id="c1-s4">Five traps during the move</h3>
   <h4 class="rv">1. There were 15 secrets, not 5</h4>
-  <p>My earlier notes said “5 secrets”. Counting every environment variable in the code gave <strong>15</strong>. The missing 10 included Rakuten, Google Maps, Yahoo!, X authentication, the billing integration, a membership-site session and a debug secret.</p>
-  <p>A missed secret does not raise an error; it <strong>quietly returns 0 results</strong>. Extract the variable names from the code mechanically and count them.</p>
+  <p>My earlier notes said “5 secrets”, but when I counted every environment variable in the code I got <strong>15</strong>. The missing 10 included Rakuten, Google Maps, Yahoo!, X authentication, the billing integration, a membership-site session and a debug secret.</p>
+  <p>A missing secret doesn't throw an error. It just <strong>quietly returns 0 results</strong>. Pull the variable names out of the code with a script and count them.</p>
 
   <h4 class="rv">2. A secret value contained newlines</h4>
-  <p>The membership-site session secret is in a “one line per site” format, so <strong>the value itself contains newlines</strong>. Written naively into an env file, line two onwards becomes separate variables and <strong>3 of 4 sites quietly die</strong>. I made the env-file reader understand escaped newlines (<code>\n</code>).</p>
+  <p>The membership-site session secret has one line per site, so <strong>the value itself contains newlines</strong>. If you paste it straight into an env file, everything from line two on gets read as separate variables and <strong>3 of 4 sites quietly die</strong>. I made the env-file reader handle escaped newlines (<code>\n</code>).</p>
 
   <h4 class="rv">3. A write-blocked rehearsal looped forever</h4>
-  <p>Rakuten’s and Yahoo!’s APIs need a spacing between calls (rate limiting). The code writes “last call time” to Firestore and <strong>waits until it advances</strong>. In a rehearsal where all writes were swallowed, the time never advanced and the loop never ended. (Cloud Functions was also updating it every 1.5 seconds, so “someone else updated it, wait again” repeated forever. A Rakuten Ichiba job not returning for over 15 minutes revealed it.) In rehearsal I let just that rate-limit record through.</p>
+  <p>Rakuten’s and Yahoo!’s APIs need a gap between calls (rate limiting). The code writes the last call time to Firestore and <strong>waits until it advances</strong>. In a rehearsal where every write was swallowed, that time never moved and the loop never ended. (Cloud Functions was also updating it every 1.5 seconds, so the code kept seeing “someone else updated it, wait again” forever. I only found out because a Rakuten Ichiba job hadn't returned after more than 15 minutes.) For the rehearsal I let that one rate-limit record through.</p>
 
   <h4 class="rv">4. “Writes on, notifications off” silently deletes notifications</h4>
-  <p>The job that sends notifications in batches <strong>deletes</strong> the pending list once it counts them as sent. Stubbing only the sending while allowing writes would <strong>delete without sending</strong>, losing notifications. So during the rehearsal stage I did not register seven notification-related schedules on the VPS. They are removed from the skip list only when notifications are turned on.</p>
+  <p>The job that sends notifications in batches <strong>deletes</strong> the pending list once it considers them sent. If I stubbed out the sending but allowed writes, it would <strong>delete without sending</strong> and the notifications would be lost. So during rehearsal I didn't register seven notification-related schedules on the VPS at all. They come off the skip list only when notifications are turned on.</p>
 
   <h4 class="rv">5. A new exit IP quietly stops one scraper</h4>
-  <p>A supermarket site was fetched with a plain request and had no fallback. From Japan it was 200, from Singapore 403. I compared all 75 hosts from both Japan and Singapore: 6 are “visible from Japan, not from Singapore”; 5 of those already went through the scraping service or had a fallback and were fine. Only one broke. “403 from Singapore” alone is not proof of breakage. Check whether it goes through the scraping service.</p>
+  <p>One supermarket site was fetched with a plain request and had no fallback. From Japan it returned 200, and from Singapore 403. I compared all 75 hosts from both places: 6 were visible from Japan but not from Singapore, and 5 of those already used the scraping service or had a fallback, so they were fine. Only one actually broke. A 403 from Singapore doesn't prove something is broken, so check whether it goes through the scraping service first.</p>
 
-  <h3 class="rv" id="c1-s5">The order of the move: not to send notifications twice</h3>
+  <h3 class="rv" id="c1-s5">Moving in stages so notifications don't go out twice</h3>
   <ol>
     <li><strong>Stage 1:</strong> read only (no writes, no notifications) and compare fetch counts with Cloud Functions.</li>
     <li><strong>Stage 2:</strong> write, but leave notifications to Cloud Functions.</li>
     <li><strong>Stage 3:</strong> delete <strong>only</strong> the 132 scheduled functions from Cloud Functions.</li>
     <li><strong>Stage 4:</strong> turn notifications on in the VPS.</li>
   </ol>
-  <p>Always keep exactly one side sending notifications. If both send at once, users get the same notification twice.</p>
+  <p>At every stage exactly one side sends notifications. If both did, users would get everything twice.</p>
 
   <h3 class="rv" id="c1-s6">What I learned</h3>
-  <blockquote>A service billed by time does not suit code that mostly waits.</blockquote>
+  <blockquote>Paying by run time is a bad deal for code that mostly waits.</blockquote>
   <ul>
-    <li><strong>Look at the billing unit.</strong> If waiting is billed, scraping and AI calls are expensive.</li>
-    <li><strong>Hosting has legal limits.</strong> The cheap place may be a place you cannot use.</li>
-    <li><strong>Look for a way to move without rewriting.</strong> Interception and mechanical matching avoided hand-copy errors.</li>
-    <li><strong>Count settings by machine.</strong> 15, not 5.</li>
-    <li><strong>Move in stages to avoid duplicate notifications.</strong></li>
+    <li><strong>Look at the billing unit.</strong> If waiting is billed, scraping and AI calls get expensive.</li>
+    <li><strong>Hosting has legal limits.</strong> The cheapest location might be one you can't use.</li>
+    <li><strong>Look for a way to move without rewriting.</strong> Intercepting require and checking with a script kept copy mistakes out.</li>
+    <li><strong>Count settings with a script.</strong> It was 15, not 5.</li>
+    <li><strong>Move in stages so notifications aren't duplicated.</strong></li>
   </ul>
   <h2 class="rv" id="s2">A secret token was in the logs in plain text: scrub at the one exit that cannot be forgotten</h2>
   <p class="note">Record from 2026-10-17.</p>
-<p>While checking the logs behind my app Toreca Dash, I found that <strong>an external service’s secret (an API token) was written in plain text</strong>. It was 24 August 2026.</p>
-  <p>It had been a to-do I had marked “no deadline, optional”. Looking at the server’s real logs, <strong>it really had leaked</strong>. This article records the cause and the fix: scrub at a place that cannot be forgotten.</p>
+<p>On 24 August 2026, while going through the server logs for Toreca Dash, I found <strong>an external service’s secret (an API token) was written in plain text</strong>.</p>
+  <p>I had this on my to-do list marked “no deadline, optional”. Once I looked at the real logs, <strong>it really had leaked</strong>. Here's the cause and the fix, which was to scrub in one place that can't be skipped.</p>
   <p class="note">Written from my work log of 24 August 2026. No real value is included.</p>  <h3 class="rv" id="c2-s1">A real token was in the log</h3>
-  <p>The server log had lines like this (the token part was real):</p>
+  <p>The server log had lines like this (with the real token in it):</p>
   <pre><code>WARN [recheck] fetch via the scraping service failed [https://…]:
 request to https://api.scrape.do/?token=&lt;the real token&gt;&amp;url=… failed, reason: read ETIMEDOUT</code></pre>
-  <p>The cause: <strong>the error message of the HTTP library (node-fetch) includes the request URL as is</strong>. The <code>token=</code> in the URL carries the secret.</p>
+  <p>The cause was that <strong>the error message of the HTTP library (node-fetch) includes the request URL as is</strong>, and the <code>token=</code> in that URL is the secret.</p>
 
-  <h3 class="rv" id="c2-s2">I had “fixed” the same thing before</h3>
-  <p>On 19 August the same thing had happened with Rakuten API credentials. I wrote a function to scrub secrets from log strings (<code>redactSecretsForLog</code>). But it <strong>only works where it is called explicitly</strong>. There are over 50 places that call the scraping service, and I had forgotten some.</p>
+  <h3 class="rv" id="c2-s2">I had already “fixed” this once</h3>
+  <p>On 19 August the same thing had happened with the Rakuten API credentials, and I wrote a function to scrub secrets from log strings (<code>redactSecretsForLog</code>). The problem is that it <strong>only works where it is called explicitly</strong>. Over 50 places call the scraping service, and I had missed some.</p>
 
-  <h3 class="rv" id="c2-s3">The fix: scrub at the single exit every log goes through</h3>
-  <p>So that I would not repeat the same fix, I did two things:</p>
+  <h3 class="rv" id="c2-s3">The fix: scrub where every log passes through</h3>
+  <p>To avoid fixing this a third time, I did two things:</p>
   <ol>
-    <li><strong>Scrub at the log exit (<code>fmt()</code>).</strong> Every server log goes through it, so <strong>it cannot be forgotten</strong>. It scrubs URL query values such as <code>token</code>, <code>api_key</code>, <code>secret</code>, <code>applicationId</code>, <code>accessKey</code>, <code>affiliateId</code> and <code>setCookies</code>, and also the raw form of the X-monitoring login cookies.</li>
-    <li><strong>Rebuild the error in the function that calls the scraping service.</strong> Before returning it to callers, re-create the error with the scrubbed text. That function is also used on the event-driven side (Cloud Functions triggers), so this covers that log too.</li>
+    <li><strong>Scrub at the log exit (<code>fmt()</code>).</strong> Every server log passes through it, so <strong>it cannot be forgotten</strong>. It scrubs URL query values like <code>token</code>, <code>api_key</code>, <code>secret</code>, <code>applicationId</code>, <code>accessKey</code>, <code>affiliateId</code> and <code>setCookies</code>, and also the raw form of the X-monitoring login cookies.</li>
+    <li><strong>Rebuild the error in the function that calls the scraping service.</strong> It creates a new error with the scrubbed text before handing it back to the caller. The event-driven side (Cloud Functions triggers) uses the same function, so those logs are covered too.</li>
   </ol>
-  <p>I checked four real log strings. I also checked that <strong>ordinary log lines do not change</strong> (an unrelated <code>=</code> like <code>deadline=2026-08-30</code> must not be scrubbed).</p>
+  <p>I tested it on four real log strings, and also made sure <strong>ordinary log lines do not change</strong>. An unrelated <code>=</code> like <code>deadline=2026-08-30</code> shouldn't get scrubbed.</p>
 
-  <h3 class="rv" id="c2-s4">What about logs already written?</h3>
-  <p>Even after the fix, <strong>logs already written still hold the real token</strong>. They can be read only with administrator rights on the server, so urgency was low, but if it worries you, reissue the token in the service’s dashboard and replace the value in the server’s settings. At the time of this record I had left that as an item awaiting a decision.</p>
+  <h3 class="rv" id="c2-s4">What about the logs that were already written?</h3>
+  <p>Even after the fix, <strong>logs that were already written still contain the real token</strong>. Only someone with admin rights on the server can read them, so it wasn't urgent, but the safe move is to reissue the token in the service’s dashboard and update the server’s settings. When I wrote this, I still hadn't decided whether to do that.</p>
 
   <h3 class="rv" id="c2-s5">What I learned</h3>
-  <blockquote>If there are 50 places where you can forget, do it once at a place you cannot forget.</blockquote>
+  <blockquote>If there are 50 places you could forget, do it once in the one place you can't.</blockquote>
   <ul>
-    <li><strong>A countermeasure you must call explicitly leaks when forgotten.</strong> Forget one of 50 and it leaks.</li>
-    <li><strong>Scrub at the single exit.</strong> Put one at the place every log goes through.</li>
-    <li><strong>Check you are not scrubbing too much.</strong> Test that ordinary logs do not change.</li>
-    <li><strong>Things already written do not vanish.</strong> Decide whether to reissue.</li>
-    <li><strong>Do not trust a third-party library’s error messages.</strong> They can include the URL as is.</li>
+    <li><strong>A countermeasure you must call explicitly leaks when forgotten.</strong> Miss one of 50 and the secret gets out.</li>
+    <li><strong>Scrub at the single exit.</strong> Put it where every log passes.</li>
+    <li><strong>Check you are not scrubbing too much.</strong> Test that normal logs come out the same.</li>
+    <li><strong>Things already written do not vanish.</strong> Decide whether to reissue the secret.</li>
+    <li><strong>Do not trust a third-party library’s error messages.</strong> They may contain the full URL.</li>
   </ul>
   <h2 class="rv" id="s3">I fixed a timeout three times and it did not stop: the culprit was a second process under the same lock</h2>
   <p class="note">Record from 2026-10-17.</p>
-<p>The job in my app Toreca Dash that rechecks Rakuten Books stock <strong>timed out 17 times a day</strong>. A timeout means a run does not finish within its limit (480 seconds).</p>
-  <p>I <strong>fixed it three times, and it did not stop.</strong> The real culprit was in a place I had not looked, each time. This is the record of how I tracked it down.</p>
+<p>The Toreca Dash job that rechecks Rakuten Books stock <strong>timed out 17 times a day</strong>, meaning the run didn't finish within its 480-second limit.</p>
+  <p>I <strong>fixed it three times, and it did not stop.</strong> Each time the real culprit was somewhere I hadn't looked. This is how I tracked it down.</p>
   <p class="note">Written from my work log of 25 August 2026.</p>  <h3 class="rv" id="c3-s1">First fix: fetches had no timeout</h3>
-  <p>The first thing I found was that fetches had no time limit. If an external site never replies, the process waits forever. I added a limit. But <strong>the 17 timeouts a day did not stop</strong>.</p>
+  <p>First I noticed the fetches had no time limit, so if an external site never replied, the process would wait forever. I added a limit, but <strong>the 17 timeouts a day did not stop</strong>.</p>
 
-  <h3 class="rv" id="c3-s2">Second fix: the screening of items that became buyable</h3>
-  <p>Next I suspected the <strong>resale-price screening</strong> of items that had become purchasable. It includes calls to an external API, so a path that could hang remained. When screening skips an item, the notification count stays 0, so the symptom does not reveal it.</p>
-  <p>I extracted the whole handling of one item into a single function (<code>processOne()</code>) and wrapped it in a <code>Promise.race</code> (take whichever finishes first) with <strong>the remaining time as the limit</strong>. After deploying, 0 timeouts in 7 minutes, and the log said “checked: 12 (rest next time because time ran out)”, a normal finish.</p>
-  <p>The lesson: <strong>putting a limit only on “the spot that looks stuck” is not enough.</strong> The time budget is only checked at the head of the loop. If any unbounded wait remains inside one item’s processing, the job runs to the hard limit. Put the limit on <strong>the whole processing of one item</strong>.</p>
-  <p>But the timeouts <strong>had not stopped</strong>.</p>
+  <h3 class="rv" id="c3-s2">Second fix: screening items that became buyable</h3>
+  <p>Next I suspected the <strong>resale-price screening</strong> for items that had just become purchasable. It calls an external API, so there was still a path that could hang. And when screening skips an item, the notification count just stays at 0, so nothing in the symptoms points to it.</p>
+  <p>I moved everything done for one item into a single function (<code>processOne()</code>) and wrapped it in a <code>Promise.race</code> (whichever finishes first wins) with <strong>the remaining time as the limit</strong>. After deploying there were 0 timeouts in 7 minutes, and the log said “checked: 12 (rest next time because time ran out)”, which is a normal finish.</p>
+  <p>What I took from this: <strong>putting a limit only on “the spot that looks stuck” is not enough.</strong> The time budget is only checked at the top of the loop, so any unbounded wait left inside one item lets the job run all the way to the hard limit. The limit belongs on <strong>the whole processing of one item</strong>.</p>
+  <p>Even so, the timeouts <strong>had not stopped</strong>.</p>
 
   <h3 class="rv" id="c3-s3">Third fix: the culprit was a second process under the same lock</h3>
-  <p>The reason three fixes did not work: none of the places I limited was <strong>the real one</strong>.</p>
+  <p>The three fixes didn't work because none of the places I limited was <strong>the real one</strong>.</p>
   <p>The culprit was a <strong>second process</strong> (<code>runRevalidateRakutenBooksAvailability</code>) running under the same “prevent double runs” lock.</p>
   <ul>
     <li>It re-fetches <strong>every</strong> Rakuten Books reservation and first-come article and calls the API one by one.</li>
     <li>Rakuten’s API has a 1.5-second interval limit.</li>
     <li>It had <strong>no time limit at all</strong>.</li>
   </ul>
-  <p>However many limits I put on the first process (the stock check), the second ran to 480 seconds. The log shows the first one’s completion message, so it looked like <strong>“it finishes normally yet times out”</strong>.</p>
-  <p>I gave the second process a “remaining time” limit too. It runs every minute anyway, so cutting it short loses nothing. 15 minutes after deploying, <strong>0</strong> timeouts.</p>
+  <p>No matter how many limits I put on the first process (the stock check), the second one kept running to 480 seconds. The log showed the first process’s completion message, so it looked like <strong>“it finishes normally yet times out”</strong>.</p>
+  <p>I gave the second process a remaining-time limit too. It runs every minute anyway, so cutting it short costs nothing. 15 minutes after deploying there were <strong>0</strong> timeouts.</p>
 
-  <h3 class="rv" id="c3-s4">A bonus: a site that erred every time</h3>
-  <p>Another bug found along the way: a game company’s shop site returned an <strong>infinite redirect loop</strong> (<code>maximum redirect reached</code>) with a plain fetch, logging an error at every recheck (a dozen or so a day). The scraping service’s “escalation memory” already knew it needed a stronger setting.</p>
-  <p>The fix: <strong>hosts remembered in the escalation memory go straight through the scraping service without trying a plain fetch</strong>. I did not list host names by hand. The memory builds up automatically from real failures, so new sites need no extra work.</p>
+  <h3 class="rv" id="c3-s4">Also: a site that failed every time</h3>
+  <p>I found another bug along the way. A game company’s shop site returned an <strong>infinite redirect loop</strong> (<code>maximum redirect reached</code>) on a plain fetch and logged an error on every recheck, a dozen or so a day. The scraping service’s “escalation memory” already knew this site needed a stronger setting.</p>
+  <p>So now <strong>hosts remembered in the escalation memory go straight through the scraping service without trying a plain fetch</strong>. I didn't write a list of host names. The memory fills in on its own from real failures, so new sites need no extra work.</p>
 
   <h3 class="rv" id="c3-s5">What I learned</h3>
-  <blockquote>When chasing a timeout, first count everything the function calls.</blockquote>
+  <blockquote>When you're chasing a timeout, start by listing everything the function calls.</blockquote>
   <ul>
-    <li><strong>One scheduled function can contain two or more processes.</strong> Three times I looked only at the first.</li>
-    <li><strong>Put the limit on the whole processing of one item.</strong> One suspect spot is not enough.</li>
-    <li><strong>“Finishes normally yet times out” means suspect another process.</strong> The completion message may be the first one’s.</li>
-    <li><strong>Log the time of each segment.</strong> Next time it will be obvious at once.</li>
-    <li><strong>Prefer memory built from real failures to hand-written lists.</strong> It works on new sites automatically.</li>
+    <li><strong>One scheduled function can contain two or more processes.</strong> I looked only at the first one, three times.</li>
+    <li><strong>Put the limit on the whole processing of one item.</strong> Limiting one suspicious spot isn't enough.</li>
+    <li><strong>“Finishes normally yet times out” means suspect another process.</strong> The completion message you see might belong to the first one.</li>
+    <li><strong>Log the time of each segment.</strong> Next time the slow part will be obvious right away.</li>
+    <li><strong>Prefer memory built from real failures to hand-written lists.</strong> It covers new sites without extra work.</li>
   </ul>
   <h2 class="rv" id="s4">“Automate everything that can be”: counting showed 66 repair jobs had never run on a schedule, and I added only six</h2>
   <p class="note">Record from 2026-10-17.</p>
-<p>On my app Toreca Dash the instruction was: “<strong>automate everything that can be automated</strong>”.</p>
-  <p>On 28 August 2026, the first thing I did was <strong>count</strong>. 66 repair processes had never once been called from a schedule. This article records how I counted, and why I did not put all 66 on a schedule.</p>
-  <p class="note">Numbers come from my work log of 28 August 2026.</p>  <h3 class="rv" id="c4-s1">Counted: 66 only worked if you hit the URL by hand</h3>
-  <p>I matched 319 HTTP endpoints against 184 scheduled jobs <strong>by function calls, not by name</strong>, because something with a different name can still be called from a scheduled job.</p>
-  <p>The result: <strong>66 only ran if someone hit the URL by hand</strong>. Articles that could be fixed stay broken until a person remembers “time to run that”.</p>
+<p>The instruction for Toreca Dash was “<strong>automate everything that can be automated</strong>”.</p>
+  <p>On 28 August 2026 I started by <strong>count</strong>ing, and found 66 repair processes that had never once been called from a schedule. Below is how I counted, and why I didn't schedule all 66.</p>
+  <p class="note">Numbers come from my work log of 28 August 2026.</p>  <h3 class="rv" id="c4-s1">66 only ran if someone hit the URL by hand</h3>
+  <p>I matched 319 HTTP endpoints against 184 scheduled jobs <strong>by function calls, not by name</strong>, since a scheduled job can call something under a different name.</p>
+  <p>It turned out <strong>66 only ran if someone hit the URL by hand</strong>. Articles these could fix stayed broken until I remembered to run them.</p>
 
-  <h3 class="rv" id="c4-s2">I did not schedule all 66 at once</h3>
-  <p>The 66 fell into three groups:</p>
+  <h3 class="rv" id="c4-s2">I didn't schedule all 66</h3>
+  <p>The 66 split into three groups:</p>
   <ol>
-    <li><strong>Needed continuously</strong> (needed whenever new data arrives) → put on a schedule.</li>
-    <li><strong>One-off migrations</strong> (<code>backfill*</code>, <code>reclassify*</code> and so on) → do not schedule. Running them daily is wasted work and only adds room for accidents.</li>
+    <li><strong>Needed continuously</strong> (whenever new data comes in) → schedule.</li>
+    <li><strong>One-off migrations</strong> (<code>backfill*</code>, <code>reclassify*</code> and so on) → do not schedule. Running them every day wastes work and just adds chances for accidents.</li>
     <li><strong>Destructive or needing human judgement</strong> (deleting orphaned products, manual re-linking) → do not schedule.</li>
   </ol>
-  <p>A new scheduled job runs once the moment it is deployed. Before adding any, <strong>I rehearsed all of them with a dry run (no writes) to see what they would hit</strong>.</p>
+  <p>A new scheduled job runs once as soon as it's deployed, so before adding any, <strong>I rehearsed all of them with a dry run (no writes) to see what they would hit</strong>.</p>
 
   <h3 class="rv" id="c4-s3">The six I added</h3>
   <div class="scroll rv"><table>
@@ -223,40 +223,40 @@ request to https://api.scrape.do/?token=&lt;the real token&gt;&amp;url=… faile
       <tr><td>Fix aggregator-derived deadlines</td><td>newly built</td></tr>
     </tbody>
   </table></div>
-  <p>I spread their start times. Running them together fights for concurrency slots and lengthens the queue. Scheduled jobs went from 184 to 190.</p>
-  <p>The remaining candidates (deadline repair, broken product-image repair, Rakuten affiliate-link repair) take over 2 minutes and their dry runs did not finish in time, so I held back. <strong>I do not add one without checking it.</strong></p>
+  <p>I staggered their start times, since running them together means fighting over concurrency slots and a longer queue. Scheduled jobs went from 184 to 190.</p>
+  <p>The other candidates (deadline repair, broken product-image repair, Rakuten affiliate-link repair) take over 2 minutes, and their dry runs didn't finish in time, so I held off. <strong>I do not add one without checking it.</strong></p>
 
-  <h3 class="rv" id="c4-s4">The product catalogue was already fully automatic</h3>
-  <p>To “can the product catalogue be automated too?” the answer was “it already is”. All 15 genres had an import from the official catalogue, updated an hour earlier. Linking articles to products is automatic: 1,406 of 1,415 measured were linked. The rest were “new sets not yet on the official site”, which come in automatically once the official site lists them.</p>
+  <h3 class="rv" id="c4-s4">The product catalogue was already automated</h3>
+  <p>The next question was whether the product catalogue could be automated too, and it already was. All 15 genres imported from the official catalogue, last updated an hour before. Articles get linked to products automatically, and 1,406 of the 1,415 I checked were linked. The rest were new sets the official site didn't list yet, and they get picked up once it does.</p>
 
-  <h3 class="rv" id="c4-s5">The queue kept growing</h3>
-  <p>Counting also turned up another thing. The queue length was <strong>growing 81, 86, 91 within 45 seconds</strong>.</p>
-  <p>The cause: the function that adds jobs (<code>enqueue</code>) only checked “is it running”, and <strong>did not check jobs already waiting in the queue</strong>. While the concurrency limit was reached, the time for a “every minute” job kept coming, and <strong>the same job piled up many times</strong>.</p>
-  <p>I made it remember the names of waiting jobs and <strong>not add them twice</strong>. The queue stayed at 0.</p>
+  <h3 class="rv" id="c4-s5">A queue that kept growing</h3>
+  <p>While counting I also noticed the queue length was <strong>growing 81, 86, 91 within 45 seconds</strong>.</p>
+  <p>The function that adds jobs (<code>enqueue</code>) only checked whether a job was running and <strong>did not check jobs already waiting in the queue</strong>. While the concurrency limit was maxed out, every-minute jobs kept coming due, so <strong>the same job piled up many times</strong>.</p>
+  <p>I made it track the names of waiting jobs and <strong>not add them twice</strong>. After that the queue stayed at 0.</p>
 
   <h3 class="rv" id="c4-s6">What I learned</h3>
-  <blockquote>Automation is not putting everything on a schedule. Count, sort, check, then add.</blockquote>
+  <blockquote>Automating doesn't mean scheduling everything. I count first, sort, check with a dry run, and only then add.</blockquote>
   <ul>
-    <li><strong>Count first.</strong> 66 had never been called. Match by calls, not names.</li>
-    <li><strong>Sort.</strong> Add only what is needed continuously; not one-off migrations or destructive jobs.</li>
-    <li><strong>Check with a dry run before adding.</strong> A new scheduled job runs the moment it is added.</li>
-    <li><strong>Spread the times.</strong> Running together lengthens the queue.</li>
-    <li><strong>Before queueing, check “is it waiting” too.</strong> Checking only “running” lets it pile up.</li>
+    <li><strong>Count first.</strong> 66 had never been called. Match by calls rather than names.</li>
+    <li><strong>Sort.</strong> Only schedule what's needed continuously. Leave out one-off migrations and destructive jobs.</li>
+    <li><strong>Check with a dry run before adding.</strong> A new scheduled job runs as soon as it's added.</li>
+    <li><strong>Spread the times.</strong> Jobs that start together make the queue longer.</li>
+    <li><strong>Before queueing, check “is it waiting” too.</strong> If you only check “running”, jobs pile up.</li>
   </ul>
   <h2 class="rv" id="s5">“The server went down and I cannot recover it” was wrong: only inbound SSH had been blocked</h2>
   <p class="note">Record from 2026-10-17.</p>
-<p>My app Toreca Dash’s server <strong>became unreachable from 3:10 a.m.</strong> on 28 August 2026. I wrote in my notes: “the server went down; I cannot recover it from here”.</p>
-  <p>That judgement was <strong>wrong</strong>. I only learned that when it came back at 10:15. This article is the record of why I was wrong and what the work I did in between produced.</p>
-  <p class="note">Written from my work log of 28 August 2026.</p>  <h3 class="rv" id="c5-s1">What I saw, and what I concluded</h3>
+<p>The Toreca Dash server <strong>became unreachable from 3:10 a.m.</strong> on 28 August 2026, and I wrote in my notes: “the server went down; I cannot recover it from here”.</p>
+  <p>That was <strong>wrong</strong>, though I only found out when it came back at 10:15. Here's why I got it wrong and what came out of the work I did in the meantime.</p>
+  <p class="note">Written from my work log of 28 August 2026.</p>  <h3 class="rv" id="c5-s1">What I saw and what I concluded</h3>
   <ul>
     <li>Ports 22 (SSH), 80 and 443 of the server were all closed.</li>
-    <li>A traceroute reached a carrier backbone in Singapore and stopped just past it.</li>
+    <li>A traceroute got to a carrier backbone in Singapore and stopped just past it.</li>
     <li>The hosting provider’s (Hetzner) status page showed no incident for that region.</li>
   </ul>
-  <p>From that I concluded: “the server has stopped, and I cannot recover it from here (it needs a restart in the provider’s console)”.</p>
+  <p>So I decided “the server has stopped, and I cannot recover it from here (it needs a restart in the provider’s console)”.</p>
 
-  <h3 class="rv" id="c5-s2">What was true: the server had been running all along</h3>
-  <p>When it became reachable at 10:15 and I checked:</p>
+  <h3 class="rv" id="c5-s2">What actually happened: the server never stopped</h3>
+  <p>Once I could reach it at 10:15, I checked:</p>
   <div class="scroll rv"><table>
     <thead><tr><th>What I checked</th><th>Result</th></tr></thead>
     <tbody>
@@ -266,31 +266,31 @@ request to https://api.scrape.do/?token=&lt;the real token&gt;&amp;url=… faile
       <tr><td>What was blocked</td><td><strong>only inbound SSH</strong></td></tr>
     </tbody>
   </table></div>
-  <p>The server had not stopped. <strong>Only connections from outside (SSH) were blocked.</strong> Nothing behind the app had stopped.</p>
+  <p>The server was fine. <strong>Only connections from outside (SSH) were blocked.</strong> Everything behind the app kept working.</p>
 
-  <h3 class="rv" id="c5-s3">A second mistake: the “pile of repairs” was made by me</h3>
-  <p>Meanwhile I also noticed “41 hourly repairs have piled up” and blamed that on the server too.</p>
-  <p>In fact I had created it: <strong>I called an endpoint that does not accept a dry run (a no-write rehearsal), thinking it was a check</strong>. What I took as a check ran production work 41 times.</p>
+  <h3 class="rv" id="c5-s3">A second mistake: I caused the “pile of repairs” myself</h3>
+  <p>In the meantime I noticed “41 hourly repairs have piled up” and blamed that on the server as well.</p>
+  <p>Actually I had caused it. <strong>I called an endpoint that does not accept a dry run (a no-write rehearsal), thinking it was a check</strong>, and what I thought was a check ran production work 41 times.</p>
 
-  <h3 class="rv" id="c5-s4">The alternative route: deploy only what I needed elsewhere</h3>
-  <p>Because I could not get into the server, I <strong>deployed just the checks and repairs I needed to Cloud Functions, individually</strong> (<code>firebase deploy --only functions:name</code>). I did not touch any scheduled jobs. Those HTTP endpoints stay after the server comes back and can be used for checks as they are.</p>
-  <p>I also noted what to do after recovery: first, send the day’s changes to the server. That day I had added 8 scheduled jobs, so they would run as catch-ups right after deploy. All had been run by hand from dry run through real run, so running them does no harm.</p>
+  <h3 class="rv" id="c5-s4">Plan B: deploy just what I needed somewhere else</h3>
+  <p>Since I couldn't get into the server, I <strong>deployed just the checks and repairs I needed to Cloud Functions, individually</strong> (<code>firebase deploy --only functions:name</code>), without touching any scheduled jobs. Those HTTP endpoints are still there after the server came back, and I can keep using them for checks.</p>
+  <p>I also wrote down what to do once it was back: deploy that day’s changes to the server first. I'd added 8 scheduled jobs that day, so they would run as catch-ups right after the deploy. I had already run each one by hand, dry run and then for real, so that was safe.</p>
 
   <h3 class="rv" id="c5-s5">What I learned</h3>
-  <blockquote>“Cannot connect” is not “stopped”.</blockquote>
+  <blockquote>Not being able to connect doesn't mean it stopped.</blockquote>
   <ul>
-    <li><strong>Do not conclude from one angle.</strong> Ports can be closed while the process keeps running.</li>
-    <li><strong>Look at other signals.</strong> Are notifications arriving, is data being updated, what is the app’s state? Some things are visible from outside.</li>
-    <li><strong>Before writing “cannot recover”, write how much you actually know.</strong> All I knew was “SSH does not connect”.</li>
-    <li><strong>Do not run production while “checking”.</strong> An entrance with no dry run cannot be rehearsed.</li>
-    <li><strong>Keep an alternative route for when you cannot get in.</strong> A place where I could deploy individual functions helped.</li>
+    <li><strong>Don't decide from one signal.</strong> Ports can be closed while the process keeps running.</li>
+    <li><strong>Look at other signals.</strong> Check whether notifications are arriving, whether data is updating and what the app shows. Some of that is visible from outside.</li>
+    <li><strong>Before writing “cannot recover”, write how much you actually know.</strong> All I really knew was that SSH didn't connect.</li>
+    <li><strong>Do not run production while “checking”.</strong> An endpoint without a dry run can't be rehearsed.</li>
+    <li><strong>Keep a backup route for when you can't get in.</strong> Being able to deploy single functions elsewhere saved me.</li>
   </ul>
   <h2 class="rv" id="s6">Checks that logged “deferred to next run” had never run: three time budgets counted from the same start</h2>
   <p class="note">Record from 2026-10-17.</p>
-<p>Behind my app Toreca Dash is a process that checks and fixes articles’ “sale type”. Inside it was a part that ran “25 checks in rotation”.</p>
-  <p>On 11 September 2026, after adding a meter that times each stage, I learned that <strong>those 25 checks had never run once</strong>. The log kept saying “deferred 18 items to the next run for the time budget”. That “18” meant not some of them but <strong>all</strong>.</p>
+<p>Toreca Dash has a process that checks and fixes each article’s “sale type”, and part of it ran “25 checks in rotation”.</p>
+  <p>On 11 September 2026 I added timing for each stage and found that <strong>those 25 checks had never run once</strong>. The log kept saying “deferred 18 items to the next run for the time budget”, and that 18 was <strong>all</strong> of them, every time.</p>
   <p class="note">Numbers come from my work log of 11 September 2026.</p>  <h3 class="rv" id="c6-s1">Three budgets were counted from the same start time</h3>
-  <p>The process had three stages, each with a time budget.</p>
+  <p>The process had three stages, and each had its own time budget.</p>
   <div class="scroll rv"><table>
     <thead><tr><th>Stage</th><th>Budget</th><th>Measured</th></tr></thead>
     <tbody>
@@ -299,11 +299,11 @@ request to https://api.scrape.do/?token=&lt;the real token&gt;&amp;url=… faile
       <tr><td>③ Rotating 25 checks</td><td>700 s (total)</td><td>② overruns 700 s, so <strong>0 checks every time</strong></td></tr>
     </tbody>
   </table></div>
-  <p>The three budgets were <strong>counted from the same start time</strong>: ① 420 seconds, ② 780 in total, ③ 700 in total. It looks as if each stage has room. But ② can only use 360 seconds of its 780 after ① used 425, and when ② ended (861 seconds), ③’s “700 in total” was long gone. ③ was judged “out of budget” before it started, every time: <strong>0 checks</strong>.</p>
-  <p>The log’s “deferred 18 items to the next run” meant <strong>sending everything to the next run</strong>, every time. “Next run” never came.</p>
+  <p>All three budgets were <strong>counted from the same start time</strong>: ① 420 seconds, ② 780 in total, ③ 700 in total. On paper every stage has room. But once ① had used 425, ② only had 360 of its 780 left, and by the time ② ended (861 seconds), ③’s 700 had long run out. ③ was “out of budget” before it even started, every single run, so it did <strong>0 checks</strong>.</p>
+  <p>So “deferred 18 items to the next run” meant <strong>sending everything to the next run</strong> each time, and that next run never came.</p>
 
-  <h3 class="rv" id="c6-s2">The fix: do not widen by feel; allocate from the job’s time limit</h3>
-  <p>I stopped widening the numbers by feel. Instead I <strong>allocate from the job’s own time limit</strong>. The limit is written in one place (<code>REPAIR_SALE_TYPES_TIMEOUT_SEC</code>) and each stage’s deadline is that times a ratio.</p>
+  <h3 class="rv" id="c6-s2">The fix: split the job’s time limit instead of guessing</h3>
+  <p>I stopped bumping the numbers up by feel and now <strong>allocate from the job’s own time limit</strong>. The limit lives in one place (<code>REPAIR_SALE_TYPES_TIMEOUT_SEC</code>), and each stage’s deadline is a fixed ratio of it.</p>
   <div class="scroll rv"><table>
     <thead><tr><th>Stage</th><th>Deadline (share of the limit)</th></tr></thead>
     <tbody>
@@ -312,10 +312,10 @@ request to https://api.scrape.do/?token=&lt;the real token&gt;&amp;url=… faile
       <tr><td>③ Rotation</td><td>93%</td></tr>
     </tbody>
   </table></div>
-  <p>The limit became 1,800 seconds. Since each deadline is a share of the whole rather than a continuation of the previous stage, later stages keep their budget even if an earlier stage uses everything.</p>
+  <p>The limit is now 1,800 seconds. Each deadline is a share of the whole instead of whatever the previous stage left over, so later stages keep their budget even if an earlier one uses all of its own.</p>
 
-  <h3 class="rv" id="c6-s3">Add a meter: which stage was heavy was invisible</h3>
-  <p>Another cause: <strong>I had widened the limit without knowing which of the 12 was heavy</strong>. So I log the seconds each step takes. Heaviest first as measured:</p>
+  <h3 class="rv" id="c6-s3">Timing each step, since I couldn't see which was slow</h3>
+  <p>Part of the problem was that <strong>I had widened the limit without knowing which of the 12 was heavy</strong>. Now I log how many seconds each step takes. Here they are, slowest first:</p>
   <div class="scroll rv"><table>
     <thead><tr><th>Step</th><th>Time</th></tr></thead>
     <tbody>
@@ -328,19 +328,19 @@ request to https://api.scrape.do/?token=&lt;the real token&gt;&amp;url=… faile
   </table></div>
 
   <h3 class="rv" id="c6-s4">What I learned</h3>
-  <blockquote>“Next run” only means something if a next run is certain.</blockquote>
+  <blockquote>Deferring to the next run only works if that run is sure to happen.</blockquote>
   <ul>
-    <li><strong>Counting budgets from the same start starves the later stages.</strong> If an earlier one uses it all, the later one has 0.</li>
-    <li><strong>Count the “deferred” log lines.</strong> If everything is deferred every time, it has never run.</li>
+    <li><strong>Counting budgets from the same start starves the later stages.</strong> If an earlier stage uses it up, the later one gets 0.</li>
+    <li><strong>Count the “deferred” log lines.</strong> If everything gets deferred every time, it has never run.</li>
     <li><strong>Allocate from the job’s total limit, not by feel.</strong></li>
-    <li><strong>Measure each stage first.</strong> Widening limits without knowing what is heavy does not help.</li>
+    <li><strong>Measure each stage first.</strong> Raising limits without knowing what's slow won't help.</li>
   </ul>
   <h2 class="rv" id="s7">Before widening concurrency slots: widening a 2-core server from 8 to 14, and the earlier conclusion that was half wrong</h2>
   <p class="note">Record from 2026-10-17.</p>
-<p>The back end of my app Toreca Dash runs over 200 scheduled jobs on one small server (2 cores, 3.8 GB of memory). The number of jobs that can run at once is capped: the <strong>concurrency slots</strong>.</p>
-  <p>On 7 September 2026, when I shortened some intervals to speed up first-come monitoring, <strong>the monitor I most wanted fast was slowed by waiting for a slot</strong>. I raised the slots from 8 to 11 and then 14. This is the record of that decision and of what to look at.</p>
-  <p class="note">Numbers come from my work log of 7 September 2026.</p>  <h3 class="rv" id="c7-s1">8 slots were not enough</h3>
-  <p>To speed up first-come monitoring I shortened several intervals. Then the one-minute “instant sell-out monitor” started being skipped, because all 8 slots were full.</p>
+<p>The Toreca Dash back end runs over 200 scheduled jobs on one small server (2 cores, 3.8 GB of memory). There's a cap on how many can run at once, which I call the <strong>concurrency slots</strong>.</p>
+  <p>On 7 September 2026 I shortened some intervals to speed up first-come monitoring, and <strong>the monitor I most wanted fast was slowed by waiting for a slot</strong>. I raised the slots from 8 to 11 and then 14. Here's how I decided, and what to check before doing the same.</p>
+  <p class="note">Numbers come from my work log of 7 September 2026.</p>  <h3 class="rv" id="c7-s1">8 slots weren't enough</h3>
+  <p>After I shortened several intervals for first-come monitoring, the one-minute “instant sell-out monitor” started getting skipped because all 8 slots were full.</p>
   <div class="scroll rv"><table>
     <thead><tr><th></th><th>8 slots (after shortening)</th><th>11 slots</th></tr></thead>
     <tbody>
@@ -351,17 +351,17 @@ request to https://api.scrape.do/?token=&lt;the real token&gt;&amp;url=… faile
       <tr><td>Memory</td><td>1,161 MB</td><td><strong>667 MB</strong></td></tr>
     </tbody>
   </table></div>
-  <p>With 11 slots the queue was 0 and load and memory fell. Most jobs only wait for network replies and use no CPU. <strong>The cap was the slots, not the CPU.</strong></p>
-  <p>The slot value lives only in a server settings file (<code>runner.env</code>) and <strong>never enters git</strong>, because the deploy script does not send it. Looking at the repository would not show this change, so I wrote it down and kept a backup of the old value.</p>
+  <p>With 11 slots the queue dropped to 0, and load and memory went down. Most jobs just wait on network replies and barely touch the CPU. <strong>The cap was the slots, not the CPU.</strong></p>
+  <p>The slot count lives only in a settings file on the server (<code>runner.env</code>) and <strong>never enters git</strong>, since the deploy script doesn't send it. You can't see this change in the repository, so I wrote it down and kept a backup of the old value.</p>
 
   <h3 class="rv" id="c7-s2">“Only 2 cores, so no more” was half wrong</h3>
-  <p>Later I added a lane for popular sets and a fastest lane. Concurrency pinned at 11, the queue grew to 15 and the monitor was skipped twice (effective interval 1.0 to 1.4 minutes).</p>
+  <p>Later I added a lane for popular sets and a fastest lane. Concurrency sat at 11, the queue grew to 15, and the monitor got skipped twice (effective interval 1.0 to 1.4 minutes).</p>
   <ul>
     <li>2 cores, load 1.66, 83% of them.</li>
     <li>Long Rakuten jobs <strong>hold a slot while sleeping on the API’s 1.5-second wait</strong>: stock recheck 240 s, marketplace 181 s, new listings 110 s, stock 104 s.</li>
-    <li>They use no CPU yet consume slots, the hardest culprit to see.</li>
+    <li>They use no CPU but still take up slots, which makes them the hardest culprit to spot.</li>
   </ul>
-  <p>At the time I concluded “with 2 cores, widening the slots would just slow everything” and reduced the Rakuten popular lanes.</p>
+  <p>At the time I decided “with 2 cores, widening the slots would just slow everything” and cut back the Rakuten popular lanes.</p>
   <div class="scroll rv"><table>
     <thead><tr><th></th><th>After adding</th><th>After reducing</th></tr></thead>
     <tbody>
@@ -372,7 +372,7 @@ request to https://api.scrape.do/?token=&lt;the real token&gt;&amp;url=… faile
       <tr><td>Load</td><td>1.66</td><td>1.25</td></tr>
     </tbody>
   </table></div>
-  <p>That conclusion turned out <strong>half wrong</strong>. The Rakuten jobs holding slots are asleep on the API wait and use no CPU. More slots only means “more can sleep at once”, not more CPU contention. I measured again with 11 and 14:</p>
+  <p>That turned out to be <strong>half wrong</strong>. The Rakuten jobs holding slots are asleep on the API wait and use no CPU, so more slots just lets more of them sleep at once without adding CPU contention. I measured again with 11 and 14:</p>
   <div class="scroll rv"><table>
     <thead><tr><th></th><th>11 slots</th><th>14 slots</th></tr></thead>
     <tbody>
@@ -382,47 +382,47 @@ request to https://api.scrape.do/?token=&lt;the real token&gt;&amp;url=… faile
     </tbody>
   </table></div>
 
-  <h3 class="rv" id="c7-s3">The deciding question: CPU-bound or waiting?</h3>
+  <h3 class="rv" id="c7-s3">What decides it: CPU-bound or waiting?</h3>
   <ul>
-    <li>If waiting jobs hold the slots, widen them, after checking load (<code>uptime</code>) does not rise.</li>
-    <li>If CPU-bound jobs hold them, widening slows everything.</li>
+    <li>If waiting jobs hold the slots, widen them, then check that load (<code>uptime</code>) doesn't go up.</li>
+    <li>If CPU-bound jobs hold them, widening will slow everything down.</li>
   </ul>
-  <p>Two places to look: the <strong>queue length</strong> (<code>queued</code> in the health check; if it is always at least 1 there is no spare), and the <strong>average run time per job</strong>, longest first. If long Rakuten-API jobs top the list, they are the ones sleeping on slots.</p>
-  <p>That day I made the same regression <strong>four times</strong>: Amazon every 5 minutes, Amazon-like store every 5 minutes, batched Rakuten popular lanes, Rakuten popular lanes every 10 minutes. Each time I meant to speed up and instead ate slots and slowed the one I cared about.</p>
+  <p>I look at two things. One is the <strong>queue length</strong> (<code>queued</code> in the health check). If it never drops below 1, there's no spare capacity. The other is the <strong>average run time per job</strong>, sorted longest first. If long Rakuten-API jobs are at the top, they're the ones sleeping in slots.</p>
+  <p>That day I made the same mistake <strong>four times</strong>: Amazon every 5 minutes, an Amazon-like store every 5 minutes, batched Rakuten popular lanes, and Rakuten popular lanes every 10 minutes. Every time I was trying to speed something up, and instead it ate slots and slowed down the monitor I cared about.</p>
 
   <h3 class="rv" id="c7-s4">What I learned</h3>
-  <blockquote>Do not count slots; look at what holds them.</blockquote>
+  <blockquote>Don't just count slots. Look at what's sitting in them.</blockquote>
   <ul>
-    <li><strong>A job whose run time ≥ its interval occupies a slot.</strong> The faster it goes, the more others wait.</li>
-    <li><strong>Measure what the limit really is.</strong> CPU or slots? Look at load and memory.</li>
-    <li><strong>A previous conclusion can be half wrong.</strong> “2 cores, so no” did not apply to waiting jobs.</li>
-    <li><strong>Record settings that are not in git.</strong> A value only on the server is invisible in the repository.</li>
-    <li><strong>To speed one thing up, slow another down.</strong> Decide what to protect first.</li>
+    <li><strong>A job whose run time ≥ its interval occupies a slot.</strong> The more often it runs, the longer everything else waits.</li>
+    <li><strong>Measure what the limit really is.</strong> Check load and memory to see if it's CPU or slots.</li>
+    <li><strong>A previous conclusion can be half wrong.</strong> “Only 2 cores” didn't matter for jobs that just wait.</li>
+    <li><strong>Record settings that are not in git.</strong> You won't find a server-only value by reading the repository.</li>
+    <li><strong>Speeding one thing up slows something else down.</strong> Decide first what you want to protect.</li>
   </ul>
   <h2 class="rv" id="s8">Four things from a full sweep of 61 audits: 51 jobs clumped at 4 a.m., a lock that expired in 55 seconds, and a price-filling idea I decided not to add</h2>
   <p class="note">Record from 2026-10-17.</p>
-<p>My app Toreca Dash has <strong>61 audits</strong> that find anomalies. In the early hours of 8 September 2026 I ran them all and <strong>checked every item that was not 0 against real data, one by one</strong>.</p>
-  <p>This article is four stories from that work. Three are things I fixed; one is a story where I <strong>measured, and deliberately did not add it</strong>.</p>
+<p>Toreca Dash has <strong>61 audits</strong> that look for anomalies. In the early hours of 8 September 2026 I ran all of them and <strong>checked every item that was not 0 against real data, one by one</strong>.</p>
+  <p>Four things came out of it. I fixed three, and for the fourth I <strong>measured, and deliberately did not add it</strong>.</p>
   <p class="note">Numbers come from my work log of the evening of 7 to the morning of 8 September 2026.</p>  <h3 class="rv" id="c8-s1">1. 51 once-a-day jobs were clumped at 4 and 5 a.m.</h3>
-  <p>At 04:53 the measurements were:</p>
+  <p>At 04:53 things looked like this:</p>
   <ul>
-    <li>The 14 concurrency slots were full, 8 waiting.</li>
+    <li>All 14 concurrency slots were full, with 8 waiting.</li>
     <li>6 jobs timed out at the 540-second limit.</li>
-    <li>The “instant sell-out monitor” and the “Amazon fastest lane” I wanted to protect were skipped 9 times each per hour.</li>
+    <li>The “instant sell-out monitor” and the “Amazon fastest lane”, the two I most wanted to protect, were each skipped 9 times an hour.</li>
   </ul>
-  <p>The cause was clumping in time. Counting once-a-day jobs: <strong>27 at 4 o’clock and 24 at 5</strong>; at 1 o’clock and from 10 to 21, <strong>0</strong>.</p>
-  <p>The fix was not to edit times one by one, which would not apply to jobs added later. I fixed <strong>the mechanism that spreads start times</strong>. The spread was a flat 270 seconds; for jobs with an interval of 6 hours or more it now spreads up to 1,800 seconds (30 minutes). 27 jobs over 30 minutes is about one per 67 seconds, so 3 to 5 run at once.</p>
-  <p>I kept it to 30 minutes so it does not spill into the next hour’s slot and break time-based order like “check at 2, fill at 3”.</p>
+  <p>The jobs were bunched up in time. Of the once-a-day jobs, <strong>27 ran at 4 o’clock and 24 at 5</strong>, while 1 o’clock and 10 through 21 had <strong>0</strong>.</p>
+  <p>Editing the times one by one wouldn't help with jobs I add later, so I changed <strong>the mechanism that spreads start times</strong>. It used to spread them over a flat 270 seconds. Jobs with an interval of 6 hours or more now spread over up to 1,800 seconds (30 minutes). 27 jobs over 30 minutes comes to about one every 67 seconds, so 3 to 5 run at the same time.</p>
+  <p>I capped it at 30 minutes so jobs don't spill into the next hour and break orderings like “check at 2, fill at 3”.</p>
 
   <h3 class="rv" id="c8-s2">2. A patrol meant to be “every minute” took 181 to 480 seconds per run</h3>
-  <p>The Rakuten Ichiba patrol was meant to run every minute. Measured, one run took 181 to 480 seconds. The harm was threefold:</p>
+  <p>The Rakuten Ichiba patrol was supposed to run every minute, but one run actually took 181 to 480 seconds. That caused three problems:</p>
   <ul>
-    <li>It occupied a concurrency slot almost all the time.</li>
-    <li>It timed out at the 480-second limit (4 times in 2 hours) and the results were thrown away.</li>
-    <li>It held the Rakuten API allowance (one call per 1.5 seconds, shared by all jobs) the whole time, cutting the share of the instant sell-out monitor.</li>
+    <li>It held a concurrency slot almost all the time.</li>
+    <li>It hit the 480-second limit (4 times in 2 hours), and those results were thrown away.</li>
+    <li>It hogged the Rakuten API allowance (one call per 1.5 seconds, shared by every job) the whole time, which cut into what the instant sell-out monitor could use.</li>
   </ul>
-  <p>The effective interval was 3.5 to 6 minutes. And after a timeout it <strong>restarts from the same first genre every time</strong>, so later genres never get a turn.</p>
-  <p>I switched it to the <strong>five-genres-at-a-time rotation</strong> proven on Rakuten Books.</p>
+  <p>Its real interval was 3.5 to 6 minutes. On top of that, after a timeout it <strong>restarts from the same first genre every time</strong>, so the later genres never got a turn.</p>
+  <p>I switched it to the <strong>five-genres-at-a-time rotation</strong> that already worked for Rakuten Books.</p>
   <div class="scroll rv"><table>
     <thead><tr><th></th><th>Before</th><th>After</th></tr></thead>
     <tbody>
@@ -431,88 +431,88 @@ request to https://api.scrape.do/?token=&lt;the real token&gt;&amp;url=… faile
       <tr><td>Interval per genre</td><td>3.5–6 min</td><td><strong>3 min</strong></td></tr>
     </tbody>
   </table></div>
-  <p>I found one more thing. The lock that means “if the previous run is still going, do not start” (preventing double runs) <strong>expired after only 55 seconds</strong>. For jobs with a 480-second limit and 181–480 s real runs, a run that slipped past the runner’s skip (a manual run, a catch-up right after restart) could <strong>run twice at once</strong>, doubling Rakuten API use and hitting first-come monitoring. I set both to 480,000 ms. <strong>A lock’s expiry should be at least the job’s timeout.</strong></p>
+  <p>I found one more problem. The lock that stops a new run while the previous one is still going <strong>expired after only 55 seconds</strong>. With a 480-second limit and real runs of 181–480 s, anything that got past the runner’s skip (a manual run, or a catch-up right after a restart) could <strong>run twice at once</strong>, which doubles Rakuten API use and hurts first-come monitoring. I set both to 480,000 ms. <strong>A lock’s expiry should be at least the job’s timeout.</strong></p>
 
-  <h3 class="rv" id="c8-s3">3. Stop counting anomalies you cannot fix</h3>
-  <p>If you keep counting things that cannot be fixed, real anomalies get buried. I revisited three.</p>
+  <h3 class="rv" id="c8-s3">3. Stop counting anomalies you can't fix</h3>
+  <p>Counting things nobody can fix buries the real anomalies. I went back over three of them.</p>
   <ul>
-    <li><strong>“Lottery with no deadline: 77” became 0.</strong> Scanning the text of all 89 real cases, only 5 contained a date-like value, and those were not application deadlines (“lottery results 9/5”, “pick up by 9/13”). <strong>The store simply did not write one</strong>, and nothing can be done. Now only items that have both deadline wording and a date in the text count as anomalies.</li>
-    <li><strong>“3 stopped scrapers” became 0.</strong> What was counted were state records with no run time, not jobs. The main code excludes them, only the audit did not.</li>
-    <li><strong>One store’s “0 items for 173 hours” was normal.</strong> Fetching its three categories worked (16 and 6 items), and all were “point-exchange only” (0 yen). There was just no lottery or pre-order at the time.</li>
+    <li><strong>“Lottery with no deadline: 77” became 0.</strong> I scanned the text of all 89 real cases. Only 5 had anything like a date, and none of those were application deadlines (“lottery results 9/5”, “pick up by 9/13”). <strong>The store simply did not write one</strong>, and there's nothing I can do about that. Now an item only counts as an anomaly if its text has both deadline wording and a date.</li>
+    <li><strong>“3 stopped scrapers” became 0.</strong> What it counted were state records with no run time, not actual jobs. The main code already skipped them, and only the audit didn't.</li>
+    <li><strong>One store’s “0 items for 173 hours” was normal.</strong> Fetching its three categories worked (16 and 6 items), and everything was “point-exchange only” (0 yen). There just wasn't a lottery or pre-order on at the time.</li>
   </ul>
-  <p>But “0 items” has <strong>two meanings</strong>: (a) no product matches (normal), (b) the page layout changed and nothing can be read (broken). If you cannot tell them apart, real breakage is buried (<a href="/en/notes/silent-failures/#s4">the previous day’s Pokémon Center</a> was exactly this). So I now put the <strong>number scanned</strong> into the completion message.</p>
+  <p>Still, “0 items” has <strong>two meanings</strong>: (a) no product matches (normal), or (b) the page layout changed and nothing can be read (broken). If you can't tell which, real breakage gets buried (<a href="/en/notes/silent-failures/#s4">the previous day’s Pokémon Center</a> was exactly this). So the completion message now includes the <strong>number scanned</strong>.</p>
 
-  <h3 class="rv" id="c8-s4">4. A case I measured and deliberately did not add</h3>
-  <p>397 products had unknown official prices, which stops first-come notifications. The filling job had, measured, <strong>zero results</strong>.</p>
+  <h3 class="rv" id="c8-s4">4. Something I measured and chose not to add</h3>
+  <p>397 products had no known official price, which blocks first-come notifications. When I measured the job that fills them in, it had <strong>zero results</strong>.</p>
   <pre><code>Official price unset: 397
 Has a price at a regular store: 51
 Two or more stores agree: 0</code></pre>
-  <p>The “two or more stores agree” condition had effectively never been satisfied. <strong>Accepting one store would fill 51.</strong> All were kinds with no catalogue price (imported Magic cards and so on).</p>
-  <p>I still <strong>did not add it</strong>. Regular stores discount. If I record a discounted price as the official price, the price check’s ceiling (official price × 1.08 plus margin) becomes <strong>lower than the real price</strong> and legitimate listings are removed as resale. At 10% off, the real price is 1.11× and exceeds the ceiling. And over-deletion draws no complaints, so I would not notice.</p>
-  <p>I wrote down what to do first if I add it:</p>
+  <p>Its “two or more stores agree” condition had basically never been met. <strong>Accepting one store would fill 51.</strong> All of those were products with no catalogue price (imported Magic cards and the like).</p>
+  <p>I still <strong>did not add it</strong>. Ordinary stores give discounts, and if a discounted price gets saved as the official one, the price check’s ceiling (official price × 1.08 plus margin) ends up <strong>lower than the real price</strong>. Then legitimate listings get removed as resale. At 10% off, the real price is 1.11× and goes over the ceiling. Nobody complains about listings that quietly disappear, so I wouldn't notice.</p>
+  <p>I wrote down what to do first if I ever add it:</p>
   <ol>
-    <li><strong>Compare the 51 prices by eye</strong> with official sites and the manufacturer’s suggested price (confirm whether they are discounted; do not guess a factor).</li>
-    <li>Mark single-store-based prices and add margin to the ceiling only for that mark.</li>
-    <li>After adding, <strong>count hidden articles before and after</strong>.</li>
+    <li><strong>Compare the 51 prices by eye</strong> against official sites and the manufacturer’s suggested price, to see whether they're discounted (no guessing a factor).</li>
+    <li>Flag prices that come from a single store and add margin to the ceiling only for those.</li>
+    <li>Once it's in, <strong>count hidden articles before and after</strong>.</li>
   </ol>
 
   <h3 class="rv" id="c8-s5">What I learned</h3>
-  <blockquote>Clumping is invisible until counted. Record the decision not to add, too.</blockquote>
+  <blockquote>You don't see bunching until you count it. Write down the decisions not to add things, too.</blockquote>
   <ul>
-    <li><strong>Count clumping in time.</strong> 27 at 4 o’clock, 0 from 10 to 21.</li>
-    <li><strong>Jobs hold something you cannot see.</strong> A lock’s expiry should be at least the timeout.</li>
-    <li><strong>Do not count anomalies you cannot fix.</strong> If the number does not fit, doubt how you count.</li>
-    <li><strong>Distinguish what “0 items” means.</strong> Show the number scanned.</li>
-    <li><strong>If you decide not to add something, keep the reason and the conditions.</strong> Even when measurement shows a gain, if it risks over-deleting, I do not add it.</li>
+    <li><strong>Count how jobs bunch up in time.</strong> 27 at 4 o’clock, 0 from 10 to 21.</li>
+    <li><strong>Jobs hold things you can't see.</strong> A lock’s expiry should be at least the timeout.</li>
+    <li><strong>Do not count anomalies you cannot fix.</strong> When a number looks off, question how it's counted.</li>
+    <li><strong>Tell apart the two meanings of “0 items”.</strong> Show the number scanned.</li>
+    <li><strong>If you decide not to add something, keep the reason and the conditions.</strong> Even if the numbers show a gain, I won't add something that risks deleting too much.</li>
   </ul>
   <h2 class="rv" id="s9">Every deploy re-ran the daily jobs: 477 runs in 48 hours, 46.6% of that day’s Gemini cost</h2>
   <p class="note">Record from 2026-10-17.</p>
-<p>The back end of my app Toreca Dash runs many scheduled jobs. One of them was supposed to run <strong>once a day</strong>. Counting the logs for one day, it had run <strong>43 times</strong>.</p>
-  <p>This article is about the bug that turned up: <strong>every deploy (replacing the code and restarting) re-ran the daily jobs from scratch</strong>.</p>
+<p>One of the scheduled jobs behind Toreca Dash was supposed to run <strong>once a day</strong>. When I counted a day’s logs, it had run <strong>43 times</strong>.</p>
+  <p>The bug behind it: <strong>every deploy (replacing the code and restarting) re-ran the daily jobs from scratch</strong>.</p>
   <p class="note">Numbers come from my work log of 1 September 2026.</p>  <h3 class="rv" id="c9-s1">477 catch-up runs in 48 hours</h3>
-  <p>Jobs are triggered by cron. A restart loses any run scheduled at that moment, so on startup I look for jobs whose last run is too old and catch them up. The rule was “last run older than 1.05 × the interval”.</p>
-  <p>Counting 48 hours, there were <strong>477 catch-up runs</strong>. A daily job that repairs product links ran <strong>43 times</strong> in a day and accounted for <strong>46.6%</strong> of that day’s Gemini cost, 1,295 calls. It was pricing the same articles with the AI again and getting nothing new.</p>
+  <p>Jobs are triggered by cron, and a restart loses any run that was due at that moment. So on startup I look for jobs whose last run is too old and catch them up. The rule was “last run older than 1.05 × the interval”.</p>
+  <p>Over 48 hours there were <strong>477 catch-up runs</strong>. A daily job that repairs product links ran <strong>43 times</strong> in one day and made up <strong>46.6%</strong> of that day’s Gemini cost, 1,295 calls. It kept having the AI price the same articles and got nothing new out of it.</p>
 
-  <h3 class="rv" id="c9-s2">The cause: the “it finished” record was not written</h3>
-  <p>A job that exceeds its time limit (540 seconds) is recorded as “timed out”. But JavaScript cannot stop a running job, so <strong>the job keeps running to the end after “timed out” is recorded</strong>.</p>
-  <p>The problem was that the “last run time” was written only on success. If the job timed out, even if the body finished, no run time was written. On each restart the logic concluded:</p>
+  <h3 class="rv" id="c9-s2">The cause: the “it finished” record never got written</h3>
+  <p>A job that goes over its time limit (540 seconds) gets recorded as “timed out”. JavaScript can't actually stop a running job, though, so <strong>the job keeps running to the end after “timed out” is recorded</strong>.</p>
+  <p>The last run time was only written on success. If the job timed out, no run time got saved even when the work itself finished. So on every restart the logic went:</p>
   <ol>
     <li>This job has no (or an old) last-run record.</li>
     <li>It is older than 1.05 × the interval, so it was missed.</li>
     <li>Run it now.</li>
   </ol>
-  <p>A daily job re-ran on every restart. A few deploys a day make 43 runs.</p>
+  <p>So a daily job re-ran on every restart, and a few deploys a day added up to 43 runs.</p>
 
-  <h3 class="rv" id="c9-s3">The fix: “recorded a timeout” and “did not run” are different things</h3>
-  <p>Even if a timeout was recorded, <strong>if the body finished, I now record the run as having happened</strong>. Only when it failed do I not record it.</p>
-  <p>This fix had to come together with lowering the time limit. Lowering the limit alone does not stop the catch-ups if the run time is never recorded.</p>
+  <h3 class="rv" id="c9-s3">The fix: a recorded timeout doesn't mean it didn't run</h3>
+  <p>Even when a timeout was recorded, <strong>if the body finished, I now record the run as having happened</strong>. The run is left unrecorded only when it actually failed.</p>
+  <p>I had to ship this together with the lower time limit. Lowering the limit by itself doesn't stop catch-ups if the run time never gets recorded.</p>
 
-  <h3 class="rv" id="c9-s4">The opposite problem: chasing too much, or too little</h3>
-  <p>The catch-up had the opposite flaw too. On 31 August my deploy landed exactly on 08:00. Cron fires only at that instant, so <strong>the 08:00 digest notification was never sent</strong>.</p>
-  <p>The digest runs five times a day (6, 8, 12, 18, 21 h), an average of 4.8 hours apart, below the 6-hour minimum for catch-up, so it was treated as “wait for the next one”. But for users who chose that time, a whole day’s worth was lost.</p>
-  <p>The fix: only for jobs that deliver something to users, check at startup whether the <strong>last 55 minutes</strong> of schedule were missed, and run once. Until 10 minutes after the scheduled time it waits, since it may just not have run yet.</p>
-  <p><strong>Do not extend this to all jobs.</strong> When I counted on real data, 33 jobs looked missed on every restart, and most had just been interrupted by it. Chasing them all would waste scraping and API limits. The rule for adding a job: <strong>if it misses a run, does something a user was owed disappear?</strong></p>
+  <h3 class="rv" id="c9-s4">The opposite problem: catching up too much or too little</h3>
+  <p>The catch-up logic also failed the other way. On 31 August a deploy of mine landed right at 08:00, and since cron only fires at that exact moment, <strong>the 08:00 digest notification was never sent</strong>.</p>
+  <p>The digest goes out five times a day (6, 8, 12, 18, 21 h), 4.8 hours apart on average. That's under the 6-hour minimum for catch-up, so the logic just waited for the next one. Users who had picked that time lost a whole day’s digest.</p>
+  <p>Now, only for jobs that deliver something to users, startup checks whether anything in the <strong>last 55 minutes</strong> of schedule was missed and runs it once. For the first 10 minutes after the scheduled time it holds off, since the job may simply not have run yet.</p>
+  <p><strong>Do not extend this to all jobs.</strong> On real data, 33 jobs looked missed on every restart, and most of them had simply been interrupted by the restart. Catching all of them up would burn scraping and API quota. Before adding a job to this list I ask: <strong>if it misses a run, does something a user was owed disappear?</strong></p>
 
   <h3 class="rv" id="c9-s5">What I learned</h3>
-  <blockquote>“No record” does not always mean “did not run”.</blockquote>
+  <blockquote>A missing record doesn't always mean the job didn't run.</blockquote>
   <ul>
-    <li><strong>Write the run record after every outcome.</strong> Writing it only on success makes timed-out runs look unrun.</li>
-    <li><strong>Catch-up fails both ways.</strong> Chase deliveries; for the rest, wait for the next run.</li>
-    <li><strong>Count what runs at each deploy.</strong> The 477 in 48 hours was invisible until counted.</li>
-    <li><strong>Repeating the same work burns money.</strong> 46.6% of that day’s cost was calls that produced nothing.</li>
+    <li><strong>Write the run record after every outcome.</strong> If you only write it on success, timed-out runs look like they never happened.</li>
+    <li><strong>Catch-up fails both ways.</strong> Catch up on deliveries and let everything else wait for its next run.</li>
+    <li><strong>Count what runs at each deploy.</strong> I had no idea about the 477 in 48 hours until I counted.</li>
+    <li><strong>Repeating the same work burns money.</strong> 46.6% of that day’s cost went to calls that produced nothing.</li>
   </ul>
 
   <h2 class="rv" id="s10">Key points of each</h2>
   <ul>
-    <li><a href="#s1">Moving from Cloud Functions to a ¥4,300 server</a>: After the free trial, Cloud Functions cost about ¥3,700 a day because waiting time was billed. I moved almost unchanged code to a Singapore VPS (about ¥4,300 a month). Helsinki failed because Yahoo! blocks the EEA; there were 15 secrets, not 5.</li>
-    <li><a href="#s2">A secret token was in the logs in plain text</a>: An HTTP library put the request URL in its error message, so a scraping-service token reached the logs. My earlier scrubbing function worked only where called, and there are over 50 callers. I moved the scrubbing to the single exit every log passes through.</li>
-    <li><a href="#s3">I fixed a timeout three times and it did not stop</a>: A Rakuten Books stock check timed out 17 times a day. Limiting fetches, then a whole item, did not help; the third time I found that another process under the same lock re-fetched everything with no time limit.</li>
-    <li><a href="#s4">“Automate everything that can be”</a>: Matching 319 HTTP endpoints against 184 scheduled jobs by call showed 66 that only ran by hand. After a dry run I scheduled only the continuously needed ones, six, and fixed a queue that let the same job pile up.</li>
-    <li><a href="#s5">“The server went down and I cannot recover it” was wrong</a>: From 3:10 a.m. I could not connect to the server and judged it stopped. In fact its processes had run for over 7 days, all 192 scheduled jobs were normal, and only inbound SSH was blocked.</li>
-    <li><a href="#s6">Checks that logged “deferred to next run” had never run</a>: A process had three stages whose time budgets were counted from the same start time, so the rotating 25 checks ran 0 times each run. “Deferred 18 items” meant all of them. I allocated from the job’s time limit and logged each step’s time.</li>
-    <li><a href="#s7">Before widening concurrency slots</a>: Shortening intervals made the 1-minute first-come monitor wait for a slot. I widened slots from 8 to 11 and 14 and measured. The real cap was not CPU but jobs sleeping on Rakuten API’s 1.5-second wait while holding slots.</li>
-    <li><a href="#s8">Four things from a full sweep of 61 audits</a>: Once-a-day jobs clumped at 27 at 4 o’clock and 24 at 5; a Rakuten patrol took 181–480 s per run with a 55-second lock; I stopped counting anomalies that cannot be fixed; and I measured a way to fill official prices from one store but did not add it.</li>
-    <li><a href="#s9">Every deploy re-ran the daily jobs</a>: A once-a-day job ran 43 times and used 46.6% of a day’s Gemini cost. Timed-out runs never wrote their last-run time, so every restart treated them as missed. A deploy at 08:00 also swallowed the digest.</li>
+    <li><a href="#s1">Moving from Cloud Functions to a ¥4,300 server</a>: After the free trial, Cloud Functions cost about ¥3,700 a day because I was paying for waiting time. I moved the code, almost unchanged, to a Singapore VPS (about ¥4,300 a month). Helsinki didn't work because Yahoo! blocks the EEA, and there turned out to be 15 secrets, not 5.</li>
+    <li><a href="#s2">A secret token was in the logs in plain text</a>: An HTTP library put the request URL in its error message, so a scraping-service token ended up in the logs. My earlier scrubbing function only worked where it was called, and there are over 50 callers. I moved the scrubbing to the one exit every log passes through.</li>
+    <li><a href="#s3">I fixed a timeout three times and it did not stop</a>: A Rakuten Books stock check timed out 17 times a day. Limiting fetches didn't help, and neither did limiting each item. On the third try I found another process under the same lock that re-fetched everything with no time limit.</li>
+    <li><a href="#s4">“Automate everything that can be”</a>: Matching 319 HTTP endpoints against 184 scheduled jobs by call turned up 66 that only ran by hand. After dry runs I scheduled just the six that are needed continuously, and fixed a queue that let the same job pile up.</li>
+    <li><a href="#s5">“The server went down and I cannot recover it” was wrong</a>: From 3:10 a.m. I couldn't connect to the server and assumed it had stopped. Its processes had actually been up for over 7 days, all 192 scheduled jobs were fine, and only inbound SSH was blocked.</li>
+    <li><a href="#s6">Checks that logged “deferred to next run” had never run</a>: A process had three stages whose time budgets all counted from the same start time, so the 25 rotating checks ran 0 times per run, and “Deferred 18 items” meant all of them. I split the job’s time limit between the stages and started logging how long each step takes.</li>
+    <li><a href="#s7">Before widening concurrency slots</a>: Shorter intervals left the 1-minute first-come monitor waiting for a slot. I widened slots from 8 to 11 and 14 and measured. The real cap was jobs holding slots while they slept on the Rakuten API’s 1.5-second wait, not the CPU.</li>
+    <li><a href="#s8">Four things from a full sweep of 61 audits</a>: Once-a-day jobs were bunched up, 27 at 4 o’clock and 24 at 5. A Rakuten patrol took 181–480 s per run with a 55-second lock. I stopped counting anomalies nobody can fix, and I measured a way to fill official prices from one store but chose not to add it.</li>
+    <li><a href="#s9">Every deploy re-ran the daily jobs</a>: A once-a-day job ran 43 times and used 46.6% of a day’s Gemini cost, because timed-out runs never saved their last-run time and every restart treated them as missed. A deploy at 08:00 also swallowed that morning’s digest.</li>
   </ul>
   <p class="note">This is the English version of <a href="/notes/scheduled-jobs/" hreflang="ja" lang="ja">the original Japanese article</a>.</p>
   <p>More development logs, by theme: <a href="/en/notes/" hreflang="en" lang="en">Notes</a>. About the app: <a href="/en/works/torecadash/" hreflang="en" lang="en">Toreca Dash</a>.</p>
@@ -522,7 +522,7 @@ Two or more stores agree: 0</code></pre>
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/en/" hreflang="en" lang="en">English</a><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/about/#contact" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a></nav>
+  <nav><a href="/en/works/" hreflang="en" lang="en">Works</a><a href="/en/services/" hreflang="en" lang="en">Services</a><a href="/en/notes/" hreflang="en" lang="en">Notes</a><a href="/en/calc/" hreflang="en" lang="en">Calculators</a><a href="/en/about/" hreflang="en" lang="en">About</a><a href="/en/contact/" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a><a href="/" hreflang="ja" lang="ja">日本語</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

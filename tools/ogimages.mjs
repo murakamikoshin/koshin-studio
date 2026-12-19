@@ -59,7 +59,7 @@ for (const f of pages()) {
     .card .bar{width:64px;height:3px;background:#2557b8;border-radius:9999px;margin:32px 0 0}
   </style>
   <div class="card">${logo}
-    ${home ? '<h1>なんでも、ひとりで挑戦する。</h1>'
+    ${home ? '<h1>なんでも挑戦する。</h1>'
            : `<h1>${title}</h1>${lead ? `<p>${lead}</p>` : ''}`}
     <div class="bar"></div>
   </div>`);

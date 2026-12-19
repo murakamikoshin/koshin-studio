@@ -12,13 +12,13 @@
 
 Development log of the Anime Type Diagnosis / October 2026
 
-  The result screen of the Hardcore Anime Type Diagnosis (https://koshinstudio.com/en/works/shindananime/) shows the cover of your title of fate and “where to watch” buttons. When I first built it, both the buttons and the images showed things that differed from reality. I recounted with my own data how large the difference was, and I am writing it down.
+  The result screen of the Hardcore Anime Type Diagnosis (https://koshinstudio.com/en/works/shindananime/) shows the cover of your title of fate and “where to watch” buttons. In the first version, both the buttons and the images showed things that differed from reality. I went back to my data to count how far off they were.
 
 ## The streaming buttons were the same two for every title
 
-  In the first version, the streaming buttons on the result screen were only DMM TV and U-NEXT, the same two for any title. Pressing a button goes to that service’s search page. But the title is not necessarily available there.
+  At first the result screen had streaming buttons for only DMM TV and U-NEXT, the same two for every title. A button takes you to that service’s search page, but the title isn't always on that service.
 
-  The quiz data includes, for each title, “which services stream it” (Filmarks streaming information). Of 6,091 titles, 4,489 (73.7%) have this. Counting whether the two buttons of that time really pointed to a place where you can watch, for these 4,489:
+  The quiz data records which services stream each title (from Filmarks streaming information), and 4,489 (73.7%) of the 6,091 titles have it. For those 4,489, I checked whether the two old buttons actually led somewhere you could watch:
 
     The two buttons of that time | Titles | Share
 
@@ -28,45 +28,45 @@ Development log of the Anime Type Diagnosis / October 2026
 
       of which both are places you cannot watch | 295 | 6.6%
 
-  For one title in three or four, pressing the button did not find the title. It ended in “page not found.”
+  For roughly one title in three or four, the button didn't find the title and you ended up on “page not found.”
 
-## The fix: narrow by real availability
+## The fix: only show services that have the title
 
-- I increased the services from 2 to 12 (Netflix, Prime Video, Disney+, U-NEXT, Hulu, DMM TV, ABEMA, d Anime Store, FOD, TELASA, Lemino, Bandai Channel). I opened the search URLs in a browser to check them.
+- I increased the services from 2 to 12 (Netflix, Prime Video, Disney+, U-NEXT, Hulu, DMM TV, ABEMA, d Anime Store, FOD, TELASA, Lemino, Bandai Channel). I opened each search URL in a browser to check it worked.
 
-- Buttons are made only for services in that title’s availability.
+- A title gets buttons only for services in that title’s availability.
 
-- But showing all of them would stretch the result card too tall. I sort by major services first (priority Netflix, Prime Video, Disney+, U-NEXT, Hulu) and show only the top 3.
+- Showing every one would make the result card too tall, so I put the big services first (in the order Netflix, Prime Video, Disney+, U-NEXT, Hulu) and show only the top 3.
 
-- For titles with unknown availability (the remaining 26.3%), there is no way to check, so I show the top 3 by popularity as before.
+- For titles with unknown availability (the other 26.3%) I can't check, so they get the 3 most popular services like before.
 
-  Along the way I noticed that DMM TV’s search URL returned 404 (I changed /vod/search/ to /vod/list/).
+  While doing this I noticed DMM TV’s search URL was returning 404 (I changed /vod/search/ to /vod/list/).
 
-  Availability is as of the time the data was collected. Streaming changes, so a title may not still be there when you press the button.
+  Availability is as of when the data was collected. Streaming lineups change, so a title may be gone by the time you press the button.
 
-## The same thing was happening with images
+## The images had the same problem
 
-  Some cover images were wrong or did not appear.
+  Some cover images were wrong, and some didn't show up at all.
 
-- http images do not appear. The quiz is served over https. If an image URL is http://, the browser blocks it as mixed content. (One official site had no certificate at all.) I treat http images as “none” and fill from an https image that comes later.
+- http images do not appear. The quiz is served over https, so the browser blocks any http:// image as mixed content. (One official site had no certificate at all.) I now treat http images as missing and use a later https image instead.
 
-- Placeholder pictures were shown as real. “No image” placeholders and generic images shared by an official site are not the actual art. I now reject them.
+- Placeholder pictures were shown as real. “No image” placeholders and generic images an official site reuses everywhere aren't the actual art, so I reject them now.
 
-- Logos got mixed in. Filmarks’ sharing image is a 240×240 square, and if the poster is not square, the company’s logo is put in the margin. I changed it to prefer another image embedded in the page (260×364, kept in the poster ratio). After re-fetching all 7,247 entries, the number using a poster-ratio image rose to 4,477 (89 are still in the old shape).
+- Logos got mixed in. Filmarks’ sharing image is a 240×240 square, and when the poster isn't square they fill the margin with their logo. I switched to preferring another image on the page (260×364, which keeps the poster ratio). After fetching all 7,247 entries again, 4,477 use a poster-ratio image (89 are still the old shape).
 
-- No image at all. Most of the cause was that Annict and Filmarks split titles differently, so matching titles failed. By filling from images of the same series, the share with an image went from 77% to 86%.
+- No image at all. Mostly this was because Annict and Filmarks split titles differently, so the titles didn't match up. Borrowing images from the same series took the share with an image from 77% to 86%.
 
-  In the end, 92.5% of the 6,091 titles used by the quiz have an image.
+  Now 92.5% of the 6,091 titles in the quiz have an image.
 
 ## What I learned
 
-> On a result screen, trust is decided less by looks than by “what happens when I press it.”
+> People trust a result screen based on what happens when they tap it, more than on how it looks.
 
-- Showing the same thing to everyone is easy, but wrong nearly 3 times in 10. Look at the real situation (availability) and narrow.
+- Showing the same thing to everyone is easy, but wrong nearly 3 times in 10. Check the real data (availability) and filter on it.
 
-- Decide what to show when you “don’t know.” For the 26.3% with unknown availability, I fell back to the normal top 3.
+- Decide what to show when you “don’t know.” For the 26.3% with unknown availability I fall back to the usual top 3.
 
-- Reject what is not the real thing. Placeholders, generic images and images with a logo are worse than a blank, I decided.
+- Reject what is not the real thing. I decided a blank is better than a placeholder, a generic image or one with a logo on it.
 
   The shares in this article were counted on the quiz data (6,091 titles) as of October 8, 2026. The image counts come from the commit record (September 25, 2026).
 

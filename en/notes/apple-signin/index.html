@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -42,7 +42,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/works/#game" style="--i:1">Games</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/calc/" style="--i:3">Tools</a><a href="/en/about/" style="--i:4">About</a><a href="/" hreflang="ja" lang="ja" style="--i:5">日本語</a></nav>
+  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/services/" style="--i:1">Services</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/about/" style="--i:3">About</a><a href="/" hreflang="ja" lang="ja" style="--i:4">日本語</a><a href="/en/contact/" class="nav-cta" style="--i:5">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -53,10 +53,10 @@
 <!--/lang--><!--byline--><p class="note byline">Written by <a href="/en/about/#operator">Koshin</a> (web engineer and app engineer) · published 2026-10-09</p><!--/byline--><p class="lead">Development log of Torecadash / October 2026</p>
   <!--sunset--><p class="note"><strong>Toreca Dash ended its service on November 22, 2026.</strong> It is no longer available on the App Store. This article stays up as a development log.</p><!--/sunset-->
 
-  <p>In my iOS app, Torecadash, a user reported: “once I kill the app, it asks me to sign in with Apple again.” When I looked, <strong>17 of the 19 users were anonymous accounts that had been created and thrown away</strong>. The cause was how I checked, with a single line, right after launch. This is from my hand-over notes and the commit record (August 14, 2026).</p>
+  <p>A user of my iOS app Torecadash reported: “once I kill the app, it asks me to sign in with Apple again.” When I dug in, <strong>17 of the 19 users turned out to be anonymous accounts that were created and then abandoned</strong>. The culprit was a single line that checked sign-in right after launch. This comes from my handover notes and the commit record (August 14, 2026).</p>
 
   <h2 class="rv" id="s1">The symptom</h2>
-  <p>It only happened when the app was <strong>fully quit by swiping it away and then launched again</strong>. Leaving to the home screen and coming back did not trigger it.</p>
+  <p>It only happened when someone <strong>swiped the app away to fully quit it and then opened it again</strong>. Going to the home screen and back didn't cause it.</p>
 
   <h2 class="rv" id="s2">Looking at the real data</h2>
   <p>I opened the Authentication user list in the Firebase console:</p>
@@ -66,35 +66,35 @@
     <tr><td>Signed in with Apple</td><td class="n">2</td></tr>
     <tr><td>Throwaway anonymous accounts (created and last signed in on the same day)</td><td class="n">17</td></tr>
   </table></div>
-  <p>Ten of the 17 were from August 13 alone. A new anonymous account was being created every time the app started again.</p>
+  <p>Ten of the 17 came from August 13 alone. Every time the app started from scratch, it made another anonymous account.</p>
 
   <h2 class="rv" id="s3">Cause: reading something that had not been restored yet, synchronously</h2>
-  <p>Right after launch, the app checked <code>Auth.auth().currentUser</code> on the spot. If nobody was signed in, it created a new anonymous account.</p>
-  <p>But as Firebase’s own documentation says, <code>currentUser</code> is <strong>not guaranteed to be restored from the Keychain yet</strong> right after launch. If restoration is late, it looks as if nobody is signed in. Then, just before the existing Apple sign-in state is restored, <strong>the app creates a new anonymous account</strong>. It is a race condition.</p>
-  <p>The race only happens on a cold start. When the app returns from the background, Firebase is not initialized again, so it does not happen. That matches the report exactly.</p>
+  <p>Right after launch, the app looked at <code>Auth.auth().currentUser</code> immediately, and if nobody was signed in, it made a new anonymous account.</p>
+  <p>The problem is that, as Firebase's own docs say, right after launch <code>currentUser</code> is <strong>not guaranteed to be restored from the Keychain yet</strong>. If the restore is slow, it looks like nobody is signed in, so <strong>the app makes a new anonymous account</strong> just before the existing Apple sign-in comes back. Classic race condition.</p>
+  <p>It only happens on a cold start. Coming back from the background doesn't initialize Firebase again, so the race never comes up. That lined up exactly with the report.</p>
 
   <h2 class="rv" id="s4">The fix</h2>
   <ul>
-    <li><strong>Stop checking synchronously.</strong> The moment restoration is known to be finished is the <strong>first call</strong> of the state listener (<code>addStateDidChangeListener</code>). I made the decision only at that point.</li>
-    <li><strong>Add one safety net.</strong> At launch, the account-management side (<code>AccountStore</code>) now compares against the real server-side state with <code>reload()</code>, corrects any mismatch with its local record, and leaves a diagnostic log.</li>
+    <li><strong>Stop checking synchronously.</strong> You know the restore is done at the <strong>first call</strong> of the state listener (<code>addStateDidChangeListener</code>), so that's the only place the app decides now.</li>
+    <li><strong>Add one safety net.</strong> At launch, the account code (<code>AccountStore</code>) now checks the real state on the server with <code>reload()</code>, fixes any mismatch with what it has stored locally, and writes a diagnostic log.</li>
   </ul>
 
   <h2 class="rv" id="s5">One more thing I found</h2>
-  <p>During the investigation I learned that Sign in with Apple <strong>had never succeeded on a real device</strong> since I implemented it on August 7.</p>
+  <p>While looking into this, I found out that Sign in with Apple <strong>had never once worked on a real device</strong> since I built it on August 7.</p>
   <ul>
-    <li>The first error was that the sign-in provider configuration could not be found. The Apple provider had never been enabled in the Firebase console.</li>
-    <li>After I enabled it, a new error said the credential was already linked. An attempt made before enabling had actually gone halfway through, and the Apple ID was already linked to this device’s anonymous account. The app showed this as an error, but in effect the user was signed in. I changed it to <strong>treat it as success</strong>.</li>
+    <li>The first error said the sign-in provider configuration couldn't be found. I'd never turned on the Apple provider in the Firebase console.</li>
+    <li>Once I turned it on, I got a new error saying the credential was already linked. An attempt from before I enabled it had actually gotten partway through, so the Apple ID was already linked to the anonymous account on that device. The app showed an error, but the user was really signed in, so I changed it to <strong>count that as success</strong>.</li>
   </ul>
 
   <h2 class="rv" id="s6">What I have not verified</h2>
-  <p>This is an iOS-side change, so I cannot confirm the effect on a real device until it reaches TestFlight. My notes say the top priority is to check that the Apple link survives repeated force-quits and relaunches. There is no result in the record at the time of writing.</p>
+  <p>This change is on the iOS side, so I can't confirm it works on a real device until it's in TestFlight. My notes say the first thing to check is that the Apple link survives force-quitting and reopening several times. As of writing, there's no result for that in the record.</p>
 
   <h2 class="rv" id="s7">What I learned</h2>
-  <blockquote>The state right after launch is not settled yet.</blockquote>
+  <blockquote>Right after launch, the app's state hasn't settled yet.</blockquote>
   <ul>
-    <li><strong>“Not restored yet” is different from “none.”</strong> If you decide “none” without waiting, you create a new one.</li>
-    <li><strong>Symptoms show up in real data.</strong> Opening the console showed 17 throwaway accounts. I would have had a hard time finding this by reproducing “the sign-in disappears” on my own device.</li>
-    <li><strong>“Never succeeded” shows up as a missing success record.</strong> The clue was that none of the registered accounts had any Apple information.</li>
+    <li><strong>“Not restored yet” and “nothing there” are different.</strong> Decide it's nothing without waiting, and you end up making a new one.</li>
+    <li><strong>Real data shows the symptoms.</strong> One look at the console showed 17 throwaway accounts. Trying to reproduce the sign-in vanishing on my phone would have taken much longer.</li>
+    <li><strong>If something never worked, there's no record of it working.</strong> What tipped me off was that not a single registered account had any Apple information.</li>
   </ul>
   <p class="note">This article summarizes my hand-over notes and the commit record (August 14, 2026).</p>
 
@@ -111,7 +111,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/en/" hreflang="en" lang="en">English</a><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/about/#contact" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a></nav>
+  <nav><a href="/en/works/" hreflang="en" lang="en">Works</a><a href="/en/services/" hreflang="en" lang="en">Services</a><a href="/en/notes/" hreflang="en" lang="en">Notes</a><a href="/en/calc/" hreflang="en" lang="en">Calculators</a><a href="/en/about/" hreflang="en" lang="en">About</a><a href="/en/contact/" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a><a href="/" hreflang="ja" lang="ja">日本語</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

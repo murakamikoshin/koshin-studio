@@ -128,25 +128,40 @@ const chips = ['<button class="chip on" data-f="all">All<i>すべて</i></button
   .concat(Object.keys(kinds).map((k) =>
     `<button class="chip" data-f="${k}">${kinds[k].label}<i>${kinds[k].ja}</i></button>`)).join('');
 
+const tools = [
+  { url: '/calc/gacha/', icon: 'coins', title: 'ガチャのコンプリート計算機', blurb: '全種類をそろえるまでに何回・何円かかるかを出します。平均、9割の人がそろう回数、コンプリートセットとどちらが得かまで分かります。' },
+  { url: '/calc/gacha-rate/', icon: 'target', title: 'ガチャの当たり確率・天井計算機', blurb: '排出率から何回で当たるかを出します。欲しい個数と天井（○回で確定）にも対応しています。' },
+  { url: '/calc/box-price/', icon: 'cards', title: 'トレカの BOX・パックの単価換算計算機', blurb: 'BOX やセットの値段を 1 パックあたりに直して定価と比べます。ジャンルごとの 1 BOX のパック数（179 件の出品から数えた実測）つき。' },
+  { url: '/calc/lottery/', icon: 'ticket', title: '抽選の当選確率計算機', blurb: '倍率と応募の回数から、ひとつ以上当たる確率を出します。応募先ごとに確率が違っても使えます。' },
+];
+/* 計算機も「作ったもの」のツールとして Works に並べる */
+const toolCard = (t, i) => `      <li class="rv" data-kind="tool" data-delay="${i * 70}"><a class="work work-tool" href="${t.url}">
+        <span class="work-ico"><svg class="ico" data-ico="${t.icon}"></svg></span>
+        <div>
+          <h3>${esc(t.title)}</h3>
+          <p>${esc(t.blurb)}</p>
+          <div class="tags"><span class="tag tag-kind">ツール</span><span class="tag">ブラウザ</span><span class="tag">無料</span></div>
+        </div>
+      </a></li>`;
+
 writeFileSync(here + '/works/index.html',
-  head('Works — ブラウザゲーム・アプリ・Web サイトの制作一覧 — Koshin Studio', 'これまでに作ったものの一覧。無料のブラウザゲーム（落ち物パズル・将棋風ボードゲーム・ドラフトゲームなど）、トレカの抽選通知アプリ、アニメ診断、Web サイト、3D モデル。分野で絞り込めます。') +
+  head('Works：ゲーム・アプリ・ツールの制作一覧 — Koshin Studio', 'Koshin Studio が作ったものの一覧。iPhone アプリ、無料のブラウザゲーム（落ち物パズル・将棋風ボードゲーム・ドラフトゲームなど）、アニメ診断、ガチャや抽選の計算機。種類で絞り込めます。') +
 `<main><div class="wrap">
   <h1>Works</h1>
   <div class="rule"></div>
   <p class="lead">作ったものの一覧です。</p>
-  <p class="rv">ブラウザですぐ遊べるゲームが ${works.filter((w) => w.kind === 'game' && w.play).length} つ、診断が ${works.filter((w) => w.kind === 'app' && w.play).length} つ、iPhone のアプリが ${works.filter((w) => !w.play && w.status === '公開中').length} つ（ほかに配信を終えたものが ${works.filter((w) => w.status === '配信終了').length} つ）あります。ブラウザのものは、登録なしで始められます（iPhone のアプリは、App Store から入れます）。それぞれのページに、<strong>遊び方、仕組み、預かる情報、まだ確かめていないこと</strong>を書いています。</p>
-  <ul class="rv">
-${works.map((w) => `    <li><a href="/works/${w.slug}/"><strong>${esc(w.title)}</strong></a>：${esc(w.blurb.split('。')[0])}。</li>`).join('\n')}
-  </ul>
-  <p class="rv">作り方や、測ったことの記録は、<a href="/notes/">Notes</a> にあります。たとえば、<a href="/notes/negaeri-balance/">寝返り将棋のルールを AI 同士の対局で決めた記録</a>や、<a href="/notes/stopwatch-rank/">10 秒ゲームのランキングを公平にした記録</a>です。</p>
+  <p class="rv">iPhone のアプリが ${works.filter((w) => !w.play && w.status === '公開中' && w.os === 'iOS').length} 本、ブラウザで遊べるゲームが ${works.filter((w) => w.kind === 'game' && w.play).length} 本、診断が ${works.filter((w) => w.kind === 'app' && w.play).length} 本、計算機などのツールが ${tools.length} 本あります。ブラウザのものは登録なしですぐ使えます。それぞれのページに遊び方と仕組み、保存するデータを書いています。同じようなものを作りたいときは <a href="/services/">Services</a> を見てください。</p>
 
   <h2 class="sr">作品の一覧</h2>
   <div class="chips rv">${chips}</div>
   <ul class="works" id="worklist">
 ${works.map(workCard).join('\n')}
+${tools.map(toolCard).join('\n')}
   </ul>
   <p class="soon rv" id="empty" hidden>この種類はまだありません</p>
+  <p class="rv more">作り方や測ったことの記録は <a href="/notes/">Notes</a> にあります。</p>
 </div></main>` + foot);
+
 
 /* ---- 使っている道具 ---- */
 if (existsSync(here + '/about/index.html')) {
@@ -207,13 +222,13 @@ writeAnime('/anime/index.html',
 `<main><div class="wrap">
   <h1>ガチアニメ診断ガイド</h1>
   <div class="rule"></div>
-  <p class="lead">ガチアニメ診断ガイド。<br>6つの軸と64タイプが、それぞれ何を表しているかを書いています。</p>
+  <p class="lead">ガチアニメ診断ガイド。<br>6つの軸と64タイプが何を表しているかをまとめました。</p>
 
   <p class="rv"><strong>はじめての方へ：</strong><a href="/anime/guide/">アニメ診断の選び方</a>（診断の見分け方、答え方のコツ、結果の読み方）</p>
 
   <h2 class="rv">診断のしくみ</h2>
-  <p class="rv">ガチアニメ診断は、12問から最大50問までの選択式の質問から、アニメの好みを<strong>6つの軸</strong>で測ります。軸ごとにどちら側へ寄ったかを文字で表し、並べたものがタイプコード（例: <code>RDCP-VM</code>）です。6軸それぞれが2択なので、組み合わせは2の6乗で<strong>64タイプ</strong>になります。</p>
-  <p class="rv" data-delay="60">作品の側にも、同じ6軸の値が付いています。診断の結果は、あなたの6軸と作品の6軸をベクトルとして並べて、近さ（コサイン類似度）で選びます。タイプのページに並ぶ作品は、そのタイプの軸の向きに近い作品を、診断と同じ計算で選んだものです。</p>
+  <p class="rv">ガチアニメ診断は、12〜50問の選択式の質問でアニメの好みを<strong>6つの軸</strong>で測ります。軸ごとにどちらへ寄ったかを1文字で表して並べたものがタイプコード（例: <code>RDCP-VM</code>）です。6軸それぞれが2択なので、組み合わせは2の6乗で<strong>64タイプ</strong>になります。</p>
+  <p class="rv" data-delay="60">作品の側にも同じ6軸の値が付いています。診断では、あなたの6軸と作品の6軸をベクトルにして、近さ（コサイン類似度）で作品を選びます。タイプのページに並ぶ作品も、同じ計算でそのタイプに近いものを選んでいます。</p>
   ${ctaBtn('診断をはじめる（無料・1分）')}
 
   <h2 class="rv">6つの軸</h2>
@@ -224,7 +239,7 @@ ${animeAxes.map((a, i) => `    <div class="kind rv" data-delay="${i * 60}"><h3>$
   <p class="rv"><a href="/anime/axes/">6つの軸を詳しく読む →</a></p>
 
   <h2 class="rv">64タイプ</h2>
-  <p class="rv">二つ名は、世界観×後味、構成×テイスト、視覚×視聴スタイルの組み合わせから決まります。まずは、よくあるタイプを4つ。</p>
+  <p class="rv">二つ名は、世界観×後味、構成×テイスト、視覚×視聴スタイルの組み合わせで決まります。よくあるタイプを4つ載せておきます。</p>
   <div class="type-list rv">${featured.map(typeChip).join('')}</div>
   <p class="rv"><a href="/anime/types/">64タイプの一覧を見る →</a></p>
 </div></main>` + foot);
@@ -233,15 +248,15 @@ ${animeAxes.map((a, i) => `    <div class="kind rv" data-delay="${i * 60}"><h3>$
    （FAQPage）に出す文を、同じ配列から作る（食い違うと検索エンジンの指針に反する） */
 const guideFaq = [
   { q: 'アニメ診断は無料ですか？何問ありますか？',
-    a: 'ガチアニメ診断は無料です。まず12問（約30秒）でタイプと運命の1作が出ます。続けて答えると、最大50問まで広がります。すべて選択式です。' },
+    a: '無料です。まず12問（約30秒）でタイプと運命の1作が出て、続けて答えると最大50問まで増やせます。全部選択式です。' },
   { q: 'アニメ診断は当たりますか？',
-    a: '「当たる」の意味によります。タイプは、12問でもだいたい合います（作り物の回答者で測ると、6文字を1文字ずつ見て、9割以上が同じ側に落ちました）。一方、運命の1作は、質問を足すたびに揺れます（12問で出た1作が、50問でも1作目に来るのは、5〜8人に1人）。診断が測っているのは、好みと作品の「近さ」で、面白いと感じるかどうかの保証ではありません。' },
+    a: '何をもって当たりとするかによります。タイプは12問でもだいたい合います（作り物の回答者で測ると、6文字を1文字ずつ見て9割以上が同じ側になりました）。運命の1作のほうは質問を足すたびに変わります（12問で出た1作が50問でも1作目に来るのは5〜8人に1人）。診断で分かるのは好みと作品の「近さ」で、面白いと感じるかどうかまでは保証できません。' },
   { q: '回答や結果は、どこかに保存されますか？',
-    a: 'いいえ。回答は、この端末の中だけで計算していて、サーバーには送りません。' },
+    a: 'いいえ。回答はこの端末の中だけで計算していて、サーバーには送っていません。' },
   { q: '何度やっても、同じ結果になりますか？',
-    a: 'タイプは安定しやすいですが、運命の1作は、答え方や、放送年の切り替え、好きなジャンルの選び方で変わります。すでに見た作品は、「見た」を押すと、次点の作品に差し替わります。' },
+    a: 'タイプはあまり変わりませんが、運命の1作は答え方や放送年の切り替え、好きなジャンルの選び方で変わります。見たことがある作品は「見た」を押すと次点の作品に変わります。' },
   { q: '古いアニメも選ばれますか？',
-    a: '選ばれにくいです。診断が使う作品のデータベースは、2000年以降の作品が90.5%を占めていて、新しい作品とよく語られる作品に、偏っています。放送年は、結果の画面で、「こだわらない」「2010年以降」「2018年以降」から選べます。' },
+    a: '出にくいです。作品のデータベースは2000年以降の作品が90.5%で、新しい作品やよく話題になる作品に偏っています。放送年は結果の画面で「こだわらない」「2010年以降」「2018年以降」から選べます。' },
 ];
 
 /* アニメ診断の選び方（「おすすめのアニメ診断」を探す人に向けた解説。
@@ -254,47 +269,47 @@ writeAnime('/anime/guide/index.html',
   <div class="rule"></div>
   <p class="lead">診断の結果が「当たる」かどうかは、<br>何を測っているかで決まります。</p>
 
-  <p class="rv">アニメの診断は、たくさんあります。名前は似ていても、やっていることは、同じではありません。ここでは、診断を選ぶときに見るところと、答え方、結果の読み方を、<a href="/works/shindananime/">ガチアニメ診断</a>を例に書きます。数字は、このサイトで実際に測ったものです。</p>
+  <p class="rv">アニメの診断はたくさんありますが、名前が似ていても中身はけっこう違います。このページでは、診断を選ぶときに見るところ、答え方、結果の読み方を<a href="/works/shindananime/">ガチアニメ診断</a>を例に書きます。数字はこのサイトで実際に測ったものです。</p>
 
   <h2 class="rv">アニメ診断には、二つの種類がある</h2>
   <ul class="rv">
-    <li><strong>タイプを当てる診断。</strong>質問に答えて、あなたの「アニメの好みのタイプ」や、キャラクターを出します。結果は、ほとんどの場合「分類」です。</li>
-    <li><strong>作品をすすめる診断。</strong>好みから、見るべき作品を挙げます。結果は「作品の名前」です。</li>
+    <li><strong>タイプを当てる診断。</strong>質問に答えると「アニメの好みのタイプ」やキャラクターが出ます。結果はたいてい「分類」です。</li>
+    <li><strong>作品をすすめる診断。</strong>好みに合いそうな作品を挙げます。結果は「作品の名前」です。</li>
   </ul>
-  <p class="rv">ガチアニメ診断は、この<strong>両方を一度に</strong>出します。6つの軸でタイプ（例：<code>RDCP-VM</code>）を出して、そのうえで、データベースから、運命の1作と、次点の2作を選びます。</p>
+  <p class="rv">ガチアニメ診断はこの<strong>両方を一度に</strong>出します。6つの軸でタイプ（例：<code>RDCP-VM</code>）を出したうえで、データベースから運命の1作と次点の2作を選びます。</p>
 
   <h2 class="rv">おすすめのアニメ診断を選ぶときに、見る四つのこと</h2>
   <h3>1. 何を測っているか、書いてあるか</h3>
-  <p class="rv">「あなたはこのタイプ」と言われても、何を基準にしたのか分からなければ、納得できません。ガチアニメ診断は、<strong>世界観・後味・構成・サブテイスト・視覚・視聴スタイル</strong>の6つの軸で測っています。軸ごとの意味は、<a href="/anime/axes/">6つの軸</a>に書いてあります。</p>
+  <p class="rv">「あなたはこのタイプ」と言われても、何を基準にしたのか分からないと納得しにくいです。ガチアニメ診断は<strong>世界観・後味・構成・サブテイスト・視覚・視聴スタイル</strong>の6つの軸で測っていて、軸ごとの意味は<a href="/anime/axes/">6つの軸</a>に書いています。</p>
   <h3>2. 結果の理由が、分かるか</h3>
-  <p class="rv">タイプコードの一文字ずつが、どの軸のどちら側に寄ったかを表しています。結果の画面には、軸ごとの寄り方と、作品の適合度（%）が出ます。この数字は、並び順と同じ物差しから作っています（<a href="/notes/match-percent/">「82%より80%が選ばれる」</a>に、その経緯を書きました）。</p>
+  <p class="rv">タイプコードの1文字ずつが、どの軸のどちらに寄ったかを表しています。結果の画面には軸ごとの寄り方と作品の適合度（%）が出ます。この数字は並び順と同じ物差しで出しています（<a href="/notes/match-percent/">「82%より80%が選ばれる」</a>に経緯を書きました）。</p>
   <h3>3. 何作の中から選んでいるか</h3>
-  <p class="rv">診断が実際に使う作品は、<strong>6,074 作</strong>です。もとは 16,177 件あって、レビューの言葉が少なく、軸を決める手がかりが足りない作品は、落としました。落とした基準と、残った作品の偏り（2000 年以降が 90.5%）は、<a href="/notes/anime-db/">データベースの記事</a>に、数字で書いています。</p>
+  <p class="rv">診断で使っている作品は<strong>6,074 作</strong>です。もとは 16,177 件ありましたが、レビューの言葉が少なくて軸を決められない作品は外しました。外した基準と残った作品の偏り（2000 年以降が 90.5%）は<a href="/notes/anime-db/">データベースの記事</a>に書いています。</p>
   <h3>4. 回答は、どこへ行くか</h3>
-  <p class="rv">ガチアニメ診断は、回答を、この端末の中だけで計算します。サーバーには送りません。診断のデータの扱いは、<a href="/privacy/">プライバシーポリシー</a>に書いています。</p>
+  <p class="rv">回答はこの端末の中だけで計算していて、サーバーには送りません。データの扱いは<a href="/privacy/">プライバシーポリシー</a>に書いています。</p>
 
   <h2 class="rv">答え方のコツ</h2>
   <ul class="rv">
-    <li><strong>直感で答える。</strong>悩んだ質問は、「どちらかといえば」で十分です。</li>
-    <li><strong>「どちらでもない」を続けない。</strong>真ん中ばかりだと、軸の向きが決まらず、結果がぼやけます。</li>
-    <li><strong>まず 12 問、続きは気が向いたら。</strong>12 問（約 30 秒）で、タイプと運命の1作が出ます。続けて答えると、最大 50 問まで広がり、画質・年代や、恋愛・ホラー・異世界転生などの好みの要素も、加味して選び直します。</li>
-    <li><strong>見た作品は「見た」を押す。</strong>次点の作品に、差し替わります。</li>
+    <li><strong>直感で答える。</strong>迷ったら「どちらかといえば」で大丈夫です。</li>
+    <li><strong>「どちらでもない」を続けない。</strong>真ん中ばかりだと軸の向きが決まらず、結果がぼやけます。</li>
+    <li><strong>まず 12 問、続きは気が向いたら。</strong>12 問（約 30 秒）でタイプと運命の1作が出ます。続けると最大 50 問まで増えて、画質・年代や恋愛・ホラー・異世界転生などの好みも入れて選び直します。</li>
+    <li><strong>見た作品は「見た」を押す。</strong>次点の作品に変わります。</li>
     <li><strong>放送年は、結果の画面で切り替えられる。</strong>「こだわらない」「2010 年以降」「2018 年以降」から選べます。</li>
   </ul>
 
   <h2 class="rv">結果の読み方：タイプは安定、1作は揺れる</h2>
-  <p class="rv">12 問と 50 問で、結果がどれだけ変わるかを、作り物の回答者 1,000 人で測りました（<a href="/notes/shindan12/">診断を12問にしたら、結果はどこまで変わるのか</a>）。</p>
+  <p class="rv">12 問と 50 問で結果がどれくらい変わるかを、作り物の回答者 1,000 人で測りました（<a href="/notes/shindan12/">診断を12問にしたら、結果はどこまで変わるのか</a>）。</p>
   <ul class="rv">
-    <li><strong>タイプは、短くても、だいたい合う。</strong>6 文字を 1 文字ずつ見ると、回答のブレが中くらいでも、9 割以上は、同じ側に落ちます。</li>
-    <li><strong>運命の1作は、質問を足すたびに、揺れる。</strong>12 問で出た 1 作が、50 問でも 1 作目に来るのは、5〜8 人に 1 人です。6,000 作から 1 つを選ぶので、少しの入力の差で、順位が入れ替わります。</li>
+    <li><strong>タイプは短くてもだいたい合う。</strong>6 文字を 1 文字ずつ見ると、回答のブレが中くらいでも 9 割以上が同じ側になります。</li>
+    <li><strong>運命の1作は質問を足すたびに変わる。</strong>12 問で出た 1 作が 50 問でも 1 作目に来るのは 5〜8 人に 1 人です。6,000 作から 1 つを選ぶので、ちょっとした答えの違いで順位が入れ替わります。</li>
   </ul>
-  <p class="rv">タイプを知りたいだけなら、12 問で十分です。1 作の精度を上げたい人は、続きに進んでください。50 問のほうが、「本当の好み」に、約 1.7〜1.9 倍、近づきます。</p>
+  <p class="rv">タイプを知りたいだけなら 12 問で足ります。1 作の精度を上げたいなら続きも答えてみてください。50 問のほうが「本当の好み」に約 1.7〜1.9 倍近づきます。</p>
 
   <h2 class="rv">診断で分かること、分からないこと</h2>
   <ul class="rv">
     <li><strong>分かる：</strong>あなたの好みの<strong>傾向</strong>と、その傾向に近い作品。</li>
     <li><strong>分からない：</strong>その作品を、あなたが<strong>面白いと感じるか</strong>。診断が測っているのは、好みと作品の「近さ」です。</li>
-    <li><strong>偏りがある：</strong>データベースは、新しい作品と、よく語られる作品に、寄っています。古い作品や、あまり語られない作品は、選ばれにくいです。</li>
+    <li><strong>偏りがある：</strong>データベースは新しい作品やよく話題になる作品に寄っていて、古い作品やあまり話題にならない作品は出にくいです。</li>
     <li><strong>好みは変わる：</strong>今日の結果が、来年も同じとは限りません。</li>
   </ul>
   <h2 class="rv">よくある質問</h2>
@@ -535,12 +550,8 @@ ${picks.map(noteRow).join('\n')}
   <p class="rv" style="margin-top:var(--s-300)"><a class="btn ghost" href="/calc/">計算機（Tools）を見る</a></p>
 </div></main>` + foot);
 
-const tools = [
-  { url: '/calc/gacha/', title: 'ガチャのコンプリート計算機', blurb: '全種類をそろえるのに、何回・何円かかるか。平均と、9 割の人が揃う回数、コンプリートセットとの損得まで。' },
-  { url: '/calc/gacha-rate/', title: 'ガチャの当たり確率・天井計算機', blurb: '排出率から、何回で当たるか。欲しい個数と天井（○回で確定）にも対応。' },
-  { url: '/calc/box-price/', title: 'トレカの BOX・パックの単価換算計算機', blurb: 'BOX やセットの値段を 1 パックあたりに直して、定価と比べる。ジャンルごとの 1 BOX のパック数（179 件の出品から数えた実測）つき。' },
-  { url: '/calc/lottery/', title: '抽選の当選確率計算機', blurb: '倍率と応募の回数から、ひとつ以上当たる確率を出す。応募先ごとに確率が違っても使える。トレカの抽選販売の考え方つき。' },
-];
+
+
 mkdirSync(here + '/calc', { recursive: true });
 writeFileSync(here + '/calc/index.html',
   head('Tools — 計算機 — Koshin Studio', 'ガチャのコンプリートと当たり確率・天井、抽選の当選確率、トレカの BOX の単価換算の計算機。計算は、コンピューターで 20 万人ぶん引かせた結果と照らして確かめています。') +
@@ -861,7 +872,8 @@ const kindHtml = kindKeys.map((k, i) => {
 /* 表紙に出す作ったもの。/works/ と同じ札をそのまま使うので、
    作品が増えたら表紙もそのまま育つ。一つの作品を大写しにすると、
    その一つのための場所に見えてしまう */
-const worksTeaser = works.slice(0, 4).map(workCard).join('\n');
+const FEATURED = ['danmaku-maker', 'nazotterun'];   /* 表紙で代表作として大きく見せるもの */
+const worksTeaser = works.filter((w) => !FEATURED.includes(w.slug) && w.status === '公開中').slice(0, 6).map(workCard).join('\n');
 
 /* 記録の抜粋 */
 const noteTeaser = records.slice(0, 3).map(noteRow).join('\n');
@@ -950,7 +962,7 @@ const KOSHIN = { '@type': 'Person', '@id': SITE + '#koshin', name: 'Koshin', job
   url: SITE + '/about/', worksFor: { '@id': SITE + '#studio' } };
 const PERSON = {
   '@type': 'Organization', '@id': SITE + '#studio', name: 'Koshin Studio', alternateName: ['KoshinStudio'], founder: { '@id': SITE + '#koshin' },
-  url: SITE, description: 'なんでも、ひとりで挑戦して、作って、試して、書いています。ゲームや診断アプリなどを作り、作り方と検証の記録を公開しています。',
+  url: SITE, description: 'なんでも挑戦して、作って、試して、書いています。ゲームや診断アプリなどを作り、作り方と検証の記録を公開しています。',
   logo: SITE + '/assets/og/og_home.jpg',
   sameAs: (conf.social || []).map((x) => x.url),
 };
@@ -1282,12 +1294,14 @@ for (const file of pages) {
   {
     const en = rel.startsWith('/en/');
     const items = en
-      ? [['/en/works/', 'Works'], ['/en/works/#game', 'Games'], ['/en/notes/', 'Notes'], ['/en/calc/', 'Tools'], ['/en/about/', 'About'], ['/', '日本語', 'ja']]
-      : [['/works/', 'Works'], ['/works/#game', 'Games'], ['/notes/', 'Notes'], ['/picks/', 'Picks'], ['/calc/', 'Tools'], ['/about/', 'About']];
+      ? [['/en/works/', 'Works'], ['/en/services/', 'Services'], ['/en/notes/', 'Notes'], ['/en/about/', 'About'], ['/', '日本語', 'ja'], ['/en/contact/', 'Contact', '', 'nav-cta']]
+      : [['/works/', 'Works'], ['/services/', 'Services'], ['/notes/', 'Notes'], ['/about/', 'About'], ['/contact/', 'Contact', '', 'nav-cta']];
+    /* 計算機（/calc/）と Picks は Works・Notes の下の頁として扱う（帯では、その親を「いまここ」にする） */
+    const parentOf = (pth) => pth.replace(/^\/(en\/)?calc\//, '/$1works/').replace(/^\/picks\//, '/notes/');
     const atPath = rel.replace(/index\.html$/, "");
-    const cur = (href) => !href.includes('#') && href !== '/' && href !== '/en/' && atPath.startsWith(href);
-    const nav = items.map(([href, label, lang], i) =>
-      `<a href="${href}"${lang ? ` hreflang="${lang}" lang="${lang}"` : ''}${cur(href) ? ' aria-current="page"' : ''} style="--i:${i}">${label}</a>`).join('');
+    const cur = (href) => !href.includes('#') && href !== '/' && href !== '/en/' && parentOf(atPath).startsWith(href);
+    const nav = items.map(([href, label, lang, cls], i) =>
+      `<a href="${href}"${cls ? ` class="${cls}"` : ''}${lang ? ` hreflang="${lang}" lang="${lang}"` : ''}${cur(href) ? ' aria-current="page"' : ''} style="--i:${i}">${label}</a>`).join('');
     const skip = `<a class="skip" href="#main">${en ? 'Skip to content' : '本文へスキップ'}</a>\n`;
     html = html.replace(/(?:<a class="skip" href="#main">[^<]*<\/a>\n)?<header class="site"><div class="wrap">\s*<a class="logo" href="\/(?:en\/)?">(?:<img[^>]*>)?Koshin Studio<\/a>\s*<nav[^>]*>[\s\S]*?<\/nav>/,
       skip + `<header class="site"><div class="wrap">\n  <a class="logo" href="${en ? '/en/' : '/'}"><img class="logo-mark" src="/favicon.svg" alt="" width="28" height="28">Koshin Studio</a>\n  <nav aria-label="${en ? 'Main' : 'メイン'}">${nav}</nav>`);
@@ -1303,8 +1317,8 @@ for (const file of pages) {
     '<footer class="site"><div class="wrap">\n  <span>© 2026 Koshin Studio</span>\n  <nav><a href="/en/" hreflang="en" lang="en">English</a><a href="/en/works/" hreflang="en" lang="en">Works</a><a href="/en/about/" hreflang="en" lang="en">About</a><a href="/en/about/#contact" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a><a href="/" hreflang="ja" lang="ja">日本語</a></nav>\n</div></footer>');
   html = html.replace(/(<footer class="site"><div class="wrap">[\s\S]*?)<nav>[\s\S]*?<\/nav>(\s*<\/div><\/footer>)/,
     '$1' + (I18N[rel.split('/')[1]]
-      ? '<nav><a href="/en/" hreflang="en" lang="en">English</a><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/about/#contact" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a></nav>'
-      : '<nav><a href="/picks/">Picks</a><a href="/calc/">Tools</a><a href="/about/">運営者情報</a><a href="/about/#contact">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>') + '$2');
+      ? '<nav><a href="/en/works/" hreflang="en" lang="en">Works</a><a href="/en/services/" hreflang="en" lang="en">Services</a><a href="/en/notes/" hreflang="en" lang="en">Notes</a><a href="/en/calc/" hreflang="en" lang="en">Calculators</a><a href="/en/about/" hreflang="en" lang="en">About</a><a href="/en/contact/" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a><a href="/" hreflang="ja" lang="ja">日本語</a></nav>'
+      : '<nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>') + '$2');
   html = html.replace(/<div class="sns-row">[\s\S]*?<\/div>/g, `<div class="sns-row">${socialHtml}</div>`);
   if (!/class="sns-row"/.test(html)) {
     html = html.replace('<footer class="site"><div class="wrap">\n  <span>© 2026 Koshin Studio</span>',
@@ -1332,6 +1346,8 @@ for (const file of pages) {
   /* パンくず（見る人にも、検索にも効く） */
   const TRAIL = {
     '/works/index.html': [['Works', '/works/']],
+    '/services/index.html': [['Services', '/services/']],
+    '/contact/index.html': [['Contact', '/contact/']],
     '/notes/index.html': [['Notes', '/notes/']],
     '/about/index.html': [['About', '/about/']],
     '/anime/index.html': [['Works', '/works/'], ['ガチアニメ診断', '/works/shindananime/'], ['ガイド', '/anime/']],
@@ -1340,11 +1356,11 @@ for (const file of pages) {
     '/anime/types/index.html': [['Works', '/works/'], ['ガチアニメ診断', '/works/shindananime/'], ['ガイド', '/anime/'], ['64タイプ', '/anime/types/']],
     '/privacy/index.html': [['プライバシーポリシー', '/privacy/']],
     '/picks/index.html': [['Picks', '/picks/']],
-    '/calc/index.html': [['Tools', '/calc/']],
-    '/calc/gacha/index.html': [['Tools', '/calc/'], ['ガチャのコンプリート計算機', '/calc/gacha/']],
-    '/calc/gacha-rate/index.html': [['Tools', '/calc/'], ['ガチャの当たり確率・天井計算機', '/calc/gacha-rate/']],
-    '/calc/lottery/index.html': [['Tools', '/calc/'], ['抽選の当選確率計算機', '/calc/lottery/']],
-    '/calc/box-price/index.html': [['Tools', '/calc/'], ['トレカの BOX・パックの単価換算計算機', '/calc/box-price/']],
+    '/calc/index.html': [['Works', '/works/'], ['計算機', '/calc/']],
+    '/calc/gacha/index.html': [['Works', '/works/'], ['計算機', '/calc/'], ['ガチャのコンプリート計算機', '/calc/gacha/']],
+    '/calc/gacha-rate/index.html': [['Works', '/works/'], ['計算機', '/calc/'], ['ガチャの当たり確率・天井計算機', '/calc/gacha-rate/']],
+    '/calc/lottery/index.html': [['Works', '/works/'], ['計算機', '/calc/'], ['抽選の当選確率計算機', '/calc/lottery/']],
+    '/calc/box-price/index.html': [['Works', '/works/'], ['計算機', '/calc/'], ['トレカの BOX・パックの単価換算計算機', '/calc/box-price/']],
   };
   let trail = TRAIL[rel];
   const wm2 = rel.match(/^\/works\/([^/]+)\//);
@@ -1756,9 +1772,9 @@ const line = (t, u, d) => `- [${t}](${abs(u)})${d ? ': ' + d : ''}`;
 const toolRows = (typeof tools !== 'undefined' ? tools : []);
 const llms = [
   '# Koshin Studio', '',
-  `> ${conf.tagline || ''} 個人で、ゲーム・アプリ・診断を作って、試して、書いているスタジオです。記事は、実際に作って測ったことと、公式ページだけで比べた結果（出典と確認日つき）を書いています。確認できなかったことは、確認できなかったと書きます。`, '',
+  `> ${conf.tagline || ''} ゲーム・アプリ・診断を作って、試して、書いているスタジオです。記事は、実際に作って測ったことと、公式ページだけで比べた結果（出典と確認日つき）を書いています。確認できなかったことは、確認できなかったと書きます。`, '',
   `サイト: ${SITE}/`, `全文: ${abs('/llms-full.txt')}`, '',
-  `English: a one-person studio making browser games and an iPhone app, with development logs that report measured numbers and say what could not be confirmed. English index for AI: ${abs('/en/llms.txt')} (full text: ${abs('/en/llms-full.txt')}).`, '',
+  `English: a studio making browser games and an iPhone app, with development logs that report measured numbers and say what could not be confirmed. English index for AI: ${abs('/en/llms.txt')} (full text: ${abs('/en/llms-full.txt')}).`, '',
   '## Notes（制作の記録。各記事の Markdown 版は、URL の末尾を index.md にした所）', ...records.map((n) => line(n.title, n.url, n.blurb)), '',
   '## Picks（比べたもの・買ったもの）', ...picks.map((n) => line(n.title, n.url, n.blurb)), '',
   '## Tools（計算機）', ...toolRows.map((t) => line(t.title, t.url, t.blurb)), '',
@@ -1776,7 +1792,7 @@ writeFileSync(here + '/llms.txt', llms);
 const enWorkPairs = enPairs.filter((p) => /^\/en\/works\/[^/]+\/$/.test(p.en));
 const enLlms = [
   '# Koshin Studio (English)', '',
-  '> A one-person studio by Koshin, a web and app engineer in Japan. I build free browser games and an iPhone app, and write development logs that report the numbers I measured, cite official sources with the date checked, and say plainly what I could not confirm. Every English article is a hand-checked translation of a Japanese original, linked from the article.', '',
+  '> Koshin Studio is run by Koshin, a web and app engineer in Japan. I build free browser games and an iPhone app, and write development logs that report the numbers I measured, cite official sources with the date checked, and say plainly what I could not confirm. Every English article is a hand-checked translation of a Japanese original, linked from the article.', '',
   `Site (English): ${abs('/en/')}`, `Full text of the English pages: ${abs('/en/llms-full.txt')}`, `Japanese index: ${abs('/llms.txt')}`, '',
   '## Works (free browser games and apps)', ...enWorkPairs.map((p) => line(p.title, p.en, p.blurb)), '',
   '## Tools (calculators)', ...enTools.map((t) => line(t.title, t.url, t.blurb)), '',

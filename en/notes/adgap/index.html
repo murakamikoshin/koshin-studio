@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -42,7 +42,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/works/#game" style="--i:1">Games</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/calc/" style="--i:3">Tools</a><a href="/en/about/" style="--i:4">About</a><a href="/" hreflang="ja" lang="ja" style="--i:5">日本語</a></nav>
+  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/services/" style="--i:1">Services</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/about/" style="--i:3">About</a><a href="/" hreflang="ja" lang="ja" style="--i:4">日本語</a><a href="/en/contact/" class="nav-cta" style="--i:5">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -52,27 +52,27 @@
   <p class="note"><a href="/notes/adgap/" hreflang="ja" lang="ja">日本語版</a></p>
 <!--/lang--><!--byline--><p class="note byline">Written by <a href="/en/about/#operator">Koshin</a> (web engineer and app engineer) · published 2026-10-09</p><!--/byline--><p class="lead">Development log of Sushi Stack / October 2026</p>
 
-  <p>Sushi Stack has a mechanism that can insert one ad at the break between one game and the next. At first I set it to “one ad per 5 plays,” and the next day I changed it to <strong>count time, not plays</strong>. This is the reason and a record of how it behaves.</p>
-  <p class="note">This site does not show ads yet (the ad loader is left empty). This is about a mechanism I built ahead of time for when ads are turned on.</p>
+  <p>Sushi Stack can put one ad in the break between one game and the next. I first set it to “one ad per 5 plays,” then changed it the next day to <strong>count time instead of plays</strong>. Here's why, and how it behaves now.</p>
+  <p class="note">This site doesn't show ads yet (the ad loader is left empty). I built this ahead of time so it's ready when ads go on.</p>
 
   <h2 class="rv" id="s1">The first rule: one ad per 5 plays</h2>
-  <p>In the first version on September 7, an ad was inserted before “one more game” every 5 plays, and never on the first play. The idea was to skip the first game to protect the first impression. The game detects which of CrazyGames, Poki or Google it runs on, uses that SDK if there is one, and passes through if there is none.</p>
+  <p>The first version went in on September 7. Every 5 plays, an ad came up before “one more game,” and never on the first play, because I didn't want an ad to be anyone's first impression. The game checks whether it's running on CrazyGames, Poki or Google and uses that SDK if it finds one. If not, it just carries on.</p>
 
   <h2 class="rv" id="s2">Why it did not fit</h2>
-  <p>The next day, September 8, I dropped this counting. The commit gives two reasons.</p>
+  <p>I dropped play counting the next day, September 8. The commit lists two reasons.</p>
   <ul>
-    <li><strong>If one game is long, ads never appear.</strong> A game can last 30 minutes, so the 5th play comes 2.5 hours later. Almost nobody plays that long.</li>
-    <li><strong>If games end quickly, ads appear one after another.</strong> After several quick losses, several ads show up within minutes.</li>
+    <li><strong>If one game is long, ads never appear.</strong> A game can last 30 minutes, which puts the 5th play 2.5 hours in. Hardly anyone plays that long.</li>
+    <li><strong>If games end quickly, ads appear one after another.</strong> Lose a few quick games in a row and you get several ads within minutes.</li>
   </ul>
-  <p>Both come from counting plays. What bothers a player is not the number of ads but <strong>the time between ads</strong>. So I changed what I count to time.</p>
+  <p>Both problems come from counting plays. Players don't really mind how many ads they see; they mind <strong>the time between ads</strong>. So I switched to counting time.</p>
 
   <h2 class="rv" id="s3">The rule after the change</h2>
   <ul>
-    <li>No ad on the first game (as before).</li>
-    <li>For someone who has not seen an ad yet, one ad at the break after the second game.</li>
-    <li>After that, <strong>only when at least 7 minutes have passed since the last ad</strong>, one ad at the next break.</li>
+    <li>No ad on the first game, same as before.</li>
+    <li>If someone hasn't seen an ad yet, they get one at the break after their second game.</li>
+    <li>From then on, an ad shows at the next break <strong>only if at least 7 minutes have passed since the last one</strong>.</li>
   </ul>
-  <p>The time of the last ad is remembered in the browser (<code>localStorage</code>). Nothing is sent to a server. The behavior I checked:</p>
+  <p>The browser keeps the time of the last ad (<code>localStorage</code>) and nothing goes to a server. Here's what I checked:</p>
   <div class="scroll rv"><table>
     <tr><th>Situation</th><th class="n">Ad</th></tr>
     <tr><td>First play</td><td class="n">None</td></tr>
@@ -81,22 +81,22 @@
     <tr><td>8 minutes since the last ad</td><td class="n">Shown</td></tr>
     <tr><td>After a long game (40 minutes)</td><td class="n">Shown</td></tr>
   </table></div>
-  <p>For the earlier version (one ad per 5 plays), I ran 7 games with a fake CrazyGames SDK and confirmed that “an ad appears once after the 5th game” and that “with no SDK, none appears and there are zero errors.” For the time-based version too, I checked that the screen always returns after an ad ends.</p>
+  <p>With the old version (one ad per 5 plays) I ran 7 games against a fake CrazyGames SDK. I confirmed that “an ad appears once after the 5th game” and that “with no SDK, none appears and there are zero errors.” With the time version I also made sure the game screen always comes back after an ad finishes.</p>
 
   <h2 class="rv" id="s4">What I noticed while writing</h2>
-  <p>How I chose “7 minutes” is not in the commit. I will be honest: the reason is not recorded.</p>
-  <p>What bothers me most is the length of a game. The commit’s “a game can take 30 minutes” was later, in the September 10 commit, written as <strong>“median 7.5 minutes in auto-play, 30 minutes for a human.”</strong> So 30 minutes is a guess, <strong>not a measured number</strong>. The 7.5 minutes of auto-play (7.7 minutes in <a href="/notes/anago/" hreflang="ja" lang="ja">the conger eel article</a>, in Japanese) is the measured one.</p>
-  <p>And on September 10 a game became <strong>half as long</strong>, so the earlier table is out of date. Recalculating (I put an auto-play game at half of 7.7 minutes, about 3.8 minutes):</p>
+  <p>The commit doesn't say how I landed on “7 minutes.” I didn't write the reason down anywhere.</p>
+  <p>The part that bugs me most is game length. The commit says “a game can take 30 minutes,” and the September 10 commit later spelled it out as <strong>“median 7.5 minutes in auto-play, 30 minutes for a human.”</strong> So the 30 minutes was a guess and <strong>not a measured number</strong>. Only the auto-play figure of 7.5 minutes (7.7 minutes in <a href="/notes/anago/" hreflang="ja" lang="ja">the conger eel article</a>, in Japanese) was actually measured.</p>
+  <p>Also, on September 10 games got <strong>half as long</strong>, which makes the first table out of date. I redid the numbers, taking an auto-play game as half of 7.7 minutes, so about 3.8 minutes:</p>
   <div class="scroll rv"><table>
     <tr><th>Length of one game</th><th class="n">One per 5 plays (old)</th><th class="n">One per 7 minutes (new)</th></tr>
     <tr><td>About 3.8 min (auto-play, after halving)</td><td class="n">One per about 19 min</td><td class="n">About one per 2 games</td></tr>
     <tr><td>About 15 min (half of “30 for a human”)</td><td class="n">One per about 75 min</td><td class="n">Every game</td></tr>
   </table></div>
-  <p>I still have not measured how long a game takes a person. Whether 7 minutes is long or short cannot be decided without that. <strong>Measuring the length of a game comes before turning ads on.</strong></p>
+  <p>I still haven't measured how long a game takes a real person, and without that I can't say whether 7 minutes is too long or too short. <strong>I need to measure game length before I turn ads on.</strong></p>
 
   <h2 class="rv" id="s5">What I learned</h2>
-  <blockquote>Counting plays makes ad frequency swing with how people play. Counting time does not.</blockquote>
-  <p>But changing to time did not make the frequency <em>right</em>. My current conclusion is that whether 7 minutes is long or short cannot be decided until I know how long a game takes a person. When I am ready to turn ads on, I will measure that first.</p>
+  <blockquote>When you count plays, ad frequency swings with how people play. When you count time, it stays steady.</blockquote>
+  <p>Switching to time didn't automatically make the frequency <em>right</em>, though. Until I know how long a person takes per game, I can't tell if 7 minutes is a good gap. That's the first thing I'll measure when ads are about to go on.</p>
 
   <p class="note">This is the English version of <a href="/notes/adgap/" hreflang="ja" lang="ja">the original Japanese article</a>.</p>
 
@@ -111,7 +111,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/en/" hreflang="en" lang="en">English</a><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/about/#contact" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a></nav>
+  <nav><a href="/en/works/" hreflang="en" lang="en">Works</a><a href="/en/services/" hreflang="en" lang="en">Services</a><a href="/en/notes/" hreflang="en" lang="en">Notes</a><a href="/en/calc/" hreflang="en" lang="en">Calculators</a><a href="/en/about/" hreflang="en" lang="en">About</a><a href="/en/contact/" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a><a href="/" hreflang="ja" lang="ja">日本語</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

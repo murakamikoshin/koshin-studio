@@ -14,11 +14,11 @@ Development log of Torecadash / October 2026
 
   Toreca Dash ended its service on November 22, 2026. It is no longer available on the App Store. This article stays up as a development log.
 
-  In my iOS app, Torecadash, a user reported: “once I kill the app, it asks me to sign in with Apple again.” When I looked, 17 of the 19 users were anonymous accounts that had been created and thrown away. The cause was how I checked, with a single line, right after launch. This is from my hand-over notes and the commit record (August 14, 2026).
+  A user of my iOS app Torecadash reported: “once I kill the app, it asks me to sign in with Apple again.” When I dug in, 17 of the 19 users turned out to be anonymous accounts that were created and then abandoned. The culprit was a single line that checked sign-in right after launch. This comes from my handover notes and the commit record (August 14, 2026).
 
 ## The symptom
 
-  It only happened when the app was fully quit by swiping it away and then launched again. Leaving to the home screen and coming back did not trigger it.
+  It only happened when someone swiped the app away to fully quit it and then opened it again. Going to the home screen and back didn't cause it.
 
 ## Looking at the real data
 
@@ -32,43 +32,43 @@ Development log of Torecadash / October 2026
 
     Throwaway anonymous accounts (created and last signed in on the same day) | 17
 
-  Ten of the 17 were from August 13 alone. A new anonymous account was being created every time the app started again.
+  Ten of the 17 came from August 13 alone. Every time the app started from scratch, it made another anonymous account.
 
 ## Cause: reading something that had not been restored yet, synchronously
 
-  Right after launch, the app checked Auth.auth().currentUser on the spot. If nobody was signed in, it created a new anonymous account.
+  Right after launch, the app looked at Auth.auth().currentUser immediately, and if nobody was signed in, it made a new anonymous account.
 
-  But as Firebase’s own documentation says, currentUser is not guaranteed to be restored from the Keychain yet right after launch. If restoration is late, it looks as if nobody is signed in. Then, just before the existing Apple sign-in state is restored, the app creates a new anonymous account. It is a race condition.
+  The problem is that, as Firebase's own docs say, right after launch currentUser is not guaranteed to be restored from the Keychain yet. If the restore is slow, it looks like nobody is signed in, so the app makes a new anonymous account just before the existing Apple sign-in comes back. Classic race condition.
 
-  The race only happens on a cold start. When the app returns from the background, Firebase is not initialized again, so it does not happen. That matches the report exactly.
+  It only happens on a cold start. Coming back from the background doesn't initialize Firebase again, so the race never comes up. That lined up exactly with the report.
 
 ## The fix
 
-- Stop checking synchronously. The moment restoration is known to be finished is the first call of the state listener (addStateDidChangeListener). I made the decision only at that point.
+- Stop checking synchronously. You know the restore is done at the first call of the state listener (addStateDidChangeListener), so that's the only place the app decides now.
 
-- Add one safety net. At launch, the account-management side (AccountStore) now compares against the real server-side state with reload(), corrects any mismatch with its local record, and leaves a diagnostic log.
+- Add one safety net. At launch, the account code (AccountStore) now checks the real state on the server with reload(), fixes any mismatch with what it has stored locally, and writes a diagnostic log.
 
 ## One more thing I found
 
-  During the investigation I learned that Sign in with Apple had never succeeded on a real device since I implemented it on August 7.
+  While looking into this, I found out that Sign in with Apple had never once worked on a real device since I built it on August 7.
 
-- The first error was that the sign-in provider configuration could not be found. The Apple provider had never been enabled in the Firebase console.
+- The first error said the sign-in provider configuration couldn't be found. I'd never turned on the Apple provider in the Firebase console.
 
-- After I enabled it, a new error said the credential was already linked. An attempt made before enabling had actually gone halfway through, and the Apple ID was already linked to this device’s anonymous account. The app showed this as an error, but in effect the user was signed in. I changed it to treat it as success.
+- Once I turned it on, I got a new error saying the credential was already linked. An attempt from before I enabled it had actually gotten partway through, so the Apple ID was already linked to the anonymous account on that device. The app showed an error, but the user was really signed in, so I changed it to count that as success.
 
 ## What I have not verified
 
-  This is an iOS-side change, so I cannot confirm the effect on a real device until it reaches TestFlight. My notes say the top priority is to check that the Apple link survives repeated force-quits and relaunches. There is no result in the record at the time of writing.
+  This change is on the iOS side, so I can't confirm it works on a real device until it's in TestFlight. My notes say the first thing to check is that the Apple link survives force-quitting and reopening several times. As of writing, there's no result for that in the record.
 
 ## What I learned
 
-> The state right after launch is not settled yet.
+> Right after launch, the app's state hasn't settled yet.
 
-- “Not restored yet” is different from “none.” If you decide “none” without waiting, you create a new one.
+- “Not restored yet” and “nothing there” are different. Decide it's nothing without waiting, and you end up making a new one.
 
-- Symptoms show up in real data. Opening the console showed 17 throwaway accounts. I would have had a hard time finding this by reproducing “the sign-in disappears” on my own device.
+- Real data shows the symptoms. One look at the console showed 17 throwaway accounts. Trying to reproduce the sign-in vanishing on my phone would have taken much longer.
 
-- “Never succeeded” shows up as a missing success record. The clue was that none of the registered accounts had any Apple information.
+- If something never worked, there's no record of it working. What tipped me off was that not a single registered account had any Apple information.
 
   This article summarizes my hand-over notes and the commit record (August 14, 2026).
 

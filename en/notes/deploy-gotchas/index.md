@@ -12,47 +12,47 @@
 
 Development log of Koshin Studio / October 2026
 
-  This site is assembled from HTML and deployed to Cloudflare Pages. In a single day in September, four incidents of the “works on my machine, breaks when deployed” kind followed one another. This is written in order, from my commit record.
+  This site is assembled from HTML and deployed to Cloudflare Pages. One day in September I hit four “works on my machine, breaks when deployed” problems, one after another. Here they are in order, taken from my commit record.
 
 ## 1. I fixed it, but the old version kept running
 
-  I fixed how the logo bursts, but returning visitors still saw the old motion. The cause was that the file names of style.css and motion.js did not change. A browser that had loaded them once held them for a day. My own screen was always fresh after a deploy, so I did not notice.
+  I fixed the way the logo bursts, but returning visitors kept seeing the old animation. The file names of style.css and motion.js did not change, so any browser that had loaded them once kept its copy for a day. My own screen always had the fresh files after a deploy, which is why I missed it.
 
-  The fix is to append a mark made from the file’s contents (the first 8 hex digits of its sha1) to the name, like style.css?v=19008d13. When the contents change, it is fetched as a different file. I added the same mark to the font. When I rebuilt the font with more characters and a browser held the old one, characters did not render (tofu boxes).
+  The fix was to add a tag built from the file's contents (the first 8 hex digits of its sha1) to the name, like style.css?v=19008d13. If the contents change, the browser sees a new file and fetches it. I did the same for the font, because when I rebuilt it with more characters, browsers still holding the old one showed empty boxes (tofu) instead of text.
 
-  Since names now change, I extended the cache lifetime from 1 day to 30 days. I checked that rebuilding does not add marks, and that the same contents give the same mark.
+  With names changing on every edit, I could raise the cache lifetime from 1 day to 30 days. I also checked that a rebuild doesn't stack extra tags and that identical contents always get the same tag.
 
 ## 2. Contents multiplied every time I rebuilt
 
-  On the Sushi Stack page, the breadcrumb list had grown to 14 items. The build of this site works by rewriting finished HTML. Before inserting, it “removes” the previous insertion. If the removing side does not match, things pile up on every build.
+  The breadcrumb list on the Sushi Stack page had grown to 14 items. My build rewrites finished HTML: it removes whatever it inserted last time, then inserts again. When the removal step fails to match, copies pile up with every build.
 
-- Breadcrumbs: the removing regular expression only looked for class="crumbs" and did not match the real element, which had an aria-label.
+- Breadcrumbs: the regular expression for removal only looked for class="crumbs", and the real element also had an aria-label, so it never matched.
 
-- RSS link: there was no removing side at all, so it was added every time.
+- RSS link: nothing removed it at all, so a new one got added each time.
 
-  I made a machine find incidents of the same shape. The main check is to build twice and report any page that differs by even one character. It also checks that the header band, footer, body, breadcrumbs and headings are not duplicated. Right after adding it, the RSS case was caught.
+  I wrote a check to catch this kind of bug automatically. Mainly it will build twice and report any page that differs by even one character, and it also looks for duplicated headers, footers, bodies, breadcrumbs and headings. It caught the RSS bug as soon as I added it.
 
 ## 3. I had committed a symlink that points into my own environment
 
-  tools/node_modules was a symbolic link pointing inside this environment. Once it was in git, other machines had no target for it, and counting files for the deploy (wrangler) stopped. It actually stopped. I removed it from tracking, and added a check that reports any symlink among tracked files.
+  tools/node_modules was a symbolic link pointing inside this environment. Once it was committed, it pointed at nothing on any other machine, and the deploy tool (wrangler) got stuck while counting files. That really did happen. I untracked it and added a check that flags any symlink in the tracked files.
 
 ## 4. It worked only on my machine
 
-  My machine has images that are not in git, and leftovers from earlier builds. Because of those, things work only locally and give a 404 once deployed. The favicon of the play pages was exactly that.
+  My machine has images that aren't in git, plus leftovers from earlier builds. Thanks to those, things work only locally and give a 404 once deployed. The favicon on the play pages was one of these.
 
-  So I added a check that copies only the committed contents to another place, rebuilds there, and loads every page. Files I decided not to ship (those listed in .assetsignore) are dropped from the copy in the same way. In that run, 8 files were dropped and none was missing on the 12 pages.
+  So I added a check that copies only what's committed into a separate folder, rebuilds it there and loads every page. Files I chose not to ship (the ones in .assetsignore) get left out of the copy the same way they are on deploy. On that run 8 files were left out, and nothing was missing on any of the 12 pages.
 
 ## What I learned
 
-> The least trustworthy thing is my own machine.
+> My own machine was the thing I should have trusted least.
 
-- A file whose name does not change never delivers its new contents. Put a mark of the contents in the name.
+- If a file keeps the same name, browsers keep the old contents. I put a tag of the contents in the name now.
 
-- Rebuild accidents are found by “do it twice, is it the same?” The first result always looks clean.
+- I find rebuild bugs by building twice and comparing. The first build always looks fine.
 
-- What is on your machine and what you ship are different. Check from a fresh clone.
+- What's on my machine isn't what I ship. I check from a fresh clone.
 
-  I did not notice any of the four myself. They were found only after I added checks. Walking through the pages did not reveal them.
+  I didn't spot any of the four by clicking through the site. They were found only after I added checks.
 
   This article is written from my commit record (September 8, 2026).
 

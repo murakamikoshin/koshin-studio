@@ -12,25 +12,25 @@
 
 Development log of the Anime Type Diagnosis / October 2026
 
-  The Hardcore Anime Type Diagnosis (https://koshinstudio.com/en/works/shindananime/) picks your “one anime of fate” from a database of more than 6,000 titles. Where did these 6,000 come from, and how were they narrowed down? This is how the quiz’s data was built, from the repository’s commits and the current real numbers.
+  The Hardcore Anime Type Diagnosis (https://koshinstudio.com/en/works/shindananime/) picks your “one anime of fate” from a database of more than 6,000 titles. I went back through the repository's commits and the current numbers to see where those 6,000 came from and how they got narrowed down.
 
 ## Three sources
 
-- The title list of Annict (an anime tracking service): 15,971 entries.
+- The title list from Annict (an anime tracking service): 15,971 entries.
 
-- Anime on Filmarks (a movie and anime review service): 7,247 entries.
+- Anime listed on Filmarks (a movie and anime review service): 7,247 entries.
 
 - My own list of classics: about 500 titles.
 
-  The same title is merged into one. After merging there are 16,177 entries. From these I keep only what is usable for the quiz.
+  Duplicates get merged, which leaves 16,177 entries. From there I keep only the ones the quiz can actually use.
 
 ## The criterion for keeping: “clues to place it on the axes”
 
-  The quiz describes each title on 6 axes (worldview, aftertaste, structure, subtaste, visuals, viewing style) and picks by closeness to your answers. So each title needs enough “clues to place it on the axes.”
+  The quiz rates every title on 6 axes (worldview, aftertaste, structure, subtaste, visuals, viewing style) and picks the one closest to your answers. For that, each title needs enough clues to place it on those axes.
 
-  The clues are estimated from the number of words that appear in reviews (the review text itself is not kept; only the number of words is counted). Disparaging phrasing and negations such as “the animation collapsed” or “I did not cry” are not counted. A phrase like “god-tier animation” is not double counted. This “richness of clues” is given as a number from 0 to 1, and titles below 0.25 are dropped.
+  I estimate the clues by counting words that show up in reviews. The review text itself isn't stored, only the word counts. Negative or negated phrases like “the animation collapsed” or “I did not cry” don't count, and something like “god-tier animation” isn't counted twice. The result is a “richness of clues” score from 0 to 1, and anything under 0.25 is dropped.
 
-  Also, by default I exclude continuations of TV series and spin-off theatrical films (such as Doraemon or Conan movies). Standalone original films are kept.
+  By default I also leave out sequels of TV series and spin-off movies (Doraemon or Conan movies, for example). Original standalone films stay in.
 
      | Count | Share
 
@@ -40,11 +40,11 @@ Development log of the Anime Type Diagnosis / October 2026
 
     Kept (the database) | 6,091 | 37.7%
 
-  More than 60% of titles were dropped because they lacked clues. The quiz also does not use titles whose values on every axis are close to neutral (absolute value 0.15 or less). That removes 17 more, so the quiz actually uses 6,074 titles.
+  Over 60% of titles were dropped for not having enough clues. The quiz also skips titles that sit near neutral on every axis (absolute value 0.15 or less), which takes out 17 more, so it really works with 6,074 titles.
 
 ## What the remaining 6,091 look like
 
-  The data was made on September 25, 2026, and I counted it again on October 8.
+  I built the data on September 25, 2026, and counted it again on October 8.
 
     Source | Titles
 
@@ -66,7 +66,7 @@ Development log of the Anime Type Diagnosis / October 2026
 
     0.25 to 0.4 (barely) | 916 | 15.0%
 
-  The median richness is 0.92. But 15% passed only barely. The axis values for these titles are less certain than for the others.
+  The median richness is 0.92, but 15% only just scraped through, and the axis values for those titles are shakier than the rest.
 
     Decade of broadcast | Titles
 
@@ -84,20 +84,20 @@ Development log of the Anime Type Diagnosis / October 2026
 
     1960s | 20
 
-  Titles from 2000 onward make up 90.5%. I think older titles tend to have fewer words in reviews and find it harder to meet the criterion (this is a guess, not confirmed). Titles with an image number 5,632 (92.5%).
+  Titles from 2000 on make up 90.5%. My guess is that older shows get fewer words in reviews and so have a harder time passing (I haven't confirmed this). 5,632 titles (92.5%) have an image.
 
 ## Weak points of this method
 
-- It is biased toward new and much-discussed titles. The more words in reviews, the more likely a title stays. Older titles and those rarely discussed are likely to drop. The quiz has a decade question that decides how much to downweight older titles, but the pool itself already leans toward newer ones.
+- It favors new titles that people talk about a lot. More words in reviews means a better chance of staying, so older or less discussed shows tend to fall out. The quiz asks a decade question that sets how much to weigh down older titles, but the pool already leans new before that.
 
-- The number of clues is “how much was said,” not “taste.” Estimating 6 axes from word counts is a rough approximation.
+- Counting clues measures how much people said, not what the show is like. Guessing 6 axes from word counts is rough.
 
-- The data is as of when it was made. New titles have to be added every season.
+- The data is frozen at the date it was made. New shows need adding every season.
 
 ## What I learned
 
-> Most of the “6,000 titles” turned out to be “what was left of 16,000 after keeping those with clues.”
-  It is tempting to say “covers all anime,” but in fact more than 60% were dropped for lack of clues. I think writing down how many I dropped and the criterion for keeping is what makes the quiz honest.
+> The “6,000 titles” are mostly what was left of 16,000 after I kept only the ones with enough clues.
+  It'd be easy to claim the quiz “covers all anime,” but more than 60% got dropped for lack of clues. Writing down how many I dropped and what it took to stay feels like the honest way to present it.
 
   The numbers in this article come from the quiz’s data (made on September 25, 2026 and recounted on October 8). Titles, review contents and rating scores are not included.
 

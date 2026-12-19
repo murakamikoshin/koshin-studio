@@ -1,7 +1,7 @@
 {
  "ja": {
   "name": "1+1=4 前提パズル",
-  "lead": "1+1=4。まちがいに見える式を、<br>正しくする「前提」を作る。",
+  "lead": "1+1=4。まちがいに見える式を<br>正しくする「前提」を作る。",
   "cta": [
    {
     "label": "App Store で開く",
@@ -56,14 +56,14 @@
    {
     "h": "遊び方",
     "html": [
-     "<p>画面に、ふつうの計算では正しくない式が並びます。青い「条件」カードと、朱色の「効果」カードを 1 枚ずつ選んで、<strong>ぜんぶの式が同時に正しくなる前提</strong>を作ると正解です。</p>",
-     "<p>たとえば、条件が「同じ数字どうしは」、効果が「答えが4になる」なら、</p>",
+     "<p>ふつうの計算では正しくない式が画面に並びます。青い「条件」カードと朱色の「効果」カードを1枚ずつ選んで、<strong>ぜんぶの式が同時に正しくなる前提</strong>を作ると正解です。</p>",
+     "<p>たとえば条件が「同じ数字どうしは」、効果が「答えが4になる」なら、</p>",
      "<ul>",
-     "<li>1+1 は同じ数字どうしなので、<strong>4</strong></li>",
-     "<li>2+2 も同じ数字どうしなので、<strong>4</strong></li>",
+     "<li>1+1 は同じ数字どうしなので <strong>4</strong></li>",
+     "<li>2+2 も同じ数字どうしなので <strong>4</strong></li>",
      "<li>1+3 は条件に当てはまらないので、ふつうに計算して <strong>4</strong></li>",
      "</ul>",
-     "<p>この 3 つの式は、1 つの前提でぜんぶ正しくなります。「すべての計算は、答えを2倍にする」だと、1+1=4 は正しくなりますが、1+3 が 8 になってしまいます。<strong>1 本の式だけでは決まらない</strong>のが、このパズルのおもしろいところです。</p>"
+     "<p>この3つの式は1つの前提でぜんぶ正しくなります。「すべての計算は、答えを2倍にする」でも 1+1=4 は正しくなりますが、1+3 が 8 になってしまいます。<strong>式1本だけでは前提が決まらない</strong>ので、ほかの式と見比べて考えます。</p>"
     ]
    },
    {
@@ -71,10 +71,10 @@
     "html": [
      "<ul>",
      "<li><strong>ふつうに計算しても合う式</strong>を先に探す。その式は「条件に当てはまっていない」か「変えても同じ答え」のどちらかです。</li>",
-     "<li>合わない式どうしを見比べる。同じ数字が並ぶ、両方とも偶数、片方がもう片方の 2 倍、足して 10 になる、など共通点が条件になります。</li>",
-     "<li>答えのずれ方を見る。いつも 1 多いなら「答えを1ふやす」、いつも 2 倍なら「答えを2倍にする」。</li>",
-     "<li>＋ は合うのに × だけ合わないときは、「かけ算のとき」のような<strong>演算の条件</strong>を疑う。</li>",
-     "<li>数字が 3 つ並ぶ式は、左から 2 つずつ計算します。前提は途中の答えにも使います。</li>",
+     "<li>合わない式どうしを見比べる。同じ数字が並ぶ・両方とも偶数・片方がもう片方の2倍・足して10になる、といった共通点が条件になります。</li>",
+     "<li>答えのずれ方を見る。いつも1多いなら「答えを1ふやす」、いつも2倍なら「答えを2倍にする」です。</li>",
+     "<li>＋ は合うのに × だけ合わないときは「かけ算のとき」のような<strong>演算の条件</strong>を疑う。</li>",
+     "<li>数字が3つ並ぶ式は左から2つずつ計算します。前提は途中の答えにも使います。</li>",
      "</ul>"
     ]
    },
@@ -82,37 +82,37 @@
     "h": "モード",
     "html": [
      "<ul>",
-     "<li><strong>ステージ</strong>：全 10 章・300 問。1 問目はだれでも解けて、章が進むと掛け算や引き算、3 つ並ぶ式が出ます。</li>",
-     "<li><strong>今日の1問</strong>：日替わり。世界中で同じ問題です。連続日数がつきます。</li>",
-     "<li><strong>エンドレス</strong>：まちがえるまで、何問続けられるか。</li>",
-     "<li><strong>前提検定</strong>：ヒントなしの 10 問で、段位を判定。3 分で何問解けるかを試すモードもあります。</li>",
-     "<li><strong>前提ノート</strong>：解いた前提が、番号つきで集まります。</li>",
+     "<li><strong>ステージ</strong>：全10章・300問。1問目はだれでも解けて、章が進むと掛け算や引き算、3つ並ぶ式が出ます。</li>",
+     "<li><strong>今日の1問</strong>：日替わりで、世界中で同じ問題が出ます。連続日数がつきます。</li>",
+     "<li><strong>エンドレス</strong>：まちがえるまで何問続けられるかを試します。</li>",
+     "<li><strong>前提検定</strong>：ヒントなしの10問で段位が出ます。3分で何問解けるかを試すモードもあります。</li>",
+     "<li><strong>前提ノート</strong>：解いた前提が番号つきでたまります。</li>",
      "</ul>"
     ]
    },
    {
     "h": "料金と広告",
     "html": [
-     "<p>無料で、300 ステージすべて遊べます。広告が出ます。「広告なし＋ヒント使い放題」（買い切り）と、ヒントの追加を、アプリの中で買えます。</p>"
+     "<p>300ステージすべて無料で遊べます。広告が出ます。「広告なし＋ヒント使い放題」（買い切り）とヒントの追加は、アプリの中で買えます。</p>"
     ]
    }
   ],
   "faq": [
    {
-    "q": "1+1=4 は、なぜ正しくなるのですか？",
-    "a": "ふつうの計算では 1+1=2 です。このゲームでは、はじめに「前提」（ルール）を 1 つ決めます。たとえば「同じ数字どうしは、答えが4になる」と決めると、1+1 は同じ数字どうしなので 4 になります。式ではなく、ルールのほうを考えるパズルです。"
+    "q": "1+1=4 はなぜ正しくなるのですか？",
+    "a": "ふつうの計算では 1+1=2 です。このゲームでは、はじめに「前提」（ルール）を1つ決めます。たとえば「同じ数字どうしは、答えが4になる」と決めると、1+1 は同じ数字どうしなので 4 になります。どんなルールなら式が合うかを考えるパズルです。"
    },
    {
     "q": "計算が苦手でも遊べますか？",
-    "a": "はい。使うのは 1 けたの足し算・かけ算・引き算が中心です。速く計算することより、式を見比べて、共通するきまりを見つけることが大事です。ライフ制や待ち時間はありません。"
+    "a": "はい。使うのは1けたの足し算・かけ算・引き算が中心です。計算の速さより、式を見比べて共通するきまりを見つけるほうが大事です。ライフ制や待ち時間はありません。"
    },
    {
     "q": "どこで遊べますか？",
-    "a": "iPhone 用のアプリを App Store で配信しています（無料・iOS 15 以降）。Android 版はありません。インストールせずに、ブラウザ版のお試しで 60 問まで遊べます。"
+    "a": "iPhone 用のアプリを App Store で配信しています（無料・iOS 15 以降）。Android 版はありません。インストールしなくても、ブラウザ版のお試しで60問まで遊べます。"
    },
    {
     "q": "通信や登録は必要ですか？",
-    "a": "登録もログインもありません。問題はすべてアプリの中に入っているので、電波のない所でも解けます（広告と購入の確認には通信を使います）。"
+    "a": "登録もログインも要りません。問題はすべてアプリの中に入っているので、電波のない所でも解けます（広告と購入の確認には通信を使います）。"
    }
   ],
   "title": "1+1=4 前提パズル｜ルールを作って解く、数字と論理の脳トレパズル（無料・300問）",
@@ -121,7 +121,7 @@
   "feats": [
    {
     "icon": "puzzle-piece",
-    "h": "式ではなく、ルールを解く",
+    "h": "式に合うルールを作る",
     "p": "青い「条件」と朱色の「効果」を1枚ずつ選んで、並んだ式がぜんぶ同時に正しくなる前提を作ります。"
    },
    {
@@ -132,52 +132,52 @@
    {
     "icon": "calendar-check",
     "h": "今日の1問",
-    "p": "日替わりで、世界中が同じ問題。連続日数がつきます。"
+    "p": "日替わりで、世界中で同じ問題が出ます。連続日数がつきます。"
    },
    {
     "icon": "medal",
     "h": "前提検定",
-    "p": "ヒントなしの10問で段位を判定。3分で何問解けるかを試すモードもあります。"
+    "p": "ヒントなしの10問で段位が出ます。3分で何問解けるかを試すモードもあります。"
    },
    {
     "icon": "wifi-slash",
     "h": "電波がなくても解ける",
-    "p": "登録もログインもなし。問題はぜんぶアプリの中に入っています。"
+    "p": "登録もログインも要りません。問題はぜんぶアプリの中に入っています。"
    }
   ],
   "tagline": [
-   "まちがっているのは、",
-   "式じゃない。",
+   "式は",
+   "そのまま。",
    "\n",
-   "前提の",
-   "ほうだ。"
+   "前提を",
+   "変える。"
   ],
   "steps": [
    {
     "h": "式を見比べる",
-    "p": "ふつうに計算しても合う式と、合わない式を探します。合わない式どうしの共通点が、条件のヒントです。"
+    "p": "ふつうに計算しても合う式と合わない式を探します。合わない式どうしの共通点が条件のヒントです。"
    },
    {
     "h": "カードを選ぶ",
-    "p": "条件のカードと効果のカードを1枚ずつ選んで、前提を作ります。"
+    "p": "条件のカードと効果のカードを1枚ずつ選んで前提を作ります。"
    },
    {
     "h": "ぜんぶ正しくなったら正解",
-    "p": "並んだ式がすべて同時に正しくなれば、クリア。解いた前提は前提ノートに集まります。"
+    "p": "並んだ式がすべて同時に正しくなればクリアです。解いた前提は前提ノートにたまります。"
    }
   ],
   "final": {
-   "h": "1+1=4 を、正しくしてみる。",
-   "p": "アプリは無料。インストールせずに、ブラウザで60問まで遊べます。"
+   "h": "1+1=4 を正しくしてみる。",
+   "p": "アプリは無料です。インストールしなくてもブラウザで60問まで遊べます。"
   },
   "notes": [
    "アプリのサポート：<a href=\"/zentei/contact/\">お問い合わせ</a> ／ <a href=\"/zentei/privacy/\">プライバシーポリシー</a>"
   ],
   "about": {
-   "h": "1本の式だけでは、決まらない",
+   "h": "式1本では前提が決まらない",
    "p": [
-    "数字と論理のパズルです。画面に、ふつうの計算では正しくない式が並びます。そのぜんぶを同時に正しくする「前提」（ルール）を、カードで作ります。",
-    "iPhone 用に App Store で配信中（無料）。全 300 ステージと、毎日 1 問の「今日の1問」があります。"
+    "数字と論理のパズルです。ふつうの計算では正しくない式が画面に並びます。そのぜんぶを同時に正しくする「前提」（ルール）をカードで作ります。",
+    "iPhone 用に App Store で配信中（無料）。全300ステージと、毎日1問の「今日の1問」があります。"
    ]
   }
  },
@@ -245,7 +245,7 @@
      "<li>2+2: they match too, so <strong>4</strong></li>",
      "<li>1+3: they don’t match, so calculate normally: <strong>4</strong></li>",
      "</ul>",
-     "<p>“Any calculation → double the answer” also makes 1+1=4, but it turns 1+3 into 8. <strong>One equation is never enough</strong>, and that is the puzzle.</p>"
+     "<p>“Any calculation → double the answer” also makes 1+1=4, but it turns 1+3 into 8. <strong>One equation can’t settle the rule</strong>, so you check it against the others.</p>"
     ]
    },
    {
@@ -254,7 +254,7 @@
      "<ul>",
      "<li>Find the equations that are already true. Your rule must either not apply to them or leave them unchanged.</li>",
      "<li>Compare the false ones: matching numbers, both even, one double the other, adding up to 10. What they share is the condition.</li>",
-     "<li>Look at how the answer is off. Always 1 more? Always doubled? That is the effect.</li>",
+     "<li>Look at how the answer is off. If it is always 1 more or always doubled, that is the effect.</li>",
      "<li>If + works and × doesn’t, suspect a condition about the operation.</li>",
      "<li>With three numbers, go left to right, two at a time. The rule applies to the running answer too.</li>",
      "</ul>"
@@ -266,7 +266,7 @@
      "<ul>",
      "<li><strong>Stages</strong>: 10 chapters, 300 puzzles, from very easy to tricky.</li>",
      "<li><strong>Daily puzzle</strong>: the same puzzle for everyone, with a streak.</li>",
-     "<li><strong>Endless</strong>: how far can you go without a mistake?</li>",
+     "<li><strong>Endless</strong>: keep going until you make a mistake.</li>",
      "<li><strong>Rule Test</strong>: 10 puzzles without hints for a grade, or a 3-minute sprint.</li>",
      "<li><strong>Rule Notebook</strong>: every rule you solve is collected and numbered.</li>",
      "</ul>"
@@ -282,11 +282,11 @@
   "faq": [
    {
     "q": "How can 1+1=4 be true?",
-    "a": "With ordinary arithmetic, 1+1 is 2. In this game you first decide one rule. If the rule is “both numbers match → the answer is 4”, then 1+1 becomes 4. You solve for the rule, not for the answer."
+    "a": "With ordinary arithmetic, 1+1 is 2. In this game you first decide one rule. If the rule is “both numbers match → the answer is 4”, then 1+1 becomes 4. The puzzle is working out which rule fits."
    },
    {
     "q": "Do I need to be good at math?",
-    "a": "No. The numbers are mostly single digits. What matters is comparing the equations and spotting what they share. There are no lives and no waiting."
+    "a": "No. The numbers are mostly single digits. Comparing the equations and spotting what they share matters more than fast arithmetic. There are no lives and no waiting."
    },
    {
     "q": "Where can I play?",
@@ -303,7 +303,7 @@
   "feats": [
    {
     "icon": "puzzle-piece",
-    "h": "Solve the rule, not the sum",
+    "h": "Find the rule that fits",
     "p": "Pick one blue condition card and one red effect card so that every equation on screen becomes true at once."
    },
    {
@@ -314,7 +314,7 @@
    {
     "icon": "calendar-check",
     "h": "Daily puzzle",
-    "p": "One new puzzle a day, the same for everyone in the world, with a streak counter."
+    "p": "One new puzzle a day, the same for everyone, with a streak counter."
    },
    {
     "icon": "medal",
@@ -328,15 +328,13 @@
    }
   ],
   "tagline": [
-   "The",
-   "equation",
-   "is",
-   "not",
-   "wrong.",
+   "Leave",
+   "the",
+   "equation.",
    "\n",
-   "The",
-   "rule",
-   "is."
+   "Change",
+   "the",
+   "rule."
   ],
   "steps": [
    {
@@ -357,9 +355,9 @@
    "p": "The app is free, and you can play 60 stages in your browser without installing it."
   },
   "about": {
-   "h": "One equation is never enough",
+   "h": "One equation can’t settle the rule",
    "p": [
-    "A number and logic puzzle. The screen shows equations that are wrong by normal arithmetic. Your job is to make a rule, with cards, that makes all of them true at once.",
+    "A number and logic puzzle. The screen shows equations that are wrong by normal arithmetic. You build a rule out of cards that makes all of them true at once.",
     "Free on the App Store for iPhone, with 300 stages and a daily puzzle."
    ]
   }

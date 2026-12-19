@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -41,7 +41,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/works/#game" style="--i:1">Games</a><a href="/en/notes/" style="--i:2">Notes</a><a href="/en/calc/" aria-current="page" style="--i:3">Tools</a><a href="/en/about/" style="--i:4">About</a><a href="/" hreflang="ja" lang="ja" style="--i:5">日本語</a></nav>
+  <nav aria-label="Main"><a href="/en/works/" aria-current="page" style="--i:0">Works</a><a href="/en/services/" style="--i:1">Services</a><a href="/en/notes/" style="--i:2">Notes</a><a href="/en/about/" style="--i:3">About</a><a href="/" hreflang="ja" lang="ja" style="--i:4">日本語</a><a href="/en/contact/" class="nav-cta" style="--i:5">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -49,7 +49,7 @@
   <h1>Lottery win chance calculator</h1>
   <div class="rule"></div>  <p class="lead">How many entries until you win?</p>
 
-  <p>If you enter several lotteries, what is the chance that you win <strong>at least one</strong>? Enter the odds (for example “1 in 5”) or the win chance (%). If each lottery has different odds, list them in “Win chance per entry” separated by commas and the calculator combines them. Trading-card stores in Japan often sell hot items by lottery, which is why this exists; it works for any lottery.</p>
+  <p>If you enter several lotteries, how likely are you to win <strong>at least one</strong>? Put in the odds (like “1 in 5”) or the win chance (%). If the odds differ between lotteries, list them in “Win chance per entry” with commas between them and it combines them. I made this because card shops in Japan sell popular items by lottery a lot, but it works for any lottery.</p>
 
   <form class="calc" id="calc" onsubmit="return false">
     <label>Odds: applicants ÷ prizes (optional)<input type="number" id="mult" min="1" step="any" placeholder="e.g. 5" inputmode="decimal"></label>
@@ -65,13 +65,13 @@
 
   <h2 class="rv">Example: five lotteries at 1 in 5</h2>
   <ul>
-    <li>Each entry has a 20% chance (1 ÷ 5). The chance that all five lose is 0.8 to the 5th power, <strong>32.8%</strong>. So the chance of at least one win is <strong>67.2%</strong>.</li>
-    <li>The average number of wins is 5 × 20% = <strong>1.0</strong>. But <strong>exactly 1 win happens only 41.0% of the time</strong>; 2 or more is 26.3% and 3 or more is 5.8%.</li>
-    <li>“I entered five 1-in-5 lotteries, so I should win one” is not true. <strong>About one person in three loses all five.</strong></li>
+    <li>Each entry has a 20% chance (1 ÷ 5). All five losing is 0.8 to the 5th power, or <strong>32.8%</strong>, which leaves <strong>67.2%</strong> for at least one win.</li>
+    <li>On average you win 5 × 20% = <strong>1.0</strong> times. But <strong>exactly 1 win only happens 41.0% of the time</strong>. 2 or more is 26.3%, and 3 or more is 5.8%.</li>
+    <li>Entering five 1-in-5 lotteries doesn't mean you'll win one. <strong>About one person in three loses all five.</strong></li>
   </ul>
 
   <h2 class="rv">Quick table: chance of at least one win</h2>
-  <p>Same odds on every entry, each result independent of the others.</p>
+  <p>Every entry has the same odds, and each result is independent.</p>
   <div class="scroll rv"><table>
     <thead><tr><th>Odds (win chance)</th><th>1 entry</th><th>3</th><th>5</th><th>10</th><th>20</th></tr></thead>
     <tbody>
@@ -83,7 +83,7 @@
       <tr><td>1 in 50 (2%)</td><td>2.0%</td><td>5.9%</td><td>9.6%</td><td>18.3%</td><td>33.2%</td></tr>
     </tbody>
   </table></div>
-  <p>Ten entries at 1 in 10 give <strong>65.1%</strong> for at least one win, so about one person in three (34.9%) wins nothing. Doubling the entries does not double the chance (1 in 10: 41.0% with 5 entries, 65.1% with 10).</p>
+  <p>With ten entries at 1 in 10 you have <strong>65.1%</strong> for at least one win, so about one person in three (34.9%) still gets nothing. Twice the entries isn't twice the chance (1 in 10: 41.0% with 5 entries, 65.1% with 10).</p>
 
   <h2 class="rv">Quick table: entries needed</h2>
   <div class="scroll rv"><table>
@@ -97,22 +97,22 @@
       <tr><td>1 in 50 (2%)</td><td>35 entries</td><td>114 entries</td><td>228 entries</td></tr>
     </tbody>
   </table></div>
-  <p>The entries needed for 90% grow roughly in proportion to the odds (22 at 1 in 10, 45 at 1 in 20).</p>
+  <p>The entries you need for 90% go up roughly in line with the odds (22 at 1 in 10, 45 at 1 in 20).</p>
 
   <h2 class="rv">How it works</h2>
   <ul>
-    <li><strong>No win at all:</strong> multiply the chance of losing (1 − win chance) for every entry. At least one win is 1 minus that. With equal chances it is <em>1 − (1 − p)<sup>n</sup></em>.</li>
-    <li><strong>Distribution of wins:</strong> entries are added one at a time, updating “exactly j wins” (a Poisson binomial distribution). It works when chances differ per entry.</li>
+    <li><strong>No win at all:</strong> multiply together the chance of losing (1 − win chance) for each entry. At least one win is 1 minus that. With equal chances that's <em>1 − (1 − p)<sup>n</sup></em>.</li>
+    <li><strong>Distribution of wins:</strong> it adds entries one at a time and updates “exactly j wins” as it goes (a Poisson binomial distribution). This handles entries with different chances.</li>
     <li><strong>Entries needed:</strong> the smallest <em>n</em> with <em>n ≥ ln(1 − q) ÷ ln(1 − p)</em>.</li>
   </ul>
-  <p>I checked the maths a second way. For equal chances (20% five times, 8% ten times) and for different chances (10%, 30%, 5%, 50%), I simulated 200,000 runs each and compared “exactly j wins” with this calculator. Every value was within 0.2 percentage points, which is the noise of 200,000 trials.</p>
+  <p>I also checked the math by simulation. I ran 200,000 trials each for equal chances (20% five times, 8% ten times) and for mixed chances (10%, 30%, 5%, 50%), then compared “exactly j wins” with the calculator. Everything matched within 0.2 percentage points, which is about the noise you'd expect from 200,000 trials.</p>
 
   <h2 class="rv">When this does not apply</h2>
   <ul>
-    <li><strong>You supply the win chance.</strong> Stores rarely publish the number of applicants, so “odds” are an estimate. The calculator cannot tell if your number is right.</li>
-    <li><strong>Each entry is independent.</strong> If a lottery bans duplicate entries, or favours members or past buyers, the real chance differs from these numbers.</li>
-    <li><strong>You meet the entry rules.</strong> One entry per person, ID checks, purchase limits and pickup locations are set by each store. Entering under multiple names or accounts is often against the rules.</li>
-    <li>This is probability, not a promise. Do not buy things you do not want just to raise your number of entries.</li>
+    <li><strong>You supply the win chance.</strong> Shops rarely say how many people applied, so the “odds” are a guess. The calculator can't tell whether your number is right.</li>
+    <li><strong>Each entry is independent.</strong> If a lottery blocks duplicate entries or favours members or past buyers, your real chance won't match these numbers.</li>
+    <li><strong>You meet the entry rules.</strong> Each shop sets its own rules on entries per person, ID checks, purchase limits and pickup. Entering under several names or accounts is often not allowed.</li>
+    <li>These are probabilities, not promises. Please don't buy stuff you don't want just to get more entries.</li>
   </ul>
 
   <p class="note">For gacha, see the <a href="/en/calc/gacha-rate/">gacha rate and pity calculator</a> and the <a href="/en/calc/gacha/">complete-the-set calculator</a>.</p>
@@ -125,7 +125,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/en/" hreflang="en" lang="en">English</a><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/about/#contact" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a></nav>
+  <nav><a href="/en/works/" hreflang="en" lang="en">Works</a><a href="/en/services/" hreflang="en" lang="en">Services</a><a href="/en/notes/" hreflang="en" lang="en">Notes</a><a href="/en/calc/" hreflang="en" lang="en">Calculators</a><a href="/en/about/" hreflang="en" lang="en">About</a><a href="/en/contact/" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a><a href="/" hreflang="ja" lang="ja">日本語</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

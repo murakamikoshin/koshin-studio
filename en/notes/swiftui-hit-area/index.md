@@ -14,43 +14,43 @@ Development log of the Toreca Dash app / August 2026
 
   Toreca Dash ended its service on November 22, 2026. It is no longer available on the App Store. This article stays up as a development log.
 
-  The application-record screen of my app Toreca Dash has “Won” and “Lost” buttons. A report came: “the buttons only respond on the text; hard to use”.
+  In my app Toreca Dash, the screen where you log lottery entries has “Won” and “Lost” buttons. I got a report saying “the buttons only respond on the text; hard to use”.
 
-  This was the third time I got that report (20 July, 1 August and 27 August). I had thought I had fixed it twice. The code said “fix”. And yet it had never been fixed.
+  It was the third time that report had come in (20 July, 1 August and 27 August). I thought I'd fixed it twice already, and the commits even said “fix,” but it had never actually been fixed.
 
-  Written from my work log of 27 August 2026.
+  I wrote this from my work log for 27 August 2026.
 
 ## The first two fixes did not work
 
-  The first two times I “added .contentShape” and “moved .buttonStyle(.plain)”. The real issue was the order of the modifiers, and I had not got the order right.
+  The first time I added .contentShape, and the second time I moved .buttonStyle(.plain). Neither helped, because the real problem was the order of the modifiers, and I still had it wrong.
 
-  SwiftUI’s Button("Won") { … } has a label that is only text. Adding .frame().padding().background() outside to make it look bigger still leaves only the text responding to taps. The visible size and the tappable area were different things.
+  With SwiftUI’s Button("Won") { … }, the label is just the text. If you add .frame().padding().background() outside the button to make it look bigger, only the text still responds to taps. How big the button looks and how big the tap area is turned out to be two separate things.
 
 ## The fix: build the look inside a ButtonStyle
 
-  If you build the button’s look inside a ButtonStyle (the mechanism that defines a button’s appearance), the result is exactly the tappable area. Build it inside, not outside. I created an ActionButtonStyle and replaced six places (Won, Lost, Applied, enter announcement date, and “Apply” in two filters).
+  When you build the look inside a ButtonStyle (the type that defines how a button is drawn), everything you draw becomes tappable. I made an ActionButtonStyle and swapped it in at six places: Won, Lost, Applied, enter announcement date, and “Apply” in two filters.
 
 ## Two similar items the same day
 
-  Other reports that day had the same root.
+  Two other reports I handled that day came from the same kind of mistake.
 
-- “Let me switch status in the deadline calendar.” I made the badge I had added earlier switch between “Applied” and “Not yet” on tap. But the row itself was a Button, so a button inside it did not respond. I changed the row to a tap gesture (contentShape + onTapGesture). Also Won and Lost are not switched, since they are “records”: a mis-tap that erases one cannot be undone.
+- “Let me switch status in the deadline calendar.” I'd already added a badge, so I made tapping it toggle between “Applied” and “Not yet.” The catch was that the whole row was a Button, and a button inside it wouldn't respond. I switched the row to a tap gesture (contentShape + onTapGesture). Won and Lost don't toggle, because they're results you've recorded, and if a stray tap wiped one out there'd be no way to get it back.
 
-- “Mailed, yet it has a location.” An article for Rakuten Books (mail order only) had coordinates in Shizuoka. I had judged mail order only by the site prefix, so aggregator-derived articles (a different prefix) slipped through. I now judge by store name too. Another cause: even after switching it to delivery, I had not cleared the coordinates and prefecture. If the prefecture remains, area filtering stops the article showing to users in other prefectures (mailed, yet shown only to people in Shizuoka).
+- “Mailed, yet it has a location.” A Rakuten Books listing (they only sell by mail) had coordinates in Shizuoka. I had been detecting mail order only from the site prefix, so listings that came in through aggregators, with a different prefix, got past it. Now I check the store name as well. There was a second bug too: when a listing got switched to delivery, I didn't clear its coordinates and prefecture. With the prefecture still set, the area filter hid it from users in other prefectures, so a mail order listing only showed up for people in Shizuoka.
 
 ## What I learned
 
 > Before writing “fixed”, search for the same shape elsewhere.
 
-- When the same report comes twice, doubt the fix. Even if the code says “fix”, it may not work.
+- If the same report comes in twice, suspect the fix. A commit that says “fix” doesn't mean it worked.
 
-- Visible size and responsive area are different things. Building inside a ButtonStyle makes them match.
+- How big a button looks and where it responds can differ. Drawing it inside a ButtonStyle lines them up.
 
-- Look for the same shape on every screen. grep every place that is written the same way and fix them.
+- Check every screen for the same pattern. I grep for code written the same way and fix all of it at once.
 
-- Make irreversible records safe from mis-taps. Only “Applied” switches.
+- Keep stray taps away from records you can't undo. Only “Applied” toggles.
 
-- When you correct a value, correct its related values. If you change to delivery, clear coordinates and prefecture too.
+- When I change a value, I fix the values tied to it. Switching to delivery should also clear the coordinates and prefecture.
 
   This is the English version of the original Japanese article (https://koshinstudio.com/notes/swiftui-hit-area/).
 

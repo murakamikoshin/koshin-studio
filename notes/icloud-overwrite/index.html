@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -41,7 +41,7 @@
 <a class="skip" href="#main">本文へスキップ</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/works/#game" style="--i:1">Games</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/picks/" style="--i:3">Picks</a><a href="/calc/" style="--i:4">Tools</a><a href="/about/" style="--i:5">About</a></nav>
+  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/services/" style="--i:1">Services</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/about/" style="--i:3">About</a><a href="/contact/" class="nav-cta" style="--i:4">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -52,38 +52,38 @@
 <!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-17</p><!--/byline--><p class="lead">トレカダッシュ 開発の記録 ／ 2026年8月</p>
   <!--sunset--><p class="note"><strong>トレカダッシュは、2026年11月22日にサービスを終了しました。</strong>App Store での配信も止めています。この記事は、開発の記録として残しています。</p><!--/sunset-->
 
-  <p>iOS アプリ「<a href="/works/torecadash/">トレカダッシュ</a>」には、利用者が自分で書きためる<strong>応募の記録</strong>があります。どの抽選に応募したか、結果はどうだったか。手で積み上げた個人の記録なので、失うと取り返せません。</p>
-  <p>2026 年 8 月 23 日、まだ精読していなかったファイル（1,076 行）を読んで、<strong>この記録が、丸ごと消えうる経路</strong>を見つけました。きっかけは、関数の名前を信じていたことでした。</p>
-  <p class="note">この記事は、2026 年 8 月 23 日の作業の記録から書いています。</p>
+  <p>iOS アプリ「<a href="/works/torecadash/">トレカダッシュ</a>」には、利用者が自分で書きためる<strong>応募の記録</strong>があります。どの抽選に応募して結果はどうだったかを手で積み上げた個人の記録なので、失うと取り返せません。</p>
+  <p>2026年8月23日に、まだちゃんと読んでいなかったファイル（1,076行）を読んで、<strong>この記録が丸ごと消えうる経路</strong>を見つけました。関数の名前を信じて中身を見ていなかったのが原因です。</p>
+  <p class="note">この記事は2026年8月23日の作業の記録から書いています。</p>
 <!--toc-->
-  <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">名前は「新しければ取り込む」、中身は「何も比べない」</a></li><li><a href="#s2">直し方：更新時刻を比べる、そして、空では上書きしない</a></li><li><a href="#s3">分かったこと</a></li></ol></nav>
+  <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">名前は「新しければ取り込む」なのに中身は何も比べていなかった</a></li><li><a href="#s2">直し方：更新時刻を比べて、空では上書きしない</a></li><li><a href="#s3">やってみて分かったこと</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">名前は「新しければ取り込む」、中身は「何も比べない」</h2>
-  <p>iCloud（Apple のクラウド）と同期する関数の名前は、<code>loadFromICloudIfNewer</code>、つまり「iCloud が新しければ、読み込む」です。ところが、中身は、<strong>新しいかどうかを一切見ておらず</strong>、iCloud に変更があると、<strong>その内容で、丸ごと置き換えて</strong>いました。</p>
-  <p>これで、何が起きうるでしょうか。</p>
+  <h2 class="rv" id="s1">名前は「新しければ取り込む」なのに中身は何も比べていなかった</h2>
+  <p>iCloud（Apple のクラウド）と同期する関数の名前は <code>loadFromICloudIfNewer</code> で、「iCloud が新しければ読み込む」という意味です。ところが中身は<strong>新しいかどうかを一切見ておらず</strong>、iCloud に変更があると<strong>その内容で丸ごと置き換えて</strong>いました。</p>
+  <p>これだと次のようなことが起きえます。</p>
   <ol>
-    <li>端末 A に、応募の記録が 20 件ある（iCloud にも 20 件）。</li>
-    <li>端末 B を、新しくインストールする。iCloud の最初の同期は、非同期なので、起動した直後は、記録が空のことがある。</li>
-    <li>端末 B で、1 件、記録を追加する。保存の処理が、<strong>[1 件] を iCloud へ上書き</strong>する。</li>
-    <li>端末 A が、変更の通知を受けて、<strong>20 件から 1 件に置き換わる</strong>（19 件が消える）。</li>
+    <li>端末 A に応募の記録が20件ある（iCloud にも20件）。</li>
+    <li>端末 B に新しくインストールする。iCloud の最初の同期は非同期なので、起動した直後は記録が空のことがある。</li>
+    <li>端末 B で記録を1件追加すると、保存の処理が<strong>[1件] を iCloud へ上書き</strong>する。</li>
+    <li>端末 A が変更の通知を受けて、<strong>20件から1件に置き換わる</strong>（19件が消える）。</li>
   </ol>
-  <p>コードの中に、記録を書き出す、読み込む機能があったのは、「機種変更で、データが全部消えるのを防ぐため」と書かれていました。作った人も、この領域が壊れやすいことは、知っていたのです。</p>
+  <p>コードには記録の書き出し・読み込み機能もあって、その理由として「機種変更で、データが全部消えるのを防ぐため」と書かれていました。作った側も、ここが壊れやすいことは分かっていたことになります。</p>
 
-  <h2 class="rv" id="s2">直し方：更新時刻を比べる、そして、空では上書きしない</h2>
+  <h2 class="rv" id="s2">直し方：更新時刻を比べて、空では上書きしない</h2>
   <ul>
-    <li><strong>更新時刻</strong>（<code>entriesUpdatedAt</code>）を、端末と iCloud の両方に保存し、<strong>相手が新しいときだけ</strong>取り込む。関数の名前どおりの動作にする。</li>
-    <li>更新時刻が、まだ無い古いデータ同士でも、<strong>空の内容で上書きすることだけは、必ず防ぐ</strong>。</li>
-    <li>新しい端末で、最初に復元するときも、iCloud 側の時刻を引き継ぐ。</li>
+    <li><strong>更新時刻</strong>（<code>entriesUpdatedAt</code>）を端末と iCloud の両方に保存して、<strong>相手が新しいときだけ</strong>取り込む。これで関数の名前どおりに動く。</li>
+    <li>更新時刻がまだ無い古いデータ同士でも、<strong>空の内容での上書きだけは必ず防ぐ</strong>。</li>
+    <li>新しい端末で最初に復元するときも、iCloud 側の時刻を引き継ぐ。</li>
   </ul>
 
-  <h2 class="rv" id="s3">分かったこと</h2>
-  <blockquote>関数の名前が仕様を語っていても、中身がそうとは限らない。</blockquote>
+  <h2 class="rv" id="s3">やってみて分かったこと</h2>
+  <blockquote>関数の名前どおりに中身が動いているとは限りません。</blockquote>
   <ul>
-    <li><strong>名前を信じず、中身を読む。</strong>「IfNewer」と名乗りながら、比べていませんでした。</li>
-    <li><strong>取り返せないデータの書き込みは、特に疑う。</strong>利用者が手で積み上げた記録は、失うと戻りません。</li>
-    <li><strong>「空」は、危険な値。</strong>空の内容で上書きしないことを、最後の砦にします。</li>
-    <li><strong>最初の同期は、非同期。</strong>起動した直後が空でも、データが無いとは限りません。</li>
-    <li><strong>未点検のファイルは、読む。</strong>大きくて、古いファイルほど、見落としが残ります。</li>
+    <li><strong>名前を信じずに中身を読む。</strong>名前は「IfNewer」なのに比べていませんでした。</li>
+    <li><strong>取り返せないデータの書き込みは特に疑う。</strong>利用者が手で積み上げた記録は失うと戻りません。</li>
+    <li><strong>空のデータは危ない。</strong>ほかが全部漏れても、空の内容では上書きしないようにしておきます。</li>
+    <li><strong>最初の同期は非同期。</strong>起動した直後が空でも、データが無いとは限りません。</li>
+    <li><strong>まだ見ていないファイルは読む。</strong>大きくて古いファイルほど見落としが残っています。</li>
   </ul>
 
 
@@ -94,9 +94,9 @@
   <p class="eyebrow">この話に出てくるもの</p>
   <ul class="plain">
     <li><a href="/works/torecadash/">トレカダッシュ</a>：トレカの抽選・予約・先着の情報を集める iPhone アプリ</li>
-    <li><a href="/notes/apple-signin/">Firebase Auth：アプリを完全に終了すると、匿名アカウントが量産された</a>：端末とアカウントの別の問題</li>
-    <li><a href="/notes/torecadash-watchdog/">iOS アプリが固まって強制終了される</a>：アプリ側の別の失敗</li>
-    <li><a href="/notes/silent-failures/#s7">確認できなかったときに、通していた</a>：名前と中身が違った別の例</li>
+    <li><a href="/notes/apple-signin/">Firebase Auth：アプリを完全に終了すると、匿名アカウントが量産された</a>：端末とアカウントのほかの問題</li>
+    <li><a href="/notes/torecadash-watchdog/">iOS アプリが固まって強制終了される</a>：アプリ側のほかの失敗</li>
+    <li><a href="/notes/silent-failures/#s7">確認できなかったときに、通していた</a>：名前と中身が違ったほかの例</li>
   </ul>
 
 <!--related-->
@@ -126,7 +126,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/picks/">Picks</a><a href="/calc/">Tools</a><a href="/about/">運営者情報</a><a href="/about/#contact">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

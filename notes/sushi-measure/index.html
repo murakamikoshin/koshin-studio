@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -41,7 +41,7 @@
 <a class="skip" href="#main">本文へスキップ</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/works/#game" style="--i:1">Games</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/picks/" style="--i:3">Picks</a><a href="/calc/" style="--i:4">Tools</a><a href="/about/" style="--i:5">About</a></nav>
+  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/services/" style="--i:1">Services</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/about/" style="--i:3">About</a><a href="/contact/" class="nav-cta" style="--i:4">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -51,33 +51,33 @@
   <p class="note"><a href="/en/notes/sushi-measure/" hreflang="en" lang="en">English version</a></p>
 <!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-07</p><!--/byline--><p class="lead">すし積む 開発の記録 ／ 2026年10月</p>
 
-  <p><a href="/works/sushitsumu/">すし積む</a>は、同じネタをぶつけて合体させ、桶いっぱいに育てていく落ち物パズルです。バランスを直していたとき、<strong>自分が出した測定結果が、間違っていた</strong>ことに気づきました。何が間違っていて、どう見つけて、どう直したか。コミットに残っている数字で書きます。</p>
+  <p><a href="/works/sushitsumu/">すし積む</a>は、同じネタをぶつけて合体させて桶いっぱいに育てていく落ち物パズルです。バランスを直していたとき、<strong>自分が出した測定結果が間違っていた</strong>ことに気づきました。何が間違っていて、どう見つけてどう直したかを、コミットに残っている数字で書きます。</p>
 
-  <p class="note">この記事の数字は、2026年9月7日の時点のものです。このあと、ネタの寸法は一律 0.8 倍になり、9月10日にもう一度（降ってくるネタの種類と、桶の形）変わっています（<a href="/notes/anago/">穴子の記事</a>に書きました）。いまの数字とは違います。</p>
+  <p class="note">この記事の数字は2026年9月7日時点のものです。このあとネタの寸法は一律0.8倍になり、9月10日にもう一度（降ってくるネタの種類と桶の形）変わっています（<a href="/notes/anago/">穴子の記事</a>に書きました）。いまの数字とは違います。</p>
 <!--toc-->
-  <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">「89%で落ち着く」は、誤りだった</a></li><li><a href="#s2">原因は三つ</a></li><li><a href="#s3">直したあとの数字</a></li><li><a href="#s4">分かったこと</a></li></ol></nav>
+  <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">「89%で落ち着く」は間違いだった</a></li><li><a href="#s2">原因は三つあった</a></li><li><a href="#s3">直したあとの数字</a></li><li><a href="#s4">分かったこと</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">「89%で落ち着く」は、誤りだった</h2>
-  <p>最初の測定では、「山が桶の89%の高さで落ち着く」という結果が出ていました。つまり、積んでも溢れず、負けないゲームだ、ということです。</p>
-  <p>測りなおすと、これは<strong>落下中のネタを数えていたための見かけ</strong>でした。実際の山は、上がり続けていました。ただし上がり方が遅すぎて、<strong>240回落としても、桶の3分の1しか埋まりません</strong>。「負けられないゲーム」とは、安全という意味ではなく、<strong>負けようがないほど山が育たない</strong>という意味でした。</p>
+  <h2 class="rv" id="s1">「89%で落ち着く」は間違いだった</h2>
+  <p>最初の測定では、山が桶の89%の高さで落ち着くという結果が出ていました。積んでも溢れないので、負けないゲームになっていることになります。</p>
+  <p>測りなおすと、これは<strong>落下中のネタまで数えていたせいでそう見えていただけ</strong>でした。実際の山は上がり続けていましたが、上がり方が遅すぎて<strong>240回落としても桶の3分の1しか埋まりません</strong>。負けないのは<strong>負けようがないほど山が育たない</strong>からでした。</p>
 
-  <h2 class="rv" id="s2">原因は三つ</h2>
-  <p>コミットでは、原因を三つに分けています。どれも、計測で確かめてから潰したものです。</p>
+  <h2 class="rv" id="s2">原因は三つあった</h2>
+  <p>コミットでは原因を三つに分けています。どれも計測で確認してから直しました。</p>
 
-  <h3>1. 大きさの階段が、三か所で逆行していた</h3>
-  <p>ネタの大きさを、同じ面積の円の半径（等価半径）で並べて比べると、次の三か所で、合体したあとのほうが小さくなっていました。</p>
+  <h3>1. 三か所で合体後のほうが小さかった</h3>
+  <p>ネタの大きさを同じ面積の円の半径（等価半径）で比べると、次の三か所で合体したあとのほうが小さくなっていました。</p>
   <ul>
-    <li>玉子が、シャリより小さい</li>
-    <li>大トロが、ウニより小さい</li>
-    <li>あなごが、大トロより小さい</li>
+    <li>玉子がシャリより小さい</li>
+    <li>大トロがウニより小さい</li>
+    <li>あなごが大トロより小さい</li>
   </ul>
-  <p>合体すると、前より小さい塊ができます。いちばん通り道になる「シャリ → 玉子」では、<strong>落とした分の半分以上が、その場で消えていました</strong>。そこで、大きさの比が 1.19 で、<strong>単調に増える階段</strong>に組み直しました。</p>
+  <p>これだと合体するたびに前より小さい塊ができます。いちばんよく通る「シャリ → 玉子」では、<strong>落とした分の半分以上がその場で消えていました</strong>。なので大きさの比を1.19にして、<strong>段階ごとに必ず大きくなる</strong>ように組み直しました。</p>
 
-  <h3>2. 桶に対して、ネタが小さすぎた</h3>
-  <p>9:16 の縦長の桶を、そのまま落下領域にしていたので、実物のすし桶ではなく、<strong>縦穴</strong>になっていました。桶を、画面の下半分に収まる浅い形にして、上の空いた所には、暖簾（すし積む）と板壁を描きました。デッドライン（これを超えたら負け）は、桶の縁そのものになりました。</p>
+  <h3>2. 桶に対してネタが小さすぎた</h3>
+  <p>9:16の縦長の画面をそのまま落下領域にしていたので、すし桶というより<strong>縦穴</strong>になっていました。桶を画面の下半分に収まる浅い形にして、上の空いた所には暖簾（すし積む）と板壁を描きました。デッドライン（これを超えたら負け）は桶の縁にしています。</p>
 
-  <h3>3. 大きなネタが、床をすり抜けていた</h3>
-  <p>壁と床の物理的な厚みが、見た目と同じ 12 しかなく、重くなったネタが、一枚板を<strong>貫通</strong>して桶の外へ落ちていました。厚みを 80 にして、合体で生まれたネタが壁に食い込む場合の位置も丸めました。こぼれたネタを片付ける処理（<code>sweepStrays</code>）も入れてあります。</p>
+  <h3>3. 大きなネタが床をすり抜けていた</h3>
+  <p>壁と床の物理的な厚みが見た目と同じ12しかなかったので、重くなったネタが板を<strong>貫通</strong>して桶の外へ落ちていました。厚みを80にして、合体で生まれたネタが壁に食い込むときの位置も補正しました。こぼれたネタを片付ける処理（<code>sweepStrays</code>）も入れています。</p>
 
   <h2 class="rv" id="s3">直したあとの数字</h2>
   <div class="scroll rv"><table>
@@ -86,12 +86,12 @@
     <tr><td>ゲームオーバーまでの回数</td><td class="n">到達せず</td><td class="n">385回（ランク：中堅職人）</td></tr>
     <tr><td>得点（同じ条件）</td><td class="n">7,298</td><td class="n">10,658</td></tr>
   </table></div>
-  <p>山は縁の手前で上下して、大きな合体で一気に空く。この手のゲームらしい緊張が出ました。得点が伸びたのは、すり抜けて消えていた分が、戻ってきたからです。iPhone SE から 15 Pro Max、横向き、デスクトップで、9:16 が保たれること、はみ出しもエラーも無いこと、満杯の状態で 60fps が出ることを確かめています。</p>
+  <p>山が縁の手前で上下して、大きな合体で一気に空くようになり、この手のゲームらしい緊張感が出ました。得点が伸びたのは、すり抜けて消えていた分が戻ってきたからです。iPhone SE から15 Pro Max、横向き、デスクトップで、9:16が保たれることとはみ出しやエラーが無いこと、満杯の状態で60fpsが出ることを確認しています。</p>
 
   <h2 class="rv" id="s4">分かったこと</h2>
-  <blockquote>測っているものが、知りたいものとは、限らない。</blockquote>
-  <p>最初の「89%」は、落下中のネタを数えに入れていたので、「山の高さ」を測れていませんでした。<strong>測定の結果が良すぎたとき</strong>は、数字そのものよりも、何を数えているのかを疑ったほうがいい、と記録しておきます。そのうえで、直したあとの数字は、<a href="/notes/anago/">穴子の記事</a>と同じやり方（自動プレイで何百戦も回す）で、あらためて測りました。</p>
-  <p class="note">この記事の数字は、コミット（2026年9月7日）の記録から取りました。</p>
+  <blockquote>測っているものが知りたいものとずれていることがあります。</blockquote>
+  <p>最初の89%は落下中のネタまで数えていたので、山の高さを測れていませんでした。<strong>測定の結果が良すぎたとき</strong>は、数字よりも何を数えているのかを疑ったほうがいいと思います。直したあとの数字は、<a href="/notes/anago/">穴子の記事</a>と同じやり方（自動プレイで何百戦も回す）で測り直しました。</p>
+  <p class="note">この記事の数字はコミット（2026年9月7日）の記録から取りました。</p>
 
   <div class="ad-slot" data-slot="footer" hidden></div>
 <!--/ad-->
@@ -131,7 +131,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/picks/">Picks</a><a href="/calc/">Tools</a><a href="/about/">運営者情報</a><a href="/about/#contact">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -42,7 +42,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/works/#game" style="--i:1">Games</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/calc/" style="--i:3">Tools</a><a href="/en/about/" style="--i:4">About</a><a href="/" hreflang="ja" lang="ja" style="--i:5">日本語</a></nav>
+  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/services/" style="--i:1">Services</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/about/" style="--i:3">About</a><a href="/" hreflang="ja" lang="ja" style="--i:4">日本語</a><a href="/en/contact/" class="nav-cta" style="--i:5">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -53,34 +53,34 @@
 <!--/lang--><!--byline--><p class="note byline">Written by <a href="/en/about/#operator">Koshin</a> (web engineer and app engineer) · published 2026-10-17</p><!--/byline--><p class="lead">Development log of the Toreca Dash app / August 2026</p>
   <!--sunset--><p class="note"><strong>Toreca Dash ended its service on November 22, 2026.</strong> It is no longer available on the App Store. This article stays up as a development log.</p><!--/sunset-->
 
-  <p>My iPhone app Toreca Dash has a <strong>record of applications</strong> that users build up themselves: which lotteries they entered and how they turned out. It is a personal record built by hand, and once lost it cannot be recovered.</p>
-  <p>On 23 August 2026 I read a file I had not yet reviewed (1,076 lines) and found <strong>a path where this record could vanish entirely</strong>. It began with trusting a function’s name.</p>
-  <p class="note">Written from my work log of 23 August 2026.</p>  <h2 class="rv" id="s1">The name says “if newer”; the body compares nothing</h2>
-  <p>The function that syncs with iCloud was named <code>loadFromICloudIfNewer</code>: “load from iCloud if it is newer”. But the body <strong>never checked whether anything was newer</strong>; whenever iCloud changed, it <strong>replaced everything with that content</strong>.</p>
-  <p>What can happen:</p>
+  <p>My iPhone app Toreca Dash has a <strong>record of applications</strong> that users build up themselves: which lotteries they entered and how they turned out. People type it in by hand, so if it's lost there's no getting it back.</p>
+  <p>On 23 August 2026 I went through a file I hadn't reviewed yet (1,076 lines) and found <strong>a path where this record could vanish entirely</strong>. The bug came from code that trusted a function's name.</p>
+  <p class="note">Written from my work log of 23 August 2026.</p>  <h2 class="rv" id="s1">The name says “if newer,” but nothing gets compared</h2>
+  <p>The function that syncs with iCloud was called <code>loadFromICloudIfNewer</code>, meaning “load from iCloud if it is newer”. The body <strong>never checked whether anything was newer</strong>, though. Any time iCloud changed, it <strong>replaced everything with that content</strong>.</p>
+  <p>Here's how that can go wrong:</p>
   <ol>
     <li>Device A has 20 records (and so does iCloud).</li>
-    <li>Device B is installed fresh. iCloud’s first sync is asynchronous, so just after launch the records may be empty.</li>
-    <li>On device B, one record is added, and saving <strong>overwrites iCloud with [1 record]</strong>.</li>
+    <li>The app is freshly installed on device B. iCloud's first sync runs in the background, so right after launch the records can be empty.</li>
+  <li>Someone adds one record on device B, and saving it <strong>overwrites iCloud with [1 record]</strong>.</li>
     <li>Device A receives the change notice and <strong>goes from 20 records to 1</strong> (19 lost).</li>
   </ol>
-  <p>The code had an export/import feature, described as being “to prevent all data vanishing when you change phones”. The author knew this area was fragile.</p>
+  <p>The code also had an export/import feature whose comment said it was “to prevent all data vanishing when you change phones”. So whoever wrote it knew this part was fragile.</p>
 
-  <h2 class="rv" id="s2">The fix: compare update times, and never overwrite with empty</h2>
+  <h2 class="rv" id="s2">How I fixed it: compare update times and refuse empty overwrites</h2>
   <ul>
-    <li>Store an update time (<code>entriesUpdatedAt</code>) on both device and iCloud, and import <strong>only when the other side is newer</strong>, so the function does what its name says.</li>
-    <li>Even for old data with no time yet, <strong>always prevent overwriting with empty content</strong>.</li>
-    <li>On the first restore on a new device, inherit iCloud’s time.</li>
+  <li>Both the device and iCloud now store an update time (<code>entriesUpdatedAt</code>), and the app imports <strong>only when the other side is newer</strong>. The function finally does what its name says.</li>
+  <li>Old data that has no timestamp yet is covered too: the app will <strong>always prevent overwriting with empty content</strong>.</li>
+  <li>The first restore on a new device takes over iCloud's timestamp.</li>
   </ul>
 
   <h2 class="rv" id="s3">What I learned</h2>
-  <blockquote>A function’s name may state the spec, but the body may not match.</blockquote>
+  <blockquote>A function's name can promise something its body never does.</blockquote>
   <ul>
-    <li><strong>Do not trust names; read the body.</strong> “IfNewer” compared nothing.</li>
-    <li><strong>Be extra suspicious of writes to data that cannot be recovered.</strong> A record built by hand does not come back.</li>
-    <li><strong>“Empty” is a dangerous value.</strong> Make “never overwrite with empty” the last line of defence.</li>
-    <li><strong>First sync is asynchronous.</strong> Empty right after launch does not mean no data.</li>
-    <li><strong>Read the unreviewed files.</strong> Large, old files hide the most.</li>
+  <li><strong>I read the body now, whatever the name says.</strong> “IfNewer” compared nothing.</li>
+  <li><strong>I'm extra careful with writes to data that can't be recovered.</strong> Records people typed in by hand don't come back.</li>
+  <li><strong>“Empty” is a dangerous value.</strong> Refusing to overwrite with empty is my last safety net.</li>
+  <li><strong>First sync is asynchronous.</strong> An empty list right after launch doesn't mean there's no data.</li>
+  <li><strong>Unreviewed files deserve a read.</strong> The big old ones hide the most.</li>
   </ul>
 
   <p class="note">This is the English version of <a href="/notes/icloud-overwrite/" hreflang="ja" lang="ja">the original Japanese article</a>.</p>
@@ -97,7 +97,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/en/" hreflang="en" lang="en">English</a><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/about/#contact" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a></nav>
+  <nav><a href="/en/works/" hreflang="en" lang="en">Works</a><a href="/en/services/" hreflang="en" lang="en">Services</a><a href="/en/notes/" hreflang="en" lang="en">Notes</a><a href="/en/calc/" hreflang="en" lang="en">Calculators</a><a href="/en/about/" hreflang="en" lang="en">About</a><a href="/en/contact/" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a><a href="/" hreflang="ja" lang="ja">日本語</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

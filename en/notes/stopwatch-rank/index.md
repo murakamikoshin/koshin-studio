@@ -12,56 +12,56 @@
 
 Development log of the 10-second stopwatch / October 2026
 
-  Stop at exactly 10 seconds! (https://koshinstudio.com/en/works/) is a game where you count ten seconds in your head and stop. It is three rounds and the smaller your error, the better. When I added a ranking to it, I had to decide “what is fair” in three places. This is written from the README and code comments in the repository.
+  Stop at exactly 10 seconds! (https://koshinstudio.com/en/works/) is a game where you count ten seconds in your head and hit stop. You get three tries, and a smaller error is better. Adding a ranking meant deciding what counts as fair in three places. I wrote this from the README and the code comments in the repository.
 
-## Display down to three decimals
+## Showing three decimals
 
-  Error is measured with the browser’s performance.now(). According to the README, this clock is deliberately made less precise as a security measure (Spectre). Chrome is in 5-microsecond steps, Safari and Firefox in 1 millisecond.
+  The error is measured with the browser’s performance.now(). According to the README, browsers make this clock less precise on purpose as a security measure (Spectre): Chrome uses 5-microsecond steps, and Safari and Firefox use 1 millisecond.
 
-  What would happen if error were shown to 6 decimal places? A device with a coarser clock more easily ends in 000 and gets an advantage. The README’s guess is that iPhones would take the top ranks. So I decided to cut to 3 decimals and align all devices. For the start of measurement, I use event.timeStamp of pointerdown rather than click, because click adds extra delay.
+  If the error were shown to 6 decimal places, a device with a coarser clock would land on 000 more often and get an advantage. The README guesses iPhones would end up at the top. So I decided to cut to 3 decimals and align all devices. To start the timer I use the event.timeStamp of pointerdown rather than click, since click adds a bit of delay.
 
-## Ties happen more than you think
+## Ties are more common than you'd expect
 
-  With 3 decimals, an exact 0.000 comes up with probability 1/1000 per attempt. The chance that any one of three attempts is 0.000 is about 1/333. If you build a “best of three” board, ties at 0.000 will pile up.
+  With 3 decimals, each attempt has a 1/1000 chance of an exact 0.000, so the chance that one of three attempts is 0.000 is about 1/333. On a “best of three” board, ties at 0.000 will pile up.
 
-  So for a tie, the one with the smaller total error in the other two attempts ranks higher. If that is equal too, whoever submitted first. Someone who hit 0.000 and also did well on the other two ranks above, so they can be told apart from someone with one lucky attempt.
+  To break ties, the one with the smaller total error in the other two attempts ranks higher, and if that's equal too, whoever submitted first wins. That way someone who hit 0.000 and did well on the other two ranks above someone who got lucky once.
 
-  The “total” and “average” rankings have exactly the same order (it is just division by 3), so they are one board. Separately I placed a “best single attempt” board. The idea is that the average is skill and the best single is luck.
+  The “total” and “average” rankings always have the same order (one is the other divided by 3), so I made them one board. I added a separate “best single attempt” board, with the idea that the average shows skill and the best single shows luck.
 
 ## Counting writes
 
-  The ranking is built on Cloudflare Workers and KV (a key-value store). According to the code comments, KV writes are 1,000 a day on the free tier. To stay within that, I decided the following.
+  The ranking runs on Cloudflare Workers and KV (a key-value store). The code comments say the free tier allows 1,000 KV writes a day, so I set these rules to stay under that:
 
-- The board for each mode is stored under one key. One submission writes at most twice (today’s and all-time).
+- Each mode’s board is stored under one key, so a submission writes at most twice (today’s board and all-time).
 
-- Submissions that do not make the ranking, and submissions with the same name that are worse than before, are not written at all.
+- If a submission doesn't make the ranking, or it's worse than that name’s previous entry, it's not written at all.
 
-- Only one row is kept per name. One person cannot fill the board.
+- Each name keeps only one row, so nobody can fill the board with their own entries.
 
-  Also, since scores are reported by the client, cheating cannot be prevented. The README says so. So I operate on the assumption that it is reset every day. Days are cut in Japan time, and today’s board disappears in 3 days.
+  Scores are reported by the client, so there's no stopping cheating, and the README says as much. The plan is that it is reset every day. Days roll over on Japan time, and each day’s board is deleted after 3 days.
 
-## What I fixed around the launch
+## Fixes around launch
 
-- The range of accepted error. I accept up to the slowest result the screen can show (99.999 seconds in 10-second mode). Even terrible results are accepted, since they will not stay on the board anyway.
+- The range of accepted error. It accepts anything up to the slowest result the screen can display (99.999 seconds in 10-second mode). Bad results are fine to accept because they won't stay on the board anyway.
 
-- Do not cache the read before a write. If KV reads have a short cache, a new value is written over a stale one and submissions that came in between disappear. Only the read before a write has no cache. View-only reads stay cached.
+- Do not cache the read before a write. With even a short cache on KV reads, the new value gets written on top of stale data and submissions that came in between disappear. So the read right before a write skips the cache, and reads that only display the board still use it.
 
-- Retry when it could not connect. At first, if the game could not reach the ranking when it opened, it did not show the ranking box and never tried again. Even if the ranking backend came up while playing, there was no way back. When three attempts are done and the box is still hidden, it now reads once more.
+- Retry when it could not connect. Originally, if the game couldn't reach the ranking on load, it hid the ranking box and never tried again, even if the backend came back while you were playing. Now, if the box is still hidden after your three attempts, it tries once more.
 
-- Stay quiet. Until it connects, the ranking box is not shown at all and there is no apology message. I decided that being silent is better than showing an empty box or red text.
+- Stay quiet. Until it connects, there's no ranking box and no apology message. I'd rather show nothing than an empty box or red error text.
 
-## A stumble on launch day
+## A mistake on launch day
 
-  When I first deployed to Cloudflare Pages, I did not pass --branch. The name of the working branch I happened to be on was registered as the production branch of Pages. After that, deploying with --branch main only went to a preview, and the public URL did not change. I did not notice for an hour.
+  The first time I deployed to Cloudflare Pages I left out --branch, and whatever working branch I was on got registered as the production branch. From then on, deploying with --branch main only made a preview and the public URL stayed the same. I did not notice for an hour.
 
-  I fixed the production branch to main in the dashboard. One more thing I had confused: the branch name shown on the “Production” row of the deployment list is the name at the time that deployment was made and is not rewritten when you change the setting. To see the setting, look at the “Production branch” column in the project list.
+  I set the production branch back to main in the dashboard. Something else that confused me: the branch name on the “Production” row of the deployment list is the name at the time that deployment was made, and changing the setting doesn't update it. The actual setting is in the “Production branch” column of the project list.
 
 ## What I learned
 
-> Fairness is made of digits, ties and write counts.
-  None of them looks like what makes a game fun. But cutting to three decimals and deciding tie-breaking in advance directly affect how convincing the ranking feels to players.
+> Whether a ranking feels fair came down to decimal places, tie rules and how many writes I could afford.
+  None of that sounds like it has anything to do with fun. Still, cutting to three decimals and deciding tie-breaking in advance make a real difference to whether players believe the ranking.
 
-  This article is written from the repository’s README, code comments and the commit record (September 8 to 12, 2026). The clock precision per browser is as stated in the README.
+  I wrote this from the repository’s README, the code comments and the commit record (September 8 to 12, 2026). The clock precision per browser is as stated in the README.
 
   This is the English version of the original Japanese article (https://koshinstudio.com/notes/stopwatch-rank/).
 

@@ -180,7 +180,7 @@ main = '''<main><div class="wrap">
   </ul>
 
   <h2 class="rv">How I work</h2>
-  <p class="rv">Mostly alone, running things on my own machine as I go. Because I do everything from design to art to sound, I can fix what needs fixing on the spot.</p>
+  <p class="rv">I run things on my own machine as I go. Because I do everything from design to art to sound, I can fix what needs fixing on the spot.</p>
   <p class="rv" data-delay="60">For balance, <strong>I always prepare a way to measure</strong>. For a game, I let it play itself hundreds of times and look at where it gets stuck in numbers. It is much faster and more reliable than tweaking by feel three times and checking. The process is in <a href="/en/notes/anago/" hreflang="en" lang="en">a development log</a>.</p>
   <blockquote class="rv" data-delay="120">My feeling was right.<br>But the cause was not where I thought.</blockquote>
   <p class="rv" data-delay="160">No install and no sign-up. It starts right away when you open it in a browser. That is the one thing I try not to break.</p>
@@ -210,7 +210,7 @@ main = '''<main><div class="wrap">
   <p class="note rv">How personal information and quiz answers are handled is written on the <a href="/en/privacy/" hreflang="en" lang="en">privacy page</a>. This is the English version of <a href="/about/" hreflang="ja" lang="ja">the Japanese page</a>.</p>
 </div>
 </main>'''
-page('about', 'About Koshin Studio, a one-person studio | Koshin Studio',
- 'Koshin Studio is a one-person studio making free browser games and small apps, and writing down what it measures. How I work, how articles are written, the tools I use, and how to contact me.',
- 'About Koshin Studio', 'A one-person studio making free browser games and apps, and writing down what it measures.',
+page('about', 'About Koshin Studio | Koshin Studio',
+ 'Koshin Studio makes free browser games and small apps, and writing down what it measures. How I work, how articles are written, the tools I use, and how to contact me.',
+ 'About Koshin Studio', 'Free browser games and apps, and notes on what I measure.',
  'About', main, '2026-10-10', base='.')

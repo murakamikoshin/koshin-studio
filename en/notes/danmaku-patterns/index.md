@@ -12,13 +12,13 @@
 
 Development log of Danmaku Maker / November 2026
 
-  However complex a bullet-hell (danmaku) pattern looks, each piece is a short formula. This article writes out the formulas my danmaku game Danmaku Maker (https://koshinstudio.com/en/works/danmaku-maker/) actually uses, with live demos so you can check them. It is for anyone who wants to design bullet patterns, or build them into a game.
+  However complex a bullet-hell (danmaku) pattern looks, each piece is a short formula. Here are the formulas my danmaku game Danmaku Maker (https://koshinstudio.com/en/works/danmaku-maker/) really uses, each with a live demo you can play with. If you want to design bullet patterns or put them in your own game, this should help.
 
-  The formulas are copied from the app’s bullet code (Simulation.swift and AdPatterns.swift in DanmakuCore). The demos are those formulas ported to JavaScript; the ship follows your finger or mouse (there is no hit detection). The small white circle on the ship is the size of the game’s hitbox.
+  The formulas are copied from the app’s bullet code (Simulation.swift and AdPatterns.swift in DanmakuCore). The demos run the same formulas ported to JavaScript. The ship follows your finger or mouse, and nothing can hit it. The small white circle on the ship shows the size of the game's hitbox.
 
 ## A pattern is an emitter and four numbers
 
-  In Danmaku Maker the thing that fires is an emitter; a stage can have up to 16. Each emitter mainly sets four numbers:
+  In Danmaku Maker, bullets come from an emitter, and a stage can have up to 16 of them. Each emitter is mostly defined by four numbers:
 
     Symbol | Meaning | Unit
 
@@ -30,107 +30,107 @@ Development log of Danmaku Maker / November 2026
 
       r | Angle (rotation, spread or swing, depending on the pattern) | degrees
 
-  The field is computed at 360×540 and stepped every 1/120 s. On shot number k, bullet j (0 to c−1) leaves at angle θ with speed v × 60, and after that it simply flies straight (except for homing and a few others). The shape of a pattern is decided almost entirely by how the angle is chosen at the moment of firing.
+  The field is computed at 360×540 and stepped every 1/120 s. On shot number k, bullet j (0 to c−1) leaves at angle θ with speed v × 60, and from then on it just flies straight (homing and a few others are exceptions). The shape of a pattern is decided almost entirely by how the angle is chosen at the moment of firing.
 
 ## Ring: evenly spaced around a circle
 
-  The most basic pattern: c bullets in directions that divide the circle evenly.
+  This is the simplest pattern. It fires c bullets in directions spaced evenly around a circle.
 
   θ = 2π × j ÷ c + k × r°
 
-  With r = 0 every shot goes the same way, so rings spread as concentric circles. The demo fires 16 bullets every second.
+  With r = 0 every shot points the same way, so the rings spread out as concentric circles. The demo fires 16 bullets once a second.
 
     Bullets
     Ring (16 bullets, no rotation)
 
-  Slipping between rings is the basic way to dodge. More bullets mean narrower gaps.
+  You dodge by slipping through a gap in the ring, and the more bullets there are, the narrower the gaps get.
 
 ## A rotating ring is not a real spiral
 
-  Set the ring’s r to something other than 0 and the whole ring turns by r degrees each shot. With a short interval (0.12 s) and few bullets (3), the trails look like the arms of a spiral.
+  If you set the ring's r to anything but 0, the whole ring turns by r degrees on every shot. Use a short interval (0.12 s) and only a few bullets (3), and the trails look like spiral arms.
 
     Rotation
     Rotating ring (3 bullets, every 0.12 s, turning 11°)
 
-  But every bullet flies straight. It only looks like a spiral because the firing direction shifts a little each time. Danmaku Maker originally called this “spiral” too.
+  Still, every bullet flies straight. The spiral look comes from the firing direction shifting a little each time. Danmaku Maker used to call this one “spiral” as well.
 
-  Later I added a real spiral where the bullets themselves curve: for 8 seconds after firing, each one turns 30° per second in the same direction.
+  Later I added a real spiral where the bullets themselves curve. For 8 seconds after firing, each bullet turns 30° per second, all in the same direction.
 
     Real spiral (bullets curve 30° per second)
 
-  Compare them: the rotating ring’s arms straighten out as they travel, while the real spiral’s arms keep winding. Dodging differs too: with the rotating ring you step into the gap between arms; with the real spiral the arms sweep around toward you.
+  If you watch both, the rotating ring's arms straighten out as they travel and the real spiral's arms keep winding. You dodge them differently too. With the rotating ring you step into the gap between arms, and with the real spiral the arms sweep around at you.
 
-  Changing the old “spiral” math would change the behavior of stages already published. So the old calculation stays as it is, hidden from the editor, and the real spiral was added as a separate pattern.
+  Changing the old “spiral” math would have changed how already published stages play. So I kept the old calculation as is, hid it from the editor, and added the real spiral as its own pattern.
 
 ## Aimed shots: odd and even counts need opposite dodges
 
-  Aim at where the player is at the moment of firing, and open a fan of r degrees around that direction.
+  The emitter aims at wherever the player is when it fires, then spreads a fan of r degrees around that direction.
 
   b = atan2(player y − emitter y, player x − emitter x)
 θ = b + (j ÷ (c−1) − 0.5) × r°
 
-  Whether the count is odd or even flips how it behaves:
+  An odd or even bullet count changes how you have to dodge:
 
-- Odd (e.g. 5): the middle bullet (j = (c−1)÷2) has angle exactly b, so it flies straight at where you are now. Standing still gets you hit; keep drifting sideways.
+- Odd (e.g. 5): the middle bullet (j = (c−1)÷2) has angle exactly b, so it flies straight at where you are now. If you stand still you get hit, so keep drifting sideways.
 
-- Even (e.g. 6): there is no middle bullet, so where you are now is exactly a gap. Standing still dodges it; panicking into a move gets you hit.
+- Even (e.g. 6): with no middle bullet, where you are now is exactly a gap. Staying still dodges it, and a panicked move is what gets you hit.
 
     Aimed, odd (5 bullets)
 
     Aimed, even (6 bullets)
 
-  Hold the ship still in the demos to see the difference. Mixing odd and even aimed shots in one stage forces the player to choose between moving and staying.
+  Keep the ship still in the demos and you'll see the difference. If a stage mixes odd and even aimed shots, the player has to keep deciding whether to move or stay.
 
 ## Rain: scattered from the top of the screen
 
-  Rain ignores the emitter’s position: bullets start at a random x along the top edge and head almost straight down, varying by only ±0.15 radians (about ±8.6°).
+  Rain ignores where the emitter is. Bullets start at a random x along the top edge and fall almost straight down, off by at most ±0.15 radians (about ±8.6°).
 
   x = random × 360, y = −8, θ = 90° + (random − 0.5) × 0.3
 
     Rain (2 bullets every 0.25 s)
 
-  It looks random, but the random numbers come from a seed fixed per stage (mulberry32), so the same stage rains the same way for everyone. Otherwise luck would decide the rankings.
+  It looks random, but the numbers come from a seed fixed per stage (mulberry32), so a given stage rains the same way for everyone. Without that, rankings would come down to luck.
 
 ## Sweeping fan: swinging around straight down
 
-  Centered on straight down (90°), the fan swings left and right on a sine wave from shot to shot. Its width is fixed at 0.5 radians (about 29°).
+  The fan points straight down (90°) on average and swings left and right on a sine wave from one shot to the next. Its width stays at 0.5 radians (about 29°).
 
   center = 90° + sin(0.25 × k) × r°
 
     Swing
     Sweeping fan (swing 60°)
 
-  Raising the 0.25 in 0.25 × k swings faster; raising r swings wider. The band of bullets ripples, so you dodge by reading the side it is coming back to.
+  A bigger number in place of the 0.25 in 0.25 × k makes it swing faster, and a bigger r makes it swing wider. The band of bullets ripples, and you dodge by reading which side it's swinging back toward.
 
 ## Homing: it only turns for the first 2.5 seconds
 
-  Each frame, a homing bullet turns toward the player, but the turn per second is capped (max(25°, 2 × |r|°)), and it only homes for 2.5 seconds after firing. After that it flies straight.
+  A homing bullet turns toward the player every frame, but how far it can turn per second is capped (max(25°, 2 × |r|°)). It will only home for 2.5 seconds after firing, then it flies straight.
 
     Homing (3 bullets)
 
-  If homing never stopped, bullets would circle the player until they hit. An undodgeable bullet is not hard, just unfair. “It follows you, but if you lure it in and sidestep, it misses” was the line where it still works as play.
+  If homing never stopped, bullets would circle the player until they hit, and a bullet you can't dodge just feels unfair. I settled on bullets that follow you but miss if you draw them in and sidestep, which still feels like a game.
 
 ## The hitbox is smaller than it looks
 
-  In Danmaku Maker you are hit when the distance between a bullet’s center and the ship’s center is under 5.5 px (in code, distance squared under 30.25). Bullets are drawn with a 6 px colored radius, so a visual graze does not count. Making the hitbox smaller than the sprite is standard in bullet-hell games, and it is what makes squeezing through gaps fun.
+  In Danmaku Maker you are hit when the distance between a bullet’s center and the ship’s center is under 5.5 px (in code, distance squared under 30.25). Bullets are drawn with a 6 px colored radius, so a bullet that only brushes the ship visually doesn't count. Bullet-hell games usually make the hitbox smaller than the sprite, and that's why squeezing through gaps feels good.
 
-  The screen also holds at most 1,600 bullets; anything beyond that is not fired. Phones keep up at that count, and it still nearly fills the screen.
+  There's also a cap of 1,600 bullets on screen, and anything past that simply isn't fired. Phones can keep up at that count, and it's already enough to nearly fill the screen.
 
-## Summary: tips for designing patterns
+## Tips for designing patterns
 
-- Shape comes from the firing angle. Ring, aimed and sweep are each a one-line formula.
+- Shape comes from the firing angle. Ring, aimed and sweep each fit in one line.
 
-- A rotating ring and curving bullets are different. Both look like a spiral, but you dodge them differently.
+- A rotating ring isn't the same as curving bullets. Both look like a spiral, but you dodge them differently.
 
-- Use odd and even aimed shots on purpose. Odd says “move,” even says “stay.”
+- Pick odd or even aimed shots on purpose. Odd tells the player to move and even tells them to stay.
 
-- Randomness from a fixed seed. Same stage, same bullets.
+- Seed the randomness. The same stage should fire the same bullets.
 
-- Give homing a time limit. Do not make bullets that cannot be dodged.
+- Put a time limit on homing. A bullet nobody can dodge isn't fun.
 
 ## Try building one
 
-  Ring, aimed and rain can be built straight away in the free browser version of Danmaku Maker (https://koshinstudio.com/en/works/danmaku-maker/try/) (no sign-up). Clear your own stage and you can send it to a friend by link. Spiral, sweeping fan and homing, plus flower, star, lasers, mines and many more, are in the iPhone and iPad app (https://koshinstudio.com/en/works/danmaku-maker/).
+  Ring, aimed and rain can be built straight away in the free browser version of Danmaku Maker (https://koshinstudio.com/en/works/danmaku-maker/try/) (no sign-up). Once you clear your own stage, you can send it to a friend as a link. Spiral, sweeping fan, homing, flower, star, lasers, mines and plenty of others are in the iPhone and iPad app (https://koshinstudio.com/en/works/danmaku-maker/).
 
   Build bullet patterns in your browser (https://koshinstudio.com/en/works/danmaku-maker/try/)
 

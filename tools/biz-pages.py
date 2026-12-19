@@ -1,0 +1,330 @@
+"""表紙・Services・Contact（日本語と英語）を書き出す。
+
+    python3 tools/biz-pages.py && node build.mjs
+
+料金の目安・代表作・進め方・よくある質問は、このファイルの中の表を直す（表紙と Services で同じものを使う）。
+head と脚は about のページから借りる。帯・構造化データ・canonical は build.mjs が入れる。
+"""
+import re,os
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+def pic(src,w,h,alt,eager=False):
+    return f'<picture><source srcset="{src}.webp" type="image/webp"><img src="{src}.jpg" alt="{alt}" width="{w}" height="{h}"'+(' fetchpriority="high"' if eager else ' loading="lazy"')+' decoding="async"></picture>'
+def ico(n): return f'<svg class="ico" data-ico="{n}"></svg>'
+def shell(donor,title,desc,body_cls,main,en=False):
+    s=open(R+donor).read()
+    head=s[:s.index('<body')]
+    head=re.sub(r'<title>[\s\S]*?</title>',f'<title>{title}</title>',head)
+    for k in ['name="description"','property="og:title"','property="og:description"']:
+        val=title if 'og:title' in k else desc
+        head=re.sub(r'<meta '+re.escape(k)+r' content="[^"]*">',f'<meta {k} content="{val}">',head)
+    head=re.sub(r'<script type="application/ld\+json">[\s\S]*?</script>\n?','',head)
+    head=re.sub(r'<link rel="alternate" hreflang[^>]*>\n?','',head)
+    foot=s[s.index('<footer class="site">'):]
+    home='/en/' if en else '/'
+    return head+f'''<body class="{body_cls}">
+<header class="site"><div class="wrap">
+  <a class="logo" href="{home}"><img class="logo-mark" src="/favicon.svg" alt="" width="28" height="28">Koshin Studio</a>
+  <nav></nav>
+</div></header>
+
+<main>
+{main}
+</main>
+
+'''+foot
+def write(path,html):
+    os.makedirs(os.path.dirname(R+path),exist_ok=True); open(R+path,'w').write(html); print('wrote',path)
+
+PRICE={'app':'30万円','web':'10万円','site':'5万円','auto':'5万円'}
+
+# ---------- 共通の部品（日本語） ----------
+SVC_JA=[
+ dict(icon='device-mobile',h='iPhone アプリの開発',p='企画から設計、開発、App Store の審査、公開後の更新まで引き受けます。',
+  li=['SwiftUI / SpriteKit での開発','アプリ内課金（買い切り・サブスク）と広告','ランキング、オンライン対戦、投稿機能','多言語対応と App Store の掲載情報づくり'],
+  eg='実例：<a href="/works/danmaku-maker/">弾幕メーカー</a>、<a href="/works/nazotterun/">なぞってラン</a>、<a href="/works/zentei/">1+1=4 前提パズル</a>',price='30万円',unit='から'),
+ dict(icon='game-controller',h='ブラウザゲーム・Web アプリの制作',p='インストールなしで動くゲームや診断、ツールを作ります。スマホでもそのまま遊べます。',
+  li=['2D・3D のゲーム（Canvas / three.js）','オンライン対戦とマルチプレイ','不正を防ぐランキング（サーバー側で検算）','診断や計算機などのツール'],
+  eg='実例：<a href="/works/draft-party/">ドラフト会議ごっこ</a>、<a href="/works/negaeri-shogi/">寝返り将棋</a>、<a href="/works/shindananime/">ガチアニメ診断</a>、<a href="/calc/">計算機</a>',price='10万円',unit='から'),
+ dict(icon='browser',h='Web サイトの制作',p='会社やお店、サービスの紹介サイトを作ります。検索で見つけてもらうための設定まで行います。',
+  li=['デザインからコーディングまで','検索向けの設定（構造化データ、サイトマップ、多言語）','表示の速さと、スマホでの見やすさ','公開後の更新'],
+  eg='実例：このサイト（日本語と英語、160 ページ以上）',price='1ページ 5万円',unit='から'),
+ dict(icon='arrows-clockwise',h='自動化・データ収集の仕組みづくり',p='手作業で繰り返している調べものや集計、通知を自動で動く仕組みにします。',
+  li=['Web の情報の巡回と整理','条件に合ったときの通知','定期実行とエラーの監視','ビルドや公開作業の自動化（GitHub Actions）'],
+  eg='実例：<a href="/works/torecadash/">トレカダッシュ</a>の情報収集と通知、<a href="/notes/asc-api-review-submit/">App Store への提出の自動化</a>',price='5万円',unit='から'),
+]
+def svc_cards(items,full=True,label='料金の目安'):
+    out=[]
+    for x in items:
+        body=f'<p>{x["p"]}</p>'
+        if full: body+='<ul>'+''.join(f'<li>{l}</li>' for l in x['li'])+f'</ul><p class="eg">{x["eg"]}</p>'
+        out.append(f'      <li class="svc">{ico(x["icon"])}<h3>{x["h"]}</h3>{body}<div class="price"><span>{label}</span><b>{x["price"]}</b><i>{x["unit"]}</i></div></li>')
+    return '<ul class="svc-grid">\n'+'\n'.join(out)+'\n    </ul>'
+FLOW_JA=[('相談','作りたいものと希望の時期、予算をメールで教えてください。決まっていないことがあっても大丈夫です。'),
+ ('見積もり','内容を聞いたうえで、作る範囲と金額、進め方を提案します。'),
+ ('制作','動くものを途中で見てもらいながら進めます。気になる所はその場で直します。'),
+ ('公開と運用','App Store やサーバーへの公開まで行います。公開後の修正や機能の追加も相談できます。')]
+def flow(items): return '<ol class="flow">\n'+'\n'.join(f'      <li><h3>{h}</h3><p>{p}</p></li>' for h,p in items)+'\n    </ol>'
+def cta_band(h,p,label,href): return f'''<section class="cta-band">
+      <div><h2>{h}</h2><p>{p}</p></div>
+      <a class="btn" href="{href}">{label}</a>
+    </section>'''
+CASES_JA=f'''<div class="cases">
+      <article class="case">
+        <div class="case-media phones">{pic('/assets/shots/danmaku-ja-play_hell',560,1214,'色とりどりの弾の間を自機がすり抜けている弾幕メーカーのプレイ画面')}{pic('/assets/shots/danmaku-ja-play_boss',560,1214,'ボスが弾幕を撃っている弾幕メーカーのボス戦の画面')}{pic('/assets/shots/danmaku-ja-editor',560,1214,'発射台とパターンを選ぶ弾幕メーカーのエディタ画面')}</div>
+        <div>
+          <p class="case-kind">iPhone・iPad アプリ</p>
+          <h3>弾幕メーカー</h3>
+          <p>弾幕ステージを作って投稿し、世界中の人が作ったステージを遊べるゲームです。企画から開発、App Store での公開まで行い、公開後も機能を足し続けています。</p>
+          <ul class="case-facts">
+            <li><b>ダウンロード</b>2,000 を超えました</li>
+            <li><b>対応言語</b>10 言語</li>
+            <li><b>作った機能</b>ステージのエディタ、投稿とランキング、スワイプ弾幕、アプリ内課金</li>
+            <li><b>技術</b>SwiftUI、SpriteKit、Firebase</li>
+          </ul>
+          <div class="lp-cta"><a class="btn ghost" href="/works/danmaku-maker/">弾幕メーカーを見る</a></div>
+        </div>
+      </article>
+      <article class="case">
+        <div class="case-media phones">{pic('/assets/shots/nazotterun-spikes',560,1213,'トゲの間に線を描いて棒人間を通しているなぞってランの画面')}{pic('/assets/shots/nazotterun-ice',560,1213,'氷の線の上を棒人間が滑っているなぞってランの画面')}{pic('/assets/shots/nazotterun-dark',560,1213,'暗闇のステージを走っているなぞってランの画面')}</div>
+        <div>
+          <p class="case-kind">iPhone・iPad アプリ</p>
+          <h3>なぞってラン</h3>
+          <p>止まらない棒人間の足元に、指で道を描き続けるランゲームです。ブラウザの試作で遊びを固めてから iPhone アプリにしました。</p>
+          <ul class="case-facts">
+            <li><b>ステージ</b>全 80 ステージ</li>
+            <li><b>対応言語</b>49 言語</li>
+            <li><b>作った機能</b>毎日変わるコースの世界ランキング、最大 4 人の同時プレイ、リプレイ動画の共有、アプリ内課金</li>
+            <li><b>運用</b>ビルドから審査への提出までを GitHub Actions で自動化</li>
+          </ul>
+          <div class="lp-cta"><a class="btn ghost" href="/works/nazotterun/">なぞってランを見る</a></div>
+        </div>
+      </article>
+    </div>'''
+
+# ---------- 表紙 ----------
+home_main=f'''
+  <div class="wide">
+    <section class="home-hero" id="hero">
+      <h1><span>アプリも</span><span>ゲームも</span><span>Web サイトも、</span><br class="pc"><span>企画から</span><span>公開まで</span><span>作ります。</span></h1>
+      <div class="hero-text">
+        <p class="lead">Koshin Studio は iPhone アプリ、ブラウザゲーム、Web サイトを作っています。このサイトで公開しているアプリやゲームが、そのまま実績です。</p>
+        <div class="lp-cta"><a class="btn" href="/contact/">相談する</a><a class="btn ghost" href="/works/">作ったものを見る</a></div>
+        <p class="lp-proof">{ico('seal-check')}弾幕メーカーは App Store で 2,000 ダウンロードを超えました</p>
+      </div>
+      <div class="hero-shots">
+        <div class="wide-shot">{pic('/assets/nazotterun-wide',1200,675,'鉛筆で描いた線の上を棒人間が走る、なぞってランのキービジュアル',True)}</div>
+        <div class="phone-shot">{pic('/assets/shots/danmaku-ja-play_hell',560,1214,'弾幕メーカーのプレイ画面')}</div>
+      </div>
+    </section>
+  </div>
+
+  <section class="block tint" id="featured"><div class="wide">
+    <div class="sec-head"><div><h2>代表作</h2><p>企画から公開、その後の運用まで行ったアプリです。</p></div></div>
+    {CASES_JA}
+  </div></section>
+
+  <section class="block" id="services"><div class="wide">
+    <div class="sec-head"><div><h2>できること</h2><p>料金は目安です。内容を聞いてから見積もりを出します。</p></div><a class="more-link" href="/services/">くわしく見る</a></div>
+    {svc_cards(SVC_JA,full=False)}
+  </div></section>
+
+  <section class="block tint" id="works-teaser"><div class="wide">
+    <div class="sec-head"><div><h2>ほかに作ったもの</h2><p>ブラウザですぐ遊べるゲームや診断です。計算機などのツールもあります。</p></div><a class="more-link" href="/works/">すべて見る</a></div>
+    <ul class="works cols"><!--works:start-->
+    <!--works:end--></ul>
+  </div></section>
+
+  <section class="block" id="flow"><div class="wide">
+    <div class="sec-head"><div><h2>進め方</h2></div></div>
+    {flow(FLOW_JA)}
+  </div></section>
+
+  <section class="block tint" id="notes-teaser"><div class="wrap">
+    <div class="sec-head"><div><h2>作る過程を記事にしています</h2><p>不具合の原因や測った数字を、制作の記録として公開しています。</p></div><a class="more-link" href="/notes/">すべて読む</a></div>
+    <ul class="notes"><!--notes:start-->
+    <!--notes:end--></ul>
+    <div class="link-row more"><a class="btn ghost" href="/calc/">計算機</a><a class="btn ghost" href="/picks/">比べたもの・買ったもの</a><a class="btn ghost" href="/anime/">アニメ診断ガイド</a></div>
+  </div></section>
+
+  <div class="wide block">
+    {cta_band('作りたいものを聞かせてください','まだ形になっていない段階でも大丈夫です。メールで相談を受けています。','相談する','/contact/')}
+  </div>
+
+  <section class="wordmark" aria-label="Koshin Studio のロゴ">
+    <div class="logo-xl"><span class="sr">Koshin Studio</span><!--logo:start-->
+    <!--logo:end--></div>
+  </section>
+'''
+s=open(R+'/index.html').read()
+head=s[:s.index('<body')]; foot=s[s.index('<footer class="site">'):]
+T='Koshin Studio：iPhone アプリ・ブラウザゲーム・Web サイトの制作'
+D='Koshin Studio は iPhone アプリ、ブラウザゲーム、Web サイトを企画から公開まで作っています。弾幕メーカー、なぞってランなどの制作実績と、料金の目安、制作の記録を載せています。'
+head=re.sub(r'<title>[\s\S]*?</title>',f'<title>{T}</title>',head)
+head=re.sub(r'<meta name="description" content="[^"]*">',f'<meta name="description" content="{D}">',head)
+head=re.sub(r'<meta property="og:title" content="[^"]*">',f'<meta property="og:title" content="{T}">',head)
+head=re.sub(r'<meta property="og:description" content="[^"]*">',f'<meta property="og:description" content="{D}">',head)
+head=re.sub(r'<link rel="preload" as="image"[^>]*>\n?','',head)
+head=head.replace('</head>','<link rel="preload" as="image" href="/assets/nazotterun-wide.webp" type="image/webp">\n</head>')
+write('/index.html',head+f'''<body class="home biz">
+<header class="site"><div class="wrap">
+  <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg" alt="" width="28" height="28">Koshin Studio</a>
+  <nav></nav>
+</div></header>
+
+<main>
+{home_main}
+</main>
+
+'''+foot)
+
+# ---------- Services ----------
+FAQ_JA=[('相談だけでも大丈夫ですか','はい。作りたいものが固まっていない段階でも相談できます。メールで内容を教えてください。'),
+ ('料金はどう決まりますか','このページの金額は目安です。機能や画面の数、公開後の運用をどこまで含めるかで変わるので、内容を聞いてから見積もりを出します。'),
+ ('どのくらいの期間でできますか','内容によって変わります。相談のときに希望の時期を教えてください。'),
+ ('公開したあとの修正や運用も頼めますか','頼めます。このサイトで公開しているアプリも、公開後に機能の追加と不具合の修正を続けています。'),
+ ('Android アプリは作れますか','いまは iPhone・iPad のアプリを作っています。Android でも使いたい場合は、ブラウザで動く形で作る方法を提案できます。')]
+def faq(items): return '<div class="faq">\n'+'\n'.join(f'      <details><summary>{q}{ico("plus")}</summary><div class="a"><p>{a}</p></div></details>' for q,a in items)+'\n    </div>'
+svc_main=f'''  <div class="wide">
+    <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><span aria-current="page">Services</span></nav>
+    <header class="page-head">
+      <h1>できること</h1>
+      <p class="lead">iPhone アプリ、ブラウザゲーム、Web サイト、自動化の仕組みを作ります。料金は目安で、内容を聞いてから見積もりを出します。</p>
+    </header>
+    {svc_cards(SVC_JA)}
+  </div>
+
+  <section class="block" id="flow"><div class="wide">
+    <div class="sec-head"><div><h2>進め方</h2></div></div>
+    {flow(FLOW_JA)}
+  </div></section>
+
+  <section class="block tint" id="featured"><div class="wide">
+    <div class="sec-head"><div><h2>代表作</h2><p>企画から公開、その後の運用まで行ったアプリです。</p></div><a class="more-link" href="/works/">作ったものをすべて見る</a></div>
+    {CASES_JA}
+  </div></section>
+
+  <section class="block" id="faq"><div class="wrap">
+    <div class="sec-head"><div><h2>よくある質問</h2></div></div>
+    {faq(FAQ_JA)}
+  </div></section>
+
+  <div class="wide">
+    {cta_band('作りたいものを聞かせてください','まだ形になっていない段階でも大丈夫です。メールで相談を受けています。','相談する','/contact/')}
+  </div>'''
+write('/services/index.html',shell('/about/index.html','Services：アプリ・ゲーム・Web サイトの制作と料金の目安 — Koshin Studio','Koshin Studio ができること。iPhone アプリの開発（30万円から）、ブラウザゲーム・Web アプリの制作（10万円から）、Web サイトの制作（1ページ5万円から）、自動化・データ収集の仕組みづくり（5万円から）。進め方とよくある質問。','biz',svc_main))
+
+# ---------- Contact ----------
+contact_main=f'''  <div class="wide">
+    <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><span aria-current="page">Contact</span></nav>
+    <header class="page-head">
+      <h1>お問い合わせ</h1>
+      <p class="lead">仕事の相談、記事の間違いの指摘、質問はメールで受けています。</p>
+    </header>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-box"><!--contact:start--><!--contact:end--></div>
+        <p class="note">アプリについての問い合わせは、アプリごとのページからも送れます：<a href="/nazotterun/contact/">なぞってラン</a>、<a href="/zentei/contact/">1+1=4 前提パズル</a>。個人情報の扱いは<a href="/privacy/">プライバシーポリシー</a>に書いています。</p>
+      </div>
+      <div>
+        <h2>仕事の相談のときに教えてほしいこと</h2>
+        <ul>
+          <li>作りたいもの（アプリ、ゲーム、Web サイト、自動化など）</li>
+          <li>希望の時期</li>
+          <li>予算の目安</li>
+          <li>参考にしているアプリやサイトがあればその名前</li>
+        </ul>
+        <p>全部が決まっていなくても大丈夫です。料金の目安は <a href="/services/">Services</a> に載せています。</p>
+      </div>
+    </div>
+  </div>'''
+write('/contact/index.html',shell('/about/index.html','お問い合わせ — Koshin Studio','Koshin Studio へのお問い合わせ。アプリ・ゲーム・Web サイト制作の相談、記事の間違いの指摘、質問をメールで受けています。','biz',contact_main))
+
+# ---------- 英語 ----------
+SVC_EN=[
+ dict(icon='device-mobile',h='iPhone app development',p='From the idea to App Store review and updates after launch.',
+  li=['SwiftUI and SpriteKit','Purchases and ads inside the app','Leaderboards, online play, user posts','Localization and App Store listings'],
+  eg='Examples: <a href="/en/works/danmaku-maker/">Danmaku Maker</a>, <a href="/en/works/nazotterun/">Nazotte Run</a>, <a href="/en/works/zentei/">1+1=4: Make the Rule</a>',price='¥300,000',unit='and up'),
+ dict(icon='game-controller',h='Browser games and web apps',p='Games, quizzes and tools that run without an install, on phones too.',
+  li=['2D and 3D games (Canvas, three.js)','Online matches and multiplayer','Leaderboards checked on the server','Quizzes, calculators and other tools'],
+  eg='Examples: <a href="/en/works/draft-party/">Draft Party</a>, <a href="/en/works/negaeri-shogi/">Negaeri Shogi</a>, <a href="/en/calc/">calculators</a>',price='¥100,000',unit='and up'),
+ dict(icon='browser',h='Websites',p='Sites for a company, a shop or a product, including the setup that helps search engines find them.',
+  li=['Design through code','Structured data, sitemaps, multiple languages','Fast pages that read well on phones','Updates after launch'],
+  eg='Example: this site, in Japanese and English, over 160 pages',price='¥50,000 per page',unit='and up'),
+ dict(icon='arrows-clockwise',h='Automation and data collection',p='Turning repeated lookups, reports and alerts into something that runs by itself.',
+  li=['Crawling and organizing web data','Alerts when a condition is met','Scheduled jobs and error monitoring','Automated builds and releases (GitHub Actions)'],
+  eg='Examples: data collection and alerts for <a href="/en/works/torecadash/">Toreca Dash</a>',price='¥50,000',unit='and up'),
+]
+FLOW_EN=[('Tell me what you need','Email what you want to build, when you need it and your budget. It is fine if some of it is undecided.'),
+ ('Estimate','After hearing the details I send the scope, the price and how the work will go.'),
+ ('Build','You see working versions along the way, and I fix what you point out.'),
+ ('Launch and after','I handle the release to the App Store or the server. Fixes and new features after launch can be arranged.')]
+FAQ_EN=[('Can I just ask a question first?','Yes. Email me even if the idea is not settled yet.'),
+ ('How is the price decided?','The prices on this page are starting points. The number of features and screens, and how much work after launch is included, change the total, so I send an estimate after hearing the details.'),
+ ('Do you build Android apps?','Right now I build for iPhone and iPad. If you also need Android, I can suggest building it to run in the browser.')]
+CASES_EN=CASES_JA
+for a,b in [('iPhone・iPad アプリ','iPhone and iPad app'),('<h3>弾幕メーカー</h3>','<h3>Danmaku Maker</h3>'),('<h3>なぞってラン</h3>','<h3>Nazotte Run</h3>'),
+ ('弾幕ステージを作って投稿し、世界中の人が作ったステージを遊べるゲームです。企画から開発、App Store での公開まで行い、公開後も機能を足し続けています。','A bullet hell game where players build stages, publish them and play stages made around the world. I took it from the idea to the App Store and keep adding features.'),
+ ('<b>ダウンロード</b>2,000 を超えました','<b>Downloads</b>Over 2,000'),('<b>対応言語</b>10 言語','<b>Languages</b>10'),('<b>対応言語</b>49 言語','<b>Languages</b>49'),
+ ('<b>作った機能</b>ステージのエディタ、投稿とランキング、スワイプ弾幕、アプリ内課金','<b>Built</b>Stage editor, publishing and rankings, swipe mode, purchases in the app'),
+ ('<b>技術</b>SwiftUI、SpriteKit、Firebase','<b>Stack</b>SwiftUI, SpriteKit, Firebase'),('弾幕メーカーを見る','See Danmaku Maker'),('なぞってランを見る','See Nazotte Run'),
+ ('/works/danmaku-maker/','/en/works/danmaku-maker/'),('/works/nazotterun/','/en/works/nazotterun/'),
+ ('止まらない棒人間の足元に、指で道を描き続けるランゲームです。ブラウザの試作で遊びを固めてから iPhone アプリにしました。','A runner where the stick figure never stops and you keep drawing the road under its feet. I settled the gameplay in a browser prototype, then built the iPhone app.'),
+ ('<b>ステージ</b>全 80 ステージ','<b>Stages</b>80'),
+ ('<b>作った機能</b>毎日変わるコースの世界ランキング、最大 4 人の同時プレイ、リプレイ動画の共有、アプリ内課金','<b>Built</b>World rankings on a daily course, races with up to 4 players, replay video sharing, purchases in the app'),
+ ('<b>運用</b>ビルドから審査への提出までを GitHub Actions で自動化','<b>Operations</b>Builds and review submissions automated with GitHub Actions'),
+ ('danmaku-ja-','danmaku-en-'),
+ ('色とりどりの弾の間を自機がすり抜けている弾幕メーカーのプレイ画面','Danmaku Maker gameplay with the ship slipping between colorful bullets'),('ボスが弾幕を撃っている弾幕メーカーのボス戦の画面','A boss fight in Danmaku Maker'),('発射台とパターンを選ぶ弾幕メーカーのエディタ画面','The Danmaku Maker stage editor'),
+ ('トゲの間に線を描いて棒人間を通しているなぞってランの画面','Nazotte Run: a line drawn between spikes'),('氷の線の上を棒人間が滑っているなぞってランの画面','Nazotte Run: the runner sliding on an icy line'),('暗闇のステージを走っているなぞってランの画面','Nazotte Run: a dark stage')]:
+    assert a in CASES_EN, a[:30]; CASES_EN=CASES_EN.replace(a,b)
+en_svc=f'''  <div class="wide">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Koshin Studio</a><i aria-hidden="true">›</i><span aria-current="page">Services</span></nav>
+    <header class="page-head">
+      <h1>Services</h1>
+      <p class="lead">I build iPhone apps, browser games, websites and automation. Prices are starting points in Japanese yen. I send an estimate after hearing the details.</p>
+    </header>
+    {svc_cards(SVC_EN,label='From')}
+  </div>
+
+  <section class="block" id="flow"><div class="wide">
+    <div class="sec-head"><div><h2>How it works</h2></div></div>
+    {flow(FLOW_EN)}
+  </div></section>
+
+  <section class="block tint" id="featured"><div class="wide">
+    <div class="sec-head"><div><h2>Selected work</h2><p>Apps taken from the idea through launch and the updates after it.</p></div><a class="more-link" href="/en/works/">See all works</a></div>
+    {CASES_EN}
+  </div></section>
+
+  <section class="block" id="faq"><div class="wrap">
+    <div class="sec-head"><div><h2>FAQ</h2></div></div>
+    {faq(FAQ_EN)}
+  </div></section>
+
+  <div class="wide">
+    {cta_band('Tell me what you want to build','It is fine if the idea is still rough. I take inquiries by email.','Get in touch','/en/contact/')}
+  </div>'''
+write('/en/services/index.html',shell('/en/about/index.html','Services: apps, browser games and websites, with starting prices | Koshin Studio','What Koshin Studio builds: iPhone apps (from ¥300,000), browser games and web apps (from ¥100,000), websites (from ¥50,000 per page) and automation (from ¥50,000). How the work goes, selected work and FAQ.','biz',en_svc,en=True))
+en_contact=f'''  <div class="wide">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Koshin Studio</a><i aria-hidden="true">›</i><span aria-current="page">Contact</span></nav>
+    <header class="page-head">
+      <h1>Contact</h1>
+      <p class="lead">Email me about work, corrections to an article, or questions.</p>
+    </header>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-box"><a class="ct-main" href="mailto:koshinstudio88@gmail.com?subject=Inquiry">koshinstudio88@gmail.com<span>Send an email</span></a></div>
+        <p class="note">How personal information is handled is on the <a href="/en/privacy/">privacy page</a>.</p>
+      </div>
+      <div>
+        <h2>For work inquiries, please include</h2>
+        <ul>
+          <li>What you want to build (app, game, website, automation)</li>
+          <li>When you need it</li>
+          <li>Your budget range</li>
+          <li>Apps or sites you have in mind as references</li>
+        </ul>
+        <p>It is fine if not everything is decided. Starting prices are on the <a href="/en/services/">Services</a> page.</p>
+      </div>
+    </div>
+  </div>'''
+write('/en/contact/index.html',shell('/en/about/index.html','Contact | Koshin Studio','Contact Koshin Studio by email about app, game and website work, corrections to an article, or questions.','biz',en_contact,en=True))

@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -42,7 +42,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/works/#game" style="--i:1">Games</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/calc/" style="--i:3">Tools</a><a href="/en/about/" style="--i:4">About</a><a href="/" hreflang="ja" lang="ja" style="--i:5">日本語</a></nav>
+  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/services/" style="--i:1">Services</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/about/" style="--i:3">About</a><a href="/" hreflang="ja" lang="ja" style="--i:4">日本語</a><a href="/en/contact/" class="nav-cta" style="--i:5">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -52,42 +52,42 @@
   <p class="note"><a href="/notes/stopwatch-rank/" hreflang="ja" lang="ja">日本語版</a></p>
 <!--/lang--><!--byline--><p class="note byline">Written by <a href="/en/about/#operator">Koshin</a> (web engineer and app engineer) · published 2026-10-09</p><!--/byline--><p class="lead">Development log of the 10-second stopwatch / October 2026</p>
 
-  <p><a href="/en/works/" hreflang="en" lang="en">Stop at exactly 10 seconds!</a> is a game where you count ten seconds in your head and stop. It is three rounds and the smaller your error, the better. When I added a ranking to it, I had to decide “what is fair” in three places. This is written from the README and code comments in the repository.</p>
+  <p><a href="/en/works/" hreflang="en" lang="en">Stop at exactly 10 seconds!</a> is a game where you count ten seconds in your head and hit stop. You get three tries, and a smaller error is better. Adding a ranking meant deciding what counts as fair in three places. I wrote this from the README and the code comments in the repository.</p>
 
-  <h2 class="rv" id="s1">Display down to three decimals</h2>
-  <p>Error is measured with the browser’s <code>performance.now()</code>. According to the README, this clock is deliberately made less precise as a security measure (Spectre). Chrome is in 5-microsecond steps, Safari and Firefox in 1 millisecond.</p>
-  <p>What would happen if error were shown to 6 decimal places? A device with a coarser clock more easily ends in <code>000</code> and <strong>gets an advantage</strong>. The README’s guess is that iPhones would take the top ranks. So I decided to <strong>cut to 3 decimals and align all devices</strong>. For the start of measurement, I use <code>event.timeStamp</code> of <code>pointerdown</code> rather than <code>click</code>, because <code>click</code> adds extra delay.</p>
+  <h2 class="rv" id="s1">Showing three decimals</h2>
+  <p>The error is measured with the browser’s <code>performance.now()</code>. According to the README, browsers make this clock less precise on purpose as a security measure (Spectre): Chrome uses 5-microsecond steps, and Safari and Firefox use 1 millisecond.</p>
+  <p>If the error were shown to 6 decimal places, a device with a coarser clock would land on <code>000</code> more often and <strong>get an advantage</strong>. The README guesses iPhones would end up at the top. So I decided to <strong>cut to 3 decimals and align all devices</strong>. To start the timer I use the <code>event.timeStamp</code> of <code>pointerdown</code> rather than <code>click</code>, since <code>click</code> adds a bit of delay.</p>
 
-  <h2 class="rv" id="s2">Ties happen more than you think</h2>
-  <p>With 3 decimals, an exact 0.000 comes up with probability 1/1000 per attempt. The chance that any one of three attempts is 0.000 is about <strong>1/333</strong>. If you build a “best of three” board, <strong>ties at 0.000 will pile up</strong>.</p>
-  <p>So for a tie, <strong>the one with the smaller total error in the other two attempts ranks higher</strong>. If that is equal too, whoever submitted first. Someone who hit 0.000 and also did well on the other two ranks above, so they can be told apart from someone with one lucky attempt.</p>
-  <p>The “total” and “average” rankings have exactly the same order (it is just division by 3), so they are one board. Separately I placed a “best single attempt” board. The idea is that the average is skill and the best single is luck.</p>
+  <h2 class="rv" id="s2">Ties are more common than you'd expect</h2>
+  <p>With 3 decimals, each attempt has a 1/1000 chance of an exact 0.000, so the chance that one of three attempts is 0.000 is about <strong>1/333</strong>. On a “best of three” board, <strong>ties at 0.000 will pile up</strong>.</p>
+  <p>To break ties, <strong>the one with the smaller total error in the other two attempts ranks higher</strong>, and if that's equal too, whoever submitted first wins. That way someone who hit 0.000 and did well on the other two ranks above someone who got lucky once.</p>
+  <p>The “total” and “average” rankings always have the same order (one is the other divided by 3), so I made them one board. I added a separate “best single attempt” board, with the idea that the average shows skill and the best single shows luck.</p>
 
   <h2 class="rv" id="s3">Counting writes</h2>
-  <p>The ranking is built on Cloudflare Workers and KV (a key-value store). According to the code comments, KV writes are 1,000 a day on the free tier. To stay within that, I decided the following.</p>
+  <p>The ranking runs on Cloudflare Workers and KV (a key-value store). The code comments say the free tier allows 1,000 KV writes a day, so I set these rules to stay under that:</p>
   <ul>
-    <li>The board for each mode is stored under <strong>one key</strong>. One submission writes at most twice (today’s and all-time).</li>
-    <li>Submissions that do not make the ranking, and submissions with the same name that are worse than before, are <strong>not written at all</strong>.</li>
-    <li>Only one row is kept per name. One person cannot fill the board.</li>
+    <li>Each mode’s board is stored under <strong>one key</strong>, so a submission writes at most twice (today’s board and all-time).</li>
+    <li>If a submission doesn't make the ranking, or it's worse than that name’s previous entry, it's <strong>not written at all</strong>.</li>
+    <li>Each name keeps only one row, so nobody can fill the board with their own entries.</li>
   </ul>
-  <p>Also, since scores are reported by the client, cheating cannot be prevented. The README says so. So I operate on the assumption that <strong>it is reset every day</strong>. Days are cut in Japan time, and today’s board disappears in 3 days.</p>
+  <p>Scores are reported by the client, so there's no stopping cheating, and the README says as much. The plan is that <strong>it is reset every day</strong>. Days roll over on Japan time, and each day’s board is deleted after 3 days.</p>
 
-  <h2 class="rv" id="s4">What I fixed around the launch</h2>
+  <h2 class="rv" id="s4">Fixes around launch</h2>
   <ul>
-    <li><strong>The range of accepted error.</strong> I accept up to the slowest result the screen can show (99.999 seconds in 10-second mode). Even terrible results are accepted, since they will not stay on the board anyway.</li>
-    <li><strong>Do not cache the read before a write.</strong> If KV reads have a short cache, a new value is written over a stale one and <strong>submissions that came in between disappear</strong>. Only the read before a write has no cache. View-only reads stay cached.</li>
-    <li><strong>Retry when it could not connect.</strong> At first, if the game could not reach the ranking when it opened, it did not show the ranking box and never tried again. Even if the ranking backend came up while playing, there was no way back. When three attempts are done and the box is still hidden, it now reads once more.</li>
-    <li><strong>Stay quiet.</strong> Until it connects, the ranking box is not shown at all and there is no apology message. I decided that being silent is better than showing an empty box or red text.</li>
+    <li><strong>The range of accepted error.</strong> It accepts anything up to the slowest result the screen can display (99.999 seconds in 10-second mode). Bad results are fine to accept because they won't stay on the board anyway.</li>
+    <li><strong>Do not cache the read before a write.</strong> With even a short cache on KV reads, the new value gets written on top of stale data and <strong>submissions that came in between disappear</strong>. So the read right before a write skips the cache, and reads that only display the board still use it.</li>
+    <li><strong>Retry when it could not connect.</strong> Originally, if the game couldn't reach the ranking on load, it hid the ranking box and never tried again, even if the backend came back while you were playing. Now, if the box is still hidden after your three attempts, it tries once more.</li>
+    <li><strong>Stay quiet.</strong> Until it connects, there's no ranking box and no apology message. I'd rather show nothing than an empty box or red error text.</li>
   </ul>
 
-  <h2 class="rv" id="s5">A stumble on launch day</h2>
-  <p>When I first deployed to Cloudflare Pages, I did not pass <code>--branch</code>. The name of the working branch I happened to be on was <strong>registered as the production branch</strong> of Pages. After that, deploying with <code>--branch main</code> only went to a preview, and the public URL did not change. <strong>I did not notice for an hour.</strong></p>
-  <p>I fixed the production branch to main in the dashboard. One more thing I had confused: the branch name shown on the “Production” row of the deployment list is <strong>the name at the time that deployment was made</strong> and is not rewritten when you change the setting. To see the setting, look at the “Production branch” column in the project list.</p>
+  <h2 class="rv" id="s5">A mistake on launch day</h2>
+  <p>The first time I deployed to Cloudflare Pages I left out <code>--branch</code>, and whatever working branch I was on got <strong>registered as the production branch</strong>. From then on, deploying with <code>--branch main</code> only made a preview and the public URL stayed the same. <strong>I did not notice for an hour.</strong></p>
+  <p>I set the production branch back to main in the dashboard. Something else that confused me: the branch name on the “Production” row of the deployment list is <strong>the name at the time that deployment was made</strong>, and changing the setting doesn't update it. The actual setting is in the “Production branch” column of the project list.</p>
 
   <h2 class="rv" id="s6">What I learned</h2>
-  <blockquote>Fairness is made of digits, ties and write counts.</blockquote>
-  <p>None of them looks like what makes a game fun. But <strong>cutting to three decimals</strong> and <strong>deciding tie-breaking in advance</strong> directly affect how convincing the ranking feels to players.</p>
-  <p class="note">This article is written from the repository’s README, code comments and the commit record (September 8 to 12, 2026). The clock precision per browser is as stated in the README.</p>
+  <blockquote>Whether a ranking feels fair came down to decimal places, tie rules and how many writes I could afford.</blockquote>
+  <p>None of that sounds like it has anything to do with fun. Still, <strong>cutting to three decimals</strong> and <strong>deciding tie-breaking in advance</strong> make a real difference to whether players believe the ranking.</p>
+  <p class="note">I wrote this from the repository’s README, the code comments and the commit record (September 8 to 12, 2026). The clock precision per browser is as stated in the README.</p>
 
   <p class="note">This is the English version of <a href="/notes/stopwatch-rank/" hreflang="ja" lang="ja">the original Japanese article</a>.</p>
 
@@ -102,7 +102,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/en/" hreflang="en" lang="en">English</a><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/about/#contact" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a></nav>
+  <nav><a href="/en/works/" hreflang="en" lang="en">Works</a><a href="/en/services/" hreflang="en" lang="en">Services</a><a href="/en/notes/" hreflang="en" lang="en">Notes</a><a href="/en/calc/" hreflang="en" lang="en">Calculators</a><a href="/en/about/" hreflang="en" lang="en">About</a><a href="/en/contact/" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a><a href="/" hreflang="ja" lang="ja">日本語</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

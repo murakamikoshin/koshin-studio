@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -41,7 +41,7 @@
 <a class="skip" href="#main">本文へスキップ</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/works/#game" style="--i:1">Games</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/picks/" style="--i:3">Picks</a><a href="/calc/" style="--i:4">Tools</a><a href="/about/" style="--i:5">About</a></nav>
+  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/services/" style="--i:1">Services</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/about/" style="--i:3">About</a><a href="/contact/" class="nav-cta" style="--i:4">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -51,46 +51,46 @@
   <p class="note"><a href="/en/notes/ranking-free-tier/" hreflang="en" lang="en">English version</a></p>
 <!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-08</p><!--/byline--><p class="lead">すし積む 開発の記録 ／ 2026年10月</p>
 
-  <p><a href="/works/sushitsumu/">すし積む</a>には、オンラインの番付（ランキング）があります。置き場所は Cloudflare の Workers と D1（データベース）で、無料枠の中で動かしています。この番付サーバーの無料枠の使い方を、<strong>半分にしました</strong>。何を数えて、何を変えたのか。コミットに残っている実測値で書きます。</p>
+  <p><a href="/works/sushitsumu/">すし積む</a>にはオンラインの番付（ランキング）があります。Cloudflare の Workers と D1（データベース）を使って、無料枠の中で動かしています。この番付サーバーが使う無料枠を<strong>半分にしました</strong>。何を数えて何を変えたのかを、コミットに残っている実測値で書きます。</p>
 <!--toc-->
-  <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">無料枠は、みんなで分け合う</a></li><li><a href="#s2">一人が遊ぶと、何が起きているか</a></li><li><a href="#s3">変えたのは二つ</a></li><li><a href="#s4">確かめたこと</a></li><li><a href="#s5">分かったこと</a></li></ol></nav>
+  <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">無料枠はアカウント全体で分け合う</a></li><li><a href="#s2">一人が遊ぶと何が起きているか</a></li><li><a href="#s3">変えたのは二つ</a></li><li><a href="#s4">確かめたこと</a></li><li><a href="#s5">分かったこと</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">無料枠は、みんなで分け合う</h2>
-  <p>Cloudflare の無料枠は、アカウント単位です。そのアカウントの Workers と D1 のすべてで、分け合います。ほかのプロジェクトと同居するなら、番付のほうは、細くしておくに越したことはありません。さらにコミットには、<strong>2026年9月1日から、D1 はこの上限で、本当に問い合わせを断るようになった</strong>とあります。上限は、「読んだ行数」で、1 日 500 万行です。</p>
+  <h2 class="rv" id="s1">無料枠はアカウント全体で分け合う</h2>
+  <p>Cloudflare の無料枠はアカウント単位で、そのアカウントの Workers と D1 すべてで分け合います。ほかのプロジェクトと同居するので、番付の使う量はできるだけ少なくしておきたいところです。それにコミットには、<strong>2026年9月1日から D1 はこの上限で本当に問い合わせを断るようになった</strong>とあります。上限は読んだ行数で、1 日 500 万行です。</p>
 
-  <h2 class="rv" id="s2">一人が遊ぶと、何が起きているか</h2>
-  <p>「一人が一度遊び、点を送り、番付を一度見る」という、一番ふつうの流れで、サーバーへの呼び出しと、読んだ行数を数えました。数え方は、D1 の代わりに <code>node:sqlite</code> を噛ませた Worker を、実際に動かして、です。</p>
+  <h2 class="rv" id="s2">一人が遊ぶと何が起きているか</h2>
+  <p>一人が一度遊んで点を送り、番付を一度見るという一番ふつうの流れで、サーバーへの呼び出しと読んだ行数を数えました。D1 の代わりに <code>node:sqlite</code> を噛ませた Worker を実際に動かして数えています。</p>
   <div class="scroll rv"><table>
     <tr><th></th><th class="n">前</th><th class="n">後</th></tr>
     <tr><td>呼び出し</td><td class="n">5</td><td class="n">2</td></tr>
     <tr><td>読んだ行</td><td class="n">421</td><td class="n">221</td></tr>
     <tr><td>書いた行</td><td class="n">1</td><td class="n">1</td></tr>
   </table></div>
-  <p>頭打ちになるのは、読んだ行数です。500 万行を、一人あたりの行数で割ると、無料枠で遊べる人数が出ます。前は 5,000,000 ÷ 421 ≒ 11,876 人（コミットには「約 1 万 1 千人」とあり、割り算とは少しずれています）。後は 5,000,000 ÷ 221 ≒ <strong>22,624 人（コミットでは約 2 万 2 千人）</strong>。どちらの数え方でも、1 日あたりの上限が、<strong>およそ 2 倍</strong>になりました。</p>
+  <p>先に上限に届くのは読んだ行数です。500 万行を一人あたりの行数で割ると、無料枠で遊べる人数が出ます。前は 5,000,000 ÷ 421 ≒ 11,876 人でした（コミットには「約 1 万 1 千人」とあり、割り算とは少しずれています）。後は 5,000,000 ÷ 221 ≒ <strong>22,624 人（コミットでは約 2 万 2 千人）</strong>です。どちらの数え方でも、1 日あたりの上限が<strong>およそ 2 倍</strong>になりました。</p>
 
   <h2 class="rv" id="s3">変えたのは二つ</h2>
-  <h3>1. 順位を、サーバーで数える</h3>
-  <p>それまでは、ゲームのほうが、<strong>上位 100 件の一覧を二度引いて</strong>、その中から自分を探していました。これを、サーバーが順位を数えて返す形に変えました。数え方は、上位の一定の件数（<code>SCAN</code>）で打ち切る <code>COUNT</code> です。上位にいる人ほど、読む行が少なくて済みます。</p>
+  <h3>1. 順位をサーバーで数える</h3>
+  <p>それまではゲーム側で<strong>上位 100 件の一覧を二度引いて</strong>、その中から自分を探していました。これをサーバーが順位を数えて返す形に変えました。数え方は、上位の一定の件数（<code>SCAN</code>）で打ち切る <code>COUNT</code> です。上位にいる人ほど読む行が少なくて済みます。</p>
 
-  <h3>2. 前置きの呼び出しを、なくす</h3>
-  <p>点を送る <code>/submit</code> を、<code>text/plain</code> で受けるようにしました。中身は JSON のままです。ただ、この型で送ると、ブラウザが、前置きの確認の呼び出し（<code>OPTIONS</code>）を投げません。呼び出しが、一つ減ります。</p>
-  <p>なお、共有データベース（アーティファクト側）には、順位を数える仕組みがありません。そちらは、これまでどおり、ゲーム側で数えます。<code>submit</code> が <code>null</code> を返したときだけ、一覧を引く形にしました。</p>
+  <h3>2. 前置きの呼び出しをなくす</h3>
+  <p>点を送る <code>/submit</code> を <code>text/plain</code> で受けるようにしました。中身は JSON のままですが、この型で送るとブラウザが前置きの確認の呼び出し（<code>OPTIONS</code>）を投げないので、呼び出しが一つ減ります。</p>
+  <p>共有データベース（アーティファクト側）には順位を数える仕組みが無いので、そちらはこれまでどおりゲーム側で数えます。<code>submit</code> が <code>null</code> を返したときだけ一覧を引くようにしました。</p>
 
   <h2 class="rv" id="s4">確かめたこと</h2>
   <ul>
-    <li>空の番付に二人送ると、1 位・2 位が出る。</li>
-    <li>500 人の番付では、サーバーが数えた順位（「100 位圏外」を含む）が、正しく出る。</li>
-    <li>点を書き換えた申告は、日本語でも英語でも、これまでどおり弾かれる。</li>
+    <li>空の番付に二人送ると 1 位・2 位が出る。</li>
+    <li>500 人の番付で、サーバーが数えた順位（「100 位圏外」を含む）が正しく出る。</li>
+    <li>点を書き換えた申告は、日本語でも英語でもこれまでどおり弾かれる。</li>
   </ul>
 
   <h2 class="rv" id="s5">分かったこと</h2>
-  <blockquote>数えるのは、お金ではなく、呼び出しと行。</blockquote>
+  <blockquote>無料枠で数えるべきなのは呼び出しと行の数。</blockquote>
   <ul>
-    <li><strong>無料枠の上限は、いちばん先に尽きるものを数える。</strong>ここでは、呼び出しの回数ではなく、読んだ行数でした。</li>
-    <li><strong>「ふつうの一回」を、実測する。</strong>一人が遊ぶ流れを一本決めて数えたから、「半分」と言えました。</li>
-    <li>同じ無料枠の話は、<a href="/notes/stopwatch-rank/">10秒ピッタリのランキング</a>にもあります。そちらは、書き込みの回数（KV の 1 日 1,000 回）でした。</li>
+    <li><strong>無料枠は、いちばん先に尽きるものを数える。</strong>今回は呼び出しの回数より読んだ行数でした。</li>
+    <li><strong>ふつうの一回を実測する。</strong>一人が遊ぶ流れを一本決めて数えたので、半分になったと言えました。</li>
+    <li>同じ無料枠の話は<a href="/notes/stopwatch-rank/">10秒ピッタリのランキング</a>にもあります。そちらで効いたのは書き込みの回数（KV の 1 日 1,000 回）でした。</li>
   </ul>
-  <p class="note">この記事の数字は、コミット（2026年9月7日）の記録から取りました。無料枠の上限値（1 日 500 万行など）は、コミットの記述によります。</p>
+  <p class="note">この記事の数字はコミット（2026年9月7日）の記録から取りました。無料枠の上限値（1 日 500 万行など）はコミットの記述によります。</p>
 
   <div class="ad-slot" data-slot="footer" hidden></div>
 <!--/ad-->
@@ -99,7 +99,7 @@
   <p class="eyebrow">この話に出てくるもの</p>
   <ul class="plain">
     <li><a href="/works/sushitsumu/">すし積む（作品ページ）</a>：落ち物パズルのゲーム</li>
-    <li><a href="/notes/stopwatch-rank/">10秒ピッタリのランキングを、公平にする</a>：書き込み回数を数えた、別の記録</li>
+    <li><a href="/notes/stopwatch-rank/">10秒ピッタリのランキングを、公平にする</a>：書き込み回数を数えた別の記録</li>
   </ul>
   <p style="margin-top:var(--s-400)"><a class="btn" data-play="sushitsumu" href="/play/sushitsumu/">遊ぶ</a><a class="btn ghost" href="/works/sushitsumu/">作品ページへ</a></p>
 
@@ -130,7 +130,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/picks/">Picks</a><a href="/calc/">Tools</a><a href="/about/">運営者情報</a><a href="/about/#contact">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

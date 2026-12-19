@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -42,7 +42,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/works/#game" style="--i:1">Games</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/calc/" style="--i:3">Tools</a><a href="/en/about/" style="--i:4">About</a><a href="/" hreflang="ja" lang="ja" style="--i:5">日本語</a></nav>
+  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/services/" style="--i:1">Services</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/about/" style="--i:3">About</a><a href="/" hreflang="ja" lang="ja" style="--i:4">日本語</a><a href="/en/contact/" class="nav-cta" style="--i:5">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -52,52 +52,52 @@
   <p class="note"><a href="/notes/u2028/" hreflang="ja" lang="ja">日本語版</a></p>
 <!--/lang--><!--byline--><p class="note byline">Written by <a href="/en/about/#operator">Koshin</a> (web engineer and app engineer) · published 2026-10-09</p><!--/byline--><p class="lead">Development log of the Anime Type Quiz / October 2026</p>
 
-  <p>While building the data for the <a href="/en/works/shindananime/">Anime Type Quiz</a>, I fixed a bug where <strong>the JSON broke</strong>. The cause was <code>splitlines()</code>, a perfectly ordinary function.</p>
+  <p>While building the data for the <a href="/en/works/shindananime/">Anime Type Quiz</a>, I ran into a bug where <strong>the JSON broke</strong>. The culprit was <code>splitlines()</code>, which I'd always thought of as a boring, harmless function.</p>
 
   <h2 class="rv" id="s1">What broke</h2>
-  <p>The quiz data comes from Filmarks and is stored in <code>data/filmarks_works.jsonl</code>. JSONL puts <strong>one JSON object per line</strong>, and you read it by splitting into lines and passing each one to <code>json.loads</code>. In Python I had first written:</p>
+  <p>The quiz data comes from Filmarks and is stored in <code>data/filmarks_works.jsonl</code>. JSONL has <strong>one JSON object per line</strong>, so you read it by splitting it into lines and handing each one to <code>json.loads</code>. My first version in Python looked like this:</p>
   <pre><code>for line in path.read_text(encoding='utf-8').splitlines():
     r = json.loads(line)</code></pre>
-  <p>But when a synopsis contained <strong>U+2028 (LINE SEPARATOR)</strong>, that line was split in the middle, and <code>json.loads</code> was handed JSON that ended inside a string, and failed.</p>
+  <p>When a synopsis contained <strong>U+2028 (LINE SEPARATOR)</strong>, though, the line got cut in half. <code>json.loads</code> then received JSON that stopped partway through a string, and it failed.</p>
 
   <h2 class="rv" id="s2">What U+2028 is</h2>
-  <p>U+2028 is a Unicode character meaning “line separator.” It looks almost like a newline. In JSON, it is <strong>valid</strong> to put it raw inside a string, and the writing side (<code>json.dumps(..., ensure_ascii=False)</code>) outputs it as is.</p>
-  <p>The problem was on the reading side. Python’s <code>str.splitlines()</code> splits not only on <code>\n</code> but also on <strong>Unicode line boundaries</strong> such as U+2028. <code>split('\n')</code> splits only on <code>\n</code>.</p>
+  <p>U+2028 is the Unicode “line separator” character, and it looks a lot like a newline. JSON <strong>allows</strong> it unescaped inside a string, and <code>json.dumps(..., ensure_ascii=False)</code> writes it out as is.</p>
+  <p>The trouble was in how I read the file. Python’s <code>str.splitlines()</code> splits on <code>\n</code>, and also on other <strong>Unicode line boundaries</strong> like U+2028, while <code>split('\n')</code> only splits on <code>\n</code>.</p>
   <pre><code>s = json.dumps({"a": "x\u2028y"}, ensure_ascii=False)
 len(s.splitlines())   # 2  (one line splits in two)
 len(s.split('\n'))    # 1</code></pre>
-  <p>Passing each half to <code>json.loads</code> raises <code>Unterminated string</code>. The short example above reproduces exactly that.</p>
+  <p>Give either half to <code>json.loads</code> and you get <code>Unterminated string</code>, which is exactly what the short example above shows.</p>
 
   <h2 class="rv" id="s3">The numbers in the real data</h2>
-  <p>I recounted both ways on the current data file.</p>
+  <p>I counted the lines in the current data file both ways.</p>
   <div class="scroll rv"><table>
     <tr><th>How it is split</th><th class="n">Number of lines</th></tr>
     <tr><td><code>split('\n')</code> (real newlines only)</td><td class="n">7,247</td></tr>
     <tr><td><code>splitlines()</code></td><td class="n">7,255</td></tr>
   </table></div>
-  <p>The difference is <strong>8</strong>. Counting U+2028 in the file gave exactly <strong>8</strong>, in the lines of <strong>2 works</strong>. Two works out of 7,247, under 0.03%, were enough to make the whole file unreadable.</p>
+  <p>That's a gap of <strong>8</strong>, and the file has exactly <strong>8</strong> U+2028 characters, all in the entries for <strong>2 works</strong>. Two works out of 7,247 (under 0.03%) were enough to make the whole file unreadable.</p>
 
   <h2 class="rv" id="s4">The fix</h2>
-  <p>One line:</p>
+  <p>It was a one line change:</p>
   <pre><code>- for line in path.read_text(encoding='utf-8').splitlines():
 + for line in path.read_text(encoding='utf-8').split('\n'):</code></pre>
-  <p>I left the reason in a comment so that my future self would not be puzzled: when making JSONL, the only line separator is <code>\n</code>, so reading should split on <code>\n</code> only.</p>
+  <p>I added a comment so I won't be confused later: the JSONL writer only ever uses <code>\n</code> between records, so the reader should only split on <code>\n</code>.</p>
 
   <h2 class="rv" id="s5">Why it is hard to notice</h2>
   <ul>
-    <li><strong>You cannot see it.</strong> Depending on the editor, U+2028 looks like a newline or a space. Staring at the synopsis will not find it.</li>
-    <li><strong>It is rare.</strong> 2 of 7,247 works. While you test with a small sample, it may never show up. It is the kind of bug that appears only once you have fetched everything.</li>
-    <li><strong>The writer is correct.</strong> Nothing written is wrong as JSON. What broke it was the reader’s assumption about what a “line” is.</li>
+    <li><strong>It's invisible.</strong> Depending on the editor, U+2028 shows up as a newline or a space, so you won't spot it by reading the synopsis.</li>
+    <li><strong>It's rare.</strong> Only 2 of 7,247 works had it. With a small test sample you might never see it; it only shows up once you've fetched the full dataset.</li>
+    <li><strong>The writer did nothing wrong.</strong> Everything in the file is valid JSON. The reader just had a different idea of what counts as a “line.”</li>
   </ul>
 
   <h2 class="rv" id="s6">One more fix from the same day</h2>
-  <p>The same commit fixed another bug caused by <strong>characters that look alike but are different</strong>. When matching titles, Annict’s <code>＜物語＞</code> (full-width angle brackets) and Filmarks’s <code>〈物語〉</code> (Japanese angle brackets) did not match even though they were the same work. NFKC normalization turns the full-width <code>＜＞</code> into half-width, but <code>〈〉</code> stays as it is, so I removed both from the comparison string.</p>
-  <p>Both are the same lesson: characters are not always what they look like.</p>
+  <p>The same commit fixed another bug with <strong>characters that look the same but aren't</strong>. When I matched titles, Annict’s <code>＜物語＞</code> (full-width angle brackets) and Filmarks’s <code>〈物語〉</code> (Japanese angle brackets) didn't match, even though it was the same work. NFKC normalization converts the full-width <code>＜＞</code> to half-width but leaves <code>〈〉</code> alone, so I strip both kinds out of the string before comparing.</p>
+  <p>Both bugs came from trusting how a character looked.</p>
 
   <h2 class="rv" id="s7">What I learned</h2>
   <blockquote>A function I used “for newlines” had a wider idea of newlines than I assumed.</blockquote>
-  <p>When reading JSONL, do not use <code>splitlines()</code>. Split on the character the writer used as the separator (<code>\n</code>), or use <code>for line in f:</code>, which splits only on <code>\n</code>. I am writing it here for the next time the data grows.</p>
-  <p class="note">The numbers in this article come from recounting the data file on October 7, 2026.</p>
+  <p>Don't read JSONL with <code>splitlines()</code>. Split on whatever separator the writer used (<code>\n</code>), or use <code>for line in f:</code>, which only splits on <code>\n</code>. I'm noting it here for the next time the data grows.</p>
+  <p class="note">The numbers here come from recounting the data file on October 7, 2026.</p>
 
   <p class="note">This is the English version of <a href="/notes/u2028/" hreflang="ja" lang="ja">the original Japanese article</a>.</p>
 
@@ -112,7 +112,7 @@ len(s.split('\n'))    # 1</code></pre>
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/en/" hreflang="en" lang="en">English</a><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/about/#contact" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a></nav>
+  <nav><a href="/en/works/" hreflang="en" lang="en">Works</a><a href="/en/services/" hreflang="en" lang="en">Services</a><a href="/en/notes/" hreflang="en" lang="en">Notes</a><a href="/en/calc/" hreflang="en" lang="en">Calculators</a><a href="/en/about/" hreflang="en" lang="en">About</a><a href="/en/contact/" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a><a href="/" hreflang="ja" lang="ja">日本語</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

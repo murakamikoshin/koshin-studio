@@ -70,8 +70,8 @@
     },
     {
       "id": "bk-indie-ios",
-      "name": "個人でiOSアプリを出す本（Amazonで探す）",
-      "name_en": "Books on publishing an iOS app as a solo developer (search on Amazon.co.jp)",
+      "name": "iOSアプリを出すための本（Amazonで探す）",
+      "name_en": "Books on publishing an iOS app (search on Amazon.co.jp)",
       "service": "Amazon",
       "url": "https://www.amazon.co.jp/s?k=iOS%E3%82%A2%E3%83%97%E3%83%AA+%E5%80%8B%E4%BA%BA%E9%96%8B%E7%99%BA+App+Store+%E5%85%AC%E9%96%8B&tag=torecadash-22",
       "comment": "審査・公開まわりを通して読める本を探す。",
@@ -370,8 +370,8 @@
     },
     {
       "id": "bk-dev-misc",
-      "name": "個人開発・プログラミングの本（Amazonで探す）",
-      "name_en": "Books on solo development and programming (search on Amazon.co.jp)",
+      "name": "アプリ開発・プログラミングの本（Amazonで探す）",
+      "name_en": "Books on app development and programming (search on Amazon.co.jp)",
       "service": "Amazon",
       "url": "https://www.amazon.co.jp/s?k=%E5%80%8B%E4%BA%BA%E9%96%8B%E7%99%BA+%E4%BD%9C%E3%82%8A%E6%96%B9+%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0&tag=torecadash-22",
       "comment": "作って測って直す、の進め方の本を探す。",

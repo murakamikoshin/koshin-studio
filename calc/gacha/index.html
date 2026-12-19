@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -40,16 +40,16 @@
 <a class="skip" href="#main">本文へスキップ</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/works/#game" style="--i:1">Games</a><a href="/notes/" style="--i:2">Notes</a><a href="/picks/" style="--i:3">Picks</a><a href="/calc/" aria-current="page" style="--i:4">Tools</a><a href="/about/" style="--i:5">About</a></nav>
+  <nav aria-label="メイン"><a href="/works/" aria-current="page" style="--i:0">Works</a><a href="/services/" style="--i:1">Services</a><a href="/notes/" style="--i:2">Notes</a><a href="/about/" style="--i:3">About</a><a href="/contact/" class="nav-cta" style="--i:4">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
-  <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/calc/">Tools</a><i aria-hidden="true">›</i><span aria-current="page">ガチャのコンプリート計算機</span></nav>
+  <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/works/">Works</a><i aria-hidden="true">›</i><a href="/calc/">計算機</a><i aria-hidden="true">›</i><span aria-current="page">ガチャのコンプリート計算機</span></nav>
   <h1>ガチャのコンプリート計算機</h1>
   <div class="rule"></div>
   <p class="lead">全種類そろえるのに、何回・何円かかる？</p>
 
-  <p>ガチャを回して、全種類を揃えるには、何回かかるのか。種類数と、すでに持っている数を入れると、<strong>平均の回数</strong>と、<strong>9 割の人が揃う回数</strong>、お金にするといくらか、を計算します。コンプリートセットが売っているときの、得か損かも出せます。</p>
+  <p>ガチャで全種類を揃えるには何回かかるかを計算します。種類数とすでに持っている数を入れると、<strong>平均の回数</strong>と<strong>9 割の人が揃う回数</strong>、それが金額でいくらになるかが出ます。コンプリートセットが売られているなら、買ったほうが得かどうかもわかります。</p>
 
   <form class="calc" id="calc" onsubmit="return false">
     <label>種類の数<input type="number" id="n" min="2" max="100" value="5" inputmode="numeric"></label>
@@ -60,17 +60,17 @@
   </form>
 
   <div class="calc-out" id="out" aria-live="polite"></div>
-  <noscript><p class="note">この計算機は、JavaScript で動きます。</p></noscript>
+  <noscript><p class="note">この計算機は JavaScript で動きます。</p></noscript>
 
-  <h2 class="rv">例：5 種類を、1 回 300 円で、ぜんぶ集める</h2>
+  <h2 class="rv">例：1 回 300 円のガチャで 5 種類ぜんぶ集める</h2>
   <ul>
-    <li>平均で、<strong>約 11.4 回</strong>（約 3,425 円）。そのうち、すでに持っている種類がもう一度出る「ダブり」が、約 6.4 回です。</li>
-    <li>半分の人が揃うのは <strong>10 回</strong>、9 割の人が揃うのは <strong>18 回</strong>、99% の人が揃うのは <strong>28 回</strong>。</li>
-    <li>ちょうど 5 回（ダブりなし）で揃う確率は、<strong>3.84%</strong>（5 の階乗 ÷ 5 の 5 乗）です。</li>
+    <li>平均は<strong>約 11.4 回</strong>（約 3,425 円）です。そのうち約 6.4 回は、持っている種類がまた出る「ダブり」です。</li>
+    <li>半分の人は <strong>10 回</strong>、9 割の人は <strong>18 回</strong>、99% の人は <strong>28 回</strong>で揃います。</li>
+    <li>ダブりなしのちょうど 5 回で揃う確率は <strong>3.84%</strong>（5 の階乗 ÷ 5 の 5 乗）です。</li>
   </ul>
 
   <h2 class="rv">早見表：種類の数ごとの回数</h2>
-  <p>ぜんぶ持っていない状態から、全種類を揃えるまでの回数です（この計算機の答え。1 回 300 円なら、右端の金額）。</p>
+  <p>まだ何も持っていない状態から全種類を揃えるまでの回数です（この計算機で出した値です。1 回 300 円なら右端の金額になります）。</p>
   <div class="scroll rv"><table>
     <thead><tr><th>種類</th><th>平均</th><th>半分が揃う</th><th>9 割が揃う</th><th>99% が揃う</th><th>平均の金額（300 円）</th></tr></thead>
     <tbody>
@@ -85,10 +85,10 @@
       <tr><td>30</td><td>119.8 回</td><td>113 回</td><td>168 回</td><td>237 回</td><td>約 35,955 円</td></tr>
     </tbody>
   </table></div>
-  <p>種類が 2 倍になると、回数は 2 倍よりも、少し多く増えます（5 種類で 11.4 回、10 種類で 29.3 回、20 種類で 72.0 回）。</p>
+  <p>種類が 2 倍になると、回数は 2 倍より少し多く増えます（5 種類で 11.4 回、10 種類で 29.3 回、20 種類で 72.0 回）。</p>
 
-  <h2 class="rv">最後の 1 種類は、いちばん重い</h2>
-  <p>あと 1 種類だけ足りない状態から、それを引くまでの回数です。毎回、その 1 種類が出る確率は <em>1 / n</em> なので、平均はちょうど <em>n</em> 回です。</p>
+  <h2 class="rv">最後の 1 種類がいちばん出にくい</h2>
+  <p>あと 1 種類だけ足りない状態から、それを引くまでの回数です。その 1 種類が出る確率は毎回 <em>1 / n</em> なので、平均はちょうど <em>n</em> 回です。</p>
   <div class="scroll rv"><table>
     <thead><tr><th>種類</th><th>平均</th><th>半分が出る</th><th>9 割が出る</th><th>99% が出る</th></tr></thead>
     <tbody>
@@ -97,28 +97,28 @@
       <tr><td>20</td><td>20.0 回</td><td>14 回</td><td>45 回</td><td>90 回</td></tr>
     </tbody>
   </table></div>
-  <p>10 種類のうち 9 種類を持っているとき、あと 1 種類のために、平均で 10 回。ただし、9 割の人でも 22 回、運が悪いと 44 回かかります。「あと 1 つだから、すぐ出る」とは、限りません。</p>
+  <p>10 種類のうち 9 種類を持っているなら、残り 1 種類には平均で 10 回かかります。9 割の人で見ると 22 回、運が悪いと 44 回です。あと 1 つでもすぐ出るとは限りません。</p>
 
-  <h2 class="rv">コンプリートセットは、いつ得か</h2>
-  <p>セットの値段が、「平均の金額」より安ければ、平均では、セットが得です。ただし、平均より運が悪い人（9 割の人が揃う回数まで回す人）は、平均より大きく払います。たとえば 10 種類を 1 回 300 円で集めるとき、平均は約 8,787 円、9 割の人が揃うまでは 44 回（13,200 円）です。</p>
-  <p>もう半分持っているときは、話が変わります。10 種類のうち 5 種類を持っていると、残りは平均 22.8 回（約 6,840 円）です。「最初から全部そろえる前提」のセットの値段と、「いま足りない分」の値段は、別に比べてください。この計算機の「もう持っている種類の数」に入れると、その分を出せます。</p>
+  <h2 class="rv">コンプリートセットを買ったほうが得なとき</h2>
+  <p>セットの値段が「平均の金額」より安ければ、平均的にはセットのほうが得です。ただ、運が悪くて 9 割の人が揃う回数まで回すことになると、平均よりかなり多く払うことになります。たとえば 10 種類を 1 回 300 円で集める場合、平均は約 8,787 円ですが、9 割の人が揃うまでは 44 回（13,200 円）かかります。</p>
+  <p>すでに半分持っているなら計算が変わります。10 種類のうち 5 種類を持っていれば、残りは平均 22.8 回（約 6,840 円）です。セットの値段は最初から全部そろえる前提なので、いま足りない分の金額と比べてください。「もう持っている種類の数」に入れれば、その金額が出ます。</p>
 
   <h2 class="rv">しくみ</h2>
-  <p>「いま <em>c</em> 種類持っている」とき、1 回で新しい種類が出る確率は、<em>(n − c) / n</em> です。持っている種類が増えるほど、新しいものは出にくくなります。最後の 1 種類を引くのに、平均で <em>n</em> 回かかります。</p>
-  <p>平均の回数は、<em>n × (1 + 1/2 + 1/3 + … + 1/残りの種類数)</em>。「9 割の人が揃う回数」は、1 回ずつ確率を進めて、揃った確率の合計が 90% を超えた回数です。式を足し引きせず、1 回ずつ進めているので、種類数が多くても、桁があふれません。</p>
-  <p>計算の正しさは、別の方法でも確かめました。5 種類で、コンピューターで 20 万人ぶんを実際に引かせたところ（平均 11.41 回、半分が 10 回、9 割が 18 回、99% が 28 回）、この計算機の答えと一致しました。</p>
+  <p>いま <em>c</em> 種類持っているとき、1 回で新しい種類が出る確率は <em>(n − c) / n</em> です。持っている種類が増えるほど新しいものは出にくくなり、最後の 1 種類には平均で <em>n</em> 回かかります。</p>
+  <p>平均の回数は、<em>n × (1 + 1/2 + 1/3 + … + 1/残りの種類数)</em>。「9 割の人が揃う回数」は、1 回ずつ確率を計算していって、揃った確率の合計が 90% を超えた回数です。式で足し引きせずに 1 回ずつ進めているので、種類数が多くても桁があふれません。</p>
+  <p>計算が合っているかは別の方法でも確認しました。5 種類でコンピューターに 20 万人ぶん引かせたところ（平均 11.41 回、半分が 10 回、9 割が 18 回、99% が 28 回）、この計算機の答えと一致しました。</p>
 
   <h2 class="rv">この計算が当てはまらないとき</h2>
   <ul>
-    <li><strong>毎回、全種類から、同じ確率で出る</strong>という前提です。実際のガチャには、出やすさに差がある機械（出にくい「シークレット」など）もあります。差がある場合、ぜんぶ揃えるには、ここに出る回数より、<strong>多くかかります</strong>。</li>
-    <li>カプセルの入り方が決まっている機械（種類ごとに入っている数が決まっている）は、ダブりが減ることがあります。この計算機は、そういう機械には、対応していません。</li>
-    <li>お店や機械によって、値段が違うことがあります。1 回の値段は、自分で入れてください。</li>
-    <li>これは、確率の計算です。ガチャで、必ず揃えられるわけではありません。</li>
+    <li><strong>毎回、全種類が同じ確率で出る</strong>前提です。実際には出にくい「シークレット」があるなど、出やすさに差がある機械もあります。その場合、ぜんぶ揃えるにはここで出る回数より<strong>多くかかります</strong>。</li>
+    <li>種類ごとに入っているカプセルの数が決まっている機械だと、ダブりが減ることがあります。そういう機械にはこの計算機は対応していません。</li>
+    <li>お店や機械によって値段が違うので、1 回の値段は自分で入れてください。</li>
+    <li>あくまで確率の計算なので、必ず揃えられるわけではありません。</li>
   </ul>
 
-  <p class="note">1 つだけ欲しいとき、天井があるときは、<a href="/calc/gacha-rate/">ガチャの当たり確率・天井計算機</a>が使えます。</p>
+  <p class="note">1 つだけ欲しいときや天井があるときは、<a href="/calc/gacha-rate/">ガチャの当たり確率・天井計算機</a>を使ってください。</p>
 
-  <p class="note">コンプリートセットを買う場合の話は、<a href="/notes/ditto-charm/">メタモンのチャームを買った記事</a>にあります。</p>
+  <p class="note">コンプリートセットを実際に買ったときのことは<a href="/notes/ditto-charm/">メタモンのチャームを買った記事</a>に書いています。</p>
 
   <script src="/calc/i18n.js" defer></script>
   <script src="/calc/gacha/gacha.js" defer></script>
@@ -129,7 +129,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/picks/">Picks</a><a href="/calc/">Tools</a><a href="/about/">運営者情報</a><a href="/about/#contact">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

@@ -1,4 +1,5 @@
 {
-  "game": { "label": "Games", "ja": "ゲーム",   "note": "あそぶもの" },
-  "app":  { "label": "Apps",  "ja": "アプリ",   "note": "つかうもの" }
+  "game": {"label": "Games", "ja": "ゲーム", "note": "あそぶもの"},
+  "app": {"label": "Apps", "ja": "アプリ", "note": "つかうもの"},
+  "tool": {"label": "Tools", "ja": "ツール", "note": "しらべるもの"}
 }

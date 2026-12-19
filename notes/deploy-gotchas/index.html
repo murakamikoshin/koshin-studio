@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -41,7 +41,7 @@
 <a class="skip" href="#main">本文へスキップ</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/works/#game" style="--i:1">Games</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/picks/" style="--i:3">Picks</a><a href="/calc/" style="--i:4">Tools</a><a href="/about/" style="--i:5">About</a></nav>
+  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/services/" style="--i:1">Services</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/about/" style="--i:3">About</a><a href="/contact/" class="nav-cta" style="--i:4">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -51,45 +51,45 @@
   <p class="note"><a href="/en/notes/deploy-gotchas/" hreflang="en" lang="en">English version</a></p>
 <!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-08</p><!--/byline--><p class="lead">Koshin Studio 開発の記録 ／ 2026年10月</p>
 
-  <p>このサイトは、HTML を組み立てて、Cloudflare Pages に配っています。作っていた 9 月の 1 日のうちに、「手元では動くのに、配ると壊れる」という種類の事故が、4 つ続きました。コミットに残っている記録で、順に書きます。</p>
+  <p>このサイトは HTML を組み立てて Cloudflare Pages に配っています。作っていた 9 月のある 1 日のうちに、手元では動くのに配ると壊れるという事故が 4 つ続きました。コミットに残っている記録をもとに順に書きます。</p>
 <!--toc-->
-  <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">1. 直したのに、古いものが動き続けた</a></li><li><a href="#s2">2. 組み直すたびに、中身が増えていった</a></li><li><a href="#s3">3. 自分の環境の中を指す symlink を、git に入れていた</a></li><li><a href="#s4">4. 手元だけ、動いていた</a></li><li><a href="#s5">分かったこと</a></li></ol></nav>
+  <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">1. 直したのに古いものが動き続けた</a></li><li><a href="#s2">2. 組み直すたびに中身が増えていった</a></li><li><a href="#s3">3. 自分の環境の中を指す symlink を git に入れていた</a></li><li><a href="#s4">4. 手元でだけ動いていた</a></li><li><a href="#s5">分かったこと</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">1. 直したのに、古いものが動き続けた</h2>
-  <p>ロゴの弾け方を直したのに、戻ってきた人には、古い動きのままに見える。原因は、<code>style.css</code> と <code>motion.js</code> の<strong>名前が変わらない</strong>ことでした。一度読み込んだブラウザが、1 日、持ち続けていました。配り直しても、手元の画面は新しいので、気づきません。</p>
-  <p>直し方は、ファイルの中身から作った印（sha1 の頭 8 桁）を、名前の尻に付けること（<code>style.css?v=19008d13</code> のような形）です。中身を直せば、別のものとして取りに行きます。書体にも、同じ印を付けました。字を足して作り直したのに、古い書体を掴むと、字が出なくなる（豆腐になる）からです。</p>
-  <p>名前が変わるようになったので、保持の期間は、1 日から <strong>30 日</strong>に延ばしました。組み直しても印は増えず、中身が同じなら、同じ印になることを、確かめてあります。</p>
+  <h2 class="rv" id="s1">1. 直したのに古いものが動き続けた</h2>
+  <p>ロゴの弾け方を直したのに、戻ってきた人には古い動きのままに見えていました。原因は <code>style.css</code> と <code>motion.js</code> の<strong>名前が変わらない</strong>ことです。一度読み込んだブラウザが 1 日持ち続けていました。配り直しても自分の画面は新しくなっているので気づきません。</p>
+  <p>ファイルの中身から作った印（sha1 の頭 8 桁）を名前の後ろに付けて直しました（<code>style.css?v=19008d13</code> のような形）。中身を直せば別のファイルとして取りに行きます。書体にも同じ印を付けました。文字を足して作り直したのに古い書体を掴むと、文字が出なくなる（豆腐になる）からです。</p>
+  <p>名前が変わるようになったので、保持の期間は 1 日から <strong>30 日</strong>に延ばしました。組み直しても印は増えず、中身が同じなら同じ印になることも確認してあります。</p>
 
-  <h2 class="rv" id="s2">2. 組み直すたびに、中身が増えていった</h2>
-  <p>すし積むの作品ページで、パンくずリストが <strong>14 個</strong>に増えていました。このサイトの組み立ては、出来上がった HTML を書き換える作りです。差し込みの前に、前回の差し込みを「消す」処理があるのですが、その<strong>消す側が一致していない</strong>と、組むたびに積み重なります。</p>
+  <h2 class="rv" id="s2">2. 組み直すたびに中身が増えていった</h2>
+  <p>すし積むの作品ページで、パンくずリストが <strong>14 個</strong>に増えていました。このサイトの組み立ては、出来上がった HTML を書き換える作りです。差し込む前に前回の差し込みを消す処理があるのですが、その<strong>消す側が一致していない</strong>と、組むたびに積み重なっていきます。</p>
   <ul>
     <li>パンくず：消す側の正規表現が <code>class="crumbs"</code> だけを見ていて、<code>aria-label</code> の付いた実物に一致していなかった。</li>
-    <li>RSS の <code>link</code>：消す側が、そもそも無く、毎回足されていた。</li>
+    <li>RSS の <code>link</code>：消す処理がそもそも無く、毎回足されていた。</li>
   </ul>
-  <p>同じ形の事故を、機械が見つけるようにしました。本命は、<strong>二度組んで、一文字でも変わったページを知らせる</strong>検査です。あわせて、帯・脚・本文・パンくず・見出しが二重に出ていないかも見ます。この検査を入れた直後に、RSS のほうが引っかかりました。</p>
+  <p>同じ形の事故を機械で見つけられるようにしました。中心になるのは、<strong>二度組んで一文字でも変わったページを知らせる</strong>検査です。あわせてメニュー・フッター・本文・パンくず・見出しが二重に出ていないかも見ます。この検査を入れた直後に RSS のほうが引っかかりました。</p>
 
-  <h2 class="rv" id="s3">3. 自分の環境の中を指す symlink を、git に入れていた</h2>
-  <p><code>tools/node_modules</code> が、<strong>この環境の中を指すシンボリックリンク</strong>でした。それを git に入れてしまうと、他の機械では実体が無く、Cloudflare に配るもの（wrangler）を数える所で止まります。実際に止めました。追跡から外し、さらに、追跡されているファイルにシンボリックリンクがあれば、検査で知らせるようにしました。</p>
+  <h2 class="rv" id="s3">3. 自分の環境の中を指す symlink を git に入れていた</h2>
+  <p><code>tools/node_modules</code> が<strong>この環境の中を指すシンボリックリンク</strong>になっていました。それを git に入れると、他の機械では実体が無いので、Cloudflare に配るもの（wrangler）を数える所で止まります。実際に止まりました。追跡から外して、追跡されているファイルにシンボリックリンクがあれば検査で知らせるようにもしました。</p>
 
-  <h2 class="rv" id="s4">4. 手元だけ、動いていた</h2>
-  <p>手元には、git に入れていない絵や、前に作ったままの残りがあります。そのせいで、<strong>手元だけ動いて、配ると 404 になる</strong>ことがあります。実際に、遊ぶページの favicon がそうでした。</p>
-  <p>そこで、コミット済みの中身だけを別の場所へ写し、組み直して、全ページを読み込んでみる検査を足しました。配らないと決めたもの（<code>.assetsignore</code> に並べたもの）も、写しから同じように落として確かめます。そのとき、8 件を落として、12 ページとも欠けなし、でした。</p>
+  <h2 class="rv" id="s4">4. 手元でだけ動いていた</h2>
+  <p>手元には git に入れていない画像や、前に作ったままの残りがあります。そのせいで<strong>手元では動くのに、配ると 404 になる</strong>ことがあります。遊ぶページの favicon が実際にそうなっていました。</p>
+  <p>そこで、コミット済みの中身だけを別の場所へ写して組み直し、全ページを読み込んでみる検査を足しました。配らないと決めたもの（<code>.assetsignore</code> に並べたもの）も、写しから同じように落として確認します。このときは 8 件を落として、12 ページとも欠けはありませんでした。</p>
 
   <h2 class="rv" id="s5">分かったこと</h2>
-  <blockquote>いちばん信用できないのは、自分の手元。</blockquote>
+  <blockquote>いちばん信用できないのは自分の手元。</blockquote>
   <ul>
-    <li><strong>名前が変わらないファイルは、直した中身が届かない。</strong>名前に、中身の印を付ける。</li>
-    <li><strong>組み直しの事故は、「二度やって、同じか」で見つかる。</strong>一度目の結果は、きれいに見える。</li>
-    <li><strong>手元にあるものと、配るものは、別。</strong>新しく clone した状態で、確かめる。</li>
+    <li><strong>名前が変わらないファイルは、直した中身が届かない。</strong>名前に中身の印を付けます。</li>
+    <li><strong>組み直しの事故は、二度やって同じになるかで見つかる。</strong>一度目の結果はきれいに見えます。</li>
+    <li><strong>手元にあるものと配るものは別。</strong>新しく clone した状態で確認します。</li>
   </ul>
-  <p>四つとも、自分で気づいたものではなく、<strong>検査を足して、はじめて見つかった</strong>ものです。ページを見て回るだけでは、見えませんでした。</p>
-  <p class="note">この記事は、コミット（2026年9月8日）の記録から書きました。</p>
+  <p>四つとも、ページを見て回っていたときには気づかず、<strong>検査を足してはじめて見つかった</strong>ものでした。</p>
+  <p class="note">この記事はコミット（2026年9月8日）の記録から書きました。</p>
 
   <div class="ad-slot" data-slot="footer" hidden></div>
 <!--/ad-->
 
   <div class="rule"></div>
-  <p class="eyebrow">この話に出てくるもの</p>
+  <p class="eyebrow">この記事に出てくるもの</p>
   <ul class="plain">
     <li><a href="/notes/u2028/">JSONLを読んだら壊れた</a>：「見た目では分からない」食い違いの、別の記録</li>
     <li><a href="/notes/stopwatch-rank/">10秒ピッタリのランキングを、公平にする</a>：公開した日のつまずきも書いた、別の記録</li>
@@ -122,7 +122,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/picks/">Picks</a><a href="/calc/">Tools</a><a href="/about/">運営者情報</a><a href="/about/#contact">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

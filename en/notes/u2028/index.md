@@ -12,30 +12,30 @@
 
 Development log of the Anime Type Quiz / October 2026
 
-  While building the data for the Anime Type Quiz (https://koshinstudio.com/en/works/shindananime/), I fixed a bug where the JSON broke. The cause was splitlines(), a perfectly ordinary function.
+  While building the data for the Anime Type Quiz (https://koshinstudio.com/en/works/shindananime/), I ran into a bug where the JSON broke. The culprit was splitlines(), which I'd always thought of as a boring, harmless function.
 
 ## What broke
 
-  The quiz data comes from Filmarks and is stored in data/filmarks_works.jsonl. JSONL puts one JSON object per line, and you read it by splitting into lines and passing each one to json.loads. In Python I had first written:
+  The quiz data comes from Filmarks and is stored in data/filmarks_works.jsonl. JSONL has one JSON object per line, so you read it by splitting it into lines and handing each one to json.loads. My first version in Python looked like this:
 
   for line in path.read_text(encoding='utf-8').splitlines():
     r = json.loads(line)
-  But when a synopsis contained U+2028 (LINE SEPARATOR), that line was split in the middle, and json.loads was handed JSON that ended inside a string, and failed.
+  When a synopsis contained U+2028 (LINE SEPARATOR), though, the line got cut in half. json.loads then received JSON that stopped partway through a string, and it failed.
 
 ## What U+2028 is
 
-  U+2028 is a Unicode character meaning “line separator.” It looks almost like a newline. In JSON, it is valid to put it raw inside a string, and the writing side (json.dumps(..., ensure_ascii=False)) outputs it as is.
+  U+2028 is the Unicode “line separator” character, and it looks a lot like a newline. JSON allows it unescaped inside a string, and json.dumps(..., ensure_ascii=False) writes it out as is.
 
-  The problem was on the reading side. Python’s str.splitlines() splits not only on \n but also on Unicode line boundaries such as U+2028. split('\n') splits only on \n.
+  The trouble was in how I read the file. Python’s str.splitlines() splits on \n, and also on other Unicode line boundaries like U+2028, while split('\n') only splits on \n.
 
   s = json.dumps({"a": "x\u2028y"}, ensure_ascii=False)
 len(s.splitlines())   # 2  (one line splits in two)
 len(s.split('\n'))    # 1
-  Passing each half to json.loads raises Unterminated string. The short example above reproduces exactly that.
+  Give either half to json.loads and you get Unterminated string, which is exactly what the short example above shows.
 
 ## The numbers in the real data
 
-  I recounted both ways on the current data file.
+  I counted the lines in the current data file both ways.
 
     How it is split | Number of lines
 
@@ -43,36 +43,36 @@ len(s.split('\n'))    # 1
 
     splitlines() | 7,255
 
-  The difference is 8. Counting U+2028 in the file gave exactly 8, in the lines of 2 works. Two works out of 7,247, under 0.03%, were enough to make the whole file unreadable.
+  That's a gap of 8, and the file has exactly 8 U+2028 characters, all in the entries for 2 works. Two works out of 7,247 (under 0.03%) were enough to make the whole file unreadable.
 
 ## The fix
 
-  One line:
+  It was a one line change:
 
   - for line in path.read_text(encoding='utf-8').splitlines():
 + for line in path.read_text(encoding='utf-8').split('\n'):
-  I left the reason in a comment so that my future self would not be puzzled: when making JSONL, the only line separator is \n, so reading should split on \n only.
+  I added a comment so I won't be confused later: the JSONL writer only ever uses \n between records, so the reader should only split on \n.
 
 ## Why it is hard to notice
 
-- You cannot see it. Depending on the editor, U+2028 looks like a newline or a space. Staring at the synopsis will not find it.
+- It's invisible. Depending on the editor, U+2028 shows up as a newline or a space, so you won't spot it by reading the synopsis.
 
-- It is rare. 2 of 7,247 works. While you test with a small sample, it may never show up. It is the kind of bug that appears only once you have fetched everything.
+- It's rare. Only 2 of 7,247 works had it. With a small test sample you might never see it; it only shows up once you've fetched the full dataset.
 
-- The writer is correct. Nothing written is wrong as JSON. What broke it was the reader’s assumption about what a “line” is.
+- The writer did nothing wrong. Everything in the file is valid JSON. The reader just had a different idea of what counts as a “line.”
 
 ## One more fix from the same day
 
-  The same commit fixed another bug caused by characters that look alike but are different. When matching titles, Annict’s ＜物語＞ (full-width angle brackets) and Filmarks’s 〈物語〉 (Japanese angle brackets) did not match even though they were the same work. NFKC normalization turns the full-width ＜＞ into half-width, but 〈〉 stays as it is, so I removed both from the comparison string.
+  The same commit fixed another bug with characters that look the same but aren't. When I matched titles, Annict’s ＜物語＞ (full-width angle brackets) and Filmarks’s 〈物語〉 (Japanese angle brackets) didn't match, even though it was the same work. NFKC normalization converts the full-width ＜＞ to half-width but leaves 〈〉 alone, so I strip both kinds out of the string before comparing.
 
-  Both are the same lesson: characters are not always what they look like.
+  Both bugs came from trusting how a character looked.
 
 ## What I learned
 
 > A function I used “for newlines” had a wider idea of newlines than I assumed.
-  When reading JSONL, do not use splitlines(). Split on the character the writer used as the separator (\n), or use for line in f:, which splits only on \n. I am writing it here for the next time the data grows.
+  Don't read JSONL with splitlines(). Split on whatever separator the writer used (\n), or use for line in f:, which only splits on \n. I'm noting it here for the next time the data grows.
 
-  The numbers in this article come from recounting the data file on October 7, 2026.
+  The numbers here come from recounting the data file on October 7, 2026.
 
   This is the English version of the original Japanese article (https://koshinstudio.com/notes/u2028/).
 

@@ -1,7 +1,7 @@
 {
  "ja": {
   "name": "すし積む",
-  "lead": "シャリから始めて、同じネタ同士をぶつけて育てる落ち物パズル。<br>行き着く先は、金のすし桶。",
+  "lead": "シャリから始めて同じネタ同士をぶつけて育てる落ち物パズル。<br>金のすし桶を目指します。",
   "cta": [
    {
     "label": "遊ぶ（無料）",
@@ -57,27 +57,27 @@
    {
     "h": "作りについて",
     "html": [
-     "<p>全体が <strong>HTML ファイル一枚</strong>です。物理演算に <a href=\"https://brm.io/matter-js/\" rel=\"noopener\">Matter.js</a> を使い、寿司の絵は画像ではなく Canvas に毎回描いています。番付は Cloudflare Workers と D1 で動いていて、送られてきた手順を向こうで検算してから並べています。</p>",
-     "<p>釣り合いの調整は、自動で遊ばせて数字を取ってから決めました。その話は<a href=\"/notes/anago/\">開発の記録</a>に書いています。</p>"
+     "<p>全体が <strong>HTML ファイル一枚</strong>です。物理演算には <a href=\"https://brm.io/matter-js/\" rel=\"noopener\">Matter.js</a> を使っています。寿司の絵は画像を使わず Canvas に毎回描いています。番付は Cloudflare Workers と D1 で動いていて、送られてきた手順をサーバー側で検算してから並べています。</p>",
+     "<p>バランスの調整は、自動で遊ばせて数字を取ってから決めました。くわしくは<a href=\"/notes/anago/\">開発の記録</a>に書いています。</p>"
     ]
    }
   ],
   "faq": [
    {
     "q": "無料ですか？",
-    "a": "無料です。導入も、登録も要りません。ブラウザだけで遊べます。"
+    "a": "無料です。インストールも登録も要りません。ブラウザだけで遊べます。"
    },
    {
     "q": "どの言語で遊べますか？",
     "a": "日本語・英語・スペイン語・ポルトガル語・フランス語・ドイツ語・イタリア語・ポーランド語・トルコ語・ロシア語・インドネシア語・ベトナム語・韓国語・中国語の十四言語です。"
    },
    {
-    "q": "番付の点が、普通に遊んだときと違うのはなぜですか？",
-    "a": "お品書きは点の出方が普通の遊び方の 1.6 倍ほどになるので、番付は別枠にしています。"
+    "q": "番付の点が普通に遊んだときと違うのはなぜですか？",
+    "a": "お品書きは点が普通の遊び方の1.6倍ほど出るので、番付を別枠にしています。"
    },
    {
     "q": "ガリって何ですか？",
-    "a": "二十回に一度くらい、ネタの代わりに来ます。触れたネタをひとつ消します。"
+    "a": "二十回に一度くらいネタの代わりに来て、触れたネタをひとつ消します。"
    }
   ],
   "title": "すし積む｜スイカゲーム風の寿司パズル。合体させて金の桶をめざす（無料・ブラウザ）",
@@ -88,55 +88,54 @@
    {
     "icon": "bowl-food",
     "h": "11段のネタを上る",
-    "p": "シャリが玉子に、玉子がエビに、エビがサーモンに。同じネタ同士が触れると、ひとつ上のネタに変わります。"
+    "p": "同じネタ同士が触れるとひとつ上のネタに変わります。シャリは玉子に、玉子はエビに、エビはサーモンになります。"
    },
    {
     "icon": "lightning",
-    "h": "連鎖で点が跳ねる",
-    "p": "合体で生まれたネタが、間を置かずさらに合体すると「連鎖」。五つ繋がれば「大連鎖」です。"
+    "h": "連鎖で点が伸びる",
+    "p": "合体でできたネタがすぐまた合体すると「連鎖」です。五つ続くと「大連鎖」になります。"
    },
    {
     "icon": "ranking",
     "h": "番付（オンラインランキング）",
-    "p": "その日の上位と、通算の上位。送られてきた手順を、向こうで検算してから並べています。"
+    "p": "その日の上位と通算の上位が見られます。送られてきた手順はサーバー側で検算してから並べています。"
    },
    {
     "icon": "list-checks",
     "h": "お品書きと寿司図鑑",
-    "p": "大将の注文どおりに作るとボーナス。作れたネタは図鑑に姿が出ます（全十二種、ガリを含む）。"
+    "p": "大将の注文どおりに作るとボーナスが入ります。作れたネタは図鑑に載ります（全十二種、ガリを含む）。"
    }
   ],
   "tagline": [
-   "どこに",
-   "落とすかを、",
+   "同じネタを",
+   "ぶつけて",
    "\n",
-   "毎回",
-   "選ぶ。"
+   "金のすし桶まで。"
   ],
   "steps": [
    {
     "h": "シャリを落とす",
-    "p": "スマートフォンは指でなぞって位置を決め、離すと落ちます。パソコンは左右キーとスペースでも。"
+    "p": "スマートフォンは指でなぞって位置を決めて、離すと落ちます。パソコンは左右キーとスペースでも遊べます。"
    },
    {
     "h": "同じネタをぶつける",
-    "p": "触れたネタは、ひとつ上のネタに。大きいネタほど場所を取るので、後先を考えて積みます。"
+    "p": "触れたネタはひとつ上のネタに変わります。大きいネタほど場所を取るので、先を考えて積みます。"
    },
    {
     "h": "金のすし桶を目指す",
-    "p": "桶からあふれたら、しまい。積み間違えたときは、ときどき来るガリが逃げ道です。"
+    "p": "桶からあふれたら終わりです。積み間違えたときは、ときどき来るガリで消せます。"
    }
   ],
   "final": {
-   "h": "金のすし桶まで、積み上げろ。",
+   "h": "金のすし桶まで積み上げろ。",
    "p": "無料で、ブラウザだけで遊べます。"
   },
   "about": {
-   "h": "同じネタ同士で、ひとつ上へ",
+   "h": "同じネタをぶつけてひとつ上へ",
    "p": [
-    "桶の上からシャリを落とします。同じネタ同士が触れると、ひとつ上のネタに変わる。シャリが玉子に、玉子がエビに、エビがサーモンに。そうやって十一段を上っていきます。",
-    "桶からあふれたら、しまい。ただそれだけの遊びですが、<strong>大きいネタほど場所を取る</strong>ので、後先を考えずに積むとすぐ行き詰まります。どこに落とすかを毎回選ぶ、その積み重ねです。",
-    "合体で生まれたネタが、間を置かずさらに合体すると「連鎖」。五つ繋がれば「大連鎖」で、点が跳ねます。"
+    "桶の上からシャリを落とします。同じネタ同士が触れるとひとつ上のネタに変わります。シャリは玉子、玉子はエビ、エビはサーモンという順に十一段を上っていきます。",
+    "桶からあふれたら終わりです。ルールは単純ですが、<strong>大きいネタほど場所を取る</strong>ので、何も考えずに積むとすぐ行き詰まります。毎回どこに落とすかを考えて積んでいきます。",
+    "合体でできたネタがすぐまた合体すると「連鎖」です。五つ続くと「大連鎖」になって、点が大きく入ります。"
    ]
   }
  },
@@ -193,8 +192,8 @@
    {
     "h": "How it is made",
     "html": [
-     "<p>The whole thing is <strong>one HTML file</strong>. It uses <a href=\"https://brm.io/matter-js/\" rel=\"noopener\">Matter.js</a> for physics, and the sushi is drawn on a Canvas every time rather than shown as images. The ranking runs on Cloudflare Workers and D1, and the server re-verifies the sequence of moves it receives before ranking it.</p>",
-     "<p>The balance was tuned by letting the game play itself and taking numbers first. That story is in <a href=\"/en/notes/anago/\" hreflang=\"en\" lang=\"en\">the development log</a>.</p>"
+     "<p>The whole thing is <strong>one HTML file</strong>. It uses <a href=\"https://brm.io/matter-js/\" rel=\"noopener\">Matter.js</a> for physics, and the sushi is drawn on a Canvas every time instead of using images. The ranking runs on Cloudflare Workers and D1, and the server checks the sequence of moves it receives before listing it.</p>",
+     "<p>The balance was tuned after letting the game play itself and collecting numbers. The details are in <a href=\"/en/notes/anago/\" hreflang=\"en\" lang=\"en\">the development log</a>.</p>"
     ]
    }
   ],
@@ -220,7 +219,7 @@
    },
    {
     "icon": "lightning",
-    "h": "Chains send the score up",
+    "h": "Chains raise the score",
     "p": "When a newly merged piece merges again right away, that is a chain. Five in a row is a big chain."
    },
    {
@@ -235,12 +234,14 @@
    }
   ],
   "tagline": [
-   "Every",
-   "drop",
-   "is",
+   "Merge",
+   "matching",
+   "toppings.",
    "\n",
-   "a",
-   "choice."
+   "Reach",
+   "the",
+   "golden",
+   "tub."
   ],
   "steps": [
    {
@@ -253,18 +254,18 @@
    },
    {
     "h": "Reach the golden tub",
-    "p": "If the tub overflows, the game is over. The pickled ginger that shows up now and then is your way out."
+    "p": "If the tub overflows, the game is over. The pickled ginger that shows up now and then can clear a piece you misplaced."
    }
   ],
   "final": {
    "h": "Stack it all the way to the golden tub.",
-   "p": "Free, right in your browser."
+   "p": "Free, in your browser."
   },
   "about": {
    "h": "Match two, climb one tier",
    "p": [
     "You drop pieces of rice into a tub from above. When two of the same topping touch, they become the next topping up: rice becomes egg, egg becomes shrimp, shrimp becomes salmon, and so on, up 11 tiers.",
-    "You lose when the tub overflows. It is that simple, but <strong>bigger toppings take more room</strong>, so stacking without thinking ahead gets you stuck quickly. Each time you choose where to drop, and it adds up.",
+    "You lose when the tub overflows. The rule is simple, but <strong>bigger toppings take more room</strong>, so stacking without thinking ahead gets you stuck quickly. You have to think about where each piece goes.",
     "When a merge produces a topping that immediately merges again, that is a “chain.” Five in a row is a “big chain,” and the score jumps."
    ]
   }

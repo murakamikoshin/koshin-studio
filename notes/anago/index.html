@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -41,7 +41,7 @@
 <a class="skip" href="#main">本文へスキップ</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/works/#game" style="--i:1">Games</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/picks/" style="--i:3">Picks</a><a href="/calc/" style="--i:4">Tools</a><a href="/about/" style="--i:5">About</a></nav>
+  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/services/" style="--i:1">Services</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/about/" style="--i:3">About</a><a href="/contact/" class="nav-cta" style="--i:4">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -50,22 +50,22 @@
 <!--lang-->
   <p class="note"><a href="/en/notes/anago/" hreflang="en" lang="en">English version</a></p>
 <!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-09-07</p><!--/byline--><p class="lead">すし積む 開発の記録 ／ 2026年9月</p>
-  <p class="note">2026年10月8日に追記しました。この記事の数字は<strong>9月8日の版</strong>のものです。そのあと、9月10日にもう一度、寸法と降ってくるネタを変えています（いちばん下の「その後」）。</p>
+  <p class="note">2026年10月8日に追記しました。この記事の数字は<strong>9月8日の版</strong>のものです。そのあと9月10日に、寸法と降ってくるネタをもう一度変えています（いちばん下の「その後」）。</p>
 
-  <p><a href="/works/sushitsumu/">「すし積む」</a>を作り終えたあと、ひとつ引っかかっていることがありました。<strong>最後のネタ、金のすし桶に、一度も辿り着けない。</strong></p>
-  <p>自分で何度遊んでも、その手前の伊勢海老すら滅多に見ない。感覚としては「穴子がデカすぎる」。でも、感覚で寸法をいじると、たいてい別のところが壊れます。まず測ることにしました。</p>
+  <p><a href="/works/sushitsumu/">「すし積む」</a>を作り終えたあとも、ひとつ引っかかっていることがありました。<strong>最後のネタの金のすし桶に、一度もたどり着けないんです。</strong></p>
+  <p>何度遊んでも、その手前の伊勢海老すらめったに見ません。感覚では「穴子がデカすぎる」と思っていましたが、感覚で寸法をいじるとたいてい別のところが壊れるので、まず測ることにしました。</p>
 <!--toc-->
-  <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">測る仕掛けを作る</a></li><li><a href="#s2">百戦まわして分かったこと</a></li><li><a href="#s3">穴子は、確かにおかしかった</a></li><li><a href="#s4">直してみる。ただし測ってから</a></li><li><a href="#s5">それでも金の桶には届かない</a></li><li><a href="#s6">本当の原因は、寿司が大きすぎたこと</a></li><li><a href="#s7">番付も引き直した</a></li><li><a href="#s8">出したあとに、もう一度測った</a></li><li><a href="#s9">教わったこと</a></li><li><a href="#s10">その後（9月10日）：もう一度、変えた</a></li></ol></nav>
+  <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">測る仕掛けを作る</a></li><li><a href="#s2">百戦まわして分かったこと</a></li><li><a href="#s3">穴子はやっぱりおかしかった</a></li><li><a href="#s4">測りながら直す</a></li><li><a href="#s5">それでも金の桶には届かない</a></li><li><a href="#s6">本当の原因は寿司が大きすぎたこと</a></li><li><a href="#s7">番付も引き直した</a></li><li><a href="#s8">出したあとに、もう一度測った</a></li><li><a href="#s9">分かったこと</a></li><li><a href="#s10">その後（9月10日）：もう一度変えた</a></li></ol></nav>
 <!--/toc-->
   <h2 class="rv" id="s1">測る仕掛けを作る</h2>
-  <p>ゲームは HTML 一枚で、時間の進みは <code>requestAnimationFrame</code> に任せています。そのままだと一戦に数分かかるので、<strong>時計を自前のものに差し替えました</strong>。<code>requestAnimationFrame</code> と <code>setTimeout</code> を横取りして、こちらから好きな速さで進める。絵を描く処理も空にすると、<strong>一戦が約 2 秒</strong>で終わるようになりました。</p>
-  <p>あとは、合体を最優先しつつ、山が落ち着くまで待ってから置く、という程度の打ち手を書いて、放っておくだけです。</p>
+  <p>ゲームは HTML 一枚で、時間の進みは <code>requestAnimationFrame</code> に任せています。そのままだと一戦に数分かかるので、<strong>時計を自分で用意したものに差し替えました</strong>。<code>requestAnimationFrame</code> と <code>setTimeout</code> を横取りして、好きな速さで進められるようにしています。描画の処理も空にしたら、<strong>一戦が約 2 秒</strong>で終わるようになりました。</p>
+  <p>あとは合体を最優先して、山が落ち着くのを待ってから置くくらいの簡単な打ち手を書いて、放っておくだけです。</p>
 
   <h2 class="rv" id="s2">百戦まわして分かったこと</h2>
-  <p>まず、素の状態で百戦。</p>
+  <p>まずは何も変えずに百戦まわしました。</p>
   <pre><code>点   最低 12,337 / 中央 21,664 / 最高 44,622
 到達した最高ネタ   大トロ 43戦  穴子 52戦  伊勢海老 4戦  金の桶 0戦</code></pre>
-  <p>金の桶はゼロ。では、どこで詰まっているのか。<strong>一段上げる歩留まり</strong>、下から二つ合体して一つ作れた割合、を並べると、はっきりしました。</p>
+  <p>金の桶はゼロです。どこで詰まっているのかを見るために、<strong>一段上げる歩留まり</strong>（下の段を二つ合体させて一つ作れた割合）を並べたら、はっきりしました。</p>
   <div class="scroll rv"><table>
     <tr><th>合体</th><th class="n">歩留まり</th></tr>
     <tr><td>サーモン → マグロ</td><td class="n">94.0%</td></tr>
@@ -76,10 +76,10 @@
     <tr><td><strong>穴子 → 伊勢海老</strong></td><td class="n"><strong>13.1%</strong></td></tr>
     <tr><td>伊勢海老 → 金の桶</td><td class="n">0.0%</td></tr>
   </table></div>
-  <p>なだらかに落ちてきて、穴子のところで崖になっています。作れた穴子 61 本のうち <strong>53 本（87%）が、しまいの盤面にそのまま残っていました</strong>。合体まで漕ぎ着けたのは 8 本だけ。</p>
+  <p>なだらかに下がってきて、穴子のところでガクッと落ちています。作れた穴子 61 本のうち <strong>53 本（87%）は最後の盤面にそのまま残っていて</strong>、合体までいけたのは 8 本だけでした。</p>
 
-  <h2 class="rv" id="s3">穴子は、確かにおかしかった</h2>
-  <p>寸法を並べ直すと、一目で分かりました。桶の内側の幅は 336 です。</p>
+  <h2 class="rv" id="s3">穴子はやっぱりおかしかった</h2>
+  <p>寸法を並べてみたら一目で分かりました。桶の内側の幅は 336 です。</p>
   <div class="scroll rv"><table>
     <tr><th>ネタ</th><th class="n">幅</th><th class="n">高さ</th><th class="n">幅／内寸</th><th class="n">前段からの伸び</th></tr>
     <tr><td>大トロ</td><td class="n">149</td><td class="n">83</td><td class="n">44%</td><td class="n">×1.34</td></tr>
@@ -87,53 +87,53 @@
     <tr><td>伊勢海老</td><td class="n">230</td><td class="n">107</td><td class="n">68%</td><td class="n">×0.93</td></tr>
     <tr><td>金の桶</td><td class="n">210</td><td class="n">210</td><td class="n">62%</td><td class="n">×0.91</td></tr>
   </table></div>
-  <p><strong>穴子が、ゲーム中で一番太い駒でした。</strong>そのあとに来る伊勢海老よりも、最終形の金の桶よりも太い。幅の伸びも、他の段が 1.0〜1.34 倍のところ、ここだけ 1.66 倍。</p>
-  <p>結果として、穴子が一本寝ると、横に残る隙間は <strong>336 − 247 = 89</strong>。ここに置けるのはサーモン（幅 85）までで、ウニも大トロも入りません。<strong>穴子が桶を横断して、その先の道を塞いでいた</strong>わけです。</p>
-  <p>ちなみに面積の梯子は綺麗でした。どの段も「前の段二つ分の 0.70〜0.71 倍」で一定。壊れていたのは幅の順序だけです。</p>
+  <p><strong>穴子がゲームの中で一番横に長い駒でした。</strong>あとに来る伊勢海老よりも、最後の金の桶よりも長いです。幅の伸びも、ほかの段が 1.0〜1.34 倍なのにここだけ 1.66 倍でした。</p>
+  <p>なので穴子が一本寝ると、横に残る隙間は <strong>336 − 247 = 89</strong> しかありません。置けるのはサーモン（幅 85）までで、ウニも大トロも入りません。<strong>穴子が桶を横切って、先へ進む道をふさいでいました</strong>。</p>
+  <p>面積のほうは、どの段も「前の段二つ分の 0.70〜0.71 倍」できれいにそろっていて、おかしかったのは幅の順番だけでした。</p>
 
   <div class="ad-slot" data-slot="article" hidden></div>
 <!--/ad-->
 
-  <h2 class="rv" id="s4">直してみる。ただし測ってから</h2>
-  <p>横幅だけを 4/5（247 → 198）にして、また百戦。</p>
+  <h2 class="rv" id="s4">測りながら直す</h2>
+  <p>横幅だけを 4/5（247 → 198）にして、また百戦まわしました。</p>
   <div class="scroll rv"><table>
     <tr><th></th><th class="n">中央値</th><th class="n">最高</th><th class="n">穴子</th><th class="n">伊勢海老</th><th class="n">穴子→伊勢の歩留まり</th></tr>
     <tr><td>247 × 71（元）</td><td class="n">21,664</td><td class="n">44,622</td><td class="n">61本</td><td class="n">4匹</td><td class="n">13.1%</td></tr>
     <tr><td><strong>198 × 71</strong></td><td class="n"><strong>24,858</strong></td><td class="n"><strong>47,392</strong></td><td class="n">79本</td><td class="n"><strong>12匹</strong></td><td class="n"><strong>30.4%</strong></td></tr>
     <tr><td>205 × 85（面積を保つ）</td><td class="n">25,149</td><td class="n">36,350</td><td class="n">33本</td><td class="n">1匹</td><td class="n">6.1%</td></tr>
   </table></div>
-  <p>面白かったのは三行目です。<strong>面積を保ったまま細くした案では、終盤がまったく動きませんでした。</strong>効いていたのは「細い」ことそのものではなく、穴子が桶を横断しなくなって、その隣に大きいネタを並べられるようになったこと。</p>
+  <p>面白かったのは三行目です。<strong>面積を変えずに細くした案だと、終盤はまったく変わりませんでした。</strong>効いていたのは細さそのものより、穴子が桶を横切らなくなって、隣に大きいネタを並べられるようになったことでした。</p>
 
   <h2 class="rv" id="s5">それでも金の桶には届かない</h2>
-  <p>伊勢海老は三倍出るようになりました。でも金の桶はまだゼロ。ここで、別の壁が見えてきます。</p>
-  <p>落ちてくる駒はシャリ・玉子・エビの三種だけ。ガリを差し引くと、<strong>一投下あたりシャリ 2.217 個分</strong>にしかなりません。一方、</p>
+  <p>伊勢海老は三倍出るようになりましたが、金の桶はまだゼロです。ここで別の問題が見えてきました。</p>
+  <p>落ちてくる駒はシャリ・玉子・エビの三種だけなので、ガリを差し引くと<strong>一回落とすごとにシャリ 2.217 個分</strong>にしかなりません。それに対して、作るのに必要な量はこうです。</p>
   <div class="scroll rv"><table>
     <tr><th>作るもの</th><th class="n">シャリ換算</th><th class="n">無駄ゼロでも要る投下数</th></tr>
     <tr><td>穴子 1 本</td><td class="n">256</td><td class="n">115</td></tr>
     <tr><td>伊勢海老 1 匹</td><td class="n">512</td><td class="n">231</td></tr>
     <tr><td><strong>金の桶 1 個</strong></td><td class="n"><strong>1,024</strong></td><td class="n"><strong>462</strong></td></tr>
   </table></div>
-  <p>実測の投下数は中央 280、最長でも 426。<strong>一個も無駄にしなくても手数が足りていませんでした。</strong>伊勢海老の 231 投下がちょうど境目で、百戦で 12 回という実測とも合います。</p>
+  <p>実際に落とした数は中央値で 280、一番多くても 426 でした。<strong>一個も無駄にしなくても手数が足りていなかったんです。</strong>伊勢海老の 231 がちょうど境目で、百戦で 12 回という結果とも合います。</p>
 
-  <h2 class="rv" id="s6">本当の原因は、寿司が大きすぎたこと</h2>
-  <p>スイカゲームでは「双子スイカ」を作る人がいます。あれが成立するのは、最後の果実が箱に対して十分小さいからです。うちはどうか。</p>
+  <h2 class="rv" id="s6">本当の原因は寿司が大きすぎたこと</h2>
+  <p>スイカゲームでは「双子スイカ」を作る人がいます。あれができるのは、最後の果物が箱に対して十分小さいからです。すし積むで計算してみました。</p>
   <pre><code>金の桶を一つ据えたまま、2匹目の伊勢海老を作らないといけない
   金の桶210 + 伊勢海老107 + 伊勢海老107 = 424px  >  使える高さ 302px
   横に並べる  伊勢海老230 × 2 = 460px          >  内寸 336px</code></pre>
-  <p>縦にも横にも入りません。運や腕前の問題ではなく、<strong>入る隙間が存在しない</strong>。</p>
-  <p>そこで、ネタの寸法を<strong>一律 0.8 倍</strong>にしてみました。金の桶の直径が 210 → 168 になり、桶の内寸 336 のちょうど半分になります。</p>
+  <p>縦にも横にも入りません。運や腕前でどうにかなる話ではなく、<strong>そもそも入る隙間がありませんでした</strong>。</p>
+  <p>そこでネタの寸法を<strong>全部 0.8 倍</strong>にしてみました。金の桶の直径が 210 → 168 になって、桶の内寸 336 のちょうど半分になります。</p>
   <div class="scroll rv"><table>
     <tr><th></th><th class="n">中央値</th><th class="n">最高</th><th class="n">金の桶に到達</th><th class="n">伊勢海老に到達</th><th class="n">1戦</th></tr>
     <tr><td>等倍</td><td class="n">24,858</td><td class="n">47,392</td><td class="n">0 / 100戦</td><td class="n">12%</td><td class="n">3.7分</td></tr>
     <tr><td><strong>0.8 倍</strong></td><td class="n"><strong>58,741</strong></td><td class="n"><strong>103,630</strong></td><td class="n"><strong>7%</strong></td><td class="n"><strong>65%</strong></td><td class="n">7.7分</td></tr>
   </table></div>
-  <p>ようやく道が通りました。伊勢海老はほぼ毎回そこまで行き、金の桶も十数戦に一度は出ます。<strong>双子は、それでも六十戦で一度も出ませんでした</strong>、これは失敗ではなく、たぶん正しい状態です。手が届く場所にある伝説になった、ということなので。</p>
+  <p>やっと先まで進めるようになりました。伊勢海老にはほぼ毎回届いて、金の桶も十数戦に一度は出ます。<strong>双子はそれでも六十戦で一度も出ませんでした</strong>が、これはたぶんこれでいいと思っています。頑張れば届くかもしれない、くらいの珍しさになったので。</p>
 
   <h2 class="rv" id="s7">番付も引き直した</h2>
-  <p>点の出方が 2.4 倍になったので、番付の判定値も全部やり直しです。最上段は、金の桶に届いた試合の点が揃って 86,000 以上だったのに合わせて <strong>85,000</strong>。数字は前と同じですが、意味が変わりました。前は誰にも出せない飾りで、いまは「<strong>金の桶を出したら伝説</strong>」です。</p>
+  <p>点の出方が 2.4 倍になったので、番付の判定値も全部やり直しました。最上段は、金の桶に届いた試合の点がどれも 86,000 以上だったのに合わせて <strong>85,000</strong> にしています。数字は前と同じですが、前は誰も届かない飾りだったのが、いまは「<strong>金の桶を出したら伝説</strong>」という意味になりました。</p>
 
   <h2 class="rv" id="s8">出したあとに、もう一度測った</h2>
-  <p>直した状態のまま、公開しているものと同じ中身で<strong>三百戦</strong>まわし直しました。100 戦で見えた形が、そのまま続いています。</p>
+  <p>公開しているものと同じ中身で、<strong>三百戦</strong>まわし直しました。100 戦で見えた傾向はそのまま続いています。</p>
   <div class="scroll rv"><table>
     <tr><th>測ったもの</th><th class="n">三百戦</th></tr>
     <tr><td>点の中央値</td><td class="n">59,305</td></tr>
@@ -146,25 +146,25 @@
     <tr><td>置いた数（中央値）</td><td class="n">589</td></tr>
     <tr><td>いちばん長い連鎖</td><td class="n">10</td></tr>
   </table></div>
-  <p class="note">打ち手は <code>tools/sim/bot.js</code>。合体を最優先し、山が落ち着くまで待ってから置く、という程度のものです。人が遊ぶともっと上手くも下手にもなりますが、直す前と後を同じ物差しで比べるには十分でした。</p>
+  <p class="note">打ち手は <code>tools/sim/bot.js</code> で、合体を最優先して山が落ち着くのを待ってから置くくらいのものです。人が遊べばもっと上手くも下手にもなりますが、直す前と後を同じ条件で比べるには十分でした。</p>
 
-  <h2 class="rv" id="s9">教わったこと</h2>
-  <blockquote>感覚は当たっていた。でも、原因は思っていたところになかった。</blockquote>
-  <p>「穴子がデカすぎる」という違和感は正しかったんです。ただ、穴子を細くしただけでは終盤は動かず、本当の原因は<strong>寿司全体が桶に対して大きすぎたこと</strong>でした。一箇所を疑って直していたら、たぶん永遠に辿り着いていません。</p>
-  <p>三百戦の統計を取るのにかかった時間は、合計で十分ほどです。勘で三回いじって確かめるより、ずっと速くて確かでした。</p>
+  <h2 class="rv" id="s9">分かったこと</h2>
+  <blockquote>感覚は当たっていたけど、原因は思っていたのと別の所にあった。</blockquote>
+  <p>「穴子がデカすぎる」という違和感は正しかったんです。ただ穴子を細くしただけでは終盤は変わらず、本当の原因は<strong>寿司全体が桶に対して大きすぎたこと</strong>でした。穴子だけを疑って直していたら、たぶんずっと気づけなかったと思います。</p>
+  <p>三百戦の統計を取るのにかかったのは合計で十分くらいです。勘で三回いじって遊んで確かめるより、ずっと速くて確実でした。</p>
 
 
-  <h2 class="rv" id="s10">その後（9月10日）：もう一度、変えた</h2>
-  <p>この記事のあと、ゲームを CrazyGames に出して落ちました（くわしくは<a href="/notes/crazygames/">別の記事</a>）。見直したのは、桶の中の緊張が、審査の数分のうちに一度も起きていないことでした。コミットには、こう書いてあります。自動プレイで測ると、一戦は中央値 594 手・7分半。<strong>人が遊べば30分</strong>。桶がいつまでも埋まらず、危ない場面が最後まで来ない、と。</p>
-  <p>変えたのは、段ごとの寸法と面積比は触らずに、「合体して大きくなる感じ」を損なわずに直せる場所だけです。自動プレイで測って選びました。</p>
+  <h2 class="rv" id="s10">その後（9月10日）：もう一度変えた</h2>
+  <p>この記事のあと、ゲームを CrazyGames に出して落ちました（くわしくは<a href="/notes/crazygames/">別の記事</a>）。見直したのは、審査で遊ばれる数分のうちに、桶があふれそうになる場面が一度も来ていないことです。コミットには、自動プレイで測ると一戦は中央値 594 手・7分半で、<strong>人が遊べば30分</strong>、桶がいつまでも埋まらずに危ない場面が最後まで来ない、と書いてあります。</p>
+  <p>変えたのは、段ごとの寸法と面積比には手をつけずに、「合体して大きくなる感じ」を残したまま直せる所だけです。どれも自動プレイで測って選びました。</p>
   <ul>
-    <li><strong>降ってくるネタを、3種から5種に。</strong>シャリ・玉子・エビに、サーモンとマグロを足しました（出る重みは 1:1:2:3:2）。一手で積み上がる量が増えて、中央値が 594 手から 279 手になりました。上の段への到達率も上がっています。</li>
-    <li><strong>桶の形。</strong>縁を 320 から 250 に、高さを 308 から 378 に。遊ぶ場所が画面の 45% から 62% になりました。</li>
-    <li><strong>伊勢海老と金の桶を、さらに 0.89 倍。</strong>穴子から伊勢海老への面積比だけが 1.76 と飛んでいたのが、1.40 に揃いました。金の桶が二つ並ぶときの余りは 0px から 36px になり、<strong>W 金の桶</strong>（金の桶同士の合体）が、実戦で成り立つようになりました。この処理は前からあったのに、300戦で一度も出ていませんでした。</li>
+    <li><strong>降ってくるネタを3種から5種にした。</strong>シャリ・玉子・エビにサーモンとマグロを足しています（出る重みは 1:1:2:3:2）。一手で積み上がる量が増えて、中央値は 594 手から 279 手になり、上の段まで届く割合も上がりました。</li>
+    <li><strong>桶の形を変えた。</strong>縁を 320 から 250 に、高さを 308 から 378 にして、遊ぶ場所が画面の 45% から 62% になりました。</li>
+    <li><strong>伊勢海老と金の桶をさらに 0.89 倍にした。</strong>穴子から伊勢海老への面積比だけ 1.76 と飛んでいたのが 1.40 にそろいました。金の桶が二つ並ぶときの余りが 0px から 36px になって、<strong>W 金の桶</strong>（金の桶同士の合体）が実際に起こせるようになりました。この処理は前からあったのに、300戦で一度も出ていなかったんです。</li>
   </ul>
-  <p>一戦が半分の長さになったぶん、点も約2割下がっています（自動プレイの中央値 59,305 から 46,529）。番付のしきい値は、60戦の分位点から取り直して、前と同じ当たり方（若手 7％・中堅 28％・花板 40％・大将 17％・伝説 8％）に戻しました。W 金の桶の褒美も、8,000 から 25,000 に上げました。金の桶を一つ作るまでの合体だけで、約 34,000 点入るからです。</p>
-  <p>W 金の桶に要る手数は、無駄ゼロでも 275 手です。自動プレイは金の桶一個を理想の約 2.0 倍かけて作るので、自動プレイのままでは届きません（40戦で 0 回）。<strong>山を整えて打てる人だけが届く</strong>、という置き方にしてあります。</p>
-  <p class="note">上の「0.8 倍」の表の数字（中央値 58,741、1戦 7.7 分など）は9月8日の版のものです。いまの数字とは違います。</p>
+  <p>一戦が半分の長さになったので、点も約2割下がっています（自動プレイの中央値 59,305 から 46,529）。番付のしきい値は60戦の分位点から取り直して、前と同じ割合（若手 7％・中堅 28％・花板 40％・大将 17％・伝説 8％）に戻しました。W 金の桶の褒美も 8,000 から 25,000 に上げています。金の桶を一つ作るまでの合体だけで約 34,000 点入るので、それに見合う額にしました。</p>
+  <p>W 金の桶に必要な手数は、無駄ゼロでも 275 手です。自動プレイは金の桶一個を作るのに理想の約 2.0 倍の手数をかけるので、自動プレイのままでは届きません（40戦で 0 回）。<strong>山を整えながら打てる人なら届く</strong>くらいにしてあります。</p>
+  <p class="note">上の「0.8 倍」の表の数字（中央値 58,741、1戦 7.7 分など）は9月8日の版のもので、いまの数字とは違います。</p>
 
   <div class="ad-slot" data-slot="footer" hidden></div>
 <!--/ad-->
@@ -204,7 +204,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/picks/">Picks</a><a href="/calc/">Tools</a><a href="/about/">運営者情報</a><a href="/about/#contact">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -42,7 +42,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/works/#game" style="--i:1">Games</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/calc/" style="--i:3">Tools</a><a href="/en/about/" style="--i:4">About</a><a href="/" hreflang="ja" lang="ja" style="--i:5">日本語</a></nav>
+  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/services/" style="--i:1">Services</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/about/" style="--i:3">About</a><a href="/" hreflang="ja" lang="ja" style="--i:4">日本語</a><a href="/en/contact/" class="nav-cta" style="--i:5">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -52,24 +52,24 @@
   <p class="note"><a href="/notes/webaudio/" hreflang="ja" lang="ja">日本語版</a></p>
 <!--/lang--><!--byline--><p class="note byline">Written by <a href="/en/about/#operator">Koshin</a> (web engineer and app engineer) · published 2026-10-09</p><!--/byline--><p class="lead">Development log of Sushi Stack / October 2026</p>
 
-  <p>The sound of <a href="/en/works/" hreflang="en" lang="en">Sushi Stack</a> uses not a single audio file. <strong>Japanese instruments are synthesized on the spot with the browser’s audio feature (WebAudio)</strong>. The problem was that I had no way to listen while I was building it. So I <strong>measured the waveform and adjusted the volume</strong>. This is written with the numbers left in my commits.</p>
+  <p>The sound of <a href="/en/works/" hreflang="en" lang="en">Sushi Stack</a> doesn't use any audio files. <strong>The Japanese instruments are synthesized live with the browser’s audio API (WebAudio)</strong>. The catch was that I couldn't listen to anything while building it, so I <strong>measured the waveforms and set the volumes from those</strong>. The numbers below are the ones recorded in my commits.</p>
 
   <h2 class="rv" id="s1">Why no audio files</h2>
-  <p>Using external libraries or audio files would break the form where the game is delivered as one file (and works offline). So I synthesized the koto (plucked), taiko, hyoshigi (wooden clappers) and kane (gong) from WebAudio parts and composed the music in the yo scale (a Japanese scale).</p>
+  <p>The game ships as a single file and works offline, and external libraries or audio files would break that. So I built the koto (plucked), taiko, hyoshigi (wooden clappers) and kane (gong) out of WebAudio nodes and wrote the music in the yo scale, a Japanese pentatonic scale.</p>
   <ul>
-    <li><strong>BGM:</strong> played by a look-ahead scheduler built on eighth notes. Its thickness changes in <strong>four steps</strong> with how full the tub is; the more dangerous it gets, the more taiko drums are added.</li>
-    <li><strong>Sound effects:</strong> the number and weight of sounds stack up in this order: merge, chain, otoro, spiny lobster / golden, golden with golden.</li>
-    <li>I added a celebratory phrase for ranking up and for beating a personal best. There is a sound on/off button, and the setting stays on the device.</li>
+    <li><strong>BGM:</strong> a look-ahead scheduler plays it in eighth notes. It gets fuller in <strong>four steps</strong> as the tub fills, adding more taiko the closer you are to losing.</li>
+    <li><strong>Sound effects:</strong> they get more layered and heavier in this order: merge, chain, otoro, spiny lobster / golden, golden with golden.</li>
+    <li>Ranking up or beating your best score plays a short celebration phrase. There's a button to turn sound off, and the device remembers it.</li>
   </ul>
 
   <h2 class="rv" id="s2">I cannot listen, so I measure the waveform</h2>
-  <p>The balance of volume is something you would normally decide by ear. But in this work I could not listen. So I swapped the same synthesis functions onto a render-only audio part (<code>OfflineAudioContext</code>), <strong>wrote the sound out as a waveform, and measured the maximum amplitude (peak)</strong>.</p>
-  <p>The initial state was this:</p>
+  <p>Normally you'd balance volume by ear, but I had no way to hear the output. Instead I ran the same synthesis functions through <code>OfflineAudioContext</code>, which only renders, <strong>exported each sound as a waveform, and measured its peak amplitude</strong>.</p>
+  <p>Here's where things started:</p>
   <ul>
-    <li>The jackpot sound peaked at <strong>1.18</strong>. Above 1.0 the sound clips and distorts.</li>
-    <li>The merge sound was <strong>0.072</strong>. It was buried in the BGM and could not be heard.</li>
+    <li>The jackpot sound peaked at <strong>1.18</strong>. Anything over 1.0 clips and distorts.</li>
+    <li>The merge sound peaked at <strong>0.072</strong>, so quiet the BGM drowned it out.</li>
   </ul>
-  <p>After adjusting, the sound effects lined up like stairs below the BGM peak of <strong>0.179</strong>.</p>
+  <p>After tuning, the effects step up neatly from just below the BGM peak of <strong>0.179</strong>.</p>
   <div class="scroll rv"><table>
     <tr><th>Sound</th><th class="n">Peak</th></tr>
     <tr><td>BGM (reference)</td><td class="n">0.179</td></tr>
@@ -79,30 +79,30 @@
     <tr><td>Golden</td><td class="n">0.85</td></tr>
     <tr><td>Jackpot</td><td class="n">0.81</td></tr>
   </table></div>
-  <p>The distortion is gone, and I can confirm with numbers the order “the more rewarding the sound, the louder.” But whether it <strong>sounds pleasant to the ear</strong> cannot be told by this method.</p>
+  <p>The distortion is gone, and the numbers confirm that bigger rewards get louder sounds. What this method can't tell me is whether it <strong>actually sounds nice</strong>.</p>
 
   <h2 class="rv" id="s3">I re-drew the ranks from measurements, too</h2>
-  <p>The same day I reviewed the rank thresholds. I ran auto-play 12 times and took the score distribution:</p>
+  <p>That same day I went over the rank thresholds. I ran auto-play 12 times and looked at the scores:</p>
   <div class="scroll rv"><table>
     <tr><th>Mode</th><th class="n">Score range</th><th class="n">Moves placed</th></tr>
     <tr><td>Omakase</td><td class="n">12,532 to 22,413</td><td class="n">172 to 267</td></tr>
     <tr><td>Menu</td><td class="n">20,992 to 46,395</td><td class="n">171 to 306</td></tr>
   </table></div>
-  <p>With the earlier criterion (legend = 30,000 points), <strong>an auto-play with no strategy reached the top rank</strong>. So I moved the thresholds above that (0 / 4,000 / 10,000 / 18,000 / 30,000 / 50,000 / 85,000). Menu scores come out about 1.8 times higher, so I stretched them by the same ratio. Both auto-plays now stop at “journeyman,” and <strong>from head chef up, it depends on skill</strong>.</p>
-  <p>The next day I ran 120 games and measured the distribution (apprentice 6%, journeyman 32%, head chef 40%, master 14%, legend 8%). Auto-play is better than people, so it does not fall into the bottom two ranks. Those two are a layout meant to matter when humans play.</p>
+  <p>Under the old thresholds (legend = 30,000 points), <strong>auto-play with no strategy at all made the top rank</strong>. I raised them past that (0 / 4,000 / 10,000 / 18,000 / 30,000 / 50,000 / 85,000), and since Menu scores run about 1.8 times higher, I scaled its thresholds by the same amount. Auto-play now tops out at “journeyman” in both modes, and <strong>head chef and above take real skill</strong>.</p>
+  <p>The next day I ran 120 games to see how the ranks spread out (apprentice 6%, journeyman 32%, head chef 40%, master 14%, legend 8%). Auto-play plays better than most people, so it never lands in the bottom two ranks; those are there for human players.</p>
 
   <h2 class="rv" id="s4">I also changed how chains are shown</h2>
   <ul>
-    <li>I added the chain bonus to Omakase as well. Under the same conditions, the score nearly doubles.</li>
-    <li>A 3-chain happened more than 20 times in a game and had no value. I now show the center-screen notice <strong>from 4-chain</strong> (2- and 3-chains only get floating text and sound).</li>
+    <li>Omakase now gets the chain bonus too, which nearly doubles the score under the same conditions.</li>
+    <li>3-chains happened over 20 times a game, so announcing them meant nothing. The big notice in the middle of the screen now starts <strong>at 4-chain</strong>; 2- and 3-chains just get floating text and a sound.</li>
   </ul>
 
   <h2 class="rv" id="s5">What I learned</h2>
   <blockquote>Even if you cannot listen, you can measure.</blockquote>
   <ul>
-    <li><strong>Decide with numbers what you cannot decide by feel.</strong> Both the audio balance and the ranks were built on measurements.</li>
-    <li><strong>Being measurable is different from being verified.</strong> A waveform tells me whether there is distortion and the order of loudness. It does not tell me whether it is pleasant.</li>
-    <li><strong>Test a “criterion” against something that should break it.</strong> A criterion that let a strategy-less auto-play reach the top rank was not working as a criterion.</li>
+    <li><strong>When I can't judge something by feel, I use numbers.</strong> The audio balance and the ranks both came from measurements.</li>
+    <li><strong>Measuring something isn't the same as checking it.</strong> A waveform shows distortion and which sound is louder, but not whether it sounds good.</li>
+    <li><strong>Throw something at a threshold that ought to fail it.</strong> If auto-play with no strategy can hit the top rank, the threshold isn't doing its job.</li>
   </ul>
   <p class="note">The numbers in this article come from my commit record (September 7 and 8, 2026). The sizes of the pieces changed after those days (<a href="/notes/anago/" hreflang="ja" lang="ja">the conger eel article</a>, in Japanese), so the current score ranges and thresholds differ from what is written here.</p>
 
@@ -119,7 +119,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/en/" hreflang="en" lang="en">English</a><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/about/#contact" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a></nav>
+  <nav><a href="/en/works/" hreflang="en" lang="en">Works</a><a href="/en/services/" hreflang="en" lang="en">Services</a><a href="/en/notes/" hreflang="en" lang="en">Notes</a><a href="/en/calc/" hreflang="en" lang="en">Calculators</a><a href="/en/about/" hreflang="en" lang="en">About</a><a href="/en/contact/" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a><a href="/" hreflang="ja" lang="ja">日本語</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

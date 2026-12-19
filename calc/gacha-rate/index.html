@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -40,16 +40,16 @@
 <a class="skip" href="#main">本文へスキップ</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/works/#game" style="--i:1">Games</a><a href="/notes/" style="--i:2">Notes</a><a href="/picks/" style="--i:3">Picks</a><a href="/calc/" aria-current="page" style="--i:4">Tools</a><a href="/about/" style="--i:5">About</a></nav>
+  <nav aria-label="メイン"><a href="/works/" aria-current="page" style="--i:0">Works</a><a href="/services/" style="--i:1">Services</a><a href="/notes/" style="--i:2">Notes</a><a href="/about/" style="--i:3">About</a><a href="/contact/" class="nav-cta" style="--i:4">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
-  <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/calc/">Tools</a><i aria-hidden="true">›</i><span aria-current="page">ガチャの当たり確率・天井計算機</span></nav>
+  <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/works/">Works</a><i aria-hidden="true">›</i><a href="/calc/">計算機</a><i aria-hidden="true">›</i><span aria-current="page">ガチャの当たり確率・天井計算機</span></nav>
   <h1>ガチャの当たり確率・天井計算機</h1>
   <div class="rule"></div>
   <p class="lead">排出率から、何回で当たる？</p>
 
-  <p>ガチャの<strong>排出率（％）</strong>を入れると、「何回回せば、当たりが出るのか」を計算します。<strong>欲しい個数</strong>と、<strong>天井</strong>（○回で確定）にも対応しています。平均の回数、9 割の人が当たる回数、お金にするといくらか、が出ます。</p>
+  <p>ガチャの<strong>排出率（％）</strong>を入れると、何回回せば当たりが出るかを計算します。<strong>欲しい個数</strong>と<strong>天井</strong>（○回で確定）にも対応しています。平均の回数や 9 割の人が当たる回数、それが金額でいくらになるかが出ます。</p>
 
   <form class="calc" id="calc" onsubmit="return false">
     <label>排出率（％）<input type="number" id="p" min="0.001" max="100" step="any" value="3" inputmode="decimal"></label>
@@ -60,17 +60,17 @@
   </form>
 
   <div class="calc-out" id="out" aria-live="polite"></div>
-  <noscript><p class="note">この計算機は、JavaScript で動きます。</p></noscript>
+  <noscript><p class="note">この計算機は JavaScript で動きます。</p></noscript>
 
-  <h2 class="rv">例：排出率 3％ を、100 回回す</h2>
+  <h2 class="rv">例：排出率 3％ のガチャを 100 回回す</h2>
   <ul>
-    <li>1 つ以上、当たりが出る確率は <strong>95.2%</strong>（1 − 0.97 の 100 乗）。</li>
-    <li>平均では、<strong>約 33.3 回</strong>（1 ÷ 0.03）。半分の人は 23 回までに、9 割の人は 76 回までに、99% の人は 152 回までに当たります。</li>
-    <li>つまり、<strong>「排出率 3％」は「33 回で必ず当たる」ではありません</strong>。100 回回しても、約 5% の人は、一度も当たりません。</li>
+    <li>当たりが 1 つ以上出る確率は <strong>95.2%</strong>（1 − 0.97 の 100 乗）。</li>
+    <li>平均は<strong>約 33.3 回</strong>（1 ÷ 0.03）です。半分の人は 23 回まで、9 割の人は 76 回まで、99% の人は 152 回までに当たります。</li>
+    <li><strong>「排出率 3％」でも 33 回で必ず当たるわけではありません</strong>。100 回回しても約 5% の人は一度も当たりません。</li>
   </ul>
 
   <h2 class="rv">早見表：排出率ごとの回数（天井なし、1 個）</h2>
-  <p>欲しいものが 1 個で、天井が無いときの、この計算機の答えです。</p>
+  <p>欲しいものが 1 個で天井がない場合の計算結果です。</p>
   <div class="scroll rv"><table>
     <thead><tr><th>排出率</th><th>平均</th><th>半分が当たる</th><th>9 割が当たる</th><th>99% が当たる</th><th>100 回で、一度も当たらない確率</th></tr></thead>
     <tbody>
@@ -83,7 +83,7 @@
       <tr><td>10%</td><td>10.0 回</td><td>7 回</td><td>22 回</td><td>44 回</td><td>0.0%</td></tr>
     </tbody>
   </table></div>
-  <p>平均が「100 回」でも、半分の人は 69 回までに当たります。平均は、運の悪い人に引っ張られて、真ん中より大きくなります。「平均の回数だけ回せば、当たる」とは限らず、そこまでに当たっていない人が、約 37%（1% のとき）います。</p>
+  <p>平均が「100 回」でも、半分の人は 69 回までに当たります。平均は運の悪い人に引っ張られるので、真ん中の人より大きくなります。平均の回数だけ回せば当たるとは限らず、1% のときはそこまでに当たっていない人が約 37% います。</p>
 
   <h2 class="rv">天井があると、どれだけ変わるか</h2>
   <div class="scroll rv"><table>
@@ -95,25 +95,25 @@
       <tr><td>0.7%</td><td>300 回</td><td>125.5 回</td><td>99 回</td><td>300 回</td><td>12.2%</td></tr>
     </tbody>
   </table></div>
-  <p>排出率が低く、天井が近いほど、「天井まで行く人」が多くなります。0.6% で天井 80 回なら、半分以上（62.2%）の人は、天井まで行って、天井で確定します。排出率が高く、天井が遠い（3% で 90 回）と、天井まで行く人は、6.6% だけです。天井があるかどうかを見るときは、「天井が何回か」より、「その回数まで、どれくらいの人が行くか」を見ると、実際の重さが分かります。</p>
+  <p>排出率が低くて天井が近いほど、天井まで行く人が増えます。0.6% で天井 80 回なら、半分以上（62.2%）の人が天井まで行って確定させることになります。排出率が高くて天井が遠い場合（3% で 90 回）は、天井まで行く人は 6.6% だけです。天井を見るときは、天井が何回かよりも、そこまで行く人がどれくらいいるかを見ると、実際の重さがわかります。</p>
 
   <h2 class="rv">しくみ</h2>
   <ul>
-    <li><strong>天井が無いとき：</strong>1 つ当たるまでの回数は、1 回ごとの確率 <em>p</em> で決まる「当たるまでの回数」の分布です。欲しい個数が <em>k</em> なら、<em>k</em> 個目が <em>t</em> 回目に当たる確率は、<em>C(t−1, k−1) × p<sup>k</sup> × (1−p)<sup>t−k</sup></em> です。平均は <em>k ÷ p</em>。</li>
-    <li><strong>天井があるとき：</strong><em>N</em> 回目まで当たりが出なければ、<em>N</em> 回目は必ず当たり、当たったら数え直す、という前提です。1 個ぶんの回数の分布を作って、<em>k</em> 個ぶん重ねています。平均は <em>k × (1 − (1−p)<sup>N</sup>) ÷ p</em>。</li>
+    <li><strong>天井がないとき：</strong>1 つ当たるまでの回数は、1 回ごとの確率 <em>p</em> で決まる「当たるまでの回数」の分布になります。欲しい個数が <em>k</em> なら、<em>k</em> 個目が <em>t</em> 回目に当たる確率は、<em>C(t−1, k−1) × p<sup>k</sup> × (1−p)<sup>t−k</sup></em> です。平均は <em>k ÷ p</em>。</li>
+    <li><strong>天井があるとき：</strong><em>N</em> 回目まで当たりが出なければ <em>N</em> 回目は必ず当たり、当たったらカウントがリセットされる前提です。1 個ぶんの回数の分布を作って、<em>k</em> 個ぶん重ねています。平均は <em>k × (1 − (1−p)<sup>N</sup>) ÷ p</em>。</li>
   </ul>
-  <p>計算の正しさは、別の方法でも確かめました。排出率 3％・天井 90 回、排出率 0.6％・天井 80 回、排出率 3％で 3 個、排出率 1％・天井 100 回で 2 個、排出率 2％で 5 個を、それぞれコンピューターで 20 万人ぶん引かせて、平均と、半分・9 割・99% の人の回数を、この計算機と照らしました。どれも、一致しました（20 万人の試行のばらつきの範囲です）。</p>
+  <p>計算が合っているかは別の方法でも確認しました。排出率 3％・天井 90 回、排出率 0.6％・天井 80 回、排出率 3％で 3 個、排出率 1％・天井 100 回で 2 個、排出率 2％で 5 個を、それぞれコンピューターで 20 万人ぶん引かせました。平均と、半分・9 割・99% の人の回数をこの計算機と比べたところ、どれも一致しました（20 万人の試行のばらつきの範囲内です）。</p>
 
   <h2 class="rv">この計算が当てはまらないとき</h2>
   <ul>
-    <li><strong>排出率は、公表されている数字をそのまま入れる</strong>前提です。公表の数字が、実際と同じかどうかは、この計算機には分かりません。</li>
-    <li><strong>毎回、同じ確率</strong>で、前の結果とは関係なく決まる前提です。回数に応じて確率が上がるゲーム（天井の前に、少しずつ確率が上がるもの）は、対応していません。</li>
-    <li>天井は「○回目で確定、当たったら数え直す」だけです。「天井で、別のものと交換できる」「天井を次に持ち越せる」といった仕組みは、含みません。</li>
-    <li>ピックアップ（特定のキャラが出やすい）や、複数の当たりが混ざる場合は、「欲しいものの排出率」を入れてください。</li>
-    <li>これは、確率の計算です。必ず当たる、という意味ではありません。使いすぎには、気をつけてください。</li>
+    <li><strong>排出率は公表されている数字をそのまま入れる</strong>前提です。公表の数字が実際と同じかどうかは、この計算機ではわかりません。</li>
+    <li><strong>毎回同じ確率</strong>で、前の結果と関係なく決まる前提です。天井の手前で少しずつ確率が上がるような、回数に応じて確率が変わるゲームには対応していません。</li>
+    <li>天井は「○回目で確定、当たったらリセット」だけを扱います。天井で別のものと交換できる仕組みや、天井を次に持ち越せる仕組みは入っていません。</li>
+    <li>ピックアップ（特定のキャラが出やすい）や当たりが何種類もある場合は、欲しいものの排出率を入れてください。</li>
+    <li>あくまで確率の計算なので、必ず当たるという意味ではありません。使いすぎには気をつけてください。</li>
   </ul>
 
-  <p class="note">全種類を集めるときの計算は、<a href="/calc/gacha/">ガチャのコンプリート計算機</a>にあります。</p>
+  <p class="note">全種類を集めたいときは<a href="/calc/gacha/">ガチャのコンプリート計算機</a>で計算できます。</p>
 
   <script src="/calc/i18n.js" defer></script>
   <script src="/calc/gacha-rate/rate.js" defer></script>
@@ -124,7 +124,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/picks/">Picks</a><a href="/calc/">Tools</a><a href="/about/">運営者情報</a><a href="/about/#contact">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

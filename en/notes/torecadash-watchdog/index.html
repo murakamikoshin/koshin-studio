@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -42,7 +42,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/works/#game" style="--i:1">Games</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/calc/" style="--i:3">Tools</a><a href="/en/about/" style="--i:4">About</a><a href="/" hreflang="ja" lang="ja" style="--i:5">日本語</a></nav>
+  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/services/" style="--i:1">Services</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/about/" style="--i:3">About</a><a href="/" hreflang="ja" lang="ja" style="--i:4">日本語</a><a href="/en/contact/" class="nav-cta" style="--i:5">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -53,18 +53,18 @@
 <!--/lang--><!--byline--><p class="note byline">Written by <a href="/en/about/#operator">Koshin</a> (web engineer and app engineer) · published 2026-10-09</p><!--/byline--><p class="lead">Development log of Torecadash / October 2026</p>
   <!--sunset--><p class="note"><strong>Toreca Dash ended its service on November 22, 2026.</strong> It is no longer available on the App Store. This article stays up as a development log.</p><!--/sunset-->
 
-  <p>For my iOS app, Torecadash, I received a report: “the app crashes a lot.” Reading the device log, I found that <strong>the app froze and was force-quit by the OS</strong>. The cause was that it recounted 951 articles every time the screen was redrawn. This is written from my commit history.</p>
+  <p>Someone reported that my iOS app Torecadash “crashes a lot.” When I read the device log, it turned out <strong>the app was freezing and the OS was killing it</strong>. It was reprocessing 951 articles every time the screen redrew. I wrote this up from my commit history.</p>
 
   <h2 class="rv" id="s1">What the log showed</h2>
-  <p>The hang log from the device had the exit code <code>0x8BADF00D</code> and the line <code>Failed to terminate gracefully after 5.0s</code>. It means <strong>the OS (the watchdog) killed an app that did not respond within 5 seconds</strong>. The main thread was stuck in processing that went through <code>NSKeyedArchiver</code>. The device was also hot (Thermal State: serious), so work that normally finishes instantly took more than 5 seconds.</p>
+  <p>The hang log had the exit code <code>0x8BADF00D</code> and the line <code>Failed to terminate gracefully after 5.0s</code>, which means <strong>the watchdog in the OS killed the app for not responding within 5 seconds</strong>. The main thread was stuck in work that went through <code>NSKeyedArchiver</code>. The phone was also running hot (Thermal State: serious), so something that normally takes no time at all went past 5 seconds.</p>
 
   <h2 class="rv" id="s2">The real cause</h2>
-  <p>What froze was the list of product articles in the “Following” tab, in a case with 951 articles.</p>
-  <p>The article list (<code>articles</code>) was <strong>just a computed property</strong>. SwiftUI evaluates the view (<code>body</code>) many times, even when the article data has not changed. Each time, <strong>it redid four filters, a transformation and a sort over 951 articles on the main thread</strong>.</p>
-  <p>Normally this finishes instantly, so you do not notice. Only when the device slows down from heat does it exceed 5 seconds and get killed.</p>
+  <p>The freeze happened in the product article list on the “Following” tab, for a user with 951 articles.</p>
+  <p>The list (<code>articles</code>) was <strong>a plain computed property</strong>. SwiftUI evaluates the view (<code>body</code>) over and over, even when the data hasn't changed, and every time <strong>it ran four filters, a transform, and a sort over all 951 articles on the main thread</strong>.</p>
+  <p>Usually that's fast enough that nobody notices. It only goes over 5 seconds and gets killed when heat slows the phone down.</p>
 
   <h2 class="rv" id="s3">The fix</h2>
-  <p>I changed it to recompute on a background thread <strong>only when something actually changes</strong>: the article data, the receive mode, or the sort option. The result goes into a state for display (<code>displayArticles</code>, <code>@State</code>), so the main thread is no longer blocked.</p>
+  <p>Now it recomputes on a background thread, and <strong>only when one of its inputs changes</strong> (the article data, the receive mode, or the sort option). The result is stored in display state (<code>displayArticles</code>, <code>@State</code>), so the main thread doesn't get blocked anymore.</p>
   <pre><code>// (Illustration only. Not the actual code.)
 // Before: every time body is evaluated
 var articles: [Article] { fetched.filter…filter…map…sorted }
@@ -74,12 +74,12 @@ var articles: [Article] { fetched.filter…filter…map…sorted }
 // recompute when fetchedArticles / receiveMode / sortOption change</code></pre>
 
   <h2 class="rv" id="s4">What I have not verified</h2>
-  <p>The only verification recorded in the commit is that <code>xcodebuild</code> succeeded (BUILD SUCCEEDED). <strong>There is no record that the freeze is gone on a real device.</strong> A hot device is hard to reproduce, so it is not easy to check. In this article I write “I identified the cause and changed the approach,” not “I fixed it.”</p>
+  <p>All the commit records is that <code>xcodebuild</code> passed (BUILD SUCCEEDED). <strong>There is no record that the freeze is gone on a real device.</strong> An overheating phone is hard to reproduce, so it isn't easy to test. That's why I say here that I found the cause and changed the approach, not that I fixed it.</p>
 
   <h2 class="rv" id="s5">What I learned</h2>
   <blockquote>Work that is instant on a normal day stops the app on a slow day.</blockquote>
-  <p>Computed properties are easy to write. But if you put one where it runs on every redraw, it gets slower in proportion to the amount of data. 951 items is not a small number. The obvious lesson, “decide where to put things by how often they are called,” came from a real device log.</p>
-  <p class="note">This article was written from the commit record (October 5, 2026).</p>
+  <p>Computed properties are easy to write, but put one somewhere that runs on every redraw and it slows down as the data grows. 951 items isn't a small list. “Think about how often code gets called before deciding where it goes” sounds obvious, but I only took it to heart after reading a real device log.</p>
+  <p class="note">I wrote this from my commit history (October 5, 2026).</p>
 
   <p class="note">This is the English version of <a href="/notes/torecadash-watchdog/" hreflang="ja" lang="ja">the original Japanese article</a>.</p>
 
@@ -94,7 +94,7 @@ var articles: [Article] { fetched.filter…filter…map…sorted }
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/en/" hreflang="en" lang="en">English</a><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/about/#contact" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a></nav>
+  <nav><a href="/en/works/" hreflang="en" lang="en">Works</a><a href="/en/services/" hreflang="en" lang="en">Services</a><a href="/en/notes/" hreflang="en" lang="en">Notes</a><a href="/en/calc/" hreflang="en" lang="en">Calculators</a><a href="/en/about/" hreflang="en" lang="en">About</a><a href="/en/contact/" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a><a href="/" hreflang="ja" lang="ja">日本語</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

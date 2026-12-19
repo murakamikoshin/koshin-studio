@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -42,7 +42,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/works/#game" style="--i:1">Games</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/calc/" style="--i:3">Tools</a><a href="/en/about/" style="--i:4">About</a><a href="/" hreflang="ja" lang="ja" style="--i:5">日本語</a></nav>
+  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/services/" style="--i:1">Services</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/about/" style="--i:3">About</a><a href="/" hreflang="ja" lang="ja" style="--i:4">日本語</a><a href="/en/contact/" class="nav-cta" style="--i:5">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -52,75 +52,75 @@
   <p class="note"><a href="/notes/negaeri-online/" hreflang="ja" lang="ja">日本語版</a></p>
 <!--/lang--><!--byline--><p class="note byline">Written by <a href="/en/about/#operator">Koshin</a> (web engineer and app engineer) · published 2026-10-17</p><!--/byline--><p class="lead">Development log of Negaeri Shogi / September 2026</p>
 
-  <p><a href="/en/works/negaeri-shogi/">Negaeri Shogi</a> has online play against strangers, with no sign-up or login. Press a button and you are matched with someone else who is waiting.</p>
-  <p>The first rule I set for an online game was: <strong>trust nothing the client says</strong>. A client can be rewritten by its owner. It can send lies: “the board is like this”, “I have 2 minutes left”, “I won”. This article records how I built the server so those lies do not matter. Numbers and mechanisms are the real values in the server code.</p>
-  <p class="note">This is a record of the mechanism. Balance between human players is still not verified enough (see <a href="/en/notes/negaeri-balance/">how I set the rules by AI-vs-AI play</a>).</p>  <h2 class="rv" id="s1">Principle: the server decides; the client only asks</h2>
-  <p>A client can send only three kinds of message:</p>
+  <p><a href="/en/works/negaeri-shogi/">Negaeri Shogi</a> has online play against strangers, with no sign-up or login. You press a button and get matched with whoever else is waiting.</p>
+  <p>The first rule I set for online play was to <strong>trust nothing the client says</strong>. Whoever owns the client can rewrite it and have it send lies like “the board is like this”, “I have 2 minutes left” or “I won”. Here's how I built the server so those lies don't matter. The numbers and mechanisms below are taken straight from the server code.</p>
+  <p class="note">This page covers how it works. Balance between human players is still not verified enough (see <a href="/en/notes/negaeri-balance/">how I set the rules by AI-vs-AI play</a>).</p>  <h2 class="rv" id="s1">The server decides and the client only asks</h2>
+  <p>The client can send just three kinds of message:</p>
   <ul>
     <li><code>join</code>: join this match (with a signed identity token).</li>
     <li><code>move</code>: play this move.</li>
     <li><code>resign</code>: resign.</li>
   </ul>
-  <p>It cannot send the board, the remaining time or the result. A received move is checked against the server’s own board by the rules engine, the same file the screen uses. <strong>Because the rules are written in one place</strong>, a move the screen allows can never be “illegal” on the server.</p>
+  <p>It has no way to send the board, the remaining time or the result. When a move comes in, the rules engine checks it against the server’s own board, and that engine is the same file the screen uses. <strong>Because the rules are written in one place</strong>, the server never rejects a move the screen allowed.</p>
 
-  <h2 class="rv" id="s2">One match = one small server</h2>
-  <p>The server runs on Cloudflare Workers. One match is handled by one Durable Object (a small server that keeps state), and both players connect to it over a WebSocket. The match’s progress (moves and clocks) is saved the moment each move is committed.</p>
-  <p>A Durable Object sleeps when idle. When it wakes it <strong>replays the saved moves from the start to rebuild the board</strong>. Saving only the moves is less likely to drift than saving the board.</p>
+  <h2 class="rv" id="s2">Each match gets its own small server</h2>
+  <p>The server runs on Cloudflare Workers. Each match lives in one Durable Object (a small server that keeps state), and both players connect to it over a WebSocket. Moves and clocks are saved as soon as each move is committed.</p>
+  <p>A Durable Object goes to sleep when idle, and when it wakes up it <strong>replays the saved moves from the start to rebuild the board</strong>. Storing just the moves is less prone to drift than storing the board itself.</p>
 
   <h2 class="rv" id="s3">What the server does when a move arrives</h2>
   <ol>
-    <li><strong>Check for a timeout first.</strong> If the player to move has used all their time, the move is not accepted and they lose on time.</li>
-    <li><strong>Check whose turn it is.</strong> A move out of turn gets “it is not your turn”.</li>
+    <li><strong>Check for a timeout first.</strong> If the player to move is out of time, the move is refused and they lose on time.</li>
+    <li><strong>Check whose turn it is.</strong> A move sent out of turn gets back “it is not your turn”.</li>
     <li><strong>Validate with the rules.</strong> An illegal move makes <strong>that player lose</strong> (reason: illegal move).</li>
-    <li><strong>Apply the move.</strong> Advance the board, append the move, advance the clock, save.</li>
-    <li><strong>Tell both players.</strong> The move, the order of flipped pieces, the chain count and the new clocks.</li>
+    <li><strong>Apply the move.</strong> Update the board, add the move to the list, update the clock and save.</li>
+    <li><strong>Tell both players.</strong> They get the move, the order the pieces flipped in, the chain count and the new clocks.</li>
   </ol>
-  <p>An illegal move is not dropped silently; it loses the game.</p>
+  <p>An illegal move isn't quietly ignored. It costs you the game.</p>
 
   <h2 class="rv" id="s4">Only the server holds the clock</h2>
-  <p>Each player gets <strong>3 minutes, plus 5 seconds per move</strong> (Fischer clock). The clock lives only on the server; the time on the screen is just a display of what the server sent.</p>
+  <p>Each player gets <strong>3 minutes, plus 5 seconds per move</strong> (Fischer clock). Only the server keeps the clock. The time on screen just shows what the server last sent.</p>
   <pre><code>// when a move is committed
 const used = now - clock.turnStartedAt;
 clock.remaining[mover] = Math.max(0, clock.remaining[mover] - used) + INCREMENT_MS;
 clock.turnStartedAt = now;</code></pre>
-  <p>Subtract the time used, add 5 seconds, start the other side’s turn. <code>Math.max(0, …)</code> keeps it from going below 0.</p>
-  <p>The other problem is <strong>who notices a timeout when nobody moves</strong>. If the opponent sends nothing, the server does nothing. So I use an alarm (the server is woken at a given time). The next wake time is the earlier of “the moment the player to move runs out” and “the moment the disconnect grace ends”, and at least 1 second ahead.</p>
+  <p>It subtracts the time used, adds 5 seconds and starts the other player’s turn. <code>Math.max(0, …)</code> stops it from going below 0.</p>
+  <p>There's a second problem: <strong>who notices a timeout when nobody moves</strong>? If no message arrives, the server never runs. So I set an alarm, which wakes the server at a set time. The next wake time is whichever comes first of “the player to move runs out” and “the disconnect grace period ends”, and it's always at least 1 second ahead.</p>
 
   <h2 class="rv" id="s5">A disconnect gets 30 seconds</h2>
-  <p>Mobile connections drop. Losing on a momentary dropout would be harsh, so even after a disconnect the server <strong>waits 30 seconds</strong>. The opponent is told that the player left and how long the wait is. If the player returns in time, play resumes; the server resends all moves and clock state (a sync) so the screen catches up. If not, they lose on time.</p>
-  <p>If the same person reopens the same match on another screen, <strong>the older connection is closed</strong>, so two screens cannot send different moves.</p>
+  <p>Phone connections drop all the time, and losing a game to a brief dropout would be harsh. So after a disconnect the server <strong>waits 30 seconds</strong>, and the opponent sees that the player left and how long the wait is. If the player comes back in time, the server resends every move and the clock state (a sync) so their screen catches up, and play continues. Otherwise they lose on time.</p>
+  <p>If the same person opens the match on another screen, <strong>the older connection is closed</strong>. That way two screens can't send conflicting moves.</p>
 
   <h2 class="rv" id="s6">Identifying people without sign-up</h2>
-  <p>With no login, the server must prove “you are that ID”. It issues an ID and signs it with a <strong>secret key (HMAC-SHA256)</strong>, giving a token of the form “ID.signature”. The client stores it.</p>
-  <p>To pose as another ID you need that ID’s valid signature, which you cannot make without the key. Signatures are compared with a <strong>comparison that checks every character to the end</strong>. An ordinary comparison stops at the first different character, and the timing difference can leak the signature.</p>
-  <p>The token is valid only while it stays on the device. Clearing the device’s data makes you a new person. It is the trade-off for not requiring registration.</p>
+  <p>Without logins, the server still needs to know that you really are that ID. It hands out an ID and signs it with a <strong>secret key (HMAC-SHA256)</strong>, which gives a token shaped like “ID.signature” that the client keeps.</p>
+  <p>Pretending to be someone else would take a valid signature for their ID, and you can't make one without the key. I compare signatures with a <strong>comparison that checks every character to the end</strong>, because a normal comparison stops at the first mismatch and the timing difference can leak the signature.</p>
+  <p>The token only works while it's on the device, so clearing the device’s data turns you into a new player. That's the price of not asking people to register.</p>
 
-  <h2 class="rv" id="s7">Matchmaking: start close in rating, widen the longer you wait</h2>
-  <p>It matches players with close ratings. It starts at <strong>±100</strong> and widens the allowed gap by <strong>100</strong> every <strong>10 seconds</strong> of waiting: a compromise between not making people wait and matching similar strength.</p>
-  <p>Two players are paired if the gap fits <em>either</em> player’s allowed range, so the one waiting longer takes priority and no one waits forever. With several waiting, it goes from the longest wait and picks the closest rating.</p>
-  <p>The lower-rated player gets the first move. The first move is slightly stronger, so the weaker player holds the stronger side, partly cancelling the gap.</p>
+  <h2 class="rv" id="s7">Matchmaking: close ratings first, wider the longer you wait</h2>
+  <p>It tries to pair players with similar ratings. The allowed gap starts at <strong>±100</strong> and grows by <strong>100</strong> for every <strong>10 seconds</strong> of waiting. I wanted similar strength without making people wait long, and this was the compromise.</p>
+  <p>Two players get paired if the gap fits <em>either</em> player’s allowed range. The person who has waited longer effectively gets priority, and nobody waits forever. When several people are waiting, it starts with whoever has waited longest and picks the closest rating for them.</p>
+  <p>The lower-rated player moves first. Moving first is a slight advantage, so giving it to the weaker player makes up for part of the gap.</p>
 
-  <h2 class="rv" id="s8">Ratings: Elo, using pre-match numbers</h2>
-  <p>Ratings use Elo, starting at 1500. The expected score is:</p>
+  <h2 class="rv" id="s8">Ratings: Elo, computed from pre-match numbers</h2>
+  <p>Ratings are Elo and start at 1500. The expected score is:</p>
   <pre><code>1 / (1 + 10 ** ((opponentRating - myRating) / 400))</code></pre>
-  <p>The step size (K) is large while you have few games: 40 up to 30 games, 20 up to 100, then 10, so ratings approach true strength quickly.</p>
-  <p>What I took care over: <strong>do not update the two ratings one after the other</strong>. Updating one first and then computing the other uses the opponent’s updated rating, which is unfair. Both use <strong>pre-match ratings</strong>.</p>
-  <p>Only players with <strong>10 or more games</strong> appear on the ranking, to avoid someone playing once and parking at a lucky rating.</p>
+  <p>The step size (K) is big while you've played only a few games: 40 up to 30 games, 20 up to 100, and 10 after that. New players reach their real level faster that way.</p>
+  <p>One thing I was careful about: <strong>do not update the two ratings one after the other</strong>. If you update one player and then compute the other, the second calculation uses an opponent rating that has already changed, which isn't fair. Both are computed from <strong>pre-match ratings</strong>.</p>
+  <p>The ranking only lists players with <strong>10 or more games</strong>, so nobody can win once and sit on a lucky rating.</p>
 
   <h2 class="rv" id="s9">How I check it</h2>
   <ul>
-    <li><strong>Unit tests:</strong> 126 tests cover rules, AI, clocks, rating, matchmaking and signatures.</li>
-    <li><strong>End-to-end tests:</strong> there are tests that open two browsers and make an online match happen, and tests that connect directly to the server.</li>
+    <li><strong>Unit tests:</strong> 126 tests covering the rules, the AI, clocks, ratings, matchmaking and signatures.</li>
+    <li><strong>End-to-end tests:</strong> some open two browsers and play an online match between them, and others talk to the server directly.</li>
   </ul>
-  <p>Not yet verified: behaviour with many strangers playing, and whether the first-player edge (<a href="/en/notes/negaeri-balance/">61% in AI-vs-AI play</a>) is the same for humans.</p>
+  <p>Not yet verified: how it behaves with lots of strangers playing, and whether the first-player edge (<a href="/en/notes/negaeri-balance/">61% in AI-vs-AI play</a>) is the same for humans.</p>
 
   <h2 class="rv" id="s10">What I learned</h2>
-  <blockquote>Everything a client reports is a request. The server decides.</blockquote>
+  <blockquote>Treat everything the client sends as a request, and let the server make the call.</blockquote>
   <ul>
-    <li><strong>The server holds the clock, the board and the result.</strong> Anything you give the client can be rewritten.</li>
-    <li><strong>Use the same rules for the screen and the server.</strong> Separate copies drift apart.</li>
-    <li><strong>Assume connections break.</strong> Decide the wait and the restore beforehand.</li>
-    <li><strong>Updating in sequence is unfair.</strong> Compute ratings from pre-match numbers.</li>
+    <li><strong>The server holds the clock, the board and the result.</strong> Whatever you leave to the client can be tampered with.</li>
+    <li><strong>Use the same rules for the screen and the server.</strong> Two copies will drift apart sooner or later.</li>
+    <li><strong>Assume connections break.</strong> Work out how long to wait and how to restore before it happens.</li>
+    <li><strong>Updating one rating after the other is unfair.</strong> Compute both from pre-match numbers.</li>
   </ul>
 
   <p class="note">This is the English version of <a href="/notes/negaeri-online/" hreflang="ja" lang="ja">the original Japanese article</a>.</p>
@@ -137,7 +137,7 @@ clock.turnStartedAt = now;</code></pre>
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/en/" hreflang="en" lang="en">English</a><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/about/#contact" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a></nav>
+  <nav><a href="/en/works/" hreflang="en" lang="en">Works</a><a href="/en/services/" hreflang="en" lang="en">Services</a><a href="/en/notes/" hreflang="en" lang="en">Notes</a><a href="/en/calc/" hreflang="en" lang="en">Calculators</a><a href="/en/about/" hreflang="en" lang="en">About</a><a href="/en/contact/" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a><a href="/" hreflang="ja" lang="ja">日本語</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

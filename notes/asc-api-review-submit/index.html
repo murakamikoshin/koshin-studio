@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -38,21 +38,21 @@
 <a class="skip" href="#main">本文へスキップ</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/works/#game" style="--i:1">Games</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/picks/" style="--i:3">Picks</a><a href="/calc/" style="--i:4">Tools</a><a href="/about/" style="--i:5">About</a></nav>
+  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/services/" style="--i:1">Services</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/about/" style="--i:3">About</a><a href="/contact/" class="nav-cta" style="--i:4">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/notes/">Notes</a><i aria-hidden="true">›</i><span aria-current="page">Mac を開かずに App Store の審査に出す：App Store Connect API で、版の作成・49言語の新機能の文・ビルド待ち・提出までを GitHub Actions に任せる</span></nav>
   <h1>Mac を開かずに App Store の審査に出す：App Store Connect API で、版の作成・49言語の新機能の文・ビルド待ち・提出までを GitHub Actions に任せる</h1>  <div class="rule"></div><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-12-14</p><!--/byline--><p class="lead">なぞってラン 開発の記録 ／ 2026年12月</p>
 
-  <p>「なぞってラン」は、止まらずに走り続ける棒人間のために、指でコースを描き続ける iPhone ゲームです。手元の Mac は古く（2017年の機種で、Xcode 15.2 まで）、いまの Xcode でビルドすることができません。そこでビルドは GitHub Actions の macOS ランナーで行い、TestFlight に送るところまでを自動にしていました。</p>
-  <p>残っていたのは、<strong>審査に出す作業</strong>です。App Store Connect の画面で新しい版を作り、言語ごとに「このバージョンの新機能」を書き、処理が終わったビルドを選び、審査に出す。対応している言語が49あると、新機能の文を入れるだけで画面を49回切り替えることになります。</p>
-  <p>この記事は、これを <strong>1行の JSON を push するだけ</strong>にした仕組みの記録です。App Store Connect API を、ライブラリを使わず Node.js の <code>fetch</code> で呼ぶ108行のスクリプトで、そのまま自分のアプリに持っていける形で書きました。</p>
-  <p class="note">この記事は、line-dash リポジトリ（なぞってラン）の 2026 年 12 月 6 日のコミット <code>fc77be1</code>（審査の状態確認・提出のワークフロー）・<code>9920823</code>・<code>71f6e61</code>（1.0.2 のビルド10を審査に出す依頼）に入っているコードから書いています。このワークフローが実際に何分で終わったかなど、実行の記録は見ていません。API の名前と値は、スクリプトで使っているものをそのまま書いています。</p>
+  <p>「なぞってラン」は、止まらずに走り続ける棒人間のために指でコースを描き続ける iPhone ゲームです。手元の Mac は古い（2017年の機種で、Xcode 15.2 まで）ので、いまの Xcode ではビルドできません。なのでビルドは GitHub Actions の macOS ランナーでやって、TestFlight に送るところまでは自動にしていました。</p>
+  <p>残っていたのが<strong>審査に出す作業</strong>です。App Store Connect の画面で新しい版を作って、言語ごとに「このバージョンの新機能」を書いて、処理が終わったビルドを選んで審査に出します。対応している言語が49あるので、新機能の文を入れるだけで画面を49回切り替えることになります。</p>
+  <p>これを<strong>1行の JSON を push するだけ</strong>で済むようにしたので、その仕組みを書きます。App Store Connect API をライブラリなしで Node.js の <code>fetch</code> から呼ぶ108行のスクリプトで、ほかのアプリにもそのまま持っていけるように書きました。</p>
+  <p class="note">この記事は、line-dash リポジトリ（なぞってラン）の 2026 年 12 月 6 日のコミット <code>fc77be1</code>（審査の状態確認・提出のワークフロー）・<code>9920823</code>・<code>71f6e61</code>（1.0.2 のビルド10を審査に出す依頼）に入っているコードから書いています。このワークフローが実際に何分で終わったかなど、実行の記録は見ていません。API の名前と値はスクリプトで使っているものをそのまま書いています。</p>
 <!--toc-->
-  <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">全体の流れ：ビルドと審査を、別のワークフローに分ける</a></li><li><a href="#s2">認証：ES256 の JWT を自分で作る（20分で切れるので作り直す）</a></li><li><a href="#s3">手順1：版を作る。編集できる版があれば、番号を書き換えて使う</a></li><li><a href="#s4">手順2：新機能の文を、言語の対応表で49言語に入れる</a></li><li><a href="#s5">手順3：ビルドの処理が終わるのを、1分おきに最大60分待つ</a></li><li><a href="#s6">手順4：審査に出す（提出の箱を作り、版を入れ、送る）</a></li><li><a href="#s7">このスクリプトが触らないもの</a></li><li><a href="#s8">自分のアプリに持っていくときに確かめる5つ</a></li></ol></nav>
+  <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">全体の流れ：ビルドと審査を別のワークフローに分ける</a></li><li><a href="#s2">認証：ES256 の JWT を自分で作る（20分で切れるので作り直す）</a></li><li><a href="#s3">手順1：版を作る（編集できる版があれば番号を書き換えて使う）</a></li><li><a href="#s4">手順2：言語の対応表を使って新機能の文を49言語に入れる</a></li><li><a href="#s5">手順3：ビルドの処理が終わるまで1分おきに最大60分待つ</a></li><li><a href="#s6">手順4：審査に出す（提出の箱を作って版を入れて送る）</a></li><li><a href="#s7">このスクリプトが触らないもの</a></li><li><a href="#s8">ほかのアプリで使うときに確認したい5つ</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">全体の流れ：ビルドと審査を、別のワークフローに分ける</h2>
+  <h2 class="rv" id="s1">全体の流れ：ビルドと審査を別のワークフローに分ける</h2>
   <div class="scroll rv"><table>
     <thead><tr><th>ワークフロー</th><th>動くきっかけ</th><th>すること</th><th>ランナー</th></tr></thead>
     <tbody>
@@ -60,11 +60,11 @@
       <tr><td>Review</td><td><code>submit-review</code> ブランチへの push</td><td>版を作る・新機能の文・ビルドを待って選ぶ・審査に出す</td><td>Ubuntu</td></tr>
     </tbody>
   </table></div>
-  <p>分けた理由は2つあります。審査のほうは API を呼ぶだけなので、<strong>Xcode の入った macOS のランナーが要らない</strong>こと（macOS のランナーは、動かすたびに少しお金がかかります）。もう1つは、ビルドが TestFlight に届いてから「審査に出してよい」と判断するまでに、実機で確かめる時間をはさめることです。</p>
-  <p>審査に出すときに書き換えるのは、このファイルだけです。</p>
+  <p>分けた理由は2つあります。まず、審査のほうは API を呼ぶだけなので<strong>Xcode の入った macOS のランナーが要らない</strong>ことです（macOS のランナーは動かすたびに少しお金がかかります）。もう1つは、ビルドが TestFlight に届いてから審査に出すと決めるまでに、実機で確認する時間をとれることです。</p>
+  <p>審査に出すときに書き換えるのはこのファイルだけです。</p>
   <pre><code>// ci/asc_submit_request.json
 {"version": "1.0.2", "build": 10, "submit": true}</code></pre>
-  <p><code>version</code> を空にすると、今の版とビルドの状態を表示するだけで終わります。<code>submit</code> を <code>false</code> にすると、ビルドを選ぶところで止まり、審査には出しません。</p>
+  <p><code>version</code> を空にすると、今の版とビルドの状態を表示して終わります。<code>submit</code> を <code>false</code> にすると、ビルドを選んだところで止まって審査には出しません。</p>
   <pre><code># .github/workflows/review.yml（抜粋）
 on:
   push:
@@ -86,10 +86,10 @@ jobs:
           mkdir -p ~/private_keys
           echo "$KEY" | base64 --decode &gt; ~/private_keys/AuthKey_${ASC_KEY_ID}.p8
           ASC_KEY_PATH=~/private_keys/AuthKey_${ASC_KEY_ID}.p8 node tools/asc/review.mjs</code></pre>
-  <p>API キー（.p8 ファイル）は、base64 にしてリポジトリの Secrets に置き、実行のたびにファイルに戻しています。TestFlight のワークフローと同じキーを使います。</p>
+  <p>API キー（.p8 ファイル）は base64 にしてリポジトリの Secrets に入れておき、実行のたびにファイルに戻しています。キーは TestFlight のワークフローと同じものです。</p>
 
   <h2 class="rv" id="s2">認証：ES256 の JWT を自分で作る（20分で切れるので作り直す）</h2>
-  <p>App Store Connect API は、API キーで署名した JWT を <code>Authorization: Bearer</code> に付けて呼びます。Node.js の標準の <code>crypto</code> だけで作れます。</p>
+  <p>App Store Connect API は、API キーで署名した JWT を <code>Authorization: Bearer</code> に付けて呼びます。JWT は Node.js 標準の <code>crypto</code> だけで作れます。</p>
   <pre><code>import { createSign } from "node:crypto";
 function token() {
   const b64 = o =&gt; Buffer.from(typeof o === "string" ? o : JSON.stringify(o)).toString("base64url");
@@ -101,8 +101,8 @@ function token() {
     .toString("base64url");
   return `${h}.${b}.${sig}`;
 }</code></pre>
-  <p>つまずきやすいのは <strong><code>dsaEncoding: "ieee-p1363"</code></strong> です。Node.js の ECDSA の署名は、何も指定しないと DER という形で出てきますが、JWT の ES256 が求めるのは、r と s の2つの数をそのまま並べた64バイトです。この指定を忘れると、署名の長さが合わず、トークンが受け付けられません。</p>
-  <p>トークンの有効期限は最長20分なので、ここでは <code>exp</code> を1,100秒（約18分）にしています。後で書くとおり、このスクリプトはビルドを最大60分待つので、途中で期限が切れます。そこで、API を呼ぶ関数の入口で、<strong>作ってから15分たったトークンは作り直して</strong>います。</p>
+  <p>引っかかりやすいのは <strong><code>dsaEncoding: "ieee-p1363"</code></strong> です。Node.js の ECDSA の署名は、何も指定しないと DER という形で出てきます。でも JWT の ES256 で必要なのは、r と s の2つの数をそのまま並べた64バイトです。この指定を忘れると署名の長さが合わず、トークンを受け付けてもらえません。</p>
+  <p>トークンの有効期限は最長20分なので、<code>exp</code> は1,100秒（約18分）にしています。後で書くようにこのスクリプトはビルドを最大60分待つので、途中で期限が切れてしまいます。なので API を呼ぶ関数の入口で、<strong>作ってから15分たったトークンは作り直して</strong>います。</p>
   <pre><code>let tok = token(), tokAt = Date.now();
 async function api(method, p, body) {
   if (Date.now() - tokAt &gt; 15 * 60e3) { tok = token(); tokAt = Date.now(); }
@@ -113,14 +113,14 @@ async function api(method, p, body) {
   if (!r.ok) throw new Error(`${method} ${p} -&gt; ${r.status}: ${(j.errors || []).map(x =&gt; `${x.title}: ${x.detail}`).join(" / ")}`);
   return j;
 }</code></pre>
-  <p>失敗したときは、API が返す <code>errors</code> の <code>title</code> と <code>detail</code> をそのままエラーの文にしています。GitHub Actions のログには「何をしようとして、何と言われたか」だけが残るので、ここを丁寧にしておくと、直すときに画面を開かずに済みます。</p>
+  <p>失敗したときは、API が返す <code>errors</code> の <code>title</code> と <code>detail</code> をそのままエラーメッセージにしています。GitHub Actions のログに残るのは「何をしようとして何と言われたか」だけなので、ここをちゃんと書いておけば、直すときに画面を開かなくて済みます。</p>
 
-  <h2 class="rv" id="s3">手順1：版を作る。編集できる版があれば、番号を書き換えて使う</h2>
-  <p>新しい版（App Store Version）を作るとき、同じアプリに<strong>まだ審査に出していない版がすでにある</strong>と、新しくは作れません。そこで、次の順に見ています。</p>
+  <h2 class="rv" id="s3">手順1：版を作る（編集できる版があれば番号を書き換えて使う）</h2>
+  <p>新しい版（App Store Version）を作るとき、同じアプリに<strong>まだ審査に出していない版がすでにある</strong>と新しく作れません。なので次の順に見ています。</p>
   <ol>
-    <li>同じ番号の版があり、編集できない状態（審査中・配信中など）なら、何もせずに終わる</li>
+    <li>同じ番号の版があって、編集できない状態（審査中・配信中など）なら、何もしないで終わる</li>
     <li>同じ番号の版が無く、編集できる版（下の4つの状態）があれば、その版の番号を書き換えて使う</li>
-    <li>どちらも無ければ、新しく作る。リリースの仕方（承認後すぐ・手動など）は、配信中の版と同じにする</li>
+    <li>どちらも無ければ新しく作る。リリースの仕方（承認後すぐ・手動など）は配信中の版に合わせる</li>
   </ol>
   <pre><code>const EDITABLE = ["PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED"];
 
@@ -139,11 +139,11 @@ if (!v) {
       relationships: { app: { data: { type: "apps", id: app.id } } } } })).data;
   }
 }</code></pre>
-  <p>1つ目の決まりがあるので、同じ依頼をうっかり2回 push しても、審査中の版に手を出しません。何度動かしても結果が同じになるように書いておくと、失敗したときに「もう一度 push する」だけでやり直せます。</p>
+  <p>1つ目のルールがあるので、同じ依頼をうっかり2回 push しても審査中の版はいじりません。何度動かしても結果が同じになるように書いておけば、失敗したときももう一度 push するだけでやり直せます。</p>
 
-  <h2 class="rv" id="s4">手順2：新機能の文を、言語の対応表で49言語に入れる</h2>
-  <p>新機能の文は、版ごとに <code>store/whats_new/&lt;版&gt;.json</code> に、言語ごとに書いておきます。1.0.2 のファイルには49言語ぶんの文が入っています。</p>
-  <p>ここで要るのが、<strong>言語の呼び方の対応表</strong>です。アプリの翻訳ファイルでは <code>de</code> や <code>es-419</code> と書く言語を、App Store Connect は <code>de-DE</code> や <code>es-MX</code> と呼びます。スクリプトには49言語の対応表があり、App Store Connect の呼び方から、自分のファイルの呼び方に引き直しています。</p>
+  <h2 class="rv" id="s4">手順2：言語の対応表を使って新機能の文を49言語に入れる</h2>
+  <p>新機能の文は、版ごとに <code>store/whats_new/&lt;版&gt;.json</code> へ言語別に書いておきます。1.0.2 のファイルには49言語ぶんの文が入っています。</p>
+  <p>ここで必要になるのが<strong>言語の呼び方の対応表</strong>です。アプリの翻訳ファイルで <code>de</code> や <code>es-419</code> と書く言語を、App Store Connect は <code>de-DE</code> や <code>es-MX</code> と呼びます。スクリプトに49言語の対応表を持たせて、App Store Connect の呼び方から自分のファイルの呼び方に変換しています。</p>
   <pre><code>const LOCALES = {
   ja: "ja", en: "en-US", de: "de-DE", fr: "fr-FR", "es-419": "es-MX", nb: "no",
   ar: "ar-SA", "zh-Hans": "zh-Hans", hi: "hi", ur: "ur-PK", /* ……ほか39言語 */
@@ -157,11 +157,11 @@ for (const loc of locs) {
     { data: { type: "appStoreVersionLocalizations", id: loc.id, attributes: { whatsNew: text } } });
 }
 console.log(`what's new set for ${wnCount}/${locs.length} locales`);</code></pre>
-  <p>対応表に無い言語や文の無い言語は、止めずに飛ばし、最後に「何言語中いくつ入れたか」を出します。飛ばしたまま提出すると、その言語の新機能の文が空になるので、ログのこの1行は毎回見ています。</p>
-  <p class="note">対応表の中で、呼び方がずれるものの例：ノルウェー語は自分のファイルでは <code>nb</code>、App Store Connect では <code>no</code>。中南米のスペイン語は <code>es-419</code> と <code>es-MX</code>。ヒンディー語は <code>hi</code> のままですが、グジャラート語は <code>gu</code> と <code>gu-IN</code>、ベンガル語は <code>bn</code> と <code>bn-BD</code> のように、国の記号が付くものもあります。</p>
+  <p>対応表に無い言語や文が無い言語は止めずに飛ばして、最後に何言語中いくつ入れたかを出します。飛ばしたまま提出するとその言語の新機能の文が空になるので、ログのこの1行は毎回見ています。</p>
+  <p class="note">呼び方がずれる言語の例：ノルウェー語は自分のファイルでは <code>nb</code>、App Store Connect では <code>no</code>。中南米のスペイン語は <code>es-419</code> と <code>es-MX</code>。ヒンディー語は <code>hi</code> のままですが、グジャラート語の <code>gu</code> と <code>gu-IN</code>、ベンガル語の <code>bn</code> と <code>bn-BD</code> のように国の記号が付くものもあります。</p>
 
-  <h2 class="rv" id="s5">手順3：ビルドの処理が終わるのを、1分おきに最大60分待つ</h2>
-  <p>TestFlight に送ったビルドは、Apple の側で処理が終わる（<code>VALID</code> になる）まで、版に選べません。スクリプトは、指定した版とビルド番号のビルドを1分おきに見に行きます。</p>
+  <h2 class="rv" id="s5">手順3：ビルドの処理が終わるまで1分おきに最大60分待つ</h2>
+  <p>TestFlight に送ったビルドは、Apple の側で処理が終わる（<code>VALID</code> になる）まで版に選べません。スクリプトは、指定した版とビルド番号のビルドを1分おきに見に行きます。</p>
   <pre><code>for (let i = 0; i &lt; 60; i++) {
   build = (await listBuilds()).find(b =&gt; b.short === req.version &amp;&amp; b.attributes.version === want);
   if (build?.attributes.processingState === "VALID") break;
@@ -171,14 +171,14 @@ console.log(`what's new set for ${wnCount}/${locs.length} locales`);</code></pre
 }
 await api("PATCH", `/v1/appStoreVersions/${v.id}/relationships/build`,
   { data: { type: "builds", id: build.id } });</code></pre>
-  <p>ビルドは「版の番号」と「ビルド番号」の2つで探します。ビルドの一覧（<code>/v1/builds</code>）では、版の番号はビルドそのものではなく、<code>preReleaseVersion</code> という別の資源に入っています。<code>include=preReleaseVersion</code> を付けて一緒に取り、つなぎ合わせています。</p>
+  <p>ビルドは版の番号とビルド番号の2つで探します。ビルドの一覧（<code>/v1/builds</code>）では、版の番号はビルドではなく <code>preReleaseVersion</code> という別のリソースに入っているので、<code>include=preReleaseVersion</code> を付けて一緒に取ってつなぎ合わせています。</p>
   <pre><code>const b = await api("GET", `/v1/builds?filter[app]=${app.id}&amp;limit=20&amp;sort=-uploadedDate&amp;include=preReleaseVersion`);
 const pre = Object.fromEntries((b.included || []).map(p =&gt; [p.id, p.attributes.version]));
 return b.data.map(x =&gt; ({ ...x, short: pre[x.relationships.preReleaseVersion.data.id] }));</code></pre>
-  <p>待つのは最大60分、ワークフローの打ち切りは80分（<code>timeout-minutes: 80</code>）です。待ちの上限をワークフローの上限より短くしておくと、時間切れのときに「ビルドが60分たっても使えなかった」という意味のあるエラーで終われます。逆だと、何が起きていたのか分からないまま打ち切られます。</p>
+  <p>待つのは最大60分で、ワークフローの打ち切りは80分（<code>timeout-minutes: 80</code>）にしています。待ちの上限をワークフローの上限より短くしておけば、時間切れのときに「ビルドが60分たっても使えなかった」と分かるエラーで終われます。逆にすると、何が起きていたのか分からないまま打ち切られてしまいます。</p>
 
-  <h2 class="rv" id="s6">手順4：審査に出す（提出の箱を作り、版を入れ、送る）</h2>
-  <p>いまの API では、審査に出すのは3つの手順です。提出の箱（<code>reviewSubmissions</code>）を用意し、そこに版を入れ（<code>reviewSubmissionItems</code>）、箱を「送った」にします。</p>
+  <h2 class="rv" id="s6">手順4：審査に出す（提出の箱を作って版を入れて送る）</h2>
+  <p>いまの API では、審査に出すのに3つの手順があります。提出の箱（<code>reviewSubmissions</code>）を用意して、そこに版を入れて（<code>reviewSubmissionItems</code>）、箱を「送った」にします。</p>
   <pre><code>const subs = (await api("GET", `/v1/reviewSubmissions?filter[app]=${app.id}&amp;filter[platform]=IOS&amp;limit=10`)).data;
 let sub = subs.find(s =&gt; s.attributes.state === "READY_FOR_REVIEW");          // 作りかけの箱があれば使う
 if (!sub) sub = (await api("POST", "/v1/reviewSubmissions", { data: { type: "reviewSubmissions",
@@ -190,20 +190,20 @@ try {
 } catch (e) { console.log("item (may already be added):", e.message); }         // 2回目の実行では、もう入っている
 await api("PATCH", `/v1/reviewSubmissions/${sub.id}`,
   { data: { type: "reviewSubmissions", id: sub.id, attributes: { submitted: true } } });</code></pre>
-  <p>ここも、やり直せるように書いています。前の実行が「箱を作って版を入れた」ところで落ちていたら、次の実行は作りかけの箱を見つけて使い、版を入れる所のエラー（もう入っている）は無視して、送るところまで進みます。</p>
+  <p>ここもやり直せるように書いてあります。前の実行が箱を作って版を入れたところで落ちていたら、次の実行では作りかけの箱を見つけて使います。版を入れる所のエラー（もう入っている）は無視して、送るところまで進みます。</p>
 
   <h2 class="rv" id="s7">このスクリプトが触らないもの</h2>
-  <p>説明文・スクリーンショット・課金アイテムは、このスクリプトでは変えません。それらは別のワークフロー（Store）で入れています。審査に出すたびに変わるのは「版の番号・新機能の文・ビルド」の3つだけなので、毎回動くスクリプトはそれだけを触るようにしておくと、うっかり説明文を古いもので上書きする事故が起きません。</p>
+  <p>説明文・スクリーンショット・課金アイテムはこのスクリプトでは変えず、別のワークフロー（Store）で入れています。審査に出すたびに変わるのは版の番号・新機能の文・ビルドの3つだけです。毎回動くスクリプトはそこだけ触るようにしておけば、うっかり説明文を古いもので上書きすることもありません。</p>
 
-  <h2 class="rv" id="s8">自分のアプリに持っていくときに確かめる5つ</h2>
+  <h2 class="rv" id="s8">ほかのアプリで使うときに確認したい5つ</h2>
   <ol>
-    <li><strong>JWT の署名は <code>dsaEncoding: "ieee-p1363"</code>。</strong>Node.js の標準の形（DER）のままでは、ES256 として受け付けられない</li>
-    <li><strong>長く待つなら、トークンを作り直す。</strong>有効期限は最長20分。ビルドを待つ間に切れる</li>
-    <li><strong>言語の呼び方の対応表を作り、入れた数をログに出す。</strong>翻訳ファイルの言語コードと App Store Connect のロケールは、そのままでは一致しない</li>
-    <li><strong>何度動かしても同じ結果になるように書く。</strong>出してある版には触らない、作りかけの版や提出の箱は使い回す</li>
-    <li><strong>待ちの上限を、ワークフローの上限より短くする。</strong>打ち切られる前に、意味のあるエラーで終わる</li>
+    <li><strong>JWT の署名は <code>dsaEncoding: "ieee-p1363"</code> にする。</strong>Node.js の標準の形（DER）のままだと ES256 として受け付けてもらえない</li>
+    <li><strong>長く待つならトークンを作り直す。</strong>有効期限は最長20分なので、ビルドを待っている間に切れる</li>
+    <li><strong>言語の呼び方の対応表を作って、入れた数をログに出す。</strong>翻訳ファイルの言語コードと App Store Connect のロケールはそのままでは一致しない</li>
+    <li><strong>何度動かしても同じ結果になるように書く。</strong>出してある版には触らず、作りかけの版や提出の箱は使い回す</li>
+    <li><strong>待ちの上限をワークフローの上限より短くする。</strong>打ち切られる前に、原因が分かるエラーで終われる</li>
   </ol>
-  <p>Xcode Cloud の無料の時間を使い切ってビルドが止まった話は、<a href="/notes/torecadash-ci/">TestFlight にビルドが来ない</a>に書いています。古い Xcode で起きたことは、<a href="/notes/xcode152-sdk/">Xcode 15.2 で Firebase 12 が使えない</a>に書いています。</p>
+  <p>Xcode Cloud の無料枠を使い切ってビルドが止まったときのことは<a href="/notes/torecadash-ci/">TestFlight にビルドが来ない</a>に、古い Xcode で起きたことは<a href="/notes/xcode152-sdk/">Xcode 15.2 で Firebase 12 が使えない</a>に書いています。</p>
 
 
 <!--related-->
@@ -233,7 +233,7 @@ await api("PATCH", `/v1/reviewSubmissions/${sub.id}`,
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/picks/">Picks</a><a href="/calc/">Tools</a><a href="/about/">運営者情報</a><a href="/about/#contact">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

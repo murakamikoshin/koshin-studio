@@ -14,19 +14,19 @@ Development log of the Toreca Dash app / September 2026
 
   Toreca Dash ended its service on November 22, 2026. It is no longer available on the App Store. This article stays up as a development log.
 
-  My app Toreca Dash has a daily lottery (omikuji) feature. “Watch a video to try” starts the draw animation after a video ad.
+  My app Toreca Dash had a daily fortune draw (omikuji). You tap “Watch a video to try,” watch a video ad, and then the draw animation plays.
 
-  On 11 September 2026, reviewing the real-device checklist revealed a problem: because ads were not being served yet, 25 of the 163 checklist items could not be verified.
+  On 11 September 2026 I went through my real-device checklist and hit a wall: ads weren't being served yet, so I couldn't check 25 of the 163 items.
 
-  Numbers come from my work log of 11 September 2026.
+  The numbers are from my work log for 11 September 2026.
 
 ## Without an ad, you cannot check what follows
 
-  Before review and before serving starts, my own ad slot has no inventory. The omikuji’s “Watch a video to try” stays at “Preparing an ad…” and cannot be pressed. Everything after it (the draw, the animation, the prize applying, entering a delivery address) cannot be verified. 25 of the 163 items (15%) of the real-device checklist were blocked.
+  Until the app passes review and ads start serving, my ad unit has nothing to show. The omikuji button just says “Preparing an ad…” and can't be tapped, so I couldn't test anything after it: the draw, the animation, the prize being applied, or entering a delivery address. That blocked 25 of the 163 items (15%) on the checklist.
 
 ## Use test ads only in developer mode
 
-  I use the test ad units Google publishes. Test ads always have inventory. Switching to them only in developer mode lets me verify through to the end on the same path as production.
+  Google publishes test ad units, and those always have an ad ready. I switch to them only in developer mode, so I can test the whole flow to the end on the same code path as production.
 
      | Production | Developer mode
 
@@ -38,41 +38,41 @@ Development log of the Toreca Dash app / September 2026
 
       App open | My ad unit | Google’s test unit
 
-  Developer mode is enabled only by “tap the version 7 times” and “only on the same device ID”. Users never see it. Ad rules say test ads are for your own device only; this satisfies that.
+  Developer mode turns on only if you tap the version number 7 times, on a device with my device ID. Users never see it. The ad rules say test ads should only run on your own device, and this keeps it that way.
 
 ## Never hard-code prize names anywhere
 
-  Another, similar story. After I changed the omikuji prizes, I was told “some text is still the old one”. I will keep changing prizes, each time.
+  A related problem came up too. After I changed the omikuji prizes, I was told “some text is still the old one”. I change the prizes regularly, so this would keep happening.
 
-  Looking into it, the display side was correct:
+  When I looked into it, the display side was fine:
 
-- The prize list, the terms and the result card all read one and the same setting (lotteryConfig/publicStatus).
+- The prize list, the terms, and the result card all read the same single setting (lotteryConfig/publicStatus).
 
-- The process that changes prizes writes both “current” and “public” in the same transaction, so they cannot drift.
+- When prizes change, “current” and “public” get written in one transaction, so they can't get out of sync.
 
-- Temporarily unlocking Pro features is decided by a separate field (perk), not the prize name.
+- Whether a prize temporarily unlocks Pro features comes from its own field (perk), not from the prize name.
 
-  What was stale was two places with prize names hard-coded:
+  The old text came from two places where I'd typed prize names in by hand:
 
-- Three items of the real-device checklist (shown in the app), written like “Medium luck says ‘ads hidden for 24 hours’”.
+- Three items on the real-device checklist (which is shown in the app), worded like “Medium luck says ‘ads hidden for 24 hours’”.
 
-- The fallback text used when the setting has not arrived.
+- The fallback text shown before the setting loads.
 
-  I rewrote the checklist to not name prizes (“the prize names currently set in the admin page appear as they are”), and the fallback to “Prizes are being prepared”. I added an item “right after changing prizes, the prize list, terms and result card all show the new prizes” (164 items). Since I change prizes every time, I put “where to look each time” into one item.
+  I reworded the checklist so it doesn't name any prizes (“the prize names currently set in the admin page appear as they are”) and changed the fallback to “Prizes are being prepared”. I also added one item, “right after changing prizes, the prize list, terms and result card all show the new prizes,” which brings it to 164. Since the prizes keep changing, it helps to have the things to check every time in a single item.
 
-  I did keep an old wording in the server’s “defaults when no setting exists”, because wording and effect are paired (hidden-ads text and the ad-free unlock). Neutralising only one side would make “unlocked but no explanation”.
+  I left the old wording in the server’s defaults (used when no setting exists), because there the text and the effect go together: the “ads hidden” text matches the ad-free unlock. If I'd made only the text generic, users would get the unlock with nothing explaining it.
 
 ## What I learned
 
 > Make a way to verify what you cannot verify; do not hard-code what changes.
 
-- For things that come from outside, such as ads, provide a test path. Relying on production inventory leaves what follows unchecked.
+- Anything that depends on an outside service, like ads, needs a test path. If you wait for real inventory, everything after it goes untested.
 
-- Keep the test path for developers only. Guard it with 7 taps and the device ID.
+- Only developers should reach the test path. I lock it behind 7 taps and the device ID.
 
-- Do not hard-code wording that changes every time. Read from one setting; write in one transaction.
+- Don't hard-code text that keeps changing. Read it from one setting and write it in one transaction.
 
-- Do not fix only one half of a pair. Fix wording and effect together.
+- If two things go together, change both. The wording and the effect get updated at the same time.
 
   This is the English version of the original Japanese article (https://koshinstudio.com/notes/test-ads/).
 

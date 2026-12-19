@@ -12,33 +12,33 @@
 
 A comparison / October 2026
 
-  Torecadash moved from the Claude API to the Gemini API (the story is in the migration article (https://koshinstudio.com/en/notes/ai-cost-cutting/#s1)). Here I line up the official numbers I did not write down then. I use only what the official pages say. I did not compare accuracy or speed, because there are no official numbers for them.
+  Torecadash moved from the Claude API to the Gemini API (I wrote about it in the migration article (https://koshinstudio.com/en/notes/ai-cost-cutting/#s1)). This page lines up the official numbers I didn't write down back then. I only use what the official pages say. I left out accuracy and speed, since there are no official numbers for those.
 
-  All numbers were seen on official pages on October 8, 2026. Prices and limits change. Check each item’s source again before you use it. What the official pages did not say is written as “could not confirm,” not as “does not exist.”
+  I read every number off the official pages on October 8, 2026. Prices and limits change, so check each source again before you rely on it. Where the official pages said nothing, I write “could not confirm,” not “does not exist.”
 
 ## Quick table: look up what you want to know
 
-  The answers first. Details and sources are in the sections below.
+  Answers first. Details and sources are further down.
 
     What you want to know | What the official pages say
 
-    Which is cheapest? | In the current official tables, Claude Haiku 5.5 (input $0.10, output $0.50) and Gemini 2.5 Flash-Lite ($0.10, $0.40) are in a similar range. Gemini 3.1 Flash-Lite is $0.25 and $1.50.
+    Which is cheapest? | In the current official tables, Claude Haiku 5.5 (input $0.10, output $0.50) and Gemini 2.5 Flash-Lite ($0.10, $0.40) are about the same. Gemini 3.1 Flash-Lite is $0.25 and $1.50.
 
-    I want a setting to cap the number of searches | Claude has max_uses. For Gemini, I did not find a setting for the number of searches on the official pages.
+    I want a setting to cap the number of searches | Claude has max_uses. For Gemini, I didn't find any setting for the number of searches on the official pages.
 
-    I want to use search for free | Gemini’s paid tier includes up to 5,000 requests a month free. But on the free tier, search is not available for 3.1 Flash-Lite. Claude is $10 per 1,000 searches.
+    I want to use search for free | Gemini's paid tier includes up to 5,000 requests a month for free, but on the free tier, search isn't available for 3.1 Flash-Lite. Claude charges $10 per 1,000 searches.
 
-    I want a spend cap that stops me | Both have a monthly spend limit and stop until the 1st of next month when reached (Claude from Start at $500, Gemini from Tier 1 at $250).
+    I want a spend cap that stops me | Both have a monthly spend limit and stop until the 1st of next month once you hit it (Claude from Start at $500, Gemini from Tier 1 at $250).
 
-    I want a promise about deprecation notice | Claude states “at least 60 days before retirement.” For Gemini I could not confirm a promise of days; the date in the table is the “earliest shutdown date.”
+    I want a promise about deprecation notice | Claude says “at least 60 days before retirement.” For Gemini I couldn't find a promised number of days; the date in the table is the “earliest shutdown date.”
 
-    I want official numbers for Japanese | Claude’s multilingual page has them (93.5% of English for Haiku 4.5). For Gemini I could not confirm.
+    I want official numbers for Japanese | Claude's multilingual page has them (93.5% of English for Haiku 4.5). For Gemini I couldn't confirm any.
 
-  The numbers in the table were confirmed on official pages on October 8, 2026. This is not a conclusion about which to choose; it is an organization of “what is officially written.”
+  I checked the numbers in the table on official pages on October 8, 2026. This doesn't tell you which one to pick. It just sorts out what the official pages actually say.
 
 ## Prices of small models
 
-  US dollars per million tokens. The model I used before the migration was Claude Haiku 4.5.
+  In US dollars per million tokens. Before the migration I was using Claude Haiku 4.5.
 
     Model | Input | Output
 
@@ -52,11 +52,11 @@ A comparison / October 2026
 
     Gemini 2.5 Flash-Lite | $0.10 | $0.40
 
-- In the current official price tables, Haiku 5.5 is cheaper than Gemini 3.1 Flash-Lite. What I compared against when migrating was Haiku 4.5, and I have not checked whether Haiku 5.5 was available then.
+- In the current official price tables, Haiku 5.5 costs less than Gemini 3.1 Flash-Lite. When I migrated I compared against Haiku 4.5, and I haven't checked whether Haiku 5.5 was out yet at that point.
 
-- Claude has batch (50% discount) and a cheap rate for cache reads. I could not confirm Gemini’s batch discount rate.
+- Claude offers batch (50% off) and a cheap rate for cache reads. I couldn't confirm Gemini's batch discount.
 
-- The official pages say that from Claude 4.7 onward, a new tokenizer makes the same text about 30% more tokens. I could not confirm whether this applies to Haiku 5.5.
+- The official pages say that from Claude 4.7 on, a new tokenizer turns the same text into about 30% more tokens. I couldn't confirm whether that applies to Haiku 5.5.
 
 ## How web search works and what it costs
 
@@ -70,71 +70,71 @@ A comparison / October 2026
 
     Domain restrictions | Allowed and blocked domains can be specified. | Could not confirm.
 
-  The problem I wrote about in the migration article, “web search has no cap on the number of calls,” reads the same within what the official pages say. Nothing equivalent to Claude’s max_uses was written on Gemini’s search page. It is still possible that I just did not find it.
+  The problem from the migration article, that web search has no cap on the number of calls, still holds as far as the official pages go. Gemini's search page doesn't mention anything like Claude's max_uses. I may just have missed it.
 
 ## Limits and how they stop
 
-  This is close to my reason for migrating.
+  This part is closest to why I migrated.
 
      | Claude | Gemini
 
     Monthly spend limit | Start $500 / Build $1,000 / Scale $200,000 | From Tier 1 $250 / Tier 2 $2,000 / Tier 3 $20,000
 
-    When the limit is reached | HTTP 429 (enforced_spend_limit_reached). Stopped until 00:00 UTC on the 1st of next month. | All projects in the billing account stop until the 1st of next month.
+    When the limit is reached | HTTP 429 (enforced_spend_limit_reached). Stops until 00:00 UTC on the 1st of next month. | Every project in the billing account stops until the 1st of next month.
 
-    A limit you set lower yourself | Can be set (HTTP 400 when reached). | Can be set per project in AI Studio (an experimental feature; billing is reflected with a delay of about 10 minutes, so you can overshoot).
+    A limit you set lower yourself | You can set one (HTTP 400 when you hit it). | You can set one per project in AI Studio (an experimental feature; billing shows up about 10 minutes late, so you can go over).
 
-    Free tier | A small free credit for new accounts. I did not find a continuing free allowance. | Yes. 3.1 Flash-Lite tokens are free. But caching and search grounding are not available on the free tier.
+    Free tier | New accounts get a small free credit. I didn't find an ongoing free allowance. | Yes. 3.1 Flash-Lite tokens are free, but caching and search grounding aren't available on the free tier.
 
-    Per-minute limits for small models | Start: Haiku 4.5 / 5.5 both 1,000 requests per minute, 2 million input and 400,000 output tokens per minute. | No specific numbers in the documentation (you check in AI Studio).
+    Per-minute limits for small models | Start: Haiku 4.5 / 5.5 both get 1,000 requests per minute, 2 million input and 400,000 output tokens per minute. | The documentation gives no specific numbers (you check in AI Studio).
 
-  The migration article gives the reason as “I hit Anthropic’s usage limit and got an unplanned charge.” However, Claude’s official pages say it stops when the limit is reached, and I could not explain from the official pages how an unplanned charge arises. The account in that article comes from my own records, not backed by official documents.
+  In the migration article, my reason was “I hit Anthropic's usage limit and got an unplanned charge.” But Claude's official pages say usage stops at the limit, and I couldn't find anything there that explains how an unplanned charge would happen. What that article says comes from my own records, and no official document backs it up.
 
 ## How deprecation is announced
 
      | Claude | Gemini
 
-    Notice promise | For released models, notice at least 60 days before retirement (by email and documentation). | It says “the exact shutdown date will be announced in advance,” but I could not confirm a promise of days. The date in the table is the “earliest shutdown date.”
+    Notice promise | For released models, notice comes at least 60 days before retirement (by email and in the docs). | It says “the exact shutdown date will be announced in advance,” but I couldn't find a promised number of days. The date in the table is the “earliest shutdown date.”
 
-    How it is written | “Not sooner than X” (it will not retire earlier than X). | A table of release date, shutdown date and recommended replacement.
+    How it is written | “Not sooner than X” (it won't be retired before X). | A table with release date, shutdown date and suggested replacement.
 
     Examples | Haiku 3.5: about 2 months from announcement (2025-12-19) to retirement (2026-02-19). Haiku 4.5: not retired sooner than 2026-10-15. | 3.1 Flash-Lite: released 2026-05-07, shutdown 2027-05-07 (12 months after release). 2.0 Flash: shutdown 2026-06-01.
 
-  The shutdown date of gemini-3.1-flash-lite, which I chose, is also May 7, 2027 in the official table. It matches the migration article. On the other hand, the migration article’s “2.5 Flash-Lite is scheduled to be shut down on October 16” disagrees with the current official table (“no shutdown date announced”). I added a correction to that article.
+  The official table also lists May 7, 2027 as the shutdown date for gemini-3.1-flash-lite, the model I picked, which matches the migration article. But the article's line “2.5 Flash-Lite is scheduled to be shut down on October 16” doesn't match the current official table, which says “no shutdown date announced.” I added a correction to that article.
 
 ## Structured output, tool calling and Japanese
 
-- Output in a specified JSON shape: Both support it. Claude says it “guarantees conformance to the schema.” Gemini says it supports “only some JSON schema features” and that “the meaning of values needs validation.”
+- Output in a specified JSON shape: Both can do it. Claude says it “guarantees conformance to the schema.” Gemini says it supports “only some JSON schema features” and that “the meaning of values needs validation.”
 
-- Tool calling: Both support it. Using structured output together with tools such as search works only on Gemini 3 models and is described as a “preview feature.”
+- Tool calling: Both have it. Combining structured output with tools like search only works on Gemini 3 models and is labeled a “preview feature.”
 
-- Japanese: Claude’s multilingual page has a relative score for Japanese with English as 100% (Haiku 4.5 is 93.5%). On the Gemini 3.1 Flash-Lite page I could not find an official statement on supported languages. That does not mean “Gemini’s Japanese is weak”; it means I could not compare using official numbers.
+- Japanese: Claude's multilingual page gives a score for Japanese relative to English at 100% (Haiku 4.5 gets 93.5%). I couldn't find an official statement about supported languages on the Gemini 3.1 Flash-Lite page. That doesn't mean Gemini is bad at Japanese. It means I couldn't compare them with official numbers.
 
 ## What I learned
 
-> You cannot choose from a price table alone.
+> A price table alone isn't enough to choose.
 
-- Prices flip over time. The side that was cheaper at migration can be more expensive now.
+- Prices swap places over time. Whichever was cheaper when I migrated may cost more now.
 
-- Whether safety devices exist is outside the table. Caps on search calls, spend limits and how things stop (does it stop, or does billing continue) do not appear in a unit price table.
+- Safety features don't show up in the price table. Search call caps, spend limits, and what happens at the limit (does usage stop, or does billing keep going) aren't in a unit price table.
 
-- How deprecation is announced differs in whether there is a promise. Planning a switch is different when one side promises days and the other only shows the earliest date.
+- Deprecation notices differ in whether there's a promise at all. If one side promises a number of days and the other only shows the earliest date, you plan a switch differently.
 
 ## What I could not confirm
 
-- Specific per-minute and per-day limit numbers for Gemini’s free tier and each tier (the documentation has no numbers).
+- Actual per-minute and per-day limits for Gemini's free tier and each paid tier (the documentation gives no numbers).
 
-- Gemini’s batch discount rate.
+- Gemini's batch discount rate.
 
-- Whether Gemini’s search has a setting to cap the count (I only did not find it on the page, so I cannot say it does not exist).
+- Whether Gemini's search has a setting to cap the count (I just didn't find one on the page, so I can't say it doesn't exist).
 
-- How many days before shutdown Gemini notifies, at minimum.
+- The minimum number of days' notice Gemini gives before a shutdown.
 
-- An official statement on Gemini’s Japanese and a numeric comparison.
+- An official statement on Gemini's Japanese, or numbers to compare.
 
-- An explicit statement that Claude Haiku 4.5 / 5.5 support the web search tool (the official pages tell you to check supported models with the API).
+- A clear statement that Claude Haiku 4.5 / 5.5 support the web search tool (the official pages say to check supported models through the API).
 
-- Accuracy and speed comparisons (not obtainable from official primary sources, so I did not do them).
+- Accuracy and speed comparisons (official primary sources don't have them, so I didn't do any).
 
 ## Sources (all checked on October 8, 2026)
 

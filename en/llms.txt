@@ -1,6 +1,6 @@
 # Koshin Studio (English)
 
-> A one-person studio by Koshin, a web and app engineer in Japan. I build free browser games and an iPhone app, and write development logs that report the numbers I measured, cite official sources with the date checked, and say plainly what I could not confirm. Every English article is a hand-checked translation of a Japanese original, linked from the article.
+> Koshin Studio is run by Koshin, a web and app engineer in Japan. I build free browser games and an iPhone app, and write development logs that report the numbers I measured, cite official sources with the date checked, and say plainly what I could not confirm. Every English article is a hand-checked translation of a Japanese original, linked from the article.
 
 Site (English): https://koshinstudio.com/en/
 Full text of the English pages: https://koshinstudio.com/en/llms-full.txt

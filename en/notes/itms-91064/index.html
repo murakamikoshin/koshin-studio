@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -42,7 +42,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/works/#game" style="--i:1">Games</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/calc/" style="--i:3">Tools</a><a href="/en/about/" style="--i:4">About</a><a href="/" hreflang="ja" lang="ja" style="--i:5">日本語</a></nav>
+  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/services/" style="--i:1">Services</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/about/" style="--i:3">About</a><a href="/" hreflang="ja" lang="ja" style="--i:4">日本語</a><a href="/en/contact/" class="nav-cta" style="--i:5">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -53,10 +53,10 @@
 <!--/lang--><!--byline--><p class="note byline">Written by <a href="/en/about/#operator">Koshin</a> (web engineer and app engineer) · published 2026-10-08</p><!--/byline--><p class="lead">Development log of Torecadash / October 2026</p>
   <!--sunset--><p class="note"><strong>Toreca Dash ended its service on November 22, 2026.</strong> It is no longer available on the App Store. This article stays up as a development log.</p><!--/sunset-->
 
-  <p>I uploaded my iOS app, Torecadash, and Apple's automated review rejected build 877 as an <strong>“Invalid Binary”</strong>. The error code was <code>ITMS-91064</code>. The cause was a combination of two entries in the privacy manifest (<code>PrivacyInfo.xcprivacy</code>). This is what happened and how I fixed it, written from my commit history.</p>
+  <p>I uploaded my iOS app, Torecadash, and Apple's automated review rejected build 877 as an <strong>“Invalid Binary”</strong>. The error code was <code>ITMS-91064</code>. The problem was how two entries in the privacy manifest (<code>PrivacyInfo.xcprivacy</code>) fit together. Below is what happened and how I fixed it, based on my commit history.</p>
 
   <h2 class="rv" id="s1">What happened</h2>
-  <p>Build 877 was rejected as an <strong>“Invalid Binary”</strong> by Apple's automated review (October 6, 2026). In other words, it was stopped by a machine check, before any human reviewer saw it.</p>
+  <p>Build 877 was rejected as an <strong>“Invalid Binary”</strong> by Apple's automated review (October 6, 2026). A machine check stopped it before any human reviewer looked at it.</p>
 
   <h2 class="rv" id="s2">The cause: tracking declared, but the domain list was empty</h2>
   <p>The privacy manifest had these two entries:</p>
@@ -65,28 +65,28 @@
     <tr><td><code>NSPrivacyTracking</code> (whether the app tracks)</td><td>true</td></tr>
     <tr><td><code>NSPrivacyTrackingDomains</code> (domains used for tracking)</td><td>an empty array</td></tr>
   </table></div>
-  <p>Apple's check rejects this combination as a <strong>contradiction</strong>: the app declares that it tracks, but lists no domain at all.</p>
-  <p>Should I have just set <code>NSPrivacyTracking</code> to false? No. The app shows AdMob ads (banner, native and app-open) and personalizes them for users who agreed to ATT (App Tracking Transparency). The app <strong>really does track</strong>, so <code>true</code> is the correct declaration. The thing to fix was the empty domain list.</p>
+  <p>Apple's check treats this pair as a <strong>contradiction</strong>, since the app says it tracks and then lists no domains.</p>
+  <p>Setting <code>NSPrivacyTracking</code> to false would have been wrong. The app shows AdMob ads (banner, native and app-open) and personalizes them for users who agreed to ATT (App Tracking Transparency), so it <strong>really does track</strong> and <code>true</code> is correct. What needed fixing was the empty domain list.</p>
 
   <h2 class="rv" id="s3">The fix: list the domains</h2>
-  <p>However, Google does <strong>not publish an official list</strong> of tracking domains for AdMob. So I added widely used ad-serving domains:</p>
+  <p>Google does <strong>not publish an official list</strong> of tracking domains for AdMob, so I added the ad-serving domains that are commonly used:</p>
   <ul>
     <li><code>googlesyndication.com</code></li>
     <li><code>googleadservices.com</code></li>
     <li><code>doubleclick.net</code></li>
     <li><code>google.com</code></li>
   </ul>
-  <p>I confirmed that the Release configuration builds (<code>xcodebuild</code> reported <code>BUILD SUCCEEDED</code>).</p>
+  <p>Then I checked that the Release configuration still builds (<code>xcodebuild</code> reported <code>BUILD SUCCEEDED</code>).</p>
 
   <h2 class="rv" id="s4">What I have not verified</h2>
-  <p>The commit only records that the build succeeds. At the time of writing, I have no record of <strong>whether Apple accepted the fixed build</strong>. I also could not check whether the domains above cover <strong>every</strong> domain AdMob uses for tracking, because there is no official list.</p>
+  <p>All the commit records is a successful build. As I write this, I have no record of <strong>whether Apple accepted the fixed build</strong>. With no official list, I also couldn't check whether these domains cover <strong>every</strong> domain AdMob uses for tracking.</p>
 
   <h2 class="rv" id="s5">What I learned</h2>
-  <blockquote>A declaration and its contents can be cross-checked by a machine.</blockquote>
+  <blockquote>Apple's tools check a declaration against what's listed under it.</blockquote>
   <ul>
-    <li><strong>If you declare that you do it, write the contents (the domains) too.</strong> One without the other is rejected as a contradiction.</li>
-    <li><strong>When rejected, don't escape by deleting the declaration.</strong> If the app really does it, keep the declaration true and fill in the contents.</li>
-    <li><strong>When there is no official list, write down how far you verified.</strong></li>
+  <li><strong>If I declare tracking, I list the domains too.</strong> Having one without the other gets flagged as a contradiction.</li>
+  <li><strong>Deleting the declaration to get past a rejection is the wrong move.</strong> If the app really tracks, the declaration stays true and the list gets filled in.</li>
+  <li><strong>When there's no official list, I write down how far I checked.</strong></li>
   </ul>
   <p class="note">This article was written from the commit record (October 6, 2026). It is the English version of <a href="/notes/itms-91064/" hreflang="ja" lang="ja">the original Japanese article</a>.</p>
 
@@ -101,7 +101,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/en/" hreflang="en" lang="en">English</a><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/about/#contact" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a></nav>
+  <nav><a href="/en/works/" hreflang="en" lang="en">Works</a><a href="/en/services/" hreflang="en" lang="en">Services</a><a href="/en/notes/" hreflang="en" lang="en">Notes</a><a href="/en/calc/" hreflang="en" lang="en">Calculators</a><a href="/en/about/" hreflang="en" lang="en">About</a><a href="/en/contact/" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a><a href="/" hreflang="ja" lang="ja">日本語</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

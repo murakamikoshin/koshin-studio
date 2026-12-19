@@ -10,7 +10,7 @@ SUFFIX = " — Koshin Studio"
 
 # ---- 手で決めた値: 付いていない所は、説明文を自動で短くする -------------------------------
 JA = {
-  "/": dict(desc="なんでも、ひとりで挑戦する。無料のブラウザゲーム、トレカの抽選通知アプリ、アニメ診断、Web サイト、3D モデル。作って、試して、書いています。ブラウザで開いたらすぐ動くものを中心に。"),
+  "/": dict(desc="なんでも挑戦する。無料のブラウザゲーム、トレカの抽選通知アプリ、アニメ診断、Web サイト、3D モデル。作って、試して、書いています。ブラウザで開いたらすぐ動くものを中心に。"),
   "/works/": dict(desc="これまでに作ったものの一覧。無料のブラウザゲーム（落ち物パズル・将棋風ボードゲーム・ドラフトゲームなど）、トレカの抽選通知アプリ、アニメ診断、Web サイト、3D モデル。分野で絞り込めます。"),
   "/picks/": dict(desc="使ったもの・買ったものの感想と、公式の情報だけで比べた記事。ポケカのスリーブ・ローダーの選び方、静的サイトの置き場所、Claude API と Gemini API の比較など。数字には出典と確認した日を付けています。"),
   "/anime/types/": dict(desc="ガチアニメ診断の64タイプの一覧。世界観と後味の組み合わせで4つに分けて、二つ名とタイプコードを並べています。気になるタイプから、診断の中身をたどれます。"),
@@ -29,7 +29,7 @@ JA = {
 }
 EN = {
   "/en/privacy/": dict(desc="What Koshin Studio stores (ranking names, online game ratings), what it does not collect, how comments and analytics work, and how to request deletion."),
-  "/en/about/": dict(desc="Koshin Studio is a one-person studio making free browser games and small apps, and writing down what it measures. How I work, my tools, and how to contact me."),
+  "/en/about/": dict(desc="Koshin Studio makes free browser games and small apps, and writing down what it measures. How I work, my tools, and how to contact me."),
   "/en/calc/gacha-rate/": dict(title="Gacha Drop Rate & Pity Calculator — How Many Pulls? | Koshin Studio",
       desc="Enter a gacha drop rate (%) to see how many pulls it takes. Supports several copies and pity (guaranteed after N pulls). Average, the 90% mark, and cost."),
   "/en/calc/gacha/": dict(title="Gacha Complete-Set Calculator: Pulls to Collect All | Koshin Studio",

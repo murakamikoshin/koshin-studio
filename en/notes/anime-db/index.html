@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -42,7 +42,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/works/#game" style="--i:1">Games</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/calc/" style="--i:3">Tools</a><a href="/en/about/" style="--i:4">About</a><a href="/" hreflang="ja" lang="ja" style="--i:5">日本語</a></nav>
+  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/services/" style="--i:1">Services</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/about/" style="--i:3">About</a><a href="/" hreflang="ja" lang="ja" style="--i:4">日本語</a><a href="/en/contact/" class="nav-cta" style="--i:5">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -52,30 +52,30 @@
   <p class="note"><a href="/notes/anime-db/" hreflang="ja" lang="ja">日本語版</a></p>
 <!--/lang--><!--byline--><p class="note byline">Written by <a href="/en/about/#operator">Koshin</a> (web engineer and app engineer) · published 2026-10-09</p><!--/byline--><p class="lead">Development log of the Anime Type Diagnosis / October 2026</p>
 
-  <p>The <a href="/en/works/shindananime/" hreflang="en" lang="en">Hardcore Anime Type Diagnosis</a> picks your “one anime of fate” from <strong>a database of more than 6,000 titles</strong>. Where did these 6,000 come from, and how were they narrowed down? This is how the quiz’s data was built, from the repository’s commits and the current real numbers.</p>
+  <p>The <a href="/en/works/shindananime/" hreflang="en" lang="en">Hardcore Anime Type Diagnosis</a> picks your “one anime of fate” from <strong>a database of more than 6,000 titles</strong>. I went back through the repository's commits and the current numbers to see where those 6,000 came from and how they got narrowed down.</p>
 
   <h2 class="rv" id="s1">Three sources</h2>
   <ul>
-    <li>The title list of <strong>Annict</strong> (an anime tracking service): 15,971 entries.</li>
-    <li>Anime on <strong>Filmarks</strong> (a movie and anime review service): 7,247 entries.</li>
+    <li>The title list from <strong>Annict</strong> (an anime tracking service): 15,971 entries.</li>
+    <li>Anime listed on <strong>Filmarks</strong> (a movie and anime review service): 7,247 entries.</li>
     <li><strong>My own list of classics</strong>: about 500 titles.</li>
   </ul>
-  <p>The same title is merged into one. After merging there are <strong>16,177 entries</strong>. From these I keep only what is usable for the quiz.</p>
+  <p>Duplicates get merged, which leaves <strong>16,177 entries</strong>. From there I keep only the ones the quiz can actually use.</p>
 
   <h2 class="rv" id="s2">The criterion for keeping: “clues to place it on the axes”</h2>
-  <p>The quiz describes each title on 6 axes (worldview, aftertaste, structure, subtaste, visuals, viewing style) and picks by closeness to your answers. So each title needs enough “clues to place it on the axes.”</p>
-  <p>The clues are estimated from the number of words that appear in reviews (the review text itself is not kept; only the number of words is counted). Disparaging phrasing and negations such as “the animation collapsed” or “I did not cry” are not counted. A phrase like “god-tier animation” is not double counted. This “richness of clues” is given as a number from 0 to 1, and <strong>titles below 0.25 are dropped</strong>.</p>
-  <p>Also, by default I exclude continuations of TV series and spin-off theatrical films (such as Doraemon or Conan movies). Standalone original films are kept.</p>
+  <p>The quiz rates every title on 6 axes (worldview, aftertaste, structure, subtaste, visuals, viewing style) and picks the one closest to your answers. For that, each title needs enough clues to place it on those axes.</p>
+  <p>I estimate the clues by counting words that show up in reviews. The review text itself isn't stored, only the word counts. Negative or negated phrases like “the animation collapsed” or “I did not cry” don't count, and something like “god-tier animation” isn't counted twice. The result is a “richness of clues” score from 0 to 1, and <strong>anything under 0.25 is dropped</strong>.</p>
+  <p>By default I also leave out sequels of TV series and spin-off movies (Doraemon or Conan movies, for example). Original standalone films stay in.</p>
   <div class="scroll rv"><table>
     <tr><th></th><th class="n">Count</th><th class="n">Share</th></tr>
     <tr><td>Titles after merging</td><td class="n">16,177</td><td class="n">100%</td></tr>
     <tr><td>Dropped for too few clues</td><td class="n">10,086</td><td class="n">62.3%</td></tr>
     <tr><td>Kept (the database)</td><td class="n">6,091</td><td class="n">37.7%</td></tr>
   </table></div>
-  <p><strong>More than 60% of titles were dropped because they lacked clues.</strong> The quiz also does not use titles whose values on every axis are close to neutral (absolute value 0.15 or less). That removes 17 more, so the quiz actually uses <strong>6,074 titles</strong>.</p>
+  <p><strong>Over 60% of titles were dropped for not having enough clues.</strong> The quiz also skips titles that sit near neutral on every axis (absolute value 0.15 or less), which takes out 17 more, so it really works with <strong>6,074 titles</strong>.</p>
 
   <h2 class="rv" id="s3">What the remaining 6,091 look like</h2>
-  <p>The data was made on September 25, 2026, and I counted it again on October 8.</p>
+  <p>I built the data on September 25, 2026, and counted it again on October 8.</p>
   <div class="scroll rv"><table>
     <tr><th>Source</th><th class="n">Titles</th></tr>
     <tr><td>Listed on both Annict and Filmarks</td><td class="n">4,354</td></tr>
@@ -90,7 +90,7 @@
     <tr><td>0.4 to 0.6</td><td class="n">1,148</td><td class="n">18.8%</td></tr>
     <tr><td>0.25 to 0.4 (barely)</td><td class="n">916</td><td class="n">15.0%</td></tr>
   </table></div>
-  <p>The median richness is 0.92. But 15% passed only barely. The axis values for these titles are less certain than for the others.</p>
+  <p>The median richness is 0.92, but 15% only just scraped through, and the axis values for those titles are shakier than the rest.</p>
   <div class="scroll rv"><table>
     <tr><th>Decade of broadcast</th><th class="n">Titles</th></tr>
     <tr><td>2020s</td><td class="n">2,591</td></tr>
@@ -101,18 +101,18 @@
     <tr><td>1970s</td><td class="n">83</td></tr>
     <tr><td>1960s</td><td class="n">20</td></tr>
   </table></div>
-  <p>Titles from 2000 onward make up <strong>90.5%</strong>. I think older titles tend to have fewer words in reviews and find it harder to meet the criterion (this is a guess, not confirmed). Titles with an image number 5,632 (92.5%).</p>
+  <p>Titles from 2000 on make up <strong>90.5%</strong>. My guess is that older shows get fewer words in reviews and so have a harder time passing (I haven't confirmed this). 5,632 titles (92.5%) have an image.</p>
 
   <h2 class="rv" id="s4">Weak points of this method</h2>
   <ul>
-    <li><strong>It is biased toward new and much-discussed titles.</strong> The more words in reviews, the more likely a title stays. Older titles and those rarely discussed are likely to drop. The quiz has a decade question that decides how much to downweight older titles, but the pool itself already leans toward newer ones.</li>
-    <li><strong>The number of clues is “how much was said,” not “taste.”</strong> Estimating 6 axes from word counts is a rough approximation.</li>
-    <li><strong>The data is as of when it was made.</strong> New titles have to be added every season.</li>
+    <li><strong>It favors new titles that people talk about a lot.</strong> More words in reviews means a better chance of staying, so older or less discussed shows tend to fall out. The quiz asks a decade question that sets how much to weigh down older titles, but the pool already leans new before that.</li>
+    <li><strong>Counting clues measures how much people said, not what the show is like.</strong> Guessing 6 axes from word counts is rough.</li>
+    <li><strong>The data is frozen at the date it was made.</strong> New shows need adding every season.</li>
   </ul>
 
   <h2 class="rv" id="s5">What I learned</h2>
-  <blockquote>Most of the “6,000 titles” turned out to be “what was left of 16,000 after keeping those with clues.”</blockquote>
-  <p>It is tempting to say “covers all anime,” but in fact more than 60% were dropped for lack of clues. I think writing down how many I dropped and the criterion for keeping is what makes the quiz honest.</p>
+  <blockquote>The “6,000 titles” are mostly what was left of 16,000 after I kept only the ones with enough clues.</blockquote>
+  <p>It'd be easy to claim the quiz “covers all anime,” but more than 60% got dropped for lack of clues. Writing down how many I dropped and what it took to stay feels like the honest way to present it.</p>
   <p class="note">The numbers in this article come from the quiz’s data (made on September 25, 2026 and recounted on October 8). Titles, review contents and rating scores are not included.</p>
 
   <p class="note">This is the English version of <a href="/notes/anime-db/" hreflang="ja" lang="ja">the original Japanese article</a>.</p>
@@ -128,7 +128,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/en/" hreflang="en" lang="en">English</a><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/about/#contact" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a></nav>
+  <nav><a href="/en/works/" hreflang="en" lang="en">Works</a><a href="/en/services/" hreflang="en" lang="en">Services</a><a href="/en/notes/" hreflang="en" lang="en">Notes</a><a href="/en/calc/" hreflang="en" lang="en">Calculators</a><a href="/en/about/" hreflang="en" lang="en">About</a><a href="/en/contact/" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a><a href="/" hreflang="ja" lang="ja">日本語</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -41,7 +41,7 @@
 <a class="skip" href="#main">本文へスキップ</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/works/#game" style="--i:1">Games</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/picks/" style="--i:3">Picks</a><a href="/calc/" style="--i:4">Tools</a><a href="/about/" style="--i:5">About</a></nav>
+  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/services/" style="--i:1">Services</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/about/" style="--i:3">About</a><a href="/contact/" class="nav-cta" style="--i:4">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -51,26 +51,26 @@
   <p class="note"><a href="/en/notes/webaudio/" hreflang="en" lang="en">English version</a></p>
 <!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-08</p><!--/byline--><p class="lead">すし積む 開発の記録 ／ 2026年10月</p>
 
-  <p><a href="/works/sushitsumu/">すし積む</a>の音は、音声ファイルを一つも使っていません。<strong>ブラウザの音の機能（WebAudio）で、和楽器を、その場で合成</strong>しています。問題は、作っている最中、私には、音を聴く手段が無かったことです。そこで、<strong>波形を測って、音量を調整しました</strong>。コミットに残っている数字で書きます。</p>
+  <p><a href="/works/sushitsumu/">すし積む</a>の音には音声ファイルを一つも使っていません。<strong>ブラウザの音の機能（WebAudio）で和楽器をその場で合成</strong>しています。ただ、作っている間の自分には音を聴く手段がありませんでした。なので<strong>波形を測って音量を調整しました</strong>。コミットに残っている数字をもとに書きます。</p>
 <!--toc-->
-  <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">なぜ、音声ファイルを使わないのか</a></li><li><a href="#s2">音が聴けないので、波形を測る</a></li><li><a href="#s3">番付も、実測で引き直した</a></li><li><a href="#s4">連鎖の出し方も変えた</a></li><li><a href="#s5">分かったこと</a></li></ol></nav>
+  <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">なぜ音声ファイルを使わないのか</a></li><li><a href="#s2">音が聴けないので、波形を測る</a></li><li><a href="#s3">番付も実測で引き直した</a></li><li><a href="#s4">連鎖の出し方も変えた</a></li><li><a href="#s5">分かったこと</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">なぜ、音声ファイルを使わないのか</h2>
-  <p>外部のライブラリや音声ファイルを使うと、ゲームを 1 つのファイルとして配る（オフラインでも動く）形が、壊れてしまいます。そこで、箏（爪弾き）、太鼓、拍子木、鉦（かね）を、WebAudio の部品から合成して、陽旋法（日本の音階）で曲を組みました。</p>
+  <h2 class="rv" id="s1">なぜ音声ファイルを使わないのか</h2>
+  <p>外部のライブラリや音声ファイルを使うと、ゲームを1つのファイルで配る（オフラインでも動く）形が崩れてしまいます。そこで箏（爪弾き）、太鼓、拍子木、鉦（かね）を WebAudio の部品で合成して、陽旋法（日本の音階）で曲を組みました。</p>
   <ul>
-    <li><strong>BGM：</strong>八分音符を単位にした、先読みのスケジューラで鳴らします。桶の埋まり具合で、<strong>四段階</strong>に厚みが変わり、危なくなるほど、太鼓が増えます。</li>
-    <li><strong>効果音：</strong>合体、連鎖、大トロ、伊勢海老・ゴールデン、ゴールデン同士、の順に、音の数と太さを積み上げます。</li>
-    <li>昇段したときと、自己記録を更新したときに、祝いの一節を足しました。音の入切ボタンもあり、設定は端末に残します。</li>
+    <li><strong>BGM：</strong>八分音符単位の先読みスケジューラで鳴らします。桶の埋まり具合で厚みが<strong>四段階</strong>に変わり、危なくなるほど太鼓が増えます。</li>
+    <li><strong>効果音：</strong>合体、連鎖、大トロ、伊勢海老・ゴールデン、ゴールデン同士の順に、音の数と太さを増やしています。</li>
+    <li>昇段したときと自己記録を更新したときには、お祝いのフレーズを足しました。音のオンオフのボタンもあって、設定は端末に保存します。</li>
   </ul>
 
   <h2 class="rv" id="s2">音が聴けないので、波形を測る</h2>
-  <p>音量のつり合いは、本来、耳で決めるものです。でも、この作業では、聴けませんでした。そこで、同じ合成の関数を、書き出し専用の音の部品（<code>OfflineAudioContext</code>）に張り替えて、<strong>音を波形として書き出し、最大の振れ幅（ピーク）を測りました</strong>。</p>
-  <p>最初の状態は、こうでした。</p>
+  <p>音量のバランスは本来なら耳で決めるものですが、この作業では聴けませんでした。そこで同じ合成の関数を書き出し専用の部品（<code>OfflineAudioContext</code>）につなぎ替えて、<strong>音を波形として書き出して最大の振れ幅（ピーク）を測りました</strong>。</p>
+  <p>最初の状態はこうでした。</p>
   <ul>
-    <li>大当たりの音のピークが <strong>1.18</strong>。1.0 を超えると、音が割れて、歪みます。</li>
-    <li>合体の音は <strong>0.072</strong>。BGM に埋もれて、聞こえません。</li>
+    <li>大当たりの音のピークが <strong>1.18</strong> でした。1.0 を超えると音が割れて歪みます。</li>
+    <li>合体の音は <strong>0.072</strong> で、BGM に埋もれて聞こえません。</li>
   </ul>
-  <p>調整したあとは、BGM のピーク <strong>0.179</strong> の下に、効果音が、階段状に並びました。</p>
+  <p>調整したあとは、BGM のピーク <strong>0.179</strong> を基準に効果音が階段状に並びました。</p>
   <div class="scroll rv"><table>
     <tr><th>音</th><th class="n">ピーク</th></tr>
     <tr><td>BGM（基準）</td><td class="n">0.179</td></tr>
@@ -80,32 +80,32 @@
     <tr><td>ゴールデン</td><td class="n">0.85</td></tr>
     <tr><td>大当たり</td><td class="n">0.81</td></tr>
   </table></div>
-  <p>歪みは、なくなりました。「ありがたみのある音ほど、大きい」という順序が、数字で確かめられます。ただし、<strong>耳で聴いて心地よいか</strong>は、この方法では、分かりません。</p>
+  <p>歪みはなくなりました。レアな音ほど大きくなっていることも数字で確認できます。ただし<strong>耳で聴いて心地よいか</strong>は、この方法では分かりません。</p>
 
-  <h2 class="rv" id="s3">番付も、実測で引き直した</h2>
-  <p>音と同じ日に、番付（ランク）のしきい値も、見直しました。自動プレイを 12 回まわして、点の分布を採ると、こうでした。</p>
+  <h2 class="rv" id="s3">番付も実測で引き直した</h2>
+  <p>音と同じ日に、番付（ランク）のしきい値も見直しました。自動プレイを12回まわして点の分布を取ると、こうなりました。</p>
   <div class="scroll rv"><table>
     <tr><th>モード</th><th class="n">点の範囲</th><th class="n">置いた手数</th></tr>
     <tr><td>お任せ</td><td class="n">12,532〜22,413</td><td class="n">172〜267</td></tr>
     <tr><td>お品書き</td><td class="n">20,992〜46,395</td><td class="n">171〜306</td></tr>
   </table></div>
-  <p>それまでの基準（伝説＝30,000 点）では、<strong>工夫のない自動プレイが、最高位になってしまいました</strong>。そこで、しきい値を、その上へ引き直しました（0 / 4,000 / 10,000 / 18,000 / 30,000 / 50,000 / 85,000）。お品書きは、点の出方が約 1.8 倍なので、同じ比率で伸ばしています。両方の自動プレイが「中堅職人」で止まり、<strong>花板から上は、腕次第</strong>になりました。</p>
-  <p>翌日に、120 戦まわして、当たり方も測りました（若手 6%、中堅 32%、花板 40%、大将 14%、伝説 8%）。自動プレイは、人より上手いので、下の二段には落ちません。下の二段は、人が遊ぶときに効く前提の並びです。</p>
+  <p>それまでの基準（伝説＝30,000点）だと、<strong>何も工夫しない自動プレイが最高位になっていました</strong>。なので、しきい値をその上に引き直しました（0 / 4,000 / 10,000 / 18,000 / 30,000 / 50,000 / 85,000）。お品書きは点が約1.8倍出るので、同じ比率で伸ばしています。これで両方の自動プレイが「中堅職人」で止まり、<strong>花板から上はプレイヤーの腕次第</strong>になりました。</p>
+  <p>翌日には120戦まわして、どの段に入るかの割合も測りました（若手 6%、中堅 32%、花板 40%、大将 14%、伝説 8%）。自動プレイは人より上手いので、下の二段には入りません。下の二段は、人が遊んだときに使われる想定です。</p>
 
   <h2 class="rv" id="s4">連鎖の出し方も変えた</h2>
   <ul>
-    <li>連鎖のボーナスを、お任せにも入れました。同じ条件で、得点が、倍近くになります。</li>
-    <li>3 連鎖は、1 ゲームに 20 回以上も出て、ありがたみがありませんでした。画面の中央に出すのは、<strong>4 連鎖から</strong>にしました（2〜3 連鎖は、浮かぶ文字と音だけ）。</li>
+    <li>連鎖のボーナスをお任せにも入れました。同じ条件だと得点が倍近くになります。</li>
+    <li>3連鎖は1ゲームに20回以上も出るので、出てもうれしくありませんでした。画面の中央に表示するのは<strong>4連鎖から</strong>にしました（2〜3連鎖は浮かぶ文字と音だけ）。</li>
   </ul>
 
   <h2 class="rv" id="s5">分かったこと</h2>
-  <blockquote>聴けなくても、測れる。</blockquote>
+  <blockquote>音が聴けなくても、測ることはできました。</blockquote>
   <ul>
-    <li><strong>感覚で決められないものは、数字で決める。</strong>音のつり合いも、番付も、実測が土台でした。</li>
-    <li><strong>測れることと、確かめられたことは、別。</strong>波形は、歪みの有無と、音の大小の順序を、教えてくれます。心地よさは、教えてくれません。</li>
-    <li><strong>「基準」は、基準を破るものに当てて、確かめる。</strong>工夫のない自動プレイが最高位になる基準は、基準として、機能していませんでした。</li>
+    <li><strong>感覚で決められないものは数字で決めました。</strong>音のバランスも番付も、実測をもとにしています。</li>
+    <li><strong>測れたことと、確認できたことは違います。</strong>波形で分かるのは、歪んでいるかどうかと音の大小の順番までです。心地よさは分かりません。</li>
+    <li><strong>基準は、それを破りそうなもので試すようにしました。</strong>工夫のない自動プレイが最高位になる基準は、基準として役に立っていませんでした。</li>
   </ul>
-  <p class="note">この記事の数字は、コミット（2026年9月7日、9月8日）の記録から取りました。この日のあとに、ネタの寸法が変わったため（<a href="/notes/anago/">穴子の記事</a>）、いまの点の範囲やしきい値は、ここに書いたものとは違います。</p>
+  <p class="note">この記事の数字はコミット（2026年9月7日、9月8日）の記録から取りました。そのあとネタの大きさを変えたので（<a href="/notes/anago/">穴子の記事</a>）、今の点の範囲やしきい値はここに書いたものとは違います。</p>
 
   <div class="ad-slot" data-slot="footer" hidden></div>
 <!--/ad-->
@@ -114,7 +114,7 @@
   <p class="eyebrow">この話に出てくるもの</p>
   <ul class="plain">
     <li><a href="/works/sushitsumu/">すし積む（作品ページ）</a>：落ち物パズルのゲーム</li>
-    <li><a href="/notes/anago/">穴子がデカすぎた話</a>：自動プレイで測った、別の記録</li>
+    <li><a href="/notes/anago/">穴子がデカすぎた話</a>：自動プレイで測った別の記録</li>
   </ul>
   <p style="margin-top:var(--s-400)"><a class="btn" data-play="sushitsumu" href="/play/sushitsumu/">遊ぶ</a><a class="btn ghost" href="/works/sushitsumu/">作品ページへ</a></p>
 
@@ -145,7 +145,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/picks/">Picks</a><a href="/calc/">Tools</a><a href="/about/">運営者情報</a><a href="/about/#contact">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

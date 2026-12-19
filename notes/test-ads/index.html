@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -41,7 +41,7 @@
 <a class="skip" href="#main">本文へスキップ</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/works/#game" style="--i:1">Games</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/picks/" style="--i:3">Picks</a><a href="/calc/" style="--i:4">Tools</a><a href="/about/" style="--i:5">About</a></nav>
+  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/services/" style="--i:1">Services</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/about/" style="--i:3">About</a><a href="/contact/" class="nav-cta" style="--i:4">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -52,17 +52,17 @@
 <!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-17</p><!--/byline--><p class="lead">トレカダッシュ 開発の記録 ／ 2026年9月</p>
   <!--sunset--><p class="note"><strong>トレカダッシュは、2026年11月22日にサービスを終了しました。</strong>App Store での配信も止めています。この記事は、開発の記録として残しています。</p><!--/sunset-->
 
-  <p>iOS アプリ「<a href="/works/torecadash/">トレカダッシュ</a>」には、毎日 1 回、おみくじ（抽選）を引ける機能があります。「動画を見て挑戦する」と、動画の広告のあとに、抽選の演出が始まります。</p>
-  <p>2026 年 9 月 11 日、実機での確認のチェックリストを見直すと、問題が見つかりました。<strong>広告がまだ配信されていないので、チェックリストの 163 項目のうち 25 項目が、確認できない</strong>のです。</p>
-  <p class="note">数字は、2026 年 9 月 11 日の作業の記録から書いています。</p>
+  <p>iOS アプリ「<a href="/works/torecadash/">トレカダッシュ</a>」には、毎日1回おみくじ（抽選）を引ける機能があります。「動画を見て挑戦する」を押すと、動画広告のあとに抽選の演出が始まります。</p>
+  <p>2026年9月11日に実機確認のチェックリストを見直していて、問題に気づきました。<strong>広告がまだ配信されていないので、チェックリストの163項目のうち25項目が確認できません</strong>でした。</p>
+  <p class="note">数字は2026年9月11日の作業の記録から書いています。</p>
 <!--toc-->
-  <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">広告が出ないと、その先が確かめられない</a></li><li><a href="#s2">開発者モードのときだけ、テスト用の広告を使う</a></li><li><a href="#s3">賞品の名前を、どこにも直書きしない</a></li><li><a href="#s4">分かったこと</a></li></ol></nav>
+  <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">広告が出ないと、その先を確認できない</a></li><li><a href="#s2">開発者モードのときだけテスト用の広告を使う</a></li><li><a href="#s3">賞品の名前をどこにも直書きしない</a></li><li><a href="#s4">分かったこと</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">広告が出ないと、その先が確かめられない</h2>
-  <p>審査の前、配信が始まる前は、自分の広告の枠に、まだ在庫がありません。おみくじの「動画を見て挑戦する」が、<strong>「広告を準備中です…」のまま押せません</strong>。その先の、抽選、演出、賞の反映、配送先の入力までが、丸ごと確かめられません。実機テストのチェックリスト 163 項目のうち、<strong>25 項目（15%）</strong>が止まっていました。</p>
+  <h2 class="rv" id="s1">広告が出ないと、その先を確認できない</h2>
+  <p>審査前で配信も始まっていないうちは、自分の広告枠にまだ在庫がありません。なので、おみくじの「動画を見て挑戦する」が<strong>「広告を準備中です…」のまま押せません</strong>。その先の抽選や演出、賞の反映、配送先の入力まで、まとめて確認できない状態でした。実機テストのチェックリスト163項目のうち<strong>25項目（15%）</strong>がここで止まっていました。</p>
 
-  <h2 class="rv" id="s2">開発者モードのときだけ、テスト用の広告を使う</h2>
-  <p>Google が公開している<strong>テスト用の広告の枠</strong>を使います。テスト広告は、必ず在庫があります。開発者モードのときだけ、これに切り替えると、本番と同じ道で、最後まで確かめられます。</p>
+  <h2 class="rv" id="s2">開発者モードのときだけテスト用の広告を使う</h2>
+  <p>Google が公開している<strong>テスト用の広告枠</strong>を使うことにしました。テスト広告には必ず在庫があるので、開発者モードのときだけこれに切り替えれば、本番と同じ流れで最後まで確認できます。</p>
   <div class="scroll rv"><table>
     <thead><tr><th></th><th>本番</th><th>開発者モード</th></tr></thead>
     <tbody>
@@ -72,31 +72,31 @@
       <tr><td>アプリ起動</td><td>自分の広告の枠</td><td>Google のテスト用の枠</td></tr>
     </tbody>
   </table></div>
-  <p>開発者モードは、<strong>「バージョンを 7 回タップ」かつ「同じ端末の ID のときだけ」</strong>有効になります。利用者に出ることは、ありません。広告の規約では、テスト広告は、自分の端末だけで使います。この条件を、満たしています。</p>
+  <p>開発者モードは<strong>「バージョンを7回タップ」かつ「同じ端末の ID のときだけ」</strong>有効になるので、利用者の画面に出ることはありません。広告の規約でもテスト広告は自分の端末だけで使うことになっていて、この条件を満たしています。</p>
 
-  <h2 class="rv" id="s3">賞品の名前を、どこにも直書きしない</h2>
-  <p>もう 1 つ、似た話があります。おみくじの賞品を変えたあと、「テキストが、前のままになっているところもある」という指摘を受けました。賞品は、これからも、そのたびに変えます。</p>
-  <p>調べると、表示側は正しい状態でした。</p>
+  <h2 class="rv" id="s3">賞品の名前をどこにも直書きしない</h2>
+  <p>似たことがもう1つありました。おみくじの賞品を変えたあと、「テキストが、前のままになっているところもある」という指摘を受けました。賞品はこれからも何度も変えます。</p>
+  <p>調べてみると、表示側は正しく動いていました。</p>
   <ul>
-    <li>賞品の一覧、応募の規約、結果のカードは、全部<strong>同じ 1 つの設定</strong>（<code>lotteryConfig/publicStatus</code>）を読む。</li>
-    <li>賞品を変える処理は、「いまの設定」と「公開用の設定」を、<strong>同じトランザクションで、両方書く</strong>。ずれる余地が無い。</li>
-    <li>Pro 機能の一時解放は、賞品の名前でなく、別の項目（<code>perk</code>）で判断する。</li>
+    <li>賞品の一覧、応募規約、結果のカードは、どれも<strong>同じ1つの設定</strong>（<code>lotteryConfig/publicStatus</code>）を読んでいます。</li>
+    <li>賞品を変える処理は、「今の設定」と「公開用の設定」を<strong>同じトランザクションで両方書く</strong>ので、ずれることはありません。</li>
+    <li>Pro 機能の一時解放は、賞品の名前ではなく別の項目（<code>perk</code>）で判断しています。</li>
   </ul>
-  <p>古いままだったのは、<strong>賞品の名前を直書きしていた 2 か所</strong>でした。</p>
+  <p>古いままだったのは、<strong>賞品の名前を直書きしていた2か所</strong>でした。</p>
   <ol>
-    <li>実機テストのチェックリスト（アプリ内に出る）の 3 項目。「中吉『24 時間、広告が非表示になります』と出ている」のような書き方。</li>
-    <li>設定が届いていないときの予備の文。</li>
+    <li>アプリ内に出る実機テストのチェックリストの3項目です。「中吉『24時間、広告が非表示になります』と出ている」のように書いていました。</li>
+    <li>設定が届いていないときに出す予備の文です。</li>
   </ol>
-  <p>チェックリストは、<strong>賞品の名前を書かない言い方</strong>（「いま管理画面で設定している賞品名が、そのまま出ている」）に直しました。予備の文は、「賞品は準備中です」にしました。「賞品を変えた直後に、賞品一覧、応募規約、結果カードの 3 か所が、全部新しい賞品になっている」という項目も足しました（164 項目）。変えるのは毎回のことなので、その都度見る場所を、1 項目にまとめたのです。</p>
-  <p>ただ、サーバー側の「設定が 1 つも無いときの既定値」には、昔の文言が残しています。そこは、<strong>文言と効果が、対になっている</strong>（広告非表示の文言と、広告非表示の解放）からです。片方だけ中立にすると、「解放は付くのに、説明が無い」というちぐはぐになります。</p>
+  <p>チェックリストは<strong>賞品の名前を書かない言い方</strong>（「いま管理画面で設定している賞品名がそのまま出ている」）に直し、予備の文は「賞品は準備中です」にしました。さらに「賞品を変えた直後に、賞品一覧・応募規約・結果カードの3か所が全部新しい賞品になっている」という項目も足しています（164項目）。賞品は毎回変えるので、そのたびに見る場所を1項目にまとめました。</p>
+  <p>ただ、サーバー側の「設定が1つも無いときの既定値」には昔の文言をあえて残しています。そこは<strong>文言と効果がセットになっている</strong>（広告非表示の文言と、広告非表示の解放）からです。片方だけ中立にすると、解放は付くのに説明が無いというちぐはぐな状態になってしまいます。</p>
 
   <h2 class="rv" id="s4">分かったこと</h2>
-  <blockquote>確かめられないものは、確かめる道を作る。変わるものは、直書きしない。</blockquote>
+  <blockquote>確認できないところには確認する手段を用意して、変わる文言は直書きしないようにしました。</blockquote>
   <ul>
-    <li><strong>広告のように、外から来るものは、テスト用の道を用意する。</strong>本番の在庫に頼ると、その先が確かめられません。</li>
-    <li><strong>テスト用の道は、開発者だけに。</strong>7 回タップと端末の ID の、2 つの条件で守ります。</li>
-    <li><strong>毎回変わる文言は、どこにも直書きしない。</strong>1 つの設定から読み、書くときは同じトランザクションで。</li>
-    <li><strong>対になっているものは、片方だけ直さない。</strong>文言と効果は、一緒に直します。</li>
+    <li><strong>広告のように外から来るものには、テスト用の経路を用意しておきます。</strong>本番の在庫に頼っていると、その先が確認できません。</li>
+    <li><strong>テスト用の経路は開発者だけが使えるようにします。</strong>7回タップと端末の ID の2つの条件で守っています。</li>
+    <li><strong>毎回変わる文言はどこにも直書きしません。</strong>1つの設定から読んで、書くときは同じトランザクションで書きます。</li>
+    <li><strong>セットになっているものは片方だけ直さないようにします。</strong>文言と効果は一緒に直します。</li>
   </ul>
 
 
@@ -109,7 +109,7 @@
     <li><a href="/works/torecadash/">トレカダッシュ</a>：トレカの抽選・予約・先着の情報を集める iPhone アプリ</li>
     <li><a href="/notes/app-store-review/#s1">App Store 審査で「Guideline 2.1 Information Needed」が届いた</a>：審査に関する別の記録</li>
     <li><a href="/notes/app-store-review/#s2">App Store の審査で止まった四つ</a>：審査の記録</li>
-    <li><a href="/notes/adgap/">広告の間隔を、回数ではなく時間で測る</a>：広告の別の話</li>
+    <li><a href="/notes/adgap/">広告の間隔を、回数ではなく時間で測る</a>：広告についての別の記録</li>
   </ul>
 
 <!--related-->
@@ -139,7 +139,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/picks/">Picks</a><a href="/calc/">Tools</a><a href="/about/">運営者情報</a><a href="/about/#contact">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

@@ -319,7 +319,7 @@
     <link>https://koshinstudio.com/notes/app-store-review/</link>
     <guid isPermaLink="true">https://koshinstudio.com/notes/app-store-review/</guid>
     <pubDate>Wed, 07 Oct 2026 15:00:00 GMT</pubDate>
-    <description>個人開発の iOS アプリを App Store に出すときに止まった記録。はじめての提出で来た Guideline 2.1 Information Needed の6項目と、iPad のスクリーンショットなど4つのリジェクト。</description>
+    <description>iOS アプリを App Store に出すときに止まった記録。はじめての提出で来た Guideline 2.1 Information Needed の6項目と、iPad のスクリーンショットなど4つのリジェクト。</description>
   </item>
   <item>
     <title>「山は89%で落ち着く」は誤りだった：測定のほうが間違っていた話</title>
@@ -354,7 +354,7 @@
     <link>https://koshinstudio.com/notes/ai-cost-cutting/</link>
     <guid isPermaLink="true">https://koshinstudio.com/notes/ai-cost-cutting/</guid>
     <pubDate>Tue, 06 Oct 2026 15:00:00 GMT</pubDate>
-    <description>個人開発のアプリで、AI（Claude・Gemini）と Firestore、取得の費用を削った5つの記録。削る前に計器を疑い、円で出して、どこに使われているかを数えた。</description>
+    <description>アプリで、AI（Claude・Gemini）と Firestore、取得の費用を削った5つの記録。削る前に計器を疑い、円で出して、どこに使われているかを数えた。</description>
   </item>
   <item>
     <title>穴子がデカすぎた話</title>

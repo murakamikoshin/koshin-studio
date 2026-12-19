@@ -14,53 +14,53 @@ Development log of Toreca Dash / 4 records in one place
 
   Toreca Dash ended its service on November 22, 2026. It is no longer available on the App Store. This article stays up as a development log.
 
-  Toreca Dash reads store announcements and posts on X to work out which store is running which lottery. The easiest thing to get wrong was the store’s name: the same store written differently, different stores sharing one link, and vague names turning into a far-away place on the map. These are four real store-matching mistakes and how they were fixed, in the order they happened.
+  Toreca Dash reads store announcements and posts on X to figure out which store is running which lottery. What I got wrong most often was the store’s name. The same store got spelled two ways, different stores shared one link, and vague names landed somewhere far away on the map. Below are four real mistakes I made matching stores, and how I fixed each one, in the order they happened.
 
-  Each section was first published as a separate record (from 2026-10). Numbers and sources are as in the work logs of the time. They were gathered into one article per theme on 7 November 2026.
+  Each section started out as its own post (from 2026-10), with numbers and sources taken from my work logs back then. I combined them into one article on 7 November 2026.
 
 ## “ヤマダ電機” versus “ヤマダデンキ”: spelling variants and duplicates had three overlapping causes
 
   Record from 2026-10-17.
 
-In my app Toreca Dash, the same store’s name was written differently, such as “ヤマダ電機” and “ヤマダデンキ” (both Yamada Denki). Two reports came: “spellings vary” and “articles are duplicated for the same reason”. The instruction was: “make sure it does not happen for other stores either, thoroughly”.
+In my app Toreca Dash, one store could show up under different spellings, like “ヤマダ電機” and “ヤマダデンキ” (both Yamada Denki). I got two reports, “spellings vary” and “articles are duplicated for the same reason”, along with the request to “make sure it does not happen for other stores either, thoroughly”.
 
-  This article records that three causes overlapped, and the process of fixing with a general rule instead of a synonym table.
+  It turned out three causes were stacked on top of each other. I fixed them with a general rule rather than a synonym table.
 
   Written from my work log of 25 August 2026.
 
 ### Three causes overlapped
 
-- Store names were compared only by “contains”. The two Yamada spellings contain neither one another, so they were different stores.
+- Store names were only compared with “contains”. Neither Yamada spelling contains the other, so they counted as two stores.
 
-- Deadlines were compared to the millisecond. The same “until 26 Aug” was 23:59:00 from the aggregator and 23:59:59 from X, a 59-second difference that stopped them being seen as duplicates. Four real products were like this.
+- Deadlines were compared down to the millisecond. “Until 26 Aug” came in as 23:59:00 from the aggregator and 23:59:59 from X, and that 59-second difference was enough to keep them from being treated as duplicates. Four real products had this problem.
 
-- The dedupe job was manual-only and had never run automatically. Even if I make it as a “one-off repair”, articles arrive daily, so duplicates are born daily.
+- The dedupe job only ran when I triggered it, and it had never run on its own. New articles come in every day, so a one-time cleanup can't keep up with new duplicates.
 
 ### The fix: no synonym table
 
-  I made a comparison key (storeNameComparisonKey). It drops corporate forms, symbols, spaces and full/half-width, turns katakana into hiragana, and unifies “電機 / 電器 / でんき”.
+  I added a comparison key (storeNameComparisonKey). It strips company suffixes, symbols and spaces, ignores full-width versus half-width, converts katakana to hiragana, and treats “電機 / 電器 / でんき” as the same.
 
-  I do not make a table of store-name synonyms. It would recur whenever a new store appears. I made a general rule that unifies different writings that sound the same.
+  I didn't build a table of store-name synonyms. Every new store would bring the problem back. The rule I wrote merges spellings that sound the same.
 
-- Deadlines are compared as dates (Japan-time dates) and I require the same sale type instead. Even on the same day, first-come and lottery are different cases.
+- Deadlines are now compared by date (in Japan time), and the sale type has to match too, since a first-come sale and a lottery on the same day are different things.
 
-- Articles that have no store name (sellerName) and only a store name in the category are included. Aggregator and official-site articles are mostly like that, and I had overlooked them wholesale.
+- It now also covers articles with no store name (sellerName) whose store only appears in the category. Most aggregator and official-site articles look like that, and I'd been skipping all of them.
 
-- When hiding as a duplicate, always set the hidden mark (hiddenByDuplicate).
+- Anything hidden as a duplicate always gets the hidden flag (hiddenByDuplicate).
 
-- I added an hourly scheduled run.
+- The job now runs every hour on a schedule.
 
-- The spelling itself is also pulled to the majority of real data. I keep no list of correct spellings. On a tie, katakana wins, then string order, so the answer does not change at each run and cause a rewrite war.
+- The displayed spelling goes with whatever most of the real data uses, so there's no list of correct spellings. Ties go to katakana, then string order, so the result stays the same from run to run and the job doesn't keep flipping names back and forth.
 
 ### Two dangers found in testing
 
-  Both found by tests after the fix.
+  I caught both of these while testing the fix.
 
-- If you key only on the part before “＠”, a store whose name itself contains ＠ gets an extremely short key. “Card Shop ＠ Home. Kagoshima” would become a key like “card shop” and be equated with other stores. The comparison key does not cut at ＠. (Names with an advertising tail are caught by the contains test.)
+- Keying only on the part before “＠” gives a really short key to stores with ＠ in their actual name. “Card Shop ＠ Home. Kagoshima” would become something like “card shop” and match other stores. So the key doesn't cut at ＠. (Names with an ad tacked on the end get caught by the contains check.)
 
-- If “one is the beginning of the other means the same name”, branch names disappear. “Yellow Submarine” and “Yellow Submarine Akihabara” would merge and lose the branch. I treat them as the same only when the addition begins with a note marker such as “＠”, “【” or “（”.
+- Treating a name as the same when it starts with another name wipes out branch names. “Yellow Submarine” and “Yellow Submarine Akihabara” would merge and the branch would be gone. Now they only count as the same when the extra part starts with a marker for a note, like “＠”, “【” or “（”.
 
-  I checked 17 real patterns and found 0 mismatches.
+  I ran it on 17 real patterns and got 0 mismatches.
 
 ### Result
 
@@ -70,35 +70,35 @@ In my app Toreca Dash, the same store’s name was written differently, such as 
 
       Duplicates with same product, deadline and store | 7 groups | 0 groups
 
-  As a bonus, 23 store names with an advertising tail like “○○ ＠ staff wanted” were unified too. When there are duplicates, the one kept is the one with a price and a result-announcement date.
+  It also cleaned up 23 store names with ads stuck on the end, like “○○ ＠ staff wanted”. When duplicates are merged, the one that has a price and a results date is the one kept.
 
 ### What I learned
 
 > Fix with a general rule, not a list; and run the fixing job automatically.
 
-- Do not compare only by “contains”. Different writings do not contain each other.
+- “Contains” isn't enough. Two spellings of the same name usually don't contain each other.
 
-- Do not compare to the millisecond. Compare by date and sale type.
+- Don't compare deadlines to the millisecond. Date plus sale type works.
 
-- A “one-off repair” is not enough for what is born daily. Run it automatically, regularly.
+- A one-time repair can't keep up with something that happens every day. Put it on a schedule.
 
-- A synonym table recurs with new stores. Use a general rule for same-sounding writings.
+- A synonym table breaks every time a new store appears. A rule for spellings that sound alike doesn't.
 
-- Merge only notes. Never erase a branch name.
+- Only merge away notes. Branch names stay.
 
 ## Looking up an ambiguous store name returns Shizuoka, the middle of Japan: I judged by Google’s own answer, not a list of chains
 
   Record from 2026-10-17.
 
-My app Toreca Dash shows store locations on a map and sorts by distance. A report said “the location shows Shizuoka”. Store locations come from passing the store name to Google’s place search (Places API).
+Toreca Dash shows stores on a map and sorts them by distance. Someone reported that “the location shows Shizuoka”. The app gets store locations by sending the store name to Google’s place search (Places API).
 
-  The cause: when you query with an ambiguous store name, Google returns the middle of Japan (Shizuoka and Aichi). This article records the measurement and the fix of not listing chain names.
+  It turned out that when the store name is ambiguous, Google answers with somewhere in the middle of Japan (Shizuoka and Aichi). Below is what I measured and how I fixed it without keeping a list of chain names.
 
   Written from my work log of 25 August 2026.
 
 ### Measured: the answer to an ambiguous name is Shizuoka or Aichi
 
-  I pass a rectangle covering all of Japan as a location hint (locationbias). With an ambiguous name and nothing to decide by, Google returns the middle of that rectangle, which is Shizuoka and Aichi. I measured it with the API.
+  I send a rectangle covering all of Japan as a location hint (locationbias). When the name is ambiguous and Google has nothing else to go on, it picks the middle of that rectangle, which is Shizuoka and Aichi. I confirmed this by calling the API.
 
     Query | Google’s answer
 
@@ -114,61 +114,61 @@ My app Toreca Dash shows store locations on a map and sorts by distance. A repor
 
       Omusubi | a rice-ball shop in Hamamatsu (Shizuoka)
 
-  “San-A” meant a retail chain, but the answer was a different company’s factory with a similar name.
+  “San-A” was supposed to be a retail chain, but Google returned a factory belonging to a different company with a similar name.
 
 ### The fix: judge by Google’s own answer, not a list of chain names
 
-  I did not make a “list of ambiguous chain names”. It would recur whenever a new chain appears. Instead I wrote a function (geocodeMatchIsTrustworthy) that judges from Google’s own answer.
+  I didn't keep a list of ambiguous chain names, since every new chain would break it again. I wrote a function (geocodeMatchIsTrustworthy) that decides based on what Google sends back.
 
-- If the queried name is only the head of the returned name and the rest is a branch name, reject. (Yamada Denki → …Tecc Land Hamamatsu.) If only “store” was added, it is the same shop.
+- If my query is just the start of the returned name and the rest is a branch name, reject it (Yamada Denki → …Tecc Land Hamamatsu). If the only addition is “store,” it's the same shop.
 
-- If the name has a branch hint (“… store”, hall, mall…), accept as before.
+- If the name includes a branch hint (“… store”, hall, mall…), accept it like before.
 
-- If the returned name equals the queried name or is a part of it, accept. Do not accept the reverse. (San-A ⊂ San-A Kaken is a different company.)
+- If the returned name matches the query or is part of it, accept. The reverse doesn't count. (San-A ⊂ San-A Kaken is a different company.)
 
-- Otherwise, judge by whether the name and address share 2 or more characters. (Stores with Ikebukuro, Totsuka, Sapporo or Takadanobaba in the name pass here.)
+- Otherwise, check whether the name and the address have 2 or more characters in common. (Stores with Ikebukuro, Totsuka, Sapporo or Takadanobaba in the name pass this way.)
 
-  On 25 real patterns, all 9 wrong ones were rejected and all 16 correct ones accepted. The only miss was one written in Roman letters.
+  I tested 25 real cases: all 9 wrong ones were rejected and all 16 correct ones were accepted. The one miss was a name written in Roman letters.
 
-  I cleared the 30 articles with a wrong location baked in and 22 store cache entries, and resolved them again. Clearing the cache costs one API call per store.
+  Then I cleared the wrong locations saved on 30 articles and 22 store cache entries, and looked them up again. Each cleared cache entry costs one API call.
 
 ### A similar story the same day: the notification’s store name was “LivePocket”
 
-  A report said “the notification’s store name is LivePocket”. When no store name could be found, the category (“LivePocket”) was used as the last fallback. LivePocket is a place that takes applications, not a store. So when unknown, return null. The caller uses the article title if there is no store name. LivePocket titles begin with the store name, like “Kiddy Land LaLaport Fujimi store …”, which says it more correctly.
+  Another report said “the notification’s store name is LivePocket”. If no store name was found, the code fell back to the category, which was “LivePocket.” But LivePocket is a site for taking entries, not a store. Now it returns null when the store is unknown, and the caller falls back to the article title. LivePocket titles start with the store name, like “Kiddy Land LaLaport Fujimi store …”, so that's more accurate anyway.
 
 ### What I learned
 
 > Check an external answer for trustworthiness using the answer itself.
 
-- With nothing to decide by, an external service returns a plausible answer. The middle of Japan: Shizuoka and Aichi.
+- An outside service with nothing to go on will still give you an answer that looks plausible. Here it was the middle of Japan, Shizuoka and Aichi.
 
-- Do not make a list of chain names. It recurs when a new chain appears.
+- Skip the list of chain names. A new chain breaks it.
 
-- Do not accept the reverse containment. San-A is not part of San-A Kaken.
+- Containment only works one way. San-A is not part of San-A Kaken.
 
-- Clear baked-in values and resolve again. The cache too.
+- Clear the saved wrong values and look them up again. Including the cache.
 
-- When unknown, null. No name is better than a wrong one.
+- If you don't know, return null. No name beats a wrong one.
 
 ## “The same application page” does not mean “the same store”: 52 articles showed another store’s name
 
   Record from 2026-10-17.
 
-In my app Toreca Dash a bug report said: “to users it looks like a different store’s lottery”. An article for a Sendai station store showed as “Shinjuku South Exit store”, and an article for a Hachioji flagship showed as “Noshiro store”. 52 articles were affected.
+A bug report for Toreca Dash said “to users it looks like a different store’s lottery”. An article for a store at Sendai station was labeled “Shinjuku South Exit store,” and one for a flagship in Hachioji said “Noshiro store.” 52 articles had this problem.
 
-  The cause was a wrong premise: “the same application page means the same store.”
+  It came from an assumption I'd made that wasn't true: “the same application page means the same store.”
 
-  Numbers come from my work log of 7 September 2026.
+  The numbers are from my work log for 7 September 2026.
 
 ### The symptom: store names of other stores
 
-  Articles carried the name of a different branch of the same chain. A user opens “the Sendai store’s lottery” and the text says Shinjuku. 52 articles were like that.
+  These articles had the name of another branch of the same chain. You'd open the Sendai store’s lottery and the text would say Shinjuku, and 52 articles were like that.
 
 ### The cause: the same page is not the same store
 
-  A job unified the store name and deadline across articles that share an application page. Same lottery, same deadline; same store, same name, I assumed. It copied the highest-quality article’s store name to everyone in the group.
+  One job lined up the store name and deadline for all articles pointing to the same application page. My thinking was that one lottery means one deadline and one store means one name. It took the store name from the best article in the group and copied it to all the others.
 
-  The premise did not hold. On real data:
+  That assumption was wrong. Here's what the real data showed:
 
     Application page | Stores sharing it
 
@@ -178,31 +178,31 @@ In my app Toreca Dash a bug report said: “to users it looks like a different s
 
       A page (3) | One shop and three other chains (not even the same chain)
 
-  Chains often use one application page for all stores. The same page does not mean the same store.
+  Plenty of chains use one application page for every store.
 
-  The same accident had already happened on the hiding side, and a guard existed there (the 51-branch case of one chain). I had forgotten to add it to the name-copying side. The same fix had not been applied to every entrance that uses the same judgement.
+  I'd actually hit this before in the code that hides duplicates, and there was already a guard there (from a chain with 51 branches). I just never added it to the code that copies names. Two places made the same decision, and only one of them got the fix.
 
 ### A coordinates-only guard was not enough
 
-  My first guard was “if coordinates disagree, they are different stores”. But for a group where only one article has coordinates, the “definitely different places” test returns false and passes. In a dry run (no writes), shops of three different chains were about to be rewritten as one store.
+  My first guard said “if the coordinates disagree, they're different stores.” But in a group where only one article has coordinates, that check can't prove they're different, so it lets them through. In a dry run (no writes), shops from three different chains were about to be merged into one store.
 
-  The lasting fix was to reverse the logic: “unify only when confirmed to be the same place”, not “do not unify when confirmed different”. Only when both have coordinates and they match. If coordinates are missing or differ, I respect each article’s own name. Deadlines are still unified, since they belong to the same lottery on the same page.
+  What actually fixed it was flipping the logic: merge only when it's confirmed to be the same place, instead of skipping only when they're confirmed different. That means both articles need coordinates and they need to match. If coordinates are missing or don't match, each article keeps its own name. Deadlines still get lined up, since it's one lottery on one page.
 
 ### Restoring the 52 articles
 
-  I had not saved the original names. The clue was a field this job never touches (category), set when an article is created from its own source (the store’s X account or the aggregator row). I checked all 52 by eye, and category matched the source.
+  I hadn't kept the original names. What saved me was a field this job never touches (category), which gets set from the article's own source when it's created (the store’s X account or the aggregator row). I looked through all 52 by hand, and the category matched the source every time.
 
-  Coordinates could not serve as evidence. They are derived from the store name, so after a rewrite they were the coordinates of the wrong name (category was Sapporo Station but coordinates were Shinjuku). So I discarded coordinates too and put them back to be derived again.
+  The coordinates were no help, because they come from the store name. After the rewrite they pointed to wherever the wrong name was (category said Sapporo Station, coordinates said Shinjuku). I threw those out too and queued them to be looked up again.
 
-- 51 in a dry run, then the real run.
+- 51 in the dry run, then the real run.
 
-- Afterwards, 0 new overwrites (the guard works).
+- Since then, 0 new overwrites, so the guard is doing its job.
 
-- Only 2 displayed articles where name and category differed, both just different spellings of one store.
+- Only 2 visible articles have a name that differs from the category, and both are just two spellings of the same store.
 
 ### A bonus bug: items that could not enter the queue
 
-  Trying to re-derive coordinates, none of 4 articles got their turn. The location fixer has two queues:
+  When I tried to look the coordinates up again, none of the 4 articles I was watching ever got processed. The location fixer has two queues:
 
     Queue | Contents
 
@@ -210,83 +210,83 @@ In my app Toreca Dash a bug report said: “to users it looks like a different s
 
       Retry (a 300-item window) | 658 measured, of which only 34 truly lacked coordinates
 
-  The retry queue also held items that had been solved (success wrote the flag as false and left it in the queue). 624 finished articles filled the window, so the 34 that needed work never got a turn.
+  The retry queue was still holding items that were already done, because success set the flag to false instead of removing it. 624 finished articles filled up the window, and the 34 that actually needed work never got a turn.
 
-  The fix: when solved, delete the flag. It sits in neither queue.
+  Now the flag gets deleted once an item is solved, so it drops out of both queues.
 
 ### What I learned
 
 > Before assuming “the same”, confirm “the same”.
 
-- The same link does not mean the same store. Shared pages are normal.
+- Same link, not necessarily same store. Shared pages are common.
 
-- Unify only what you have confirmed is the same. If you cannot confirm, do not touch it.
+- Only merge what you've confirmed is the same. If you can't confirm it, leave it alone.
 
-- Apply a fix to every entrance that uses the same judgement. Adding it to one leaves the other.
+- If two places make the same decision, fix both. Otherwise the bug survives in the other one.
 
-- If you did not save the original, restore from a field you did not touch, and check it by eye, one by one.
+- If the original is gone, restore it from a field the bug didn't touch, and check each one by hand.
 
-- Setting a flag to false is not deleting it. It stays in the queue.
+- A flag set to false hasn't been deleted. It's still in the queue.
 
 ## “One page = one case” was false: articles of a shop taking 6 products on one form were hidden just for sharing a link
 
   Record from 2026-10-17.
 
-My app Toreca Dash twice received the report “several products are accepted, yet there is only one article”. I thought I fixed it the first time, but the second report came.
+Toreca Dash got the same report twice: “several products are accepted, yet there is only one article”. I thought I'd fixed it after the first one, and then the second one came in.
 
-  This article records the real cause, and a story from the same period: a field I created that the app never read.
+  This section covers what was really going on, plus something else from around the same time: a field I created that the app never read.
 
   Written from my work log of 25 August 2026.
 
 ### The real cause: duplicates decided by link alone
 
-  After the first report I had fixed it as far as “they are treated as duplicates because the link is the same”. But existing articles stayed hidden, so I got the same complaint again.
+  After the first report I'd gotten as far as seeing that articles with the same link were treated as duplicates. But the articles that were already hidden stayed hidden, so the same complaint came back.
 
-  The culprit was runHideDuplicateLinkArticles, a job that judges duplicates by link alone.
+  The cause was runHideDuplicateLinkArticles, a job that decides what's a duplicate from the link alone.
 
-  The real data: one mail-order shop takes lotteries for 6 products on a single Google Form. All 6 articles have the same URL. The job hid 5 of them as “duplicates”, so users saw only one product.
+  In the real data, one mail order shop runs lotteries for 6 products on a single Google Form, so all 6 articles share a URL. The job hid 5 of them as duplicates, and users only saw one product.
 
-  The fix: change the grouping unit from link to link + product. The same link with a different product is a different case. For articles whose product is unknown, there is nothing to tell them apart, so they are treated as duplicates by link alone as before.
+  I changed the grouping from link to link + product, so the same link with a different product counts as a separate lottery. When the product is unknown there's nothing else to tell articles apart, so those are still grouped by link alone like before.
 
-  “One page = one case” does not hold for card lotteries. Stores that accept several products on one form or one announcement page are common.
+  With card lotteries, one page often covers several products. Lots of stores take entries for multiple products on one form or one announcement page.
 
-  I restored the articles that had been hidden as link-only duplicates, only those whose product or title differs from a displayed article with the same link (7 articles): 5 from the mail-order shop (all 6 products now show), 1 from a large game store and 1 from another chain.
+  Then I brought back the articles hidden as link duplicates, but only ones whose product or title is different from a visible article with the same link. That was 7 articles: 5 from the mail order shop (all 6 products show now), 1 from a big game store, and 1 from another chain.
 
 ### The server created “entry tiers”, and the app never read them
 
-  Since 23 August the server had been reading entry conditions with an AI and extracting entry tiers (entryTiers): “Players Club: identity-verified tier versus unverified tier”, “Group A and Group B”, “Bic Camera Suica card members only”. They were in the real data.
+  Starting 23 August, the server had been using AI to read entry conditions and pull out entry tiers (entryTiers), things like “Players Club: identity-verified tier versus unverified tier”, “Group A and Group B”, or “Bic Camera Suica card members only”. The data was there in Firestore.
 
-  But the iOS app never read this field. I was paying for the AI and users could not see it. I added the field to the app and show it in the detail screen as “Entry tiers”.
+  But the iOS app never read this field. I was paying for the AI calls and users couldn't see any of it. I added the field to the app, and it now shows on the detail screen as “Entry tiers.”
 
-  You can find such server/app mismatches mechanically: extract the fields the app reads from the source (grep) and compare them with Firestore’s real data.
+  Mismatches like this are easy to find mechanically: pull the list of fields the app reads out of the source code (grep) and compare it with what's actually in Firestore.
 
 ### Announcement text had got into the product list
 
-  Event notices such as “ONE PIECE Card Game corner [advance entry / lottery] Monday 31 August, JUMP SHOP Tokyo Station” had been registered as products.
+  Event notices like “ONE PIECE Card Game corner [advance entry / lottery] Monday 31 August, JUMP SHOP Tokyo Station” had ended up saved as products.
 
-  A list of phrases cannot keep up, so I rejected them with a general rule: a concrete date. A trading-card product name does not contain a calendar date like “31 August”. “Vol.3”, “Set 2” and “2025 issue 19” are not dates and are unaffected. I tested 10 patterns with 0 mismatches and deleted the 6 existing ones.
+  A list of phrases would never keep up, so I used a general rule instead: reject anything with a specific date in it. Card product names don't include calendar dates like “31 August”. “Vol.3”, “Set 2” and “2025 issue 19” aren't dates, so they're unaffected. I tested 10 patterns with 0 mismatches, then deleted the 6 bad entries already saved.
 
 ### What I learned
 
 > Doubt the premise. Check that what you built is used.
 
-- Do not assume “one page = one case”. Stores accepting several products on one form are common.
+- One page can mean several lotteries. Lots of stores take entries for several products on one form.
 
-- After fixing, look at existing articles. Fixing the entrance does not bring hidden articles back.
+- After a fix, check the data that's already there. Fixing how new articles come in won't unhide old ones.
 
-- Cross-check the fields the server makes and the app reads. You can pay the cost and users still see nothing.
+- Compare what the server writes with what the app reads. Otherwise you can pay for data nobody sees.
 
-- A general rule beats a list of phrases. “A concrete date means it is not a product name.”
+- A general rule holds up better than a list of phrases. If it has a specific date, it isn't a product name.
 
 ## Key points of each
 
-- “ヤマダ電機” versus “ヤマダデンキ”: Store names compared only by “contains”, deadlines differing by 59 seconds, and a manual-only dedupe job. I used a general comparison key instead of a synonym table, ran it hourly, and found two dangers in testing.
+- “ヤマダ電機” versus “ヤマダデンキ”: Store names were only compared with “contains,” deadlines were 59 seconds apart, and the dedupe job never ran on its own. I switched to a general comparison key instead of a synonym table, scheduled it hourly, and caught two problems while testing.
 
-- Looking up an ambiguous store name returns Shizuoka, the middle of Japan: Passing a store name to Google’s place search with a rectangle covering Japan returned its middle (Shizuoka/Aichi) for ambiguous names. Instead of a list of chain names I judged trust from the answer itself with four rules.
+- Looking up an ambiguous store name returns Shizuoka, the middle of Japan: When I sent an ambiguous store name to Google’s place search with a rectangle covering Japan, it came back with the middle of the rectangle (Shizuoka/Aichi). Rather than keep a list of chain names, I check Google's answer against four rules.
 
-- “The same application page” does not mean “the same store”: A job that unified store names across articles sharing an application page turned a Sendai store into “Shinjuku South Exit”. One page was shared by 15 separate stores. I changed it to unify only when confirmed the same place and restored 52 articles from an untouched field.
+- “The same application page” does not mean “the same store”: A job that copied one store name across all articles with the same application page turned a Sendai store into “Shinjuku South Exit.” One of those pages was shared by 15 different stores. Now it only merges when the place is confirmed to match, and I restored 52 articles using a field the job never touched.
 
-- “One page = one case” was false: A job that decided duplicates by link alone hid 5 of 6 articles of a shop taking 6 products on one Google Form. I changed it to link + product. I also found the server’s “entry tiers” were never read by the app.
+- “One page = one case” was false: A job that found duplicates by link alone hid 5 of the 6 articles from a shop taking entries for 6 products on one Google Form. I changed it to group by link + product. Around then I also found that the app never read the “entry tiers” the server was creating.
 
   This is the English version of the original Japanese article (https://koshinstudio.com/notes/tcg-store-matching/).
 

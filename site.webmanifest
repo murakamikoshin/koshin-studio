@@ -1,7 +1,7 @@
 {
   "name": "Koshin Studio",
   "short_name": "Koshin",
-  "description": "なんでも、ひとりで挑戦する。ゲーム、アプリ、Web サイト、3D モデルなど。",
+  "description": "なんでも挑戦する。ゲーム、アプリ、Web サイト、3D モデルなど。",
   "start_url": "/",
   "scope": "/",
   "display": "browser",

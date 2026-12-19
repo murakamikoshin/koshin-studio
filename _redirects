@@ -2,8 +2,6 @@
 /profile/ /about/  301
 /stack    /about/  301
 /stack/   /about/  301
-/contact  /about/  301
-/contact/ /about/  301
 
 # 2026-10-17 薄い翻訳ページを整理（英語版へ）
 /zh/*  /en/  301

@@ -489,7 +489,7 @@
     "updated": "2026-11-07",
     "work": "トレカダッシュ",
     "url": "/notes/app-store-review/",
-    "blurb": "個人開発の iOS アプリを App Store に出すときに止まった記録。はじめての提出で来た Guideline 2.1 Information Needed の6項目と、iPad のスクリーンショットなど4つのリジェクト。"
+    "blurb": "iOS アプリを App Store に出すときに止まった記録。はじめての提出で来た Guideline 2.1 Information Needed の6項目と、iPad のスクリーンショットなど4つのリジェクト。"
   },
   {
     "slug": "sushi-measure",
@@ -548,7 +548,7 @@
     "updated": "2026-11-07",
     "work": "トレカダッシュ",
     "url": "/notes/ai-cost-cutting/",
-    "blurb": "個人開発のアプリで、AI（Claude・Gemini）と Firestore、取得の費用を削った5つの記録。削る前に計器を疑い、円で出して、どこに使われているかを数えた。"
+    "blurb": "アプリで、AI（Claude・Gemini）と Firestore、取得の費用を削った5つの記録。削る前に計器を疑い、円で出して、どこに使われているかを数えた。"
   },
   {
     "slug": "anago",

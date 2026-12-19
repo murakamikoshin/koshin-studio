@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -41,7 +41,7 @@
 <a class="skip" href="#main">本文へスキップ</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/works/#game" style="--i:1">Games</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/picks/" style="--i:3">Picks</a><a href="/calc/" style="--i:4">Tools</a><a href="/about/" style="--i:5">About</a></nav>
+  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/services/" style="--i:1">Services</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/about/" style="--i:3">About</a><a href="/contact/" class="nav-cta" style="--i:4">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -52,21 +52,21 @@
 <!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-08</p><!--/byline--><p class="lead">トレカダッシュ 開発の記録 ／ 2026年10月</p>
   <!--sunset--><p class="note"><strong>トレカダッシュは、2026年11月22日にサービスを終了しました。</strong>App Store での配信も止めています。この記事は、開発の記録として残しています。</p><!--/sunset-->
 
-  <p>iOS アプリ「トレカダッシュ」で、「なんかアプリ、めっちゃクラッシュする」という報告がありました。実機のログを読むと、<strong>アプリが固まって、OS に強制終了されていた</strong>ことが分かりました。原因は、画面を描き直すたびに、951件の記事を毎回数え直していたことでした。コミットの記録で書きます。</p>
-  <p class="note">このサイトには、トレカダッシュの作品ページはまだありません。ここに書くのは、開発の記録です。</p>
+  <p>iOS アプリ「トレカダッシュ」で、「なんかアプリ、めっちゃクラッシュする」という報告がありました。実機のログを読むと、<strong>アプリが固まって OS に強制終了されていた</strong>ことが分かりました。原因は、画面を描き直すたびに951件の記事を毎回数え直していたことです。コミットの記録をもとに書きます。</p>
+  <p class="note">このサイトにはトレカダッシュの作品ページはまだありません。ここに書くのは開発の記録です。</p>
 <!--toc-->
   <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">ログに残っていたもの</a></li><li><a href="#s2">本当の原因</a></li><li><a href="#s3">直し方</a></li><li><a href="#s4">確かめられていないこと</a></li><li><a href="#s5">分かったこと</a></li></ol></nav>
 <!--/toc-->
   <h2 class="rv" id="s1">ログに残っていたもの</h2>
-  <p>実機のハングのログには、<code>0x8BADF00D</code> という終了コードと、<code>Failed to terminate gracefully after 5.0s</code> という一行がありました。<strong>5秒以内に応答しないアプリを、OS（watchdog）が強制終了した</strong>という意味です。メインスレッドは、<code>NSKeyedArchiver</code> を経由する処理で止まっていました。また、端末は発熱していて（Thermal State: serious）、普段なら一瞬で終わる処理が、5秒を超えていました。</p>
+  <p>実機のハングのログには、<code>0x8BADF00D</code> という終了コードと、<code>Failed to terminate gracefully after 5.0s</code> という一行がありました。<strong>5秒以内に応答しないアプリを OS（watchdog）が強制終了した</strong>という意味です。メインスレッドは <code>NSKeyedArchiver</code> を経由する処理で止まっていました。端末も発熱していて（Thermal State: serious）、普段なら一瞬で終わる処理に5秒以上かかっていました。</p>
 
   <h2 class="rv" id="s2">本当の原因</h2>
-  <p>固まっていたのは、「フォロー中」タブの、商品の記事一覧です。記事が951件あるケースでした。</p>
-  <p>記事の一覧（<code>articles</code>）が、<strong>ただの計算プロパティ</strong>になっていました。SwiftUI は、画面（<code>body</code>）を何度も評価し直します。記事のデータが変わっていないときも、です。そのたびに、<strong>951件に対して、絞り込み4回・変換・並べ替えを、メインスレッドで毎回やり直していました</strong>。</p>
-  <p>普段は一瞬で終わるので、気づきません。発熱で端末が遅くなったときだけ、5秒を超えて、強制終了になります。</p>
+  <p>固まっていたのは「フォロー中」タブの商品の記事一覧で、記事が951件あるケースでした。</p>
+  <p>記事の一覧（<code>articles</code>）が<strong>ただの計算プロパティ</strong>になっていました。SwiftUI は記事のデータが変わっていないときでも、画面（<code>body</code>）を何度も評価し直します。そのたびに<strong>951件に対して絞り込み4回・変換・並べ替えをメインスレッドでやり直していました</strong>。</p>
+  <p>普段は一瞬で終わるので気づきません。発熱で端末が遅くなったときだけ5秒を超えて、強制終了されます。</p>
 
   <h2 class="rv" id="s3">直し方</h2>
-  <p>記事のデータ、受け取り方法、並べ替えの3つが、<strong>実際に変わったときだけ</strong>、バックグラウンドのスレッドで計算し直すことにしました。結果は、表示用の状態（<code>displayArticles</code>、<code>@State</code>）に入れます。これで、メインスレッドを塞がなくなります。</p>
+  <p>記事のデータ、受け取り方法、並べ替えの3つのどれかが<strong>実際に変わったときだけ</strong>、バックグラウンドのスレッドで計算し直すようにしました。結果は表示用の状態（<code>displayArticles</code>、<code>@State</code>）に入れるので、メインスレッドを塞がなくなります。</p>
   <pre><code>// （イメージです。実際のコードそのものではありません）
 // 前：body を評価するたびに、毎回
 var articles: [Article] { fetched.filter…filter…map…sorted }
@@ -76,12 +76,12 @@ var articles: [Article] { fetched.filter…filter…map…sorted }
 // fetchedArticles / receiveMode / sortOption が変わったときに再計算</code></pre>
 
   <h2 class="rv" id="s4">確かめられていないこと</h2>
-  <p>コミットに書かれている確認は、<code>xcodebuild</code> でビルドが成功した（BUILD SUCCEEDED）ことだけです。<strong>実機で、固まらなくなったことは、記録にありません</strong>。発熱している状態は、再現しにくいので、確かめるのも簡単ではありません。この記事では、「直した」ではなく、「原因を特定して、直す方式に変えた」と書いておきます。</p>
+  <p>コミットに書かれている確認は、<code>xcodebuild</code> でビルドが成功した（BUILD SUCCEEDED）ことだけです。<strong>実機で固まらなくなったことは記録にありません</strong>。発熱した状態は再現しにくいので、確認するのも簡単ではありません。なのでこの記事では「直した」とは書かず、「原因を特定して、直す方式に変えた」と書いておきます。</p>
 
   <h2 class="rv" id="s5">分かったこと</h2>
-  <blockquote>普段は一瞬で終わる処理は、遅い日にだけ、アプリを止める。</blockquote>
-  <p>計算プロパティは、書くのが楽です。ただ、画面が描き直されるたびに実行される場所に置くと、データの量に比例して、遅くなります。951件は、少なくない数です。「何回呼ばれるか」を意識して置き場所を決める、という当たり前のことを、実機のログで教わりました。</p>
-  <p class="note">この記事は、コミット（2026年10月5日）の記録から書きました。</p>
+  <blockquote>普段は一瞬で終わる処理でも、端末が遅い日にはアプリを止めることがあります。</blockquote>
+  <p>計算プロパティは書くのが楽です。ただ、画面が描き直されるたびに実行される場所に置くと、データが多いほど遅くなります。951件は少なくない数です。何回呼ばれるかを考えて置き場所を決めるという当たり前のことを、実機のログで思い知りました。</p>
+  <p class="note">この記事はコミット（2026年10月5日）の記録から書きました。</p>
 
   <div class="ad-slot" data-slot="footer" hidden></div>
 <!--/ad-->
@@ -89,8 +89,8 @@ var articles: [Article] { fetched.filter…filter…map…sorted }
   <div class="rule"></div>
   <p class="eyebrow">この話に出てくるもの</p>
   <ul class="plain">
-    <li><a href="/notes/ai-cost-cutting/#s2">「減るはず」が、二度外れた</a>：同じアプリの、AI への問い合わせの記録</li>
-    <li><a href="/notes/torecadash-ci/">TestFlight にビルドが来ない原因を、一度間違えた</a>：同じアプリの、別の記録</li>
+    <li><a href="/notes/ai-cost-cutting/#s2">「減るはず」が、二度外れた</a>：同じアプリの AI への問い合わせについての記録</li>
+    <li><a href="/notes/torecadash-ci/">TestFlight にビルドが来ない原因を、一度間違えた</a>：同じアプリの別の記録</li>
   </ul>
 
 <!--related-->
@@ -120,7 +120,7 @@ var articles: [Article] { fetched.filter…filter…map…sorted }
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/picks/">Picks</a><a href="/calc/">Tools</a><a href="/about/">運営者情報</a><a href="/about/#contact">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

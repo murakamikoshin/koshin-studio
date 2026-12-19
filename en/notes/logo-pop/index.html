@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -42,7 +42,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/works/#game" style="--i:1">Games</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/calc/" style="--i:3">Tools</a><a href="/en/about/" style="--i:4">About</a><a href="/" hreflang="ja" lang="ja" style="--i:5">日本語</a></nav>
+  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/services/" style="--i:1">Services</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/about/" style="--i:3">About</a><a href="/" hreflang="ja" lang="ja" style="--i:4">日本語</a><a href="/en/contact/" class="nav-cta" style="--i:5">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -52,48 +52,48 @@
   <p class="note"><a href="/notes/logo-pop/" hreflang="ja" lang="ja">日本語版</a></p>
 <!--/lang--><!--byline--><p class="note byline">Written by <a href="/en/about/#operator">Koshin</a> (web engineer and app engineer) · published 2026-10-09</p><!--/byline--><p class="lead">Development log of Koshin Studio / October 2026</p>
 
-  <p>The top of this site has a large logo. When you tap a letter, it pops and particles scatter. After I rebuilt the logo with my own typeface, I was told “the particles come out of a strange place, not from the letter” and “it is still shifted to the right.” It took <strong>three stages</strong> to fix. Here are the cause and how I found it, with measured numbers.</p>
+  <p>The top page of this site has a big logo, and tapping a letter makes it pop and throw off particles. After I rebuilt the logo with my own typeface, I was told “the particles come out of a strange place, not from the letter” and “it is still shifted to the right.” Fixing it took <strong>three stages</strong>. Below I go through the causes and how I tracked them down, with the numbers I measured.</p>
 
   <h2 class="rv" id="s1">Rebuilding the logo with my own typeface</h2>
-  <p>The old logo was set in Latin letters built on a Mincho skeleton. I replaced it with my own typeface, Koshin Pop (rounded Latin letterforms drawn from scratch). The font is under the SIL Open Font License 1.1, which allows use in a logo.</p>
-  <p>I extract the outlines of the <strong>nine letters K O S H I N T U D</strong> from the font file and turn them into SVG paths (<code>tools/logotype_pop.py</code>). The logo is delivered as a picture, so the site does not ship the font file. The font has several shapes for the same letter (base, pop1, pop2), so I lined up three combinations and picked the one with the best rhythm.</p>
+  <p>The old logo used Latin letters built on a Mincho skeleton. I swapped in my own typeface, Koshin Pop, which has rounded Latin letters I drew from scratch. It's under the SIL Open Font License 1.1, so using it in a logo is fine.</p>
+  <p>I extract the outlines of the <strong>nine letters K O S H I N T U D</strong> from the font file and turn them into SVG paths (<code>tools/logotype_pop.py</code>). Since the logo goes out as an image, the site doesn't need to ship the font file. Each letter has a few alternate shapes (base, pop1, pop2), so I tried three combinations side by side and kept the one that looked best.</p>
 
   <h2 class="rv" id="s2">Stage 1: after a tap, the letter did not return to its place</h2>
-  <p>I recorded positions over time after a tap. The letters <strong>did not return to where they started</strong>.</p>
+  <p>I logged letter positions over time after a tap, and the letters <strong>did not return to where they started</strong>.</p>
   <div class="scroll rv"><table>
     <tr><th>Letter</th><th>Center before</th><th>2 s after</th></tr>
     <tr><td>K (top left)</td><td>(327, 306)</td><td>(320, 313)</td></tr>
     <tr><td>S (bottom left)</td><td>(331, 442)</td><td>(323, 435)</td></tr>
   </table></div>
-  <p>That is about 7 px off. A <code>matrix(1, 0, 0, 1, -46, -42)</code> was left over: the scale was back to 1 but the position offset stayed.</p>
-  <p><strong>Cause:</strong> the animation library (GSAP) rewrote the position that was already set on the letter’s SVG <code>&lt;g&gt;</code> (<code>transform="translate(x,0)"</code>) using its own calculation, and part of that correction remained afterward.</p>
-  <p><strong>Fix:</strong> I split the element into a layer that holds the position (outer <code>&lt;g transform&gt;</code>) and a layer that moves (inner <code>&lt;g class="ks-ch"&gt;</code>), and switched the motion to the browser’s Web Animations (when it ends, the effect disappears and the original state returns). I checked all 12 letters: the centers did not move, and the transform after the animation went back to <code>none</code>.</p>
+  <p>They ended up about 7 px off. A <code>matrix(1, 0, 0, 1, -46, -42)</code> was still applied, with the scale back at 1 but the position offset left behind.</p>
+  <p><strong>Cause:</strong> the letter's SVG <code>&lt;g&gt;</code> already had a position (<code>transform="translate(x,0)"</code>), and the animation library (GSAP) rewrote it with its own math. Part of that correction stuck around after the animation.</p>
+  <p><strong>Fix:</strong> I split the element into a layer that holds the position (outer <code>&lt;g transform&gt;</code>) and a layer that moves (inner <code>&lt;g class="ks-ch"&gt;</code>), and moved the animation over to the browser's Web Animations, which drop the effect and restore the original state when they finish. On all 12 letters the centers stayed put, and the transform went back to <code>none</code> afterward.</p>
 
   <h2 class="rv" id="s3">Stage 2: “it is still to the right”</h2>
-  <p>After that fix I was still told the animation sat to the right. My measurement said particles started within 2 to 13 px of the letter’s center. <strong>What I measured and what was seen disagreed.</strong></p>
-  <p>I had measured on a <strong>1x display</strong>, counting particle positions in screen coordinates. When I measured on 2x (Retina) and 3x (phone) displays, the CSS size of the particle canvas (<code>#burst</code>) was wrong.</p>
+  <p>Even after that, I heard the animation still sat to the right. My numbers said particles started within 2 to 13 px of the letter's center. <strong>What I measured and what was seen disagreed.</strong></p>
+  <p>I'd been measuring on a <strong>1x display</strong>, reading particle positions in screen coordinates. Once I measured on 2x (Retina) and 3x (phone) displays, I could see the CSS size of the particle canvas (<code>#burst</code>) was wrong.</p>
   <div class="scroll rv"><table>
     <tr><th>Display</th><th class="n">Viewport width</th><th class="n">Canvas width (before)</th><th class="n">(after)</th></tr>
     <tr><td>1280 px, 1x</td><td class="n">1280</td><td class="n">1280</td><td class="n">1280</td></tr>
     <tr><td>1440 px, 2x</td><td class="n">1440</td><td class="n"><strong>2880</strong></td><td class="n">1440</td></tr>
     <tr><td>390 px, 3x (phone)</td><td class="n">390</td><td class="n"><strong>780</strong></td><td class="n">390</td></tr>
   </table></div>
-  <p><strong>Cause:</strong> I positioned the canvas with <code>inset:0</code> in CSS, but <strong>a replaced element such as a canvas does not stretch to fill with <code>inset:0</code> alone</strong>. It keeps its intrinsic size (its pixel count). On a 2x display the pixel count is doubled, so the CSS size doubled too, and particles appeared at twice the coordinates (toward the lower right). On a 1x display the sizes are equal, so you cannot notice.</p>
-  <p><strong>Fix:</strong> set width and height to <code>100%</code> explicitly. After the fix, the canvas matched the viewport on every pixel ratio.</p>
+  <p><strong>Cause:</strong> I positioned the canvas with <code>inset:0</code> in CSS, but <strong>a replaced element such as a canvas does not stretch to fill with <code>inset:0</code> alone</strong>. It stays at its intrinsic size, meaning its pixel count. A 2x display doubles the pixel count, so the CSS size doubled as well and particles showed up at twice the coordinates, off toward the lower right. On a 1x display the two sizes are the same, which hides the bug.</p>
+  <p><strong>Fix:</strong> I set width and height to <code>100%</code> explicitly, and after that the canvas matched the viewport at every pixel ratio.</p>
 
   <h2 class="rv" id="s4">Stage 3: emit from the letter itself</h2>
-  <p>Finally I was asked whether particles could come from the letter itself. Until then they came from the <strong>center</strong> of the letter’s box, so for a letter with an empty middle like “O” they seemed to come from nowhere.</p>
-  <p>I now pick points <strong>along the outline</strong> of the letter’s path (<code>getPointAtLength</code>), take their on-screen positions, and send particles outward from the letter’s center with some scatter. The bottom row is drawn as “letter = mask”, so I look up the path inside the mask that the rect refers to. In the captures, “O” emits from around its ring and “U” along its shape.</p>
+  <p>The last request was for particles to come out of the letter itself. Up to then they started at the <strong>center</strong> of the letter's box, so with a hollow letter like “O” they seemed to appear out of nowhere.</p>
+  <p>Now I pick points <strong>along the outline</strong> of the letter's path (<code>getPointAtLength</code>), convert them to screen positions, and send particles outward from the letter's center with a bit of scatter. The bottom row draws each letter as a mask, so there I look up the path inside the mask the rect points to. In my screen captures, “O” throws particles from around its ring and “U” along its curve.</p>
 
   <h2 class="rv" id="s5">What I learned</h2>
-  <blockquote>When measured numbers and what people see disagree, suspect the conditions of the measurement.</blockquote>
+  <blockquote>If my numbers disagree with what people see, I check how I measured before anything else.</blockquote>
   <ul>
-    <li><strong>The viewer’s screen is not yours.</strong> I measured only on a 1x display and judged “the offset is small.” On a 2x display the particles came out at twice the position.</li>
-    <li><strong>Measure in the space people look at.</strong> I counted logical coordinates, so the on-screen offset was never visible to me.</li>
-    <li><strong>Measure the state after an animation ends, too.</strong> That letters did not return was invisible while I only watched the motion.</li>
-    <li><strong>Keep position and motion on different layers.</strong> If one element holds both, one overwrites the other.</li>
+  <li><strong>Other people's screens aren't mine.</strong> I only measured on a 1x display and decided the offset was small. On a 2x display the particles came out at twice the position.</li>
+  <li><strong>Measure in the space people actually look at.</strong> I was counting logical coordinates, so I never saw the offset on screen.</li>
+  <li><strong>Check the state after an animation ends, too.</strong> Watching only the motion, I couldn't tell the letters weren't going back.</li>
+  <li><strong>Keep position and motion on different layers.</strong> When one element holds both, they overwrite each other.</li>
   </ul>
-  <p class="note">The numbers come from operating this site’s top page in a real browser (Chrome) on October 8, 2026. I have not confirmed the fix on an actual Retina device; I reproduced 2x and 3x pixel ratios with browser settings.</p>
+  <p class="note">The numbers come from using this site's top page in a real browser (Chrome) on October 8, 2026. I have not confirmed the fix on an actual Retina device. I reproduced the 2x and 3x pixel ratios with browser settings.</p>
 
   <p class="note">This is the English version of <a href="/notes/logo-pop/" hreflang="ja" lang="ja">the original Japanese article</a>.</p>
 
@@ -108,7 +108,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/en/" hreflang="en" lang="en">English</a><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/about/#contact" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a></nav>
+  <nav><a href="/en/works/" hreflang="en" lang="en">Works</a><a href="/en/services/" hreflang="en" lang="en">Services</a><a href="/en/notes/" hreflang="en" lang="en">Notes</a><a href="/en/calc/" hreflang="en" lang="en">Calculators</a><a href="/en/about/" hreflang="en" lang="en">About</a><a href="/en/contact/" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a><a href="/" hreflang="ja" lang="ja">日本語</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

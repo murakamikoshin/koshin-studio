@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -41,7 +41,7 @@
 <a class="skip" href="#main">本文へスキップ</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/works/#game" style="--i:1">Games</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/picks/" style="--i:3">Picks</a><a href="/calc/" style="--i:4">Tools</a><a href="/about/" style="--i:5">About</a></nav>
+  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/services/" style="--i:1">Services</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/about/" style="--i:3">About</a><a href="/contact/" class="nav-cta" style="--i:4">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -51,59 +51,53 @@
   <p class="note"><a href="/en/notes/logo-pop/" hreflang="en" lang="en">English version</a></p>
 <!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-08</p><!--/byline--><p class="lead">Koshin Studio 開発の記録 ／ 2026年10月</p>
 
-  <p>このサイトのトップには、大きなロゴがあります。字を押すと、その字がぽんと弾けて、粒が散ります。ロゴを、自分で作った書体「恒紳ポップ」で作り直したあと、この動きについて、「粒が、字ではない変なところから出る」「まだ、右に寄っている」と指摘を受けました。直すまでに<strong>三段階</strong>かかったので、何が原因で、どう見つけたのかを、測った数字で書きます。</p>
+  <p>このサイトのトップには大きなロゴがあり、字を押すとその字がぽんと弾けて粒が散ります。ロゴを自作の書体「恒紳ポップ」で作り直したあと、この動きについて「粒が、字ではない変なところから出る」「まだ、右に寄っている」と指摘を受けました。直すまでに<strong>三段階</strong>かかったので、原因とその見つけ方を測った数字と一緒に書きます。</p>
 <!--toc-->
-  <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">ロゴを、自作の書体で作り直す</a></li><li><a href="#s2">一段階目：押したあと、字がずれたまま戻らない</a></li><li><a href="#s3">二段階目：「まだ右に寄っている」</a></li><li><a href="#s4">三段階目：字そのものから出す</a></li><li><a href="#s5">分かったこと</a></li></ol></nav>
+  <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">ロゴを自作の書体で作り直す</a></li><li><a href="#s2">一段階目：押したあと字がずれたまま戻らない</a></li><li><a href="#s3">二段階目：「まだ右に寄っている」</a></li><li><a href="#s4">三段階目：字そのものから出す</a></li><li><a href="#s5">分かったこと</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">ロゴを、自作の書体で作り直す</h2>
-  <p>それまでのロゴは、明朝体の骨で欧文を組んだものでした。これを、自分で作った書体「恒紳ポップ」（欧文は、骨格から描き起こした、丸みのある字形）に替えました。書体のライセンスは、SIL Open Font License 1.1 で、ロゴへの利用に問題はありません。</p>
-  <p>作り方は、書体のファイルから、<strong>K O S H I N T U D の 9 文字の輪郭</strong>を取り出して、SVG の path にします（<code>tools/logotype_pop.py</code>）。ロゴは「絵」として配るので、サイトは書体のファイルを配りません。この書体は、同じ字でも「基本形」「pop1」「pop2」と、跳ね方の違う形を持っているので、3 通りの組み合わせを並べて見比べて、リズムのよい 1 つを選びました。「U」の右側に出た細い継ぎ目の線は、輪郭に、ごく細い線（3 単位）を足して消しました。</p>
-
-  <h2 class="rv" id="s2">一段階目：押したあと、字がずれたまま戻らない</h2>
-  <p>まず、字を押したあとの位置を、時間を追って記録しました。すると、字が<strong>元の位置に戻っていません</strong>でした。</p>
+  <h2 class="rv" id="s1">ロゴを自作の書体で作り直す</h2>
+  <p>それまでのロゴは、明朝体の骨で欧文を組んだものでした。これを自作の書体「恒紳ポップ」に替えました（欧文は骨格から描き起こした丸みのある字形です）。書体のライセンスは SIL Open Font License 1.1 なので、ロゴに使っても問題ありません。</p>
+  <p>書体のファイルから<strong>K O S H I N T U D の 9 文字の輪郭</strong>を取り出して、SVG の path にしています（<code>tools/logotype_pop.py</code>）。ロゴは画像として配るので、書体のファイル自体はサイトに置いていません。この書体は同じ字でも「基本形」「pop1」「pop2」という跳ね方の違う形を持っています。3 通りの組み合わせを並べて見比べ、リズムのよい 1 つを選びました。「U」の右側に出た細い継ぎ目の線は、輪郭にごく細い線（3 単位）を足して消しました。</p>
+  <h2 class="rv" id="s2">一段階目：押したあと字がずれたまま戻らない</h2>
+  <p>まず字を押したあとの位置を時間を追って記録したところ、字が<strong>元の位置に戻っていません</strong>でした。</p>
   <div class="scroll rv"><table>
     <tr><th>字</th><th>押す前の中心</th><th>押したあと（2 秒後）</th></tr>
     <tr><td>K（上段の左端）</td><td>(327, 306)</td><td>(320, 313)</td></tr>
     <tr><td>S（下段の左端）</td><td>(331, 442)</td><td>(323, 435)</td></tr>
   </table></div>
-  <p>約 7px のずれです。押したあとの変形を見ると、<code>matrix(1, 0, 0, 1, -46, -42)</code> が残っていました。大きさは 1 倍に戻っているのに、位置のずれだけが残っている状態です。</p>
-  <p><strong>原因：</strong>弾ける動きに使っていたアニメーションの部品（GSAP）が、字の SVG の <code>&lt;g&gt;</code> に、もともと付いていた位置の指定（<code>transform="translate(x,0)"</code>）を、自分の計算で書き換えて、その補正の一部が、終わったあとも残っていました。</p>
-  <p><strong>直し方：</strong>位置を持つ層（外側の <code>&lt;g transform&gt;</code>）と、動かす層（内側の <code>&lt;g class="ks-ch"&gt;</code>）を分けました。動きは、ブラウザ標準の Web Animations に替えました（終わると、効果が消えて、元の状態に戻ります）。確かめると、12 文字すべてで、字の中心は動かず、動きの終わりの変形は <code>none</code> に戻りました。</p>
-
+  <p>ずれは約 7px です。押したあとの変形を見ると <code>matrix(1, 0, 0, 1, -46, -42)</code> が残っていて、大きさは 1 倍に戻っているのに位置のずれだけが残っていました。</p>
+  <p><strong>原因：</strong>弾ける動きに使っていたアニメーションのライブラリ（GSAP）が、字の SVG の <code>&lt;g&gt;</code> にもともと付いていた位置の指定（<code>transform="translate(x,0)"</code>）を自分の計算で書き換えていました。その補正の一部が、動きが終わったあとも残っていたのが原因です。</p>
+  <p><strong>直し方：</strong>位置を持つ層（外側の <code>&lt;g transform&gt;</code>）と動かす層（内側の <code>&lt;g class="ks-ch"&gt;</code>）を分けました。動きはブラウザ標準の Web Animations に替えています（終わると効果が消えて元の状態に戻ります）。確認すると、12 文字すべてで字の中心は動かず、動きの終わりの変形も <code>none</code> に戻りました。</p>
   <h2 class="rv" id="s3">二段階目：「まだ右に寄っている」</h2>
-  <p>ところが、直したあとも、「まだ、アニメーションが右に寄っている」と言われました。私の測定では、粒は字の中心から 2〜13px 以内に出ていました。<strong>測った結果と、見えたものが、食い違っていました。</strong></p>
-  <p>私の測定は、<strong>倍率 1 倍の画面</strong>で、粒の位置を「画面上の座標」で数えたものでした。Retina ディスプレイ（倍率 2 倍）や、スマホ（3 倍）でも測ってみると、粒を描く画面（<code>#burst</code>）の、CSS 上の大きさが、おかしいことが分かりました。</p>
+  <p>ところが直したあとも「まだ、アニメーションが右に寄っている」と言われました。自分の測定では、粒は字の中心から 2〜13px 以内に出ていたので、<strong>測った結果と見えたものが食い違っていました。</strong></p>
+  <p>自分が測ったのは<strong>倍率 1 倍の画面</strong>で、粒の位置も画面上の座標で数えていました。Retina ディスプレイ（倍率 2 倍）やスマホ（3 倍）でも測ってみると、粒を描く画面（<code>#burst</code>）の CSS 上の大きさがおかしいことが分かりました。</p>
   <div class="scroll rv"><table>
     <tr><th>画面</th><th class="n">画面の幅</th><th class="n">粒の画面の幅（前）</th><th class="n">（後）</th></tr>
     <tr><td>1280px・倍率 1</td><td class="n">1280</td><td class="n">1280</td><td class="n">1280</td></tr>
     <tr><td>1440px・倍率 2</td><td class="n">1440</td><td class="n"><strong>2880</strong></td><td class="n">1440</td></tr>
     <tr><td>390px・倍率 3（スマホ）</td><td class="n">390</td><td class="n"><strong>780</strong></td><td class="n">390</td></tr>
   </table></div>
-  <p><strong>原因：</strong>粒を描く canvas は、CSS で <code>inset:0</code> と指定していましたが、<strong>canvas のような部品は、<code>inset:0</code> だけでは、画面いっぱいに広がりません</strong>。元の大きさ（描く画素数）のままです。倍率 2 の画面では、画素数が 2 倍なので、CSS 上の大きさも 2 倍になり、粒が、座標の 2 倍の位置（右下）に表示されていました。倍率 1 の画面では、同じ大きさなので、気づけません。</p>
-  <p><strong>直し方：</strong>幅と高さを、<code>100%</code> と明示しました。確かめると、どの倍率の画面でも、粒の画面は、画面と同じ大きさになりました。</p>
-
+  <p><strong>原因：</strong>粒を描く canvas には CSS で <code>inset:0</code> を指定していました。でも<strong>canvas のような要素は <code>inset:0</code> だけでは画面いっぱいに広がりません</strong>。描く画素数のままの大きさになります。倍率 2 の画面では画素数が 2 倍なので CSS 上の大きさも 2 倍になり、粒が座標の 2 倍の位置（右下）に出ていました。倍率 1 の画面では大きさが同じなので気づけません。</p>
+  <p><strong>直し方：</strong>幅と高さに <code>100%</code> を明示しました。これでどの倍率の画面でも、粒の画面が画面と同じ大きさになりました。</p>
   <h2 class="rv" id="s4">三段階目：字そのものから出す</h2>
-  <p>最後に、「字自体から出るようにできないか」という要望がありました。それまでは、字の枠の<strong>中心</strong>から出していたので、「O」のように真ん中が空いた字では、字ではない所から出たように見えます。</p>
-  <p>そこで、字の形（path）の<strong>輪郭に沿って点を選び</strong>（<code>getPointAtLength</code>）、その画面上の位置から、字の中心と反対の向き（ばらつきあり）へ、粒を飛ばすようにしました。下段の字は「字＝マスク」で描いているので、矩形が指しているマスクの中の path を探して使います。押して撮ると、「O」は輪の周りから、「U」は形に沿って、粒が出ています。</p>
-
+  <p>最後に「字自体から出るようにできないか」という要望がありました。それまでは字の枠の<strong>中心</strong>から出していたので、「O」のように真ん中が空いた字だと、字ではない所から出たように見えます。</p>
+  <p>そこで字の形（path）の<strong>輪郭に沿って点を選び</strong>（<code>getPointAtLength</code>）、その画面上の位置から字の中心と反対の向きへ、少しばらつかせて粒を飛ばすようにしました。下段の字は「字＝マスク」で描いているので、矩形が指しているマスクの中の path を探して使っています。押して撮ってみると、「O」は輪の周りから、「U」は形に沿って粒が出ていました。</p>
   <h2 class="rv" id="s5">分かったこと</h2>
-  <blockquote>測った数字と、見えたものが食い違ったら、測り方の条件を疑う。</blockquote>
+  <blockquote>測った数字と見えたものが食い違ったら、測ったときの条件を疑う。</blockquote>
   <ul>
-    <li><strong>見る人の画面は、自分の画面と違う。</strong>倍率 1 倍の画面だけで測って、「ずれは小さい」と判断しました。実際は、倍率 2 倍の画面で、粒が 2 倍の場所に出ていました。</li>
-    <li><strong>測る空間を、見る空間に合わせる。</strong>私の測定は、粒の「論理的な座標」を数えていたので、画面に出た位置のずれは、そもそも見えませんでした。</li>
-    <li><strong>動きは、終わったあとの状態も測る。</strong>字が元に戻らないことは、動いている間だけを見ていたら、気づけませんでした。</li>
-    <li><strong>位置と動きは、別の層に置く。</strong>同じ要素に両方を持たせると、片方がもう一方を上書きします。</li>
+    <li><strong>見る人の画面は自分の画面と違う。</strong>倍率 1 倍の画面だけで測って「ずれは小さい」と判断していましたが、倍率 2 倍の画面では粒が 2 倍の場所に出ていました。</li>
+    <li><strong>測る空間を見る空間に合わせる。</strong>自分は粒の論理的な座標を数えていたので、画面に出た位置のずれはそもそも見えていませんでした。</li>
+    <li><strong>動きは終わったあとの状態も測る。</strong>動いている間だけ見ていたら、字が元に戻らないことには気づけませんでした。</li>
+    <li><strong>位置と動きは別の層に置く。</strong>同じ要素に両方を持たせると、片方がもう片方を上書きします。</li>
   </ul>
-  <p class="note">この記事の数字は、2026年10月8日に、このサイトのトップを、実際のブラウザ（Chrome）で操作して測ったものです。実際の Retina ディスプレイの実機で、直ったことは、まだ確かめていません（倍率 2 倍と 3 倍の状態を、ブラウザの設定で再現して確かめました）。</p>
-
+  <p class="note">この記事の数字は、2026年10月8日にこのサイトのトップを実際のブラウザ（Chrome）で操作して測ったものです。Retina ディスプレイの実機で直ったかは、まだ確かめていません（倍率 2 倍と 3 倍の状態はブラウザの設定で再現して確認しました）。</p>
   <div class="ad-slot" data-slot="footer" hidden></div>
 <!--/ad-->
-
   <div class="rule"></div>
   <p class="eyebrow">この話に出てくるもの</p>
   <ul class="plain">
-    <li><a href="/notes/deploy-gotchas/">手元では動くのに、配ると壊れる</a>：このサイトの、別の記録</li>
-    <li><a href="/notes/apple-signin/">アプリを完全に終了すると、サインインが消えた</a>：「終わったあとの状態」に出る問題の、別の記録</li>
+    <li><a href="/notes/deploy-gotchas/">手元では動くのに、配ると壊れる</a>：このサイトの別の記録</li>
+    <li><a href="/notes/apple-signin/">アプリを完全に終了すると、サインインが消えた</a>：「終わったあとの状態」に出る問題の別の記録</li>
   </ul>
 
 <!--related-->
@@ -133,7 +127,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/picks/">Picks</a><a href="/calc/">Tools</a><a href="/about/">運営者情報</a><a href="/about/#contact">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

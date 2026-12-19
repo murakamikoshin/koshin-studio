@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -42,7 +42,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/works/#game" style="--i:1">Games</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/calc/" style="--i:3">Tools</a><a href="/en/about/" style="--i:4">About</a><a href="/" hreflang="ja" lang="ja" style="--i:5">日本語</a></nav>
+  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/services/" style="--i:1">Services</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/about/" style="--i:3">About</a><a href="/" hreflang="ja" lang="ja" style="--i:4">日本語</a><a href="/en/contact/" class="nav-cta" style="--i:5">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -52,80 +52,80 @@
   <p class="note"><a href="/notes/comment-services/" hreflang="ja" lang="ja">日本語版</a></p>
 <!--/lang--><!--byline--><p class="note byline">Written by <a href="/en/about/#operator">Koshin</a> (web engineer and app engineer) · published 2026-10-09</p><!--/byline--><p class="lead">A comparison / October 2026</p>
 
-  <p>The comment box on this site is giscus. It is set up so that nothing connects to an outside site until you press “Open comments.” What are the other options like? I read <strong>only the official descriptions and official repositories</strong> and lined them up. I have actually used only giscus.</p>
-  <p class="note">This is what I confirmed on October 8, 2026. The state of services changes. Check the sources before you use one.</p>
+  <p>This site uses giscus for comments, set up so nothing connects to an outside site until you press “Open comments.” I wanted to know what the other options look like, so I read <strong>only their official descriptions and official repositories</strong> and lined them up. giscus is the only one I've actually used.</p>
+  <p class="note">I checked all of this on October 8, 2026. Services change, so look at the sources before you pick one.</p>
 
   <h2 class="rv" id="s1">Quick table: look up what you want to know</h2>
-  <p>The answers first. Details and sources are in the sections below.</p>
+  <p>Answers first. Details and sources are further down.</p>
   <div class="scroll rv"><table>
     <tr><th>What you want to know</th><th>What the official pages say</th></tr>
-    <tr><td>I do not want ads or tracking</td><td>giscus, utterances, Cusdis and Remark42 say officially that there is no tracking or advertising. The free version of Disqus is run on ads.</td></tr>
-    <tr><td>I do not want to run a server</td><td>giscus (GitHub Discussions) and utterances (GitHub Issues) store on GitHub. Both need a GitHub account to write.</td></tr>
-    <tr><td>I want people to write without logging in</td><td>Cusdis needs no login but has ended. Remark42 can allow anonymous posts by configuration (you need your own server).</td></tr>
-    <tr><td>I only want ones that are still maintained</td><td>Recent updates were confirmed for giscus (2026-05-26) and Remark42 (2026-09-14). utterances, Staticman and Commento are suspected stopped; Cusdis has ended.</td></tr>
-    <tr><td>I want a Japanese UI</td><td>giscus and Remark42 have Japanese translation files. I could not confirm for the others.</td></tr>
+    <tr><td>I do not want ads or tracking</td><td>giscus, utterances, Cusdis and Remark42 officially say they have no tracking or ads. The free version of Disqus runs on ads.</td></tr>
+    <tr><td>I do not want to run a server</td><td>giscus (GitHub Discussions) and utterances (GitHub Issues) keep comments on GitHub. You need a GitHub account to comment on either.</td></tr>
+    <tr><td>I want people to write without logging in</td><td>Cusdis needs no login, but it has ended. Remark42 can allow anonymous comments if you turn it on (you need your own server).</td></tr>
+    <tr><td>I only want ones that are still maintained</td><td>giscus (2026-05-26) and Remark42 (2026-09-14) have recent updates. utterances, Staticman and Commento look stopped, and Cusdis has ended.</td></tr>
+    <tr><td>I want a Japanese UI</td><td>giscus and Remark42 have Japanese translation files. I couldn't confirm it for the others.</td></tr>
   </table></div>
-  <p class="note">The contents of the table were confirmed on official pages and repositories on October 8, 2026. “Suspected stopped” is not an official announcement of closure.</p>
+  <p class="note">I checked the table against official pages and repositories on October 8, 2026. “Suspected stopped” doesn't mean there's an official closure announcement.</p>
 
   <h2 class="rv" id="s2">Where it is stored and who can write</h2>
   <div class="scroll rv"><table>
     <tr><th>Service</th><th>Storage</th><th>What you need to post</th><th>Cost</th></tr>
     <tr><td>giscus</td><td>GitHub Discussions</td><td>A GitHub account</td><td>Free (MIT)</td></tr>
     <tr><td>utterances</td><td>GitHub Issues</td><td>A GitHub account</td><td>Free (MIT)</td></tr>
-    <tr><td>Disqus</td><td>Disqus’s servers (I could not confirm an explicit statement on storage)</td><td>Could not confirm</td><td>The free version has ads. Paid Plus is $12 to $35 a month depending on monthly pageviews ($12 up to 100,000, $20 up to 350,000, $35 up to 900,000; official help, 2025-04-30 version).</td></tr>
-    <tr><td>Remark42</td><td>A server you run yourself (built-in data store)</td><td>Various logins (Google, GitHub and so on), email; anonymous by configuration</td><td>Free (MIT). Server cost is yours.</td></tr>
-    <tr><td>Cusdis</td><td>A server you run yourself (PostgreSQL and others)</td><td>No login needed</td><td>OSS (GPL-3.0)</td></tr>
-    <tr><td>Staticman</td><td>Saved as files in a GitHub or GitLab repository</td><td>Could not confirm</td><td>OSS (MIT). You run it yourself.</td></tr>
-    <tr><td>Commento</td><td>A server you run yourself (PostgreSQL)</td><td>Supports login and SSO. I could not confirm anonymous posting.</td><td>The self-hosted version is free software. The README says the cloud version is not offered for free.</td></tr>
+    <tr><td>Disqus</td><td>Disqus’s servers (I could not confirm an explicit statement on storage)</td><td>Could not confirm</td><td>The free version has ads. Paid Plus runs $12 to $35 a month depending on monthly pageviews ($12 up to 100,000, $20 up to 350,000, $35 up to 900,000; official help, 2025-04-30 version).</td></tr>
+    <tr><td>Remark42</td><td>Your own server (built-in data store)</td><td>Various logins (Google, GitHub and so on), email; anonymous if you turn it on</td><td>Free (MIT). You pay for the server.</td></tr>
+    <tr><td>Cusdis</td><td>Your own server (PostgreSQL and others)</td><td>No login needed</td><td>OSS (GPL-3.0)</td></tr>
+    <tr><td>Staticman</td><td>Saved as files in a GitHub or GitLab repository</td><td>Could not confirm</td><td>OSS (MIT). You host it.</td></tr>
+    <tr><td>Commento</td><td>Your own server (PostgreSQL)</td><td>Supports login and SSO. I could not confirm anonymous posting.</td><td>The self-hosted version is free software. The README says the cloud version isn't offered for free.</td></tr>
   </table></div>
 
   <h2 class="rv" id="s3">What the official pages say about ads and tracking</h2>
   <ul>
-    <li><strong>giscus and utterances:</strong> Both state officially that there is no tracking and no ads. Note that opening giscus comments connects to GitHub, and how GitHub handles that is a separate matter.</li>
-    <li><strong>Disqus:</strong> The free version is run on ads. The official help describes cookies recording visits to advertisers’ sites, cookie IDs being shared with advertising partners and affiliates, and wording such as “sold or shared.” <strong>Adopting it seems to carry the heaviest burden for consent management and ad-related notices</strong> (I did not look into how this is treated under its official policy).</li>
-    <li><strong>Cusdis:</strong> The README says it uses no cookies at all.</li>
-    <li><strong>Remark42 and Commento:</strong> The official pages say they do not track users and have no ads.</li>
+    <li><strong>giscus and utterances:</strong> Both officially say there's no tracking and no ads. Opening giscus comments does connect you to GitHub, though, and what GitHub does with that is a separate question.</li>
+    <li><strong>Disqus:</strong> The free version runs on ads. Its official help talks about cookies that record visits to advertisers' sites, cookie IDs shared with ad partners and affiliates, and uses wording like “sold or shared.” <strong>Of all of these, it looks like the one that would add the most work for consent management and ad notices</strong> (I didn't look into how its official policy handles this).</li>
+    <li><strong>Cusdis:</strong> The README says it doesn't use cookies at all.</li>
+    <li><strong>Remark42 and Commento:</strong> Their official pages say they don't track users and show no ads.</li>
   </ul>
 
   <h2 class="rv" id="s4">Is it still maintained?</h2>
-  <p>You use a comment system for a long time once it is in. Whether it has stopped matters.</p>
+  <p>Once you add a comment system you tend to keep it for years, so it matters whether the project is still alive.</p>
   <div class="scroll rv"><table>
     <tr><th>Service</th><th>What I confirmed on the official repository or page</th><th>Assessment</th></tr>
-    <tr><td>giscus</td><td>No formal release numbers; it states “rolling-release.” The latest change was 2026-05-26. A warning that features may break because of changes on the GitHub side.</td><td>Active</td></tr>
+    <tr><td>giscus</td><td>No formal release numbers; it describes itself as “rolling-release.” The latest change was 2026-05-26. There's a warning that features may break when GitHub changes things.</td><td>Active</td></tr>
     <tr><td>Remark42</td><td>Latest is v1.17.1 (2026-09-14).</td><td>Active</td></tr>
-    <tr><td>utterances</td><td>The last commit was 2022-02-12. No releases. Not archived.</td><td><strong>Suspected stopped</strong> (no announcement of closure)</td></tr>
-    <tr><td>Staticman</td><td>The last commit was 2020-07-06. The only release is v1.0.0 from 2016.</td><td><strong>Suspected stopped</strong> (I could not confirm an official announcement)</td></tr>
-    <tr><td>Commento</td><td>The last tag is v1.8.0 (2020-04) and the last commit 2021-02-28. The cloud site and its description pages all return 404.</td><td><strong>Suspected stopped</strong> (I could not confirm an official notice)</td></tr>
-    <tr><td>Cusdis</td><td>The repository was archived on 2026-07-17. The README says “deprecated.”</td><td><strong>Ended</strong>, it is fair to say</td></tr>
-    <tr><td>Disqus</td><td>The service is running (the pricing help article is dated 2025-04-30).</td><td>Running</td></tr>
+    <tr><td>utterances</td><td>Last commit 2022-02-12. No releases. Not archived.</td><td><strong>Suspected stopped</strong> (no announcement of closure)</td></tr>
+    <tr><td>Staticman</td><td>Last commit 2020-07-06. The only release is v1.0.0 from 2016.</td><td><strong>Suspected stopped</strong> (I could not confirm an official announcement)</td></tr>
+    <tr><td>Commento</td><td>Last tag v1.8.0 (2020-04), last commit 2021-02-28. The cloud site and its info pages all return 404.</td><td><strong>Suspected stopped</strong> (I could not confirm an official notice)</td></tr>
+    <tr><td>Cusdis</td><td>The repository was archived on 2026-07-17, and the README says “deprecated.”</td><td>Safe to call it <strong>ended</strong></td></tr>
+    <tr><td>Disqus</td><td>The service is up (the pricing help article is dated 2025-04-30).</td><td>Running</td></tr>
   </table></div>
 
   <h2 class="rv" id="s5">Japanese, spam protection and weight</h2>
   <ul>
-    <li><strong>Japanese UI:</strong> giscus and Remark42 have Japanese translation files. I could not confirm for the others.</li>
-    <li><strong>Spam protection:</strong> giscus only says comments can be moderated on GitHub, with no spam protection described. Disqus has a spam filter even in the basic free version. With Cusdis, the admin approves before display.</li>
-    <li><strong>Weight:</strong> Only Cusdis gave a number (about 5 kb gzipped). giscus has an option to delay loading comments. utterances says it is “lightweight” but gives no number.</li>
+    <li><strong>Japanese UI:</strong> giscus and Remark42 have Japanese translation files. I couldn't confirm it for the rest.</li>
+    <li><strong>Spam protection:</strong> giscus only says you can moderate comments on GitHub and doesn't describe any spam protection. Disqus has a spam filter even on the basic free plan. Cusdis has the admin approve comments before they show.</li>
+    <li><strong>Weight:</strong> Cusdis is the only one that gives a number (about 5 kb gzipped). giscus has an option to load comments later. utterances calls itself “lightweight” without giving a number.</li>
   </ul>
 
   <h2 class="rv" id="s6">What I paid attention to with giscus on this site</h2>
-  <p>The giscus documentation says there is no tracking or ads. Even so, on this site <strong>nothing connects to giscus or GitHub until you press “Open comments.”</strong> That is so people who only read generate no extra traffic and the page loads lighter. The conditions for connecting are written on <a href="/en/privacy/" hreflang="en" lang="en">the privacy page</a>.</p>
+  <p>The giscus docs say there's no tracking or ads. Even so, this site <strong>doesn't connect to giscus or GitHub at all until you press “Open comments.”</strong> That way people who only read don't send any extra traffic, and the page stays lighter. When it connects is explained on <a href="/en/privacy/" hreflang="en" lang="en">the privacy page</a>.</p>
 
   <h2 class="rv" id="s7">What I learned</h2>
-  <blockquote>More than a feature table, ask “is it still going?”</blockquote>
+  <blockquote>Before comparing features, check whether the project is still going.</blockquote>
   <ul>
-    <li><strong>More services have stopped than I expected.</strong> Of the 7 I looked at, 4 (Cusdis, Staticman, Commento and utterances) had ended or were suspected stopped.</li>
-    <li><strong>Free services sometimes make you pay with ads or tracking.</strong> The free version of Disqus is an example.</li>
-    <li><strong>Systems that need a GitHub account to write</strong> (giscus, utterances) narrow your readers to people close to development. Depending on who reads your articles, that may not fit.</li>
+    <li><strong>More of these have stopped than I expected.</strong> Of the 7 I looked at, 4 (Cusdis, Staticman, Commento and utterances) had ended or look stopped.</li>
+    <li><strong>Free sometimes means you pay with ads or tracking.</strong> The free version of Disqus is one example.</li>
+    <li><strong>Systems that need a GitHub account to comment</strong> (giscus, utterances) limit commenters to people who are into development. Depending on who reads your site, that might not work.</li>
   </ul>
 
   <h2 class="rv" id="s8">What I could not confirm</h2>
   <ul>
-    <li>Disqus: the official pricing page (its body is drawn by JavaScript and could not be read; the prices are from the help article), requirements for commenters’ accounts, a Japanese UI, an explicit statement on storage, load weight.</li>
+    <li>Disqus: the official pricing page (JavaScript draws its content and I couldn't read it; the prices come from the help article), what account commenters need, a Japanese UI, a clear statement on storage, load weight.</li>
     <li>utterances: a Japanese UI, spam protection.</li>
-    <li>Cusdis: cloud-version pricing, the list of supported languages.</li>
-    <li>Staticman: requirements for commenters, spam protection such as Akismet, statements on ads or tracking, an official announcement of closure.</li>
-    <li>Commento: the state and price of the cloud version, a Japanese UI, an official notice of closure.</li>
-    <li>How a comment section is treated under AdSense’s official policy (I did not look into it).</li>
+    <li>Cusdis: pricing for the cloud version, the list of supported languages.</li>
+    <li>Staticman: what commenters need, spam protection such as Akismet, anything about ads or tracking, an official announcement of closure.</li>
+    <li>Commento: the status and price of the cloud version, a Japanese UI, an official notice of closure.</li>
+    <li>How AdSense's official policy treats a comment section (I didn't look into it).</li>
   </ul>
 
   <h2 class="rv" id="s9">Sources (all checked on October 8, 2026)</h2>
@@ -155,7 +155,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/en/" hreflang="en" lang="en">English</a><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/about/#contact" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a></nav>
+  <nav><a href="/en/works/" hreflang="en" lang="en">Works</a><a href="/en/services/" hreflang="en" lang="en">Services</a><a href="/en/notes/" hreflang="en" lang="en">Notes</a><a href="/en/calc/" hreflang="en" lang="en">Calculators</a><a href="/en/about/" hreflang="en" lang="en">About</a><a href="/en/contact/" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a><a href="/" hreflang="ja" lang="ja">日本語</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

@@ -14,23 +14,23 @@ Development log of Torecadash / October 2026
 
   Toreca Dash ended its service on November 22, 2026. It is no longer available on the App Store. This article stays up as a development log.
 
-  I build my iOS app, Torecadash, on a 2017 Mac with Xcode 15.2. In this environment, newer versions of the Firebase iOS SDK and the AdMob (Google Mobile Ads) SDK do not build. This is which version breaks and which version I pinned, written from my hand-over notes (July 2026).
+  I build my iOS app Torecadash on a 2017 Mac with Xcode 15.2, and on this setup recent versions of the Firebase iOS SDK and the AdMob (Google Mobile Ads) SDK won't build. Here's where each one breaks and which version I pinned, taken from my handover notes (July 2026).
 
-  The version numbers are as of July 2026. The situation may be different with the latest versions today.
+  The version numbers are from July 2026, and things may have changed with newer releases.
 
 ## The environment
 
-- Mac: MacBook Pro 13-inch (2017). macOS tops out at Ventura (13.7.8) and cannot go higher.
+- Mac: MacBook Pro 13-inch (2017). It can't go past macOS Ventura (13.7.8).
 
-- Xcode: 15.2, the latest that runs on Ventura. It officially supports up to iOS 17.2.
+- Xcode: 15.2, the newest version that runs on Ventura. Official support goes up to iOS 17.2.
 
-- My iPhone runs iOS 26, so I cannot install onto the device from the local Xcode with a cable. The only way to test on the device is to build with Xcode Cloud and distribute through TestFlight.
+- My iPhone is on iOS 26, so I can't plug it in and install from my local Xcode. To test on the phone I have to build in Xcode Cloud and install through TestFlight.
 
-- Locally I only check that xcodebuild compiles. SwiftUI previews almost never render on this Mac.
+- Locally all I do is make sure xcodebuild compiles. SwiftUI previews hardly ever render on this Mac.
 
 ## Firebase: pinned to 11.4.0
 
-  The newer the Firebase iOS SDK, the newer the Xcode it requires. My notes recorded this:
+  Each new Firebase iOS SDK needs a newer Xcode. Here's what I wrote down:
 
     Firebase version | What happens
 
@@ -42,31 +42,31 @@ Development log of Torecadash / October 2026
 
     11.4.0 | Confirmed to work reliably
 
-  So I set the Swift Package Manager rule to Exact Version 11.4.0. Xcode keeps suggesting the latest version, and I do not follow it.
+  I set the Swift Package Manager rule to Exact Version 11.4.0. Xcode keeps offering the latest version, and I keep ignoring it.
 
-  One point is easy to get confused about. Xcode Cloud (the cloud build) runs the latest Xcode, but the pinned setting is kept as it is, so cloud builds succeed without trouble. If you pin to suit the old local Xcode, the same version also builds on the newer Xcode in the cloud.
+  This part tripped me up at first. Xcode Cloud builds with the latest Xcode, but it respects the pinned version, so cloud builds work fine. A version pinned for the old local Xcode builds on the newer Xcode in the cloud too.
 
 ## AdMob: pinned to 11.5.0
 
-  For the same reason, I pinned the AdMob SDK (swift-package-manager-google-mobile-ads) to 11.5.0 (July 22, 2026).
+  I pinned the AdMob SDK (swift-package-manager-google-mobile-ads) to 11.5.0 for the same reason (July 22, 2026).
 
-- 11.6.0 and later: The SDK depends on Apple's MarketplaceKit, which requires Xcode 15.3 or later. On Xcode 15.2 the build fails at link time with Undefined symbols errors related to MarketplaceKit.
+- 11.6.0 and later: These depend on Apple's MarketplaceKit, which needs Xcode 15.3 or later. On Xcode 15.2 the build fails at the link step with MarketplaceKit Undefined symbols errors.
 
-- A caveat for 11.5.0: This version does not yet have the new Swift-style class names (BannerView, RewardedAd, and so on). You have to use the old names with the GAD prefix (GADBannerView, GADRewardedAd, GADRequest, GADMobileAds, GADFullScreenContentDelegate, and so on).
+- A caveat for 11.5.0: This version doesn't have the newer Swift-style class names yet (BannerView, RewardedAd, and so on), so you're stuck with the old names that start with GAD (GADBannerView, GADRewardedAd, GADRequest, GADMobileAds, GADFullScreenContentDelegate, and so on).
 
-  When I upgrade Xcode and raise the version later, I will need to rewrite the class names, not only change the version number. I left that in my notes.
+  So when I eventually upgrade Xcode and bump the version, I'll have to rename the classes as well as change the version number. I wrote that in my notes.
 
 ## What I would tell someone in the same situation
 
-- Pin with “Exact Version.” With an “up to next” rule, Xcode picks a newer version you cannot use.
+- Use “Exact Version.” With an “up to next” rule, Xcode will grab a newer version that won't build for you.
 
-- Write down “from which version it breaks,” with version numbers. A few months later, when you have forgotten why you pinned, the reason is still there.
+- Write down the exact version where it starts breaking. Months later, when you've forgotten why you pinned it, the reason is still there.
 
 - The limits of your local environment can be relaxed in the cloud. You can keep testing on a real device through Xcode Cloud and TestFlight even with an old Mac. (The free tier has a monthly limit, though. See builds not arriving in TestFlight (https://koshinstudio.com/notes/torecadash-ci/), in Japanese.)
 
 ## What I have not verified
 
-  The version numbers in this article come from my July 2026 notes. I have not checked what the Xcode 15.2 constraints look like with versions released since. The “breaks from this version” boundaries are the build results at that time.
+  The version numbers here come from my July 2026 notes. I have not checked how later releases behave on Xcode 15.2. Where I say a version breaks, that's what the builds did at the time.
 
   This is the English version of the original Japanese article (https://koshinstudio.com/notes/xcode152-sdk/).
 

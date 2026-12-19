@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -42,7 +42,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/works/#game" style="--i:1">Games</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/calc/" style="--i:3">Tools</a><a href="/en/about/" style="--i:4">About</a><a href="/" hreflang="ja" lang="ja" style="--i:5">日本語</a></nav>
+  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/services/" style="--i:1">Services</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/about/" style="--i:3">About</a><a href="/" hreflang="ja" lang="ja" style="--i:4">日本語</a><a href="/en/contact/" class="nav-cta" style="--i:5">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -53,15 +53,15 @@
   <p class="note"><a href="/notes/crawl-monitoring/" hreflang="ja" lang="ja">日本語版</a></p>
 <!--/lang--><!--byline--><p class="note byline">Written by <a href="/en/about/#operator">Koshin</a> (web engineer and app engineer) · published 2026-11-07</p><!--/byline--><p class="lead">Development log of Toreca Dash / 7 records in one place</p>
   <!--sunset--><p class="note"><strong>Toreca Dash ended its service on November 22, 2026.</strong> It is no longer available on the App Store. This article stays up as a development log.</p><!--/sunset-->
-  <p>Lotteries and first-come sales are over once you miss them. Toreca Dash crawls store sites, aggregator sites and X to watch for them. These are seven records of <strong>counting the misses and cutting them</strong>, including cases where the measurement itself was wrong.</p>
-  <p class="note">Each section was first published as a separate record (from 2026-10). Numbers and sources are as in the work logs of the time. They were gathered into one article per theme on 7 November 2026.</p>
+  <p>If you miss a lottery or a first-come sale, it's gone. Toreca Dash crawled store sites, aggregator sites and X to catch them. Below are seven records of <strong>counting the misses and cutting them</strong>, and a few of them are about times my measuring was wrong.</p>
+  <p class="note">Each section first went up as a separate record (from 2026-10). Numbers and sources are as they appeared in my work logs at the time. I combined them into one article on 7 November 2026.</p>
 
     <nav class="toc" aria-label="Contents"><p>Contents</p><ol><li><a href="#s1">An aggregator crawl read only page 1</a></li><li><a href="#s2">Four gaps in monitoring X</a></li><li><a href="#s3">Comparing with other sites to count gaps</a></li><li><a href="#s4">A “1-minute” monitor checked each item once per 10 minutes</a></li><li><a href="#s5">When you cannot watch everything quickly</a></li><li><a href="#s6">When first-come sales start, the site becomes a waiting-room page</a></li><li><a href="#s7">“Not just noticing; not letting it happen”</a></li><li><a href="#s8">Key points of each</a></li></ol></nav>
   <h2 class="rv" id="s1">An aggregator crawl read only page 1: card articles were on pages 2–4, and only the first 6,000 characters went to the AI</h2>
   <p class="note">Record from 2026-10-17.</p>
-<p>One of my app Toreca Dash’s sources is an <strong>aggregator site for stock information</strong>, which lists lottery articles together. This crawl had two causes of “things that should appear but did not”.</p>
+<p>One of my app Toreca Dash’s sources is an <strong>aggregator site for stock information</strong>, which collects lottery articles in one place. Two separate problems kept things that should have shown up from showing up.</p>
   <p class="note">Written from my work log of 28 August 2026.</p>  <h3 class="rv" id="c1-s1">Cause 1: only the first page of the list was read</h3>
-  <p>The function that reads the aggregator’s list of lottery articles (<code>fetchNyukaNowChusenArticles</code>) read <strong>only page 1</strong>. The 11 items on page 1 were mostly game consoles, a virtual pet and plush toys. The trading-card articles were on later pages.</p>
+  <p>The function that reads the aggregator’s list of lottery articles (<code>fetchNyukaNowChusenArticles</code>) read <strong>only page 1</strong>. The 11 items on page 1 were mostly game consoles, a virtual pet and plush toys, and the trading-card articles were further back.</p>
   <div class="scroll rv"><table>
     <thead><tr><th>Kind of article</th><th>Where it was</th></tr></thead>
     <tbody>
@@ -71,33 +71,33 @@
       <tr><td>Union Arena, Weiss Schwarz</td><td>page 4</td></tr>
     </tbody>
   </table></div>
-  <p>Many existing articles derive from one Pokémon-card roundup, yet <strong>the crawl no longer read that article itself</strong>. The fix was to follow up to 12 pages.</p>
+  <p>A lot of existing articles came from one Pokémon-card roundup, and yet <strong>the crawl no longer read that article itself</strong>. I changed it to follow up to 12 pages.</p>
 
   <h3 class="rv" id="c1-s2">Cause 2: only the first 6,000 characters of the body went to the AI</h3>
-  <p>A Pokémon-card roundup lists 15 or more stores on one page. I gave the AI only the first 6,000 characters of the body, so <strong>the later stores dropped out entirely</strong>. That is also why the number readable per run wobbled 48, 39, 40.</p>
-  <p>The fix was to <strong>read all of it in 5,000-character pieces with a 600-character overlap</strong>. The import itself uses the same function.</p>
+  <p>A Pokémon-card roundup lists 15 or more stores on one page. I was only giving the AI the first 6,000 characters of the body, so <strong>the later stores dropped out entirely</strong>. That's also why the count per run bounced around (48, 39, 40).</p>
+  <p>Now it will <strong>read all of it in 5,000-character pieces with a 600-character overlap</strong>, and the import uses the same function.</p>
 
   <h3 class="rv" id="c1-s3">Found the same day: dates with no year</h3>
-  <p>The aggregator’s table writes only “30 August (Sun)”. I was not giving the AI today’s date, so Pokémon-card items came back as <strong>30 August 2020</strong>. A past deadline is rejected by the entrance gate, so Pokémon-card items from this route were not imported at all. After I put today’s date and “do not fill in a year before today” in the prompt, the open items I could read went <strong>from 0 to 46</strong>. (This is also told in <a href="/en/notes/silent-failures/#s1">another article</a>.)</p>
+  <p>The aggregator's table just says “30 August (Sun)”. I wasn't telling the AI today's date, so Pokémon-card items came back as <strong>30 August 2020</strong>. The entrance gate rejects past deadlines, so nothing Pokémon from this route got imported at all. Once I added today's date and “do not fill in a year before today” to the prompt, the open items it could read went <strong>from 0 to 46</strong>. (This is also told in <a href="/en/notes/silent-failures/#s1">another article</a>.)</p>
 
   <h3 class="rv" id="c1-s4">What I learned</h3>
-  <blockquote>Three cut points in an import: pages, characters, years.</blockquote>
+  <blockquote>This import was losing data in three places: pages, characters and years.</blockquote>
   <ul>
-    <li><strong>Read a list to its last page.</strong> What you want is not necessarily on page 1.</li>
-    <li><strong>Check that the AI’s character limit is not dropping the back half.</strong> A wobbling count is a sign.</li>
-    <li><strong>Pass the whole text, in order, with overlap.</strong> If you pass only the head, the rest drops.</li>
-    <li><strong>For dates with no year, give today’s date.</strong> Otherwise it fills in six years ago.</li>
-    <li><strong>“Not reading the source of existing articles now” is a sign of a gap.</strong></li>
+  <li><strong>Read a list to its last page.</strong> What you want may not be on page 1.</li>
+  <li><strong>Make sure the AI's character limit isn't cutting off the second half.</strong> A count that jumps around is a hint.</li>
+  <li><strong>Pass the whole text in order, with some overlap.</strong> Pass only the start and the rest is lost.</li>
+  <li><strong>For dates with no year, give today’s date.</strong> Otherwise it fills in six years ago.</li>
+  <li><strong>If the crawl no longer reads where existing articles came from, something is being missed.</strong></li>
   </ul>
   <h2 class="rv" id="s2">Four gaps in monitoring X: posts missing from search, accounts that change hands, a store-finding query, and catching up after an outage</h2>
   <p class="note">Record from 2026-10-17.</p>
-<p>Of my app Toreca Dash’s sources, the fastest and the easiest to miss is <strong>stores’ own posts on X (Twitter)</strong>. Stores announce lotteries and first-come sales on X first. The app patrols registered store accounts regularly.</p>
-  <p>On 19 September 2026, four “gaps” in this monitoring turned up in a single day. This is the record.</p>
+<p>Of all Toreca Dash's sources, the fastest and the easiest to miss is <strong>stores’ own posts on X (Twitter)</strong>. Stores post lotteries and first-come sales on X before anywhere else, so the app checked registered store accounts on a schedule.</p>
+  <p>On 19 September 2026 I found four gaps in this monitoring, all in one day.</p>
   <p class="note">Numbers come from my work logs of 19–20 September 2026. Private individuals’ accounts are not named.</p>  <h3 class="rv" id="c2-s1">1. Some posts do not appear in search</h3>
-  <p>The monitor found posts through X search. But for four stores, lottery announcements did not appear <strong>even after fetching 751 posts without any keyword filter</strong>, nor per store. X search can omit part of a store’s posts.</p>
-  <p>Reading the timeline (the store’s own list of posts) directly (<code>profileTweets</code>) worked.</p>
-  <p>The nasty part: <strong>a store for which no article can ever be created stays “no track record”</strong>. Patrol priority and countermeasures are based on track record, so those stores are never included. What cannot be seen stays unseen (a chicken-and-egg problem).</p>
-  <p>The fix: read store timelines in addition to search. But timeline reads cannot be filtered by words and every item read is billed. So stores with a track record are read daily, stores without it weekly, with a cap per store (10 and 8 items).</p>
+  <p>The monitor found posts through X search. For four stores, though, lottery posts didn't show up <strong>even after fetching 751 posts without any keyword filter</strong>, or when searching store by store. X search can leave out some of a store's posts.</p>
+  <p>Reading the store's timeline (its own list of posts) directly with <code>profileTweets</code> did work.</p>
+  <p>What makes this nasty is that <strong>a store for which no article can ever be created stays “no track record”</strong>. Patrol priority and fixes are both based on track record, so those stores never get picked. A store you can't see stays invisible, a chicken-and-egg problem.</p>
+  <p>So now the monitor reads store timelines on top of search. Timeline reads can't be filtered by keyword and every post read costs money, so stores with a track record get read daily and the rest weekly, capped per store (10 and 8 posts).</p>
   <div class="scroll rv"><table>
     <thead><tr><th>Estimate</th><th>Value</th></tr></thead>
     <tbody>
@@ -106,44 +106,44 @@
       <tr><td>Monthly cost after adding</td><td>about $51 (the plan includes $39)</td></tr>
     </tbody>
   </table></div>
-  <p>Cost varies a lot with each store’s posting rate, so always estimate from measurements. It stops automatically once the month passes $62, and an automatic pace check estimates whether all stores can be read daily with the remaining budget, narrowing the stores if not.</p>
+  <p>The cost depends heavily on how often each store posts, so I always estimate from real measurements. It shuts off by itself once the month passes $62, and a pace check works out whether the remaining budget covers reading every store daily. If it doesn't, the list gets narrowed.</p>
 
   <h3 class="rv" id="c2-s2">2. A registered store had quietly stopped being a store</h3>
-  <p>Two accounts registered as “stores” in the monitoring list were no longer stores. One, registered in August as a branch of a second-hand shop, had become a person’s chatter. The other, registered in May, was an individual info account whose “[PR] lottery sale” posts became articles as if from a store.</p>
-  <p>Articles appear as “store primary information”, so wrong information is notified as is.</p>
-  <p>The list was checked only once, when registered. Nothing noticed when an account’s owner or use changed.</p>
-  <p>The check: match the store name in the list comments against the <strong>display name</strong> on articles from the last 30 days, by a 2-character overlap. Of 828, I reviewed mismatches by eye and found 2 had become personal. Most mismatches were just “unknown” registrations that became official names, so I decided by eye, not by machine.</p>
+  <p>Two accounts on the monitoring list as “stores” weren't stores anymore. One, added in August as a branch of a second-hand shop, had turned into someone's personal account. The other, added in May, was an individual's info account, and its “[PR] lottery sale” posts were becoming articles as if a store had posted them.</p>
+  <p>Articles from these accounts show up as information straight from the store, so the wrong information goes out in notifications as is.</p>
+  <p>I had only checked the list once, when adding each account, and nothing caught it when an account changed owners or purpose.</p>
+  <p>For the check, I matched the store name in the list comments against the <strong>display name</strong> on articles from the last 30 days, looking for any 2 characters in common. Out of 828, I went through the mismatches by eye and found 2 that had become personal accounts. Most mismatches were accounts registered as “unknown” that now had an official name, so I made the calls myself and didn't automate it.</p>
 
   <h3 class="rv" id="c2-s3">3. The store-finding search found only 11 of 63 stores</h3>
-  <p>New stores’ X accounts are found by search. The query was “store name genre name lottery site:x.com”, looking at the top 5 results. Out of 63 stores, it found X for <strong>only 11</strong>. Aggregators and customers’ posts ranked first and were rejected by the store-name match.</p>
-  <p>Among 8 stores whose X account was known, the old method found 5 and the “store name site:x.com” query found 7 (all ranked first).</p>
-  <p>But in a dry run right after widening the query, it picked up <strong>personal or unrelated accounts</strong>, because search-result titles contain the whole post and the match fired on the store name in the body. I changed it to extract <strong>only the display-name part</strong> of the title. More hits bring more mistakes at the same time. When you change a query, always run a preview and look at each item it picks up.</p>
+  <p>X accounts for new stores get found by web search. The query was “store name genre name lottery site:x.com”, and it looked at the top 5 results. Out of 63 stores, it found an X account for <strong>only 11</strong>. Aggregators and customers' posts ranked higher and then failed the store-name match.</p>
+  <p>On 8 stores whose X account I already knew, the old query found 5 and a plain “store name site:x.com” query found 7 (each ranked first).</p>
+  <p>In a dry run right after I widened the query, though, it picked up <strong>personal or unrelated accounts</strong>. Search-result titles include the whole post, so a store name mentioned in someone's post counted as a match. I changed it to use <strong>only the display-name part</strong> of the title. Getting more hits also means getting more wrong ones, so after changing a query I always do a dry run and look at every account it picks up.</p>
 
   <h3 class="rv" id="c2-s4">4. Catching up after an outage took half a day</h3>
-  <p>The data-fetching service’s (Apify) budget ran out, and X monitoring was down for 6 days. When I resumed, in 2 hours it read <strong>185 of 2,866</strong>.</p>
-  <p>Patrol is a rotation: “stores with a track record every 3 hours, others every 12 hours”. A rotation fits the normal state where everyone is about equally behind. After an outage, lateness is not uniform. Catching up would take more than half a day, and <strong>lotteries closing the next day would end before being read</strong>.</p>
-  <p>For the same reason, newly found accounts joined the middle of the “no track record” list and went unread for up to 12 hours.</p>
-  <p>The fix: add to the rotation a slot that <strong>reads the longest-unread items, oldest first</strong>. Attempt marks are kept separately so items that keep failing do not hog it. I also ran a manual catch-up right after resuming.</p>
+  <p>The budget for the data-fetching service (Apify) ran out, and X monitoring was down for 6 days. In the first 2 hours after I restarted it, it got through <strong>185 of 2,866</strong>.</p>
+  <p>The patrol is a rotation: stores with a track record every 3 hours and the rest every 12 hours. That works when every account is about equally behind, but after an outage some are far more behind than others. Catching up would have taken more than half a day, and <strong>lotteries closing the next day would end before being read</strong>.</p>
+  <p>New accounts had the same problem. They landed in the middle of the “no track record” list and could wait up to 12 hours to be read.</p>
+  <p>I added a slot to the rotation that <strong>reads the longest-unread items, oldest first</strong>. Attempts are tracked separately so accounts that keep failing don't take over the slot. I also ran a manual catch-up right after restarting.</p>
 
   <h3 class="rv" id="c2-s5">Aside: a “this month only” budget stopped everything twice</h3>
-  <p>This catch-up was caused by the budget running out. I used to change the cap month by month, “this month only $44”, “automatically go back to $29 on 6 September”. If the value I went back to was below that month’s usage, <strong>all X monitoring stopped at the cycle start</strong>. It happened twice (28 August and 13 September).</p>
-  <p>The decision on 19 September: <strong>one monthly cap of $70, and the interval not changed by month</strong> (all accounts once per 6 hours). Real monthly cost is about $10 to $18. I do not bring back a month-by-month cap.</p>
+  <p>The whole catch-up happened because the budget ran out. I used to adjust the cap every month, things like “this month only $44” and “automatically go back to $29 on 6 September”. When the value it went back to was lower than what that month had already used, <strong>all X monitoring stopped at the cycle start</strong>. That happened twice (28 August and 13 September).</p>
+  <p>On 19 September I settled on <strong>one monthly cap of $70, and the interval not changed by month</strong> (every account once per 6 hours). The real monthly cost is about $10 to $18, and I'm not going back to monthly caps.</p>
 
   <h3 class="rv" id="c2-s6">What I learned</h3>
-  <blockquote>Posts you cannot see cannot be counted.</blockquote>
+  <blockquote>I can't count posts I never see.</blockquote>
   <ul>
-    <li><strong>Do not rely on search alone.</strong> Search does not return everything, and what is invisible raises no complaints.</li>
-    <li><strong>Registration is not a one-time check.</strong> Owners change. Compare the registered name with the current display name regularly.</li>
-    <li><strong>Preview when you change a query.</strong> More hits means more mistakes.</li>
-    <li><strong>After an outage, catch-up needs its own design.</strong> The normal rotation does not suit it.</li>
-    <li><strong>Do not change a cost cap by month.</strong> Forgetting to restore it, or restoring the wrong value, stops everything.</li>
+  <li><strong>Do not rely on search alone.</strong> It doesn't return everything, and nobody complains about posts they never knew existed.</li>
+  <li><strong>Checking an account once at registration isn't enough.</strong> Owners change, so I compare the registered name with the current display name on a schedule.</li>
+  <li><strong>Do a dry run after changing a query.</strong> More hits come with more mistakes.</li>
+  <li><strong>Catching up after an outage needs its own logic.</strong> The normal rotation handles it badly.</li>
+  <li><strong>Don't change a cost cap every month.</strong> Forget to set it back, or set back the wrong value, and everything stops.</li>
   </ul>
   <h2 class="rv" id="s3">Comparing with other sites to count gaps: the first “23% coverage” was a measuring mistake and the truth was 49%</h2>
   <p class="note">Record from 2026-10-17.</p>
-<p>One goal of my app Toreca Dash is to show lottery information <strong>without leaving anything out</strong>. The best way to find gaps is to compare with other sites that publish the same information and count “what they have and I do not”.</p>
-  <p>I did this in the early hours of 29 August 2026. The first number was “23% coverage”. But that was <strong>a mistake in how I measured</strong>. This article records the five problems found as the number moved from 23% to 49% and then 90%.</p>
+<p>One goal for Toreca Dash was to show lottery information <strong>without leaving anything out</strong>. The best way I know to find gaps is to compare against other sites that publish the same information and count what they have that I don't.</p>
+  <p>I did this in the early hours of 29 August 2026. The first number I got was “23% coverage”, and it turned out to be <strong>a mistake in how I measured</strong>. Here are the five problems I found as the number went from 23% to 49% and then to 90%.</p>
   <p class="note">Numbers come from my work log of 29 August 2026. I do not name other sites.</p>  <h3 class="rv" id="c3-s1">First, I surveyed every competitor</h3>
-  <p>The request was: “remove every article competitors publish that this app does not”. First I surveyed every possible competitor. Whether I could import from each was decided by <strong>reading the robots.txt (the request to machines) and the terms of use in full</strong>.</p>
+  <p>The request was: “remove every article competitors publish that this app does not”. I started by listing every possible competitor, and decided whether I could import from each by <strong>reading the robots.txt (the request to machines) and the terms of use in full</strong>.</p>
   <div class="scroll rv"><table>
     <thead><tr><th>What I found</th><th>Count</th><th>Handling</th></tr></thead>
     <tbody>
@@ -155,35 +155,35 @@
       <tr><td>A site whose domain no longer exists</td><td>1</td><td>Removed from the list</td></tr>
     </tbody>
   </table></div>
-  <p>One site states the prohibition in Japanese at the very top of its robots.txt. That a machine can fetch it does not mean it should.</p>
+  <p>One site puts the prohibition in Japanese right at the top of its robots.txt. Being technically able to fetch a page doesn't make it okay.</p>
 
   <h3 class="rv" id="c3-s2">The comparison site was finer-grained than mine</h3>
-  <p>The site I added (Site A) lists “store × product × deadline × application link”, <strong>90 entries on a single page</strong>. My sources were per-article, A is per-case, and its application links are the external forms themselves (Google Forms, LivePocket, Lottery Rotobox, the store’s official X). It was a good counterpart both for counting and for filling gaps.</p>
+  <p>The site I added (Site A) lists “store × product × deadline × application link”, <strong>90 entries on a single page</strong>. My sources were organised by article, while A has one entry per case, and its application links go straight to the external forms (Google Forms, LivePocket, Lottery Rotobox, the store’s official X). That made it useful both for counting gaps and for filling them.</p>
 
   <h3 class="rv" id="c3-s3">Problem 1: a different way of writing a product name counted as “missed”</h3>
-  <p>The first number was <strong>23% coverage</strong>. Reason one was how product names are written.</p>
+  <p>The first number was <strong>23% coverage</strong>, and the first thing dragging it down was how product names are written.</p>
   <pre><code>Them  30th CELEBRATION BOX
 Mine  Expansion Pack "30th CELEBRATION"</code></pre>
-  <p>Neither contains the other, so naive “contains” never matches. 60 entries were counted as missed because of this.</p>
-  <p>But “same if contained” is not the answer. The name “30th CELEBRATION” is <strong>contained in</strong> “30th CELEBRATION Premium Deck Set”. That errs in the direction of counting a different product as “covered”, hiding holes.</p>
-  <p>The fix: drop set-type words (expansion pack, high-class pack) and quantity words (BOX, n-piece set, n types), then <strong>link to a catalogue product ID</strong>. The order: exact match, then the longest catalogue name contained in their name, then the reverse only when there is exactly one.</p>
+  <p>Neither name contains the other, so a simple “contains” check never matches, and 60 entries were counted as missed because of it.</p>
+  <p>Treating names as the same whenever one contains the other doesn't work either. “30th CELEBRATION” is <strong>contained in</strong> “30th CELEBRATION Premium Deck Set”, so that rule would count a different product as covered and hide real gaps.</p>
+  <p>I ended up stripping set-type words (expansion pack, high-class pack) and quantity words (BOX, n-piece set, n types), then trying to <strong>link to a catalogue product ID</strong>. It tries an exact match first, then the longest catalogue name contained in their name, and the reverse only when there's exactly one candidate.</p>
 
   <h3 class="rv" id="c3-s4">Problem 2: an expired article counted as “covered”</h3>
-  <p>Reason two was 5 entries. An article with a 29 July deadline at one store was <strong>paired</strong> with their 30 August case and reported as “article exists but hidden”. It was a different, earlier lottery. After these two fixes the true number was <strong>49%</strong>.</p>
+  <p>The second problem affected 5 entries. An article at one store with a 29 July deadline got <strong>paired</strong> with their 30 August case and reported as “article exists but hidden”, but it was an earlier, separate lottery. With these two fixed, the real number was <strong>49%</strong>.</p>
 
   <h3 class="rv" id="c3-s5">Problem 3: articles made to fill gaps landed on the wrong product</h3>
-  <p>Gaps are filled by creating articles. But I passed their product name to an AI as is. The AI linked “30th CELEBRATION BOX” to <strong>“30th CELEBRATION FUTURISTIC BOX”, priced at ¥27,500</strong>. 10 articles ended up on the wrong product.</p>
-  <p>The counting side had already narrowed to one catalogue product. The right fix was to <strong>give the creating side my catalogue name</strong>: one judgement for counting and creating.</p>
-  <p>While repairing, I made another mistake. I wrote product IDs <strong>truncated to the first 10 characters</strong> and created 10 articles with nonexistent IDs. My check printed IDs with <code>slice(0, 10)</code> to read them, and I used those short values directly. I fixed it at once, and the rule is now: <strong>never use an ID shortened for display in processing</strong>.</p>
+  <p>To fill a gap, the system creates an article. I was handing the other site's product name to an AI as is, and the AI matched “30th CELEBRATION BOX” to <strong>“30th CELEBRATION FUTURISTIC BOX”, priced at ¥27,500</strong>. 10 articles ended up on the wrong product.</p>
+  <p>The counting side had already narrowed things down to one catalogue product, so the right fix was to <strong>give the creating side my catalogue name</strong>. Now counting and creating use the same match.</p>
+  <p>I made another mistake during the repair. I wrote product IDs <strong>truncated to the first 10 characters</strong> and created 10 articles pointing at IDs that didn't exist. My check printed IDs with <code>slice(0, 10)</code> so they'd be easy to read, and I copied those short values straight into the fix. I corrected it right away, and my rule now is to <strong>never use an ID shortened for display in processing</strong>.</p>
 
   <h3 class="rv" id="c3-s6">Problem 4: application links other than t.co were always discarded</h3>
-  <p>The step that attaches application links to aggregator-derived articles passed each store’s URL through a link-expanding function. That function <strong>only looks at t.co (X’s short URL)</strong>, because links in X posts are always shortened. Other sources hold application URLs in plain form. Through it, they gave <strong>0 results every time</strong> and fell back to web search.</p>
-  <p>Of 32 articles made from Site A, <strong>17 pointed to the source site’s page rather than the application form</strong>. Sending users to the source site was something I had decided to prohibit.</p>
-  <p>The fix: use plain, unshortened URLs as candidates directly (the usual check still decides adoption). For articles already made, I added a step that rewrites the application link on every comparison, and rewrote 16.</p>
+  <p>The step that attaches application links to aggregator-derived articles passed each store’s URL through a link-expanding function. That function <strong>only looks at t.co (X’s short URL)</strong>, since links in X posts are always shortened. Other sources store application URLs as plain links, so running them through it returned <strong>0 results every time</strong> and everything fell back to web search.</p>
+  <p>Of 32 articles made from Site A, <strong>17 pointed to the source site’s page rather than the application form</strong>, and I had already ruled out sending users to the source site.</p>
+  <p>Now plain, unshortened URLs go in as candidates directly, and the usual check still decides which one to use. For existing articles, I added a step that rewrites the application link on every comparison, which fixed 16.</p>
 
   <h3 class="rv" id="c3-s7">Problem 5: articles hidden for “no deadline” had no way back</h3>
-  <p>A job hid aggregator-derived articles whose deadline was unknown. It only hid; <strong>even if the deadline became known later, it stayed hidden forever</strong>. It is the same shape as an alert that keeps ringing after the fix. For cases where the other site gives a deadline, I now set it and restore the article (articles hidden for other reasons are not restored). Two were restored.</p>
-  <p>I also fixed how deadline times are handled. The parsed date was returned as a “Japan-time shifted” value and, saved as is, would have been a <strong>deadline 9 hours off</strong>. 23:59 Japan time is 14:59 UTC; I now return the real time.</p>
+  <p>One job hid aggregator articles whose deadline was unknown, and that's all it did. <strong>Even if the deadline became known later, it stayed hidden forever</strong>, much like an alert that keeps ringing after the fix. Now, when the other site gives a deadline, I set it and restore the article (articles hidden for other reasons stay hidden). Two came back this way.</p>
+  <p>I also fixed how deadline times were handled. The parser returned dates shifted to Japan time, and saving that as is would have made the <strong>deadline 9 hours off</strong>. 23:59 Japan time is 14:59 UTC, and the parser now returns the real time.</p>
 
   <h3 class="rv" id="c3-s8">Result</h3>
   <div class="scroll rv"><table>
@@ -196,29 +196,29 @@ Mine  Expansion Pack "30th CELEBRATION"</code></pre>
       <tr><td>Cannot create because they do not identify the product</td><td>7</td></tr>
     </tbody>
   </table></div>
-  <p>This work created 32 articles, rewrote 16 application links and restored 2 with deadlines.</p>
-  <p>The remaining 9 all have known reasons:</p>
+  <p>Along the way I created 32 articles, rewrote 16 application links and restored 2 by giving them deadlines.</p>
+  <p>I know why each of the remaining 9 is missing:</p>
   <ul>
-    <li>One store’s premium deck set is <strong>deliberately excluded</strong>, because its application page says only “for one box of the expansion pack”. Here the other side is wrong.</li>
-    <li>Seven “Starter Set ex, 3 types” entries: the other side <strong>does not say which 3 types</strong> either. Guessing three articles would put articles about other products side by side, so I do not create them.</li>
-    <li>The last is one article hidden for not being seen recently. It may also need a “way back” and stays on my to-do list.</li>
+    <li>One store’s premium deck set is <strong>deliberately excluded</strong>, because its application page says only “for one box of the expansion pack”. In this case the other site has it wrong.</li>
+  <li>Seven “Starter Set ex, 3 types” entries: the other site <strong>does not say which 3 types</strong> either. If I guessed, I'd risk listing articles for the wrong products, so I leave them out.</li>
+  <li>The last one is an article hidden because it hadn't been seen recently. It may need a way back too, and it's on my to-do list.</li>
   </ul>
 
   <h3 class="rv" id="c3-s9">What I learned</h3>
-  <blockquote>A flaw in the counting tool does not make the number look bad; it makes holes invisible.</blockquote>
+  <blockquote>A bug in the counting tool can make gaps disappear from the numbers.</blockquote>
   <ul>
-    <li><strong>Doubt how you measure coverage.</strong> The first 23% was really 49%, and I got to 90%.</li>
-    <li><strong>Do not use “same if contained”.</strong> It counts a different product as covered.</li>
-    <li><strong>The other side’s entries can be wrong.</strong> Among the remainder was one such case.</li>
-    <li><strong>Make one judgement for counting and creating.</strong> Otherwise the product counted and the product created differ.</li>
-    <li><strong>Never use a value shortened for display in processing.</strong></li>
-    <li><strong>A hiding process needs a way back, built together.</strong></li>
-    <li><strong>Read the terms before importing.</strong> Being able to fetch is not being allowed to.</li>
+  <li><strong>Question how coverage is measured.</strong> The first 23% was really 49%, and from there I got to 90%.</li>
+  <li><strong>Don't treat names as equal just because one contains the other.</strong> That counts a different product as covered.</li>
+  <li><strong>The other site's entries can be wrong too.</strong> One of the leftovers was exactly that.</li>
+  <li><strong>Use one match for counting and creating.</strong> Otherwise the product you counted and the product you created can differ.</li>
+  <li><strong>Never use a value shortened for display in processing.</strong></li>
+  <li><strong>Anything that hides articles needs a way to bring them back, built at the same time.</strong></li>
+  <li><strong>Read the terms before importing.</strong> Being able to fetch a site doesn't mean you're allowed to.</li>
   </ul>
   <h2 class="rv" id="s4">A “1-minute” monitor checked each item once per 10 minutes: before speeding up, count the revisit interval and what was delivered</h2>
   <p class="note">Record from 2026-10-17.</p>
-<p>For first-come sales (stock gone in minutes), speed is everything. So the first-come monitor in my app Toreca Dash was built to “run every minute”.</p>
-  <p>On 7 September 2026 I measured its real reaction speed. It was <strong>about 10× off from what I had designed</strong>. And when I sped things up, something else got slower.</p>
+<p>First-come sales sell out in minutes, so speed matters most. That's why I built the first-come monitor in Toreca Dash to “run every minute”.</p>
+  <p>On 7 September 2026 I measured how fast it really reacted, and it was <strong>about 10× off from what I had designed</strong>. Then, when I sped things up, something else slowed down.</p>
   <p class="note">Numbers come from my measurement log of 7 September 2026.</p>  <h3 class="rv" id="c4-s1">“Every minute” was once per 10 minutes per item</h3>
   <div class="scroll rv"><table>
     <thead><tr><th>What I measured</th><th>Value</th></tr></thead>
@@ -230,19 +230,19 @@ Mine  Expansion Pack "30th CELEBRATION"</code></pre>
       <tr><td>First-come sales caught in 7 days</td><td><strong>3</strong> (8,648 empty runs)</td></tr>
     </tbody>
   </table></div>
-  <p>“Runs every minute” feels fast. What users feel is <strong>how often each item is checked</strong>. If you can only check 4 to 9 of 63 per run, one pass takes about 10 minutes. The formula is <strong>items ÷ items per run × interval</strong>. I had never computed it, so “running but never winning” went on.</p>
+  <p>“Runs every minute” sounds fast, but what users notice is <strong>how often each item is checked</strong>. Checking 4 to 9 of 63 per run means one full pass takes about 10 minutes. The formula is <strong>items ÷ items per run × interval</strong>, and since I'd never worked it out, the monitor kept running without ever catching much.</p>
 
   <h3 class="rv" id="c4-s2">Cause: equal sharing of a shared external API</h3>
-  <p>The Rakuten API I use to check stock allows <strong>one call per 1.5 seconds</strong>. Five jobs shared it equally, so the most urgent monitor got only <strong>13%</strong>.</p>
-  <p>The fix: while the urgent job runs, the batch jobs do not take slots. One trap:</p>
+  <p>The Rakuten API I use for stock checks allows <strong>one call per 1.5 seconds</strong>. Five jobs split that evenly, so the most urgent monitor got only <strong>13%</strong>.</p>
+  <p>I changed it so the batch jobs stay out of the way while the urgent job is running. There was one trap:</p>
   <ul>
-    <li>If the “yield” flag is raised and lowered around each call, <strong>it is taken back between calls</strong>. In one measurement, 13 of 20 runs were still stuck at “4 items”.</li>
-    <li>Holding the flag <strong>for the whole patrol</strong> gave 30 to 33 items per run.</li>
-    <li>Always put a wait limit on the yielding side, or it starves.</li>
+    <li>If the “yield” flag goes up and down around each call, the other jobs grab the slot back and <strong>it is taken back between calls</strong>. In one measurement, 13 of 20 runs were still stuck at “4 items”.</li>
+  <li>Holding the flag <strong>for the whole patrol</strong> got 30 to 33 items per run.</li>
+  <li>The jobs that step aside need a cap on how long they'll wait, or they never get a turn.</li>
   </ul>
 
   <h3 class="rv" id="c4-s3">Speeding things up slowed down the one I cared about</h3>
-  <p>The same day I shortened the intervals of several jobs. When I set the Amazon check to 5 minutes, <strong>the Rakuten Books instant-sellout monitor got slower</strong>.</p>
+  <p>That same day I shortened the intervals on several jobs. Once I set the Amazon check to 5 minutes, <strong>the Rakuten Books instant-sellout monitor got slower</strong>.</p>
   <div class="scroll rv"><table>
     <thead><tr><th></th><th>Before</th><th>After shortening</th><th>After reverting</th></tr></thead>
     <tbody>
@@ -251,11 +251,11 @@ Mine  Expansion Pack "30th CELEBRATION"</code></pre>
       <tr><td>Jobs waiting in the queue</td><td>0</td><td><strong>17–29</strong></td><td>0</td></tr>
     </tbody>
   </table></div>
-  <p>The Amazon check takes 5 to 8 minutes per run, yet I set a 5-minute interval. When <strong>a run takes at least as long as its interval</strong>, the job occupies one of the concurrency slots (8) permanently, and other jobs wait. Reverting restored it.</p>
+  <p>The Amazon check takes 5 to 8 minutes per run, and I'd given it a 5-minute interval. When <strong>a run takes at least as long as its interval</strong>, the job holds one of the 8 concurrency slots all the time and other jobs queue up behind it. Putting the interval back fixed it.</p>
 
   <h3 class="rv" id="c4-s4">One more: “not screened” means “not notified”</h3>
-  <p>Before a first-come notification, listings are screened by price against the official price to catch resale. When units did not match, the screen returned <strong>“not screened”</strong>. A comment called it “safe, no guessing”.</p>
-  <p>But an unscreened listing gets a “price unverified” mark, and <strong>notifications stop</strong>. Counting 148 first-come listings over 7 days:</p>
+  <p>Before a first-come notification goes out, the listing's price is checked against the official price to catch resellers. If the units didn't match, the check returned <strong>“not screened”</strong>, and a code comment called that “safe, no guessing”.</p>
+  <p>An unscreened listing gets a “price unverified” mark, though, and then <strong>notifications stop</strong>. Here's what 148 first-come listings over 7 days looked like:</p>
   <div class="scroll rv"><table>
     <thead><tr><th>Result</th><th>Listings</th></tr></thead>
     <tbody>
@@ -263,25 +263,25 @@ Mine  Expansion Pack "30th CELEBRATION"</code></pre>
       <tr><td>Skipped (official price unverified)</td><td><strong>25</strong></td></tr>
     </tbody>
   </table></div>
-  <p>Of 55 displayed, <strong>45% never got a notification</strong>. The article still shows in the feed, so audits do not see it and nobody complains. Making detection faster, from 10 minutes to 80 seconds, did not help while half of them silently fell out afterwards.</p>
-  <p>And “cannot compare” was an assumption. The catalogue price of 5,280 yen divided by 12 packs per box is 440 yen, a normal single-pack price. <strong>That amount was already the price of one box</strong>. I could have compared it directly.</p>
+  <p>Of 55 displayed, <strong>45% never got a notification</strong>. The article still appears in the feed, so the audits miss it and nobody complains. Getting detection down from 10 minutes to 80 seconds didn't help much while about half the listings were quietly dropped afterward.</p>
+  <p>The idea that the prices couldn't be compared was wrong, too. The catalogue price of 5,280 yen divided by 12 packs per box is 440 yen, which is a normal single-pack price. <strong>That amount was already the price of one box</strong>, so I could have compared it directly.</p>
 
   <h3 class="rv" id="c4-s5">What I learned</h3>
-  <blockquote>The answer to “make it faster” is usually not “faster” but “find what is dropping out on the way”.</blockquote>
+  <blockquote>When something needs to be faster, I first look for what's getting lost along the way.</blockquote>
   <ul>
-    <li><strong>Measure the revisit interval per item, not the job interval.</strong> items ÷ per run × interval.</li>
-    <li><strong>Count what arrived.</strong> Not articles created, but notifications delivered.</li>
-    <li><strong>Write down which way a gate falls when it cannot decide.</strong> If it falls to “users get nothing”, that is not the safe side.</li>
-    <li><strong>Faster can make something else slower.</strong> Concurrency slots are limited.</li>
-    <li><strong>Revisit what is marked “cannot compare”.</strong> Once units were aligned, it could be compared.</li>
+  <li><strong>Measure how often each item is revisited, not how often the job runs.</strong> items ÷ per run × interval.</li>
+  <li><strong>Count what was delivered.</strong> Notifications sent matter more than articles created.</li>
+  <li><strong>Write down what a gate does when it can't decide.</strong> If the default is that users get nothing, that isn't the safe choice.</li>
+  <li><strong>Speeding one job up can slow another down.</strong> There are only so many concurrency slots.</li>
+  <li><strong>Take a second look at anything marked “cannot compare”.</strong> Once I lined up the units, it could be compared.</li>
   </ul>
   <h2 class="rv" id="s5">When you cannot watch everything quickly: popular 128 of 427 sets run fast, and the fastest lane yields to the budget</h2>
   <p class="note">Record from 2026-10-17.</p>
-<p>My app Toreca Dash searches shopping sites by <strong>set</strong> (a release unit of products) to collect first-come and pre-order information. There are <strong>427 sets in all</strong>. I would like to watch them all quickly, but there are limits on scraping cost and on calls to external services.</p>
-  <p>On the night of 7 September 2026 I decided on a policy, “watch only the popular ones quickly”, and built it. This is a record of what I sped up, what I gave up, and how I protected cost.</p>
+<p>My app Toreca Dash searches shopping sites by <strong>set</strong> (a release unit of products) to collect first-come and pre-order information. There are <strong>427 sets in all</strong>. I'd love to watch every one of them closely, but scraping costs money and external services limit how often I can call them.</p>
+  <p>On the night of 7 September 2026 I decided to watch only the popular sets closely, and built that. Here's what I sped up, what I let go, and how I kept costs in check.</p>
   <p class="note">Numbers come from my work log of 7 September 2026.</p>  <h3 class="rv" id="c5-s1">Policy: three popular genres, latest and last two years only</h3>
-  <p>The policy: “for Pokémon cards, ONE PIECE cards and Dragon Ball, the <strong>latest sets and the last two years of sets</strong> are enough”. Three genres × the last 24 months is <strong>128 sets</strong>, about 30% of all 427.</p>
-  <p>The original per-set search walked all 427 sets in order, and one lap took different times per site.</p>
+  <p>The plan was that “for Pokémon cards, ONE PIECE cards and Dragon Ball, the <strong>latest sets and the last two years of sets</strong> are enough”. Three genres × the last 24 months comes to <strong>128 sets</strong>, about 30% of all 427.</p>
+  <p>The original search went through all 427 sets in order, and one full lap took a different amount of time on each site.</p>
   <div class="scroll rv"><table>
     <thead><tr><th></th><th>One lap over 427 sets</th><th>Popular lane, 128 sets</th></tr></thead>
     <tbody>
@@ -291,20 +291,20 @@ Mine  Expansion Pack "30th CELEBRATION"</code></pre>
       <tr><td>Yahoo!</td><td>8 hours</td><td><strong>128 sets every 2 hours</strong></td></tr>
     </tbody>
   </table></div>
-  <p>The popular lane runs on a <strong>separate cursor</strong> from the normal lane. Sharing one would disturb the normal lane’s progress.</p>
-  <p>Two sites (Amiami and AEON Style) have no concept of a popular lane. They do not search by set but <strong>read a list page whole</strong>, all at once. There is nothing to narrow; going faster means shortening the interval, which is a cost question.</p>
+  <p>The popular lane keeps a <strong>separate cursor</strong> from the normal lane, because sharing one would mess up the normal lane's progress.</p>
+  <p>Two sites (Amiami and AEON Style) don't have a popular lane at all. Instead of searching by set, the crawler will <strong>read a list page whole</strong> in one go. There's nothing to narrow down, so going faster just means a shorter interval, and that comes down to cost.</p>
 
   <h3 class="rv" id="c5-s2">Batching them stopped another monitor</h3>
-  <p>I caused a regression with Rakuten right after adding this, and fixed it on the spot. At first I ran Rakuten as “128 sets in one go every hour”. But Rakuten’s API allows <strong>one call per 1.5 seconds shared by all jobs</strong>, and the instant sell-out monitor alone uses 30 calls a minute, <strong>75% of the allowance all the time</strong>. A batch took over 13 minutes, and meanwhile even the sell-out monitor was skipped as “previous run still going”.</p>
-  <p>The same 128 sets per hour, <strong>scattered as 22 sets every 10 minutes</strong>, makes no pile-up. I also offset the minutes (Rakuten Books lane at :03, :13…, Ichiba lane at :08, :18…). Right afterwards: the sell-out monitor ran 8 times in 9 minutes with <strong>0 skips</strong>, average 44.9 s, no worse.</p>
+  <p>Right after adding this I broke something on Rakuten and had to fix it on the spot. At first I ran Rakuten as “128 sets in one go every hour”. Rakuten's API allows <strong>one call per 1.5 seconds shared by all jobs</strong>, though, and the instant sell-out monitor alone uses 30 calls a minute, <strong>75% of the allowance all the time</strong>. One batch took over 13 minutes, and during that time even the sell-out monitor got skipped as “previous run still going”.</p>
+  <p>Running the same 128 sets per hour <strong>scattered as 22 sets every 10 minutes</strong> avoids the pile-up. I also staggered the start minutes (Rakuten Books lane at :03, :13…, Ichiba lane at :08, :18…). Right after the change, the sell-out monitor ran 8 times in 9 minutes with <strong>0 skips</strong> and an average of 44.9 s, so it was no slower than before.</p>
 
   <h3 class="rv" id="c5-s3">Fastest lane: popular items truly once a minute</h3>
-  <p>There was also a request: “I want popular items checked every minute.” That made the third time that day I confirmed what <a href="/en/notes/crawl-monitoring/#s4">I wrote about before</a>: “runs every minute” is not “checks each item every minute”.</p>
+  <p>There was also a request: “I want popular items checked every minute.” That was the third time that day I ran into what <a href="/en/notes/crawl-monitoring/#s4">I wrote about before</a>: a job that runs every minute doesn't check each item every minute.</p>
   <ul>
-    <li><strong>Rakuten Books sell-out monitor:</strong> 62 to 92 items were un-notified, about 30 could be checked per run, one lap 3 minutes. Only <strong>18 of them</strong> were in the three popular genres (Pokémon 9, Dragon Ball 5, One Piece 4). Checking those first on every run makes it truly once a minute, at zero cost. The other 44 are about every 3.7 minutes. Advance the cursor only for the rotating part; if popular items advance it, it stops there and other items never get a turn.</li>
-    <li><strong>Amazon fastest lane:</strong> <strong>28 sets</strong> (popular genres, before release or within 60 days after), 10 sets per minute in rotation, one lap about 2.8 minutes. Measured: 27.4 s per run, 0 skips.</li>
+    <li><strong>Rakuten Books sell-out monitor:</strong> 62 to 92 items were un-notified, about 30 could be checked per run, one lap 3 minutes. Only <strong>18 of them</strong> were in the three popular genres (Pokémon 9, Dragon Ball 5, One Piece 4). Checking those first on every run gets them to once a minute for real, at no extra cost, and the other 44 come around about every 3.7 minutes. The cursor should only move for the rotating part. If the popular items move it, it gets stuck there and the other items never get a turn.</li>
+  <li><strong>Amazon fastest lane:</strong> <strong>28 sets</strong> (popular genres, before release or within 60 days after), rotating 10 sets per minute, so one lap takes about 2.8 minutes. In testing it took 27.4 s per run with 0 skips.</li>
   </ul>
-  <p>I cannot hit all 28 sets every minute. At 40,320 requests a day, the month would be 1.96 million, above the 1.25 million contract. At 10 sets a minute it is 14,400 a day. In exchange I moved Amazon’s popular lane (128 sets) from 30 to 60 minutes.</p>
+  <p>Checking all 28 sets every minute isn't possible. That would be 40,320 requests a day, or 1.96 million a month, over my 1.25 million contract. At 10 sets a minute it's 14,400 a day. To make room, I slowed Amazon's popular lane (128 sets) from 30 to 60 minutes.</p>
   <div class="scroll rv"><table>
     <thead><tr><th>Amazon lane</th><th>Target</th><th>Cycle</th></tr></thead>
     <tbody>
@@ -314,32 +314,32 @@ Mine  Expansion Pack "30th CELEBRATION"</code></pre>
     </tbody>
   </table></div>
 
-  <h3 class="rv" id="c5-s4">What I cannot do, I say I cannot</h3>
+  <h3 class="rv" id="c5-s4">What I couldn't speed up</h3>
   <ul>
-    <li><strong>Rakuten Ichiba:</strong> the sell-out monitor uses 75% of the 1.5-second allowance. Adding every-minute checks would break the monitor. The popular lane (every 20 minutes) is the limit.</li>
-    <li><strong>Yahoo!:</strong> once a minute is 40,000 calls a day, orders of magnitude over. Also new saves were recently 0. It stays at every 2 hours.</li>
+  <li><strong>Rakuten Ichiba:</strong> the sell-out monitor already uses 75% of the 1.5-second allowance, and adding every-minute checks would break it. The popular lane (every 20 minutes) is as fast as it can go.</li>
+  <li><strong>Yahoo!:</strong> once a minute would be 40,000 calls a day, way beyond the limit, and it hadn't saved anything new lately anyway (0). It stays at every 2 hours.</li>
   </ul>
 
   <h3 class="rv" id="c5-s5">The fastest lane yields when it exceeds the budget pace</h3>
-  <p>Amazon is a priority host that <strong>passes the scraping service’s daily throttling unconditionally</strong>, because it is the lifeline of the first-come race. That is right in itself, but if the every-minute fastest lane also passes unconditionally, <strong>Amazon eats the whole allowance and every other site is throttled</strong>.</p>
-  <p>Rather than fix a count on the safe side, it is more reliable to <strong>look at actual consumption and stop automatically</strong>. I added a check (<code>isScrapeDoOverPace()</code>) that skips the run if the time-proportional budget pace is exceeded.</p>
-  <p>Measured over a 2-minute window: 55 requests, 55 credits, 27.5 credits a minute (about 39,600 a day). The allowance was 1,147,389 remaining and 23 days to reset, 47,392 a day. One trap about <strong>window length</strong>: measured over 10 minutes it looked like 47.5 credits a minute (68,400 a day). A costly job every 3 hours (25 credits each) happened to fall in that window. <strong>Extrapolating from a short window is wrong; check the next day’s daily total.</strong></p>
+  <p>Amazon is a priority host that <strong>passes the scraping service’s daily throttling unconditionally</strong>, since first-come sales there are what the app lives on. That's fine by itself, but if the every-minute lane gets the same free pass, <strong>Amazon eats the whole allowance and every other site is throttled</strong>.</p>
+  <p>Picking a safe fixed number is less reliable than having the job <strong>look at actual consumption and stop automatically</strong>. I added a check (<code>isScrapeDoOverPace()</code>) that skips the run when spending is ahead of where the budget should be at that point in time.</p>
+  <p>Over a 2-minute window I measured 55 requests and 55 credits, which is 27.5 credits a minute (about 39,600 a day). The allowance had 1,147,389 left with 23 days to the reset, or 47,392 a day. Watch out for <strong>window length</strong>, though. Measured over 10 minutes, it looked like 47.5 credits a minute (68,400 a day), because an expensive job that runs every 3 hours (25 credits each) happened to land in that window. <strong>Extrapolating from a short window is wrong; check the next day’s daily total.</strong></p>
 
   <h3 class="rv" id="c5-s6">What I learned</h3>
-  <blockquote>When you cannot speed up everything, decide what to speed up and what to slow down in return.</blockquote>
+  <blockquote>If I can't speed everything up, I pick what gets faster and what gets slower to pay for it.</blockquote>
   <ul>
-    <li><strong>Narrow the target.</strong> 128 of 427; even then only a narrower 18 or 28 can be truly once a minute.</li>
-    <li><strong>Do not batch; scatter.</strong> The same count with no pile-up does not stop others.</li>
-    <li><strong>With a shared allowance, faster for one means slower for another.</strong> Decide what to protect first.</li>
-    <li><strong>Make the budget yield by itself.</strong> Stopping on actual consumption beats a fixed count.</li>
-    <li><strong>Do not extrapolate from a short window.</strong> Confirm with the daily record.</li>
+  <li><strong>Narrow the target.</strong> 128 of 427, and even then only 18 or 28 could really be checked once a minute.</li>
+  <li><strong>Spread work out instead of batching it.</strong> The same amount without a pile-up doesn't block other jobs.</li>
+  <li><strong>With a shared allowance, making one job faster makes another slower.</strong> Decide what to protect first.</li>
+  <li><strong>Let the job back off on its own when it's over budget.</strong> Stopping on real usage works better than a fixed count.</li>
+  <li><strong>Do not extrapolate from a short window.</strong> Check the daily record.</li>
   </ul>
   <h2 class="rv" id="s6">When first-come sales start, the site becomes a waiting-room page: a 15 KB notice slipped through an 8,000-byte gate</h2>
   <p class="note">Record from 2026-10-17.</p>
 <p>My app Toreca Dash reads shopping-site pages to collect first-come and lottery information. As I wrote in <a href="/en/notes/silent-failures/#s4">an earlier article</a>, my “was it fetched?” check had a hole and treated a notice page as success. <strong>On the very day I fixed it (7 September 2026), I found another hole of the same kind in a different shape.</strong></p>
-  <p>And it occurred at the moment when missing something matters most.</p>
+  <p>This one showed up exactly when a miss hurts the most.</p>
   <p class="note">Numbers come from my work log of 7 September 2026.</p>  <h3 class="rv" id="c6-s1">When first-come sales start, the site becomes a waiting-room page</h3>
-  <p>A report came: “AEON Style Online seems to have first-come sales too”, “it seems to have started at exactly 14:00”. So I tried fetching at that moment.</p>
+  <p>I got a report: “AEON Style Online seems to have first-come sales too”, “it seems to have started at exactly 14:00”. So I tried fetching the site right then.</p>
   <div class="scroll rv"><table>
     <thead><tr><th>Method</th><th>Result</th></tr></thead>
     <tbody>
@@ -349,45 +349,45 @@ Mine  Expansion Pack "30th CELEBRATION"</code></pre>
       <tr><td>Scraping service, super + render</td><td>200, 15,459 bytes, same</td></tr>
     </tbody>
   </table></div>
-  <p>The instant a first-come sale starts, the whole site becomes a waiting-room page, and every setting returns the same notice.</p>
+  <p>As soon as a first-come sale starts, the whole site turns into a waiting-room page, and every setting gets the same notice back.</p>
 
   <h3 class="rv" id="c6-s2">A 15 KB notice slipped through an 8,000-byte gate</h3>
-  <p>The “not fetched” check I had added earlier that day looked for a JavaScript notice inside <strong>pages under 8,000 bytes</strong>. Large legitimate pages also contain the same sentence.</p>
-  <p>This waiting-room page is <strong>about 15 KB</strong>. It passed the gate and was read as “fetch succeeded, 0 products”. <strong>It failed silently at the moment I most needed it.</strong></p>
-  <p>The fix: look at the <strong>title</strong>, not the size. If the title contains “heavy access” or “we will guide you in order”, treat it as a failure. I limited it to the title so legitimate pages that merely mention those words are not caught.</p>
-  <p>I also changed the frequency from every 3 hours to every 15 minutes. At about 21 credits a run it is costly, but about 6,000 credits a day stays within 92% of the remaining balance.</p>
+  <p>The “not fetched” check I'd added earlier that day only looked for a JavaScript notice in <strong>pages under 8,000 bytes</strong>, since big normal pages contain the same sentence.</p>
+  <p>The waiting-room page is <strong>about 15 KB</strong>, so it got through and was read as “fetch succeeded, 0 products”. <strong>It failed silently at the moment I most needed it.</strong></p>
+  <p>Now the check looks at the <strong>title</strong> instead of the size. If the title contains “heavy access” or “we will guide you in order”, the fetch counts as failed. I limited it to the title so normal pages that happen to mention those words don't get caught.</p>
+  <p>I also raised the frequency from every 3 hours to every 15 minutes. At about 21 credits a run it isn't cheap, but about 6,000 credits a day stays within 92% of the remaining balance.</p>
 
   <h3 class="rv" id="c6-s3">Two more causes of slowness found the same day</h3>
-  <p><strong>Amazon’s 13 minutes were AI screening, not fetching.</strong> The Amazon monitor ran every 30 minutes, one scan took 13 minutes and the worst delay was about 43 minutes. The meter showed the time went to AI screening of new listings (421 a day, about ¥10). Fetching itself cost only 1,047 credits a day. The cause was handling 15 genres <strong>one at a time</strong>. They are independent, so I ran 4 in parallel, with a 10-minute interval and 8-minute runs. AI screening runs only for new listings, so cost does not rise with patrol frequency.</p>
-  <p><strong>Even when found fast, 17% were not notified.</strong> Finding things sooner means nothing if notifications stop afterwards. Counting what was delivered showed another hole (see the <a href="/en/notes/crawl-monitoring/#s4">article on counting notifications</a>).</p>
+  <p><strong>Amazon’s 13 minutes were AI screening, not fetching.</strong> The Amazon monitor ran every 30 minutes, one scan took 13 minutes, and the worst delay was about 43 minutes. The meter showed the time going to AI screening of new listings (421 a day, about ¥10), while fetching cost only 1,047 credits a day. It was handling 15 genres <strong>one at a time</strong>. They don't depend on each other, so I ran 4 in parallel, every 10 minutes with 8-minute runs. AI screening only runs on new listings, so checking more often doesn't raise the cost.</p>
+  <p><strong>Even when found fast, 17% were not notified.</strong> Finding things sooner doesn't help if the notifications get stopped later. Counting what was actually delivered turned up another hole (see the <a href="/en/notes/crawl-monitoring/#s4">article on counting notifications</a>).</p>
 
   <h3 class="rv" id="c6-s4">What I learned</h3>
-  <blockquote>A hole in a judgement widens at the most important moment.</blockquote>
+  <blockquote>A weak check tends to fail at the busiest moment.</blockquote>
   <ul>
-    <li><strong>A notice page has more than one shape.</strong> Short ones and big waiting-room pages. Size cannot tell them apart.</li>
-    <li><strong>Changing where you look reduces collateral.</strong> Title, not body, so legitimate pages are not caught.</li>
-    <li><strong>When a report arrives, measure at that time, on the spot.</strong> “It started at 14:00” was the last chance to reproduce.</li>
-    <li><strong>Check where slow time really goes.</strong> Amazon’s 13 minutes were serial AI screening, not fetching.</li>
+  <li><strong>Notice pages come in more than one form.</strong> Some are short and some are big waiting-room pages, so size can't tell them apart.</li>
+  <li><strong>Where you look matters.</strong> Checking the title instead of the body keeps normal pages from getting caught.</li>
+  <li><strong>When a report comes in, measure right then.</strong> “It started at 14:00” was my only chance to reproduce it.</li>
+  <li><strong>Find out where the time really goes.</strong> Amazon's 13 minutes were AI screening done one genre at a time, not fetching.</li>
   </ul>
   <h2 class="rv" id="s7">“Not just noticing; not letting it happen”: turning a report-only monitor into one that fills gaps on the spot</h2>
   <p class="note">Record from 2026-10-17.</p>
 <p>The goal of my app Toreca Dash is to show lottery information <strong>without missing any</strong>. The user’s instruction was: “<strong>don’t just notice; make sure missing things do not happen in the first place</strong>”.</p>
-  <p>This article records how, on 27 August 2026, I turned monitoring from “find and report” into “find and fill on the spot”.</p>
+  <p>On 27 August 2026 I changed the monitoring so that, instead of finding gaps and reporting them, it fills them on the spot.</p>
   <p class="note">Numbers come from my work log of 27 August 2026.</p>  <h3 class="rv" id="c7-s1">A report-only monitor does not fill until a person notices</h3>
-  <p>The old gap monitor (<code>reportCoverageGap</code>) only <strong>reported</strong>. The gap stayed until someone noticed and ran a fix by hand. I made it create articles on the spot (fill), three times a day after the import.</p>
+  <p>The old gap monitor (<code>reportCoverageGap</code>) only <strong>reported</strong>, and a gap stayed open until someone noticed and ran a fix by hand. I made it create the missing articles itself, three times a day after the import.</p>
   <ul>
-    <li>It uses the existing creation path. Duplicates are prevented by the existing check (<code>hasExistingCoverageForStore</code>).</li>
-    <li>If the import side works correctly, this ends with 0. <strong>Anything created here means the import side still has a hole</strong>. Read the count as “the size of the holes left”.</li>
+    <li>It goes through the existing creation path, and the existing check (<code>hasExistingCoverageForStore</code>) keeps it from making duplicates.</li>
+  <li>If the import works properly, this creates 0 articles. <strong>Anything created here means the import side still has a hole</strong>, so I read the count as how much is still leaking through.</li>
   </ul>
 
   <h3 class="rv" id="c7-s2">I added a log to the branch that silently dropped things</h3>
-  <p>An early return in one function (<code>touchLastSeenIfExists</code>) was <strong>the only branch that moved on without saying anything</strong>. All other branches log. That silence is why another hole (24 stores getting the same article ID) was not found for so long. A branch that silently drops is a hiding place for holes nobody can see.</p>
+  <p>An early return in one function (<code>touchLastSeenIfExists</code>) was <strong>the only branch that moved on without saying anything</strong>, while every other branch logged something. Because it was silent, another bug (24 stores getting the same article ID) went unnoticed for a long time. Bugs hide in branches that drop things without logging.</p>
 
   <h3 class="rv" id="c7-s3">Even with no link, show “how to apply”</h3>
-  <p>Of 32 articles with an unknown application link, 17 were <strong>not given a URL in the other table either</strong> (a store’s app, an in-store QR and so on). But the other side writes the “how to apply” and “conditions” in prose. I imported those and passed them to the application-method detector. “Apply in the app” or “apply with the QR code in store” helps more than “we do not know where to apply”.</p>
+  <p>Of 32 articles with an unknown application link, 17 were <strong>not given a URL in the other table either</strong> (a store’s app, an in-store QR and so on). The other site does describe “how to apply” and “conditions” in plain text, though, so I imported that text and fed it to the code that detects how to apply. “Apply in the app” or “apply with the QR code in store” is more useful than “we do not know where to apply”.</p>
 
   <h3 class="rv" id="c7-s4">Articles missed by the link repair</h3>
-  <p>Articles marked “application link unknown” that were <strong>neither app-only nor pointing to an aggregator</strong> never became a repair target: only 15 of 34 were. <strong>I made the mark itself the condition for being a target.</strong></p>
+  <p>Articles marked “application link unknown” that were <strong>neither app-only nor pointing to an aggregator</strong> never got picked up for repair. Only 15 of 34 did. <strong>I made the mark itself the condition for being a target.</strong></p>
 
   <h3 class="rv" id="c7-s5">The final numbers</h3>
   <div class="scroll rv"><table>
@@ -398,17 +398,17 @@ Mine  Expansion Pack "30th CELEBRATION"</code></pre>
       <tr><td>Articles with an application link</td><td>97.4%</td><td>97.8%</td></tr>
     </tbody>
   </table></div>
-  <p>But 100% is <strong>a number for one site</strong>. A gap survey against the X aggregates found 3 stores, but the stored text was cut at 500 characters, so <strong>that is a lower bound</strong>. I decided to measure again after X monitoring resumed.</p>
+  <p>That 100% is <strong>a number for one site</strong>, though. A gap check against the X roundups found 3 stores, but the saved text was cut off at 500 characters, so <strong>that is a lower bound</strong>. I planned to measure again once X monitoring was back up.</p>
 
   <h3 class="rv" id="c7-s6">What I learned</h3>
-  <blockquote>Connect the mechanism that notices to the one that fills.</blockquote>
+  <blockquote>Whatever finds a gap should also be what fills it.</blockquote>
   <ul>
-    <li><strong>A report-only monitor does not fill until a person notices.</strong> Fill on the spot.</li>
-    <li><strong>The count filled is “the size of the holes left”.</strong> 0 is the goal.</li>
-    <li><strong>Add logs to branches that silently drop.</strong> One silent place hides a hole for a long time.</li>
-    <li><strong>Without a link you can still show how to apply.</strong> “Apply in the app” beats “unknown”.</li>
-    <li><strong>Decide repair targets by the mark itself.</strong> A combination of conditions leaves gaps.</li>
-    <li><strong>100% is a number for what you measured.</strong> Call it a lower bound.</li>
+  <li><strong>A monitor that only reports leaves the gap open until a person sees it.</strong> Mine fills it right away now.</li>
+  <li><strong>The number of articles filled shows how much is still leaking.</strong> The goal is 0.</li>
+  <li><strong>Add logs to branches that drop things silently.</strong> One quiet spot can hide a bug for a long time.</li>
+  <li><strong>Without a link you can still show how to apply.</strong> “Apply in the app” is better than “unknown”.</li>
+  <li><strong>Pick repair targets by the mark itself.</strong> A combination of conditions lets some slip through.</li>
+  <li><strong>100% only covers what you measured.</strong> I call it a lower bound.</li>
   </ul>
 
   <h2 class="rv" id="s8">Key points of each</h2>
@@ -429,7 +429,7 @@ Mine  Expansion Pack "30th CELEBRATION"</code></pre>
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/en/" hreflang="en" lang="en">English</a><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/about/#contact" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a></nav>
+  <nav><a href="/en/works/" hreflang="en" lang="en">Works</a><a href="/en/services/" hreflang="en" lang="en">Services</a><a href="/en/notes/" hreflang="en" lang="en">Notes</a><a href="/en/calc/" hreflang="en" lang="en">Calculators</a><a href="/en/about/" hreflang="en" lang="en">About</a><a href="/en/contact/" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a><a href="/" hreflang="ja" lang="ja">日本語</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

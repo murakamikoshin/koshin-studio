@@ -12,13 +12,13 @@
 
 A comparison / October 2026
 
-  For my iOS app Torecadash, I pinned Firebase to 11.4.0 and AdMob to 11.5.0 to suit Xcode 15.2 on an old Mac (that article (https://koshinstudio.com/en/notes/xcode152-sdk/)). The app was also rejected once for ITMS-91064 (that article (https://koshinstudio.com/en/notes/itms-91064/)). Here I line up the surrounding options I could not look into at the time, using official pages only. I have actually used only AdMob and Firebase. I have not used the others.
+  For my iOS app Torecadash, I pinned Firebase to 11.4.0 and AdMob to 11.5.0 to suit Xcode 15.2 on an old Mac (that article (https://koshinstudio.com/en/notes/xcode152-sdk/)). The app was also rejected once for ITMS-91064 (that article (https://koshinstudio.com/en/notes/itms-91064/)). This time I went back to the options I didn't have time to look at then, and compared them using official pages only. I have actually used only AdMob and Firebase. I have not used the others.
 
-  This is what I confirmed on October 8, 2026. SDK versions and requirements change quickly. Check the sources before you use them.
+  This is what I confirmed on October 8, 2026. SDK versions and requirements change fast, so check the sources before relying on any of it.
 
-## Quick table: look up what you want to know
+## Quick lookup table
 
-  The answers first. The numbers and sources are in the sections below.
+  Short answers up front. The numbers and sources are further down.
 
     What you want to know | What the official pages say
 
@@ -32,9 +32,9 @@ A comparison / October 2026
 
     I want server-side processing for free | On Firebase Spark, Cloud Functions is not available (Blaze only). On Supabase’s free plan, a project pauses after one week without activity.
 
-  The contents of the table were confirmed on official pages on October 8, 2026. SDK requirements can disagree between pages, so check with your own build as well.
+  I checked everything in the table against official pages on October 8, 2026. Different pages sometimes list different SDK requirements, so test with your own build too.
 
-## Ad SDKs: how they work and payments
+## Ad SDKs: setup and payouts
 
     SDK | How it works | Minimum payout
 
@@ -46,17 +46,17 @@ A comparison / October 2026
 
     Meta Audience Network | A standalone ad network. Listed as a mediation target in AdMob. | Could not confirm.
 
-  For Meta Audience Network, I could not confirm either an official announcement of closure or a statement that it continues. Whether you can newly adopt it now cannot be settled from official primary sources.
+  For Meta Audience Network, I could not confirm either an official announcement of closure or a statement that it continues. From official sources alone, I can't tell whether it's still open to new apps.
 
 ## iOS privacy requirements
 
-- Apple’s rule (common to all): if NSPrivacyTracking is true, NSPrivacyTrackingDomains needs a list of domains. If the user has not allowed ATT (tracking permission), connections to those domains fail and the app receives an error, according to Apple’s documentation. This matches what happened in the ITMS-91064 article.
+- Apple’s rule (common to all): if NSPrivacyTracking is true, NSPrivacyTrackingDomains needs a list of domains. According to Apple's documentation, if the user hasn't allowed ATT (tracking permission), connections to those domains fail and the app receives an error. That lines up with what happened in the ITMS-91064 article.
 
 - AdMob: asks for ATT before loading ads (SDK 7.64.0 and later). Privacy manifest support is from 11.2.0 (2024-03-14). I could not find an official list of tracking domains on AdMob’s pages (I cannot say it does not exist).
 
-- AppLovin MAX: 12.4.1 and later supports privacy manifests. Each connected network also has a required version (AdMob 11.2.0 or later, Meta 6.15.0 or later, Unity Ads 4.10.0 or later).
+- AppLovin MAX: 12.4.1 and later supports privacy manifests. Each connected network also needs a minimum version of its own (AdMob 11.2.0 or later, Meta 6.15.0 or later, Unity Ads 4.10.0 or later).
 
-- Meta: the Audience Network SDK has an iOS privacy manifest and recommends updating to 6.15.0. The domains are pre-filled and it does not recommend adding them by hand.
+- Meta: the Audience Network SDK has an iOS privacy manifest and recommends updating to 6.15.0. The domains come filled in, and Meta advises against adding them by hand.
 
 - LevelPlay: I could not confirm any description of ATT or privacy manifests on the integration pages I read.
 
@@ -72,7 +72,7 @@ A comparison / October 2026
 
     LevelPlay | The integration page says iOS 12+ and Xcode 15.4+. Another page (for Unity) says iOS 13+ and Xcode 16+ (from a search summary). Pages disagree. | CocoaPods, SPM (9.3.0 or later), manual
 
-  This table also confirms why Torecadash pinned its versions. The official release notes say AdMob 11.6.0 depends on MarketplaceKit and needs Xcode 15.3 or later, and Firebase 11.12.0 and later needs Xcode 16.2. This matched my article.
+  The table also backs up why I pinned Torecadash's versions. According to the official release notes, AdMob 11.6.0 depends on MarketplaceKit and needs Xcode 15.3 or later, and Firebase 11.12.0 and later needs Xcode 16.2, the same as in my article.
 
 ## Analytics and backend: Firebase and Supabase free tiers
 
@@ -84,13 +84,13 @@ A comparison / October 2026
 
 ## What I learned
 
-> In an environment that cannot keep up with the latest version, the “minimum requirements” table matters most.
+> When you're stuck on an older toolchain, the minimum requirements table is the first thing to read.
 
-- SDK requirements can disagree between pages. Both AdMob and LevelPlay had different numbers in the release notes and the setup guides. You have to look at both and confirm with your own build.
+- SDK requirements can disagree between pages. AdMob and LevelPlay both gave different numbers in their release notes and setup guides, so I read both and then test with my own build.
 
-- Privacy settings happen outside the SDK. If you set NSPrivacyTracking to true, you also write the domains. That is Apple’s rule, not a difference between SDKs.
+- Privacy settings live outside the SDK. Set NSPrivacyTracking to true and you have to list the domains as well. Apple requires that for every SDK.
 
-- Look at how a free tier stops first. Supabase pauses with no activity. Firebase Spark cannot use Functions.
+- Check how a free tier cuts you off. Supabase pauses with no activity, and Firebase Spark can't use Functions.
 
 ## What I could not confirm
 
@@ -136,7 +136,7 @@ A comparison / October 2026
 
 - Supabase: pricing (https://supabase.com/pricing)
 
-  I read some of the official pages through summaries (the numbers have not been checked against the originals character by character). Please review the original text before relying on them.
+  I read some of the official pages through summaries (the numbers have not been checked against the originals character by character). Read the original text before relying on them.
 
   This is the English version of the original Japanese article (https://koshinstudio.com/notes/ios-sdk-compare/).
 

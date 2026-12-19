@@ -1,5 +1,19 @@
 [
   {
+    "ja": "/services/",
+    "en": "/en/services/",
+    "title": "Services",
+    "date": "2026-12-19",
+    "blurb": "What Koshin Studio builds: iPhone apps, browser games and web apps, websites and automation, with starting prices."
+  },
+  {
+    "ja": "/contact/",
+    "en": "/en/contact/",
+    "title": "Contact",
+    "date": "2026-12-19",
+    "blurb": "Contact Koshin Studio by email about app, game and website work, corrections to an article, or questions."
+  },
+  {
     "ja": "/notes/swiftui-hit-area/",
     "en": "/en/notes/swiftui-hit-area/",
     "title": "The same report for the third time: a SwiftUI button responded only on its text, and my two earlier “fixes” did nothing",
@@ -96,7 +110,7 @@
     "en": "/en/about/",
     "title": "About Koshin Studio",
     "date": "2026-10-10",
-    "blurb": "Koshin Studio is a one-person studio making free browser games and small apps, and writing down what it measures. How I work, how articles are written, the tools I use, and how to contact me."
+    "blurb": "Koshin Studio makes free browser games and small apps, and writing down what it measures. How I work, how articles are written, the tools I use, and how to contact me."
   },
   {
     "ja": "/notes/xcode152-sdk/",

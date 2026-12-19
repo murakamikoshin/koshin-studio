@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=f981e5df">
+<link rel="stylesheet" href="/style.css?v=a46d895e">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -42,7 +42,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/works/#game" style="--i:1">Games</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/calc/" style="--i:3">Tools</a><a href="/en/about/" style="--i:4">About</a><a href="/" hreflang="ja" lang="ja" style="--i:5">日本語</a></nav>
+  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/services/" style="--i:1">Services</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/about/" style="--i:3">About</a><a href="/" hreflang="ja" lang="ja" style="--i:4">日本語</a><a href="/en/contact/" class="nav-cta" style="--i:5">Contact</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -53,13 +53,13 @@
 <!--/lang--><!--byline--><p class="note byline">Written by <a href="/en/about/#operator">Koshin</a> (web engineer and app engineer) · published 2026-10-17</p><!--/byline--><p class="lead">Development log of the Toreca Dash app / September 2026</p>
   <!--sunset--><p class="note"><strong>Toreca Dash ended its service on November 22, 2026.</strong> It is no longer available on the App Store. This article stays up as a development log.</p><!--/sunset-->
 
-  <p>My app Toreca Dash has a daily lottery (omikuji) feature. “Watch a video to try” starts the draw animation after a video ad.</p>
-  <p>On 11 September 2026, reviewing the real-device checklist revealed a problem: <strong>because ads were not being served yet, 25 of the 163 checklist items could not be verified</strong>.</p>
-  <p class="note">Numbers come from my work log of 11 September 2026.</p>  <h2 class="rv" id="s1">Without an ad, you cannot check what follows</h2>
-  <p>Before review and before serving starts, my own ad slot has no inventory. The omikuji’s “Watch a video to try” stays at <strong>“Preparing an ad…” and cannot be pressed</strong>. Everything after it (the draw, the animation, the prize applying, entering a delivery address) cannot be verified. <strong>25 of the 163 items (15%)</strong> of the real-device checklist were blocked.</p>
+  <p>My app Toreca Dash had a daily fortune draw (omikuji). You tap “Watch a video to try,” watch a video ad, and then the draw animation plays.</p>
+  <p>On 11 September 2026 I went through my real-device checklist and hit a wall: <strong>ads weren't being served yet, so I couldn't check 25 of the 163 items</strong>.</p>
+  <p class="note">The numbers are from my work log for 11 September 2026.</p>  <h2 class="rv" id="s1">Without an ad, you cannot check what follows</h2>
+  <p>Until the app passes review and ads start serving, my ad unit has nothing to show. The omikuji button just says <strong>“Preparing an ad…” and can't be tapped</strong>, so I couldn't test anything after it: the draw, the animation, the prize being applied, or entering a delivery address. That blocked <strong>25 of the 163 items (15%)</strong> on the checklist.</p>
 
   <h2 class="rv" id="s2">Use test ads only in developer mode</h2>
-  <p>I use the <strong>test ad units</strong> Google publishes. Test ads always have inventory. Switching to them only in developer mode lets me verify through to the end on the same path as production.</p>
+  <p>Google publishes <strong>test ad units</strong>, and those always have an ad ready. I switch to them only in developer mode, so I can test the whole flow to the end on the same code path as production.</p>
   <div class="scroll rv"><table>
     <thead><tr><th></th><th>Production</th><th>Developer mode</th></tr></thead>
     <tbody>
@@ -69,31 +69,31 @@
       <tr><td>App open</td><td>My ad unit</td><td>Google’s test unit</td></tr>
     </tbody>
   </table></div>
-  <p>Developer mode is enabled only by <strong>“tap the version 7 times” and “only on the same device ID”</strong>. Users never see it. Ad rules say test ads are for your own device only; this satisfies that.</p>
+  <p>Developer mode turns on only if you <strong>tap the version number 7 times, on a device with my device ID</strong>. Users never see it. The ad rules say test ads should only run on your own device, and this keeps it that way.</p>
 
   <h2 class="rv" id="s3">Never hard-code prize names anywhere</h2>
-  <p>Another, similar story. After I changed the omikuji prizes, I was told “some text is still the old one”. I will keep changing prizes, each time.</p>
-  <p>Looking into it, the display side was correct:</p>
+  <p>A related problem came up too. After I changed the omikuji prizes, I was told “some text is still the old one”. I change the prizes regularly, so this would keep happening.</p>
+  <p>When I looked into it, the display side was fine:</p>
   <ul>
-    <li>The prize list, the terms and the result card all read <strong>one and the same setting</strong> (<code>lotteryConfig/publicStatus</code>).</li>
-    <li>The process that changes prizes writes both “current” and “public” <strong>in the same transaction</strong>, so they cannot drift.</li>
-    <li>Temporarily unlocking Pro features is decided by a separate field (<code>perk</code>), not the prize name.</li>
+    <li>The prize list, the terms, and the result card all read <strong>the same single setting</strong> (<code>lotteryConfig/publicStatus</code>).</li>
+    <li>When prizes change, “current” and “public” get written <strong>in one transaction</strong>, so they can't get out of sync.</li>
+    <li>Whether a prize temporarily unlocks Pro features comes from its own field (<code>perk</code>), not from the prize name.</li>
   </ul>
-  <p>What was stale was <strong>two places with prize names hard-coded</strong>:</p>
+  <p>The old text came from <strong>two places where I'd typed prize names in by hand</strong>:</p>
   <ol>
-    <li>Three items of the real-device checklist (shown in the app), written like “Medium luck says ‘ads hidden for 24 hours’”.</li>
-    <li>The fallback text used when the setting has not arrived.</li>
+    <li>Three items on the real-device checklist (which is shown in the app), worded like “Medium luck says ‘ads hidden for 24 hours’”.</li>
+    <li>The fallback text shown before the setting loads.</li>
   </ol>
-  <p>I rewrote the checklist to <strong>not name prizes</strong> (“the prize names currently set in the admin page appear as they are”), and the fallback to “Prizes are being prepared”. I added an item “right after changing prizes, the prize list, terms and result card all show the new prizes” (164 items). Since I change prizes every time, I put “where to look each time” into one item.</p>
-  <p>I did keep an old wording in the server’s “defaults when no setting exists”, because <strong>wording and effect are paired</strong> (hidden-ads text and the ad-free unlock). Neutralising only one side would make “unlocked but no explanation”.</p>
+  <p>I reworded the checklist so it <strong>doesn't name any prizes</strong> (“the prize names currently set in the admin page appear as they are”) and changed the fallback to “Prizes are being prepared”. I also added one item, “right after changing prizes, the prize list, terms and result card all show the new prizes,” which brings it to 164. Since the prizes keep changing, it helps to have the things to check every time in a single item.</p>
+  <p>I left the old wording in the server’s defaults (used when no setting exists), because there <strong>the text and the effect go together</strong>: the “ads hidden” text matches the ad-free unlock. If I'd made only the text generic, users would get the unlock with nothing explaining it.</p>
 
   <h2 class="rv" id="s4">What I learned</h2>
   <blockquote>Make a way to verify what you cannot verify; do not hard-code what changes.</blockquote>
   <ul>
-    <li><strong>For things that come from outside, such as ads, provide a test path.</strong> Relying on production inventory leaves what follows unchecked.</li>
-    <li><strong>Keep the test path for developers only.</strong> Guard it with 7 taps and the device ID.</li>
-    <li><strong>Do not hard-code wording that changes every time.</strong> Read from one setting; write in one transaction.</li>
-    <li><strong>Do not fix only one half of a pair.</strong> Fix wording and effect together.</li>
+    <li><strong>Anything that depends on an outside service, like ads, needs a test path.</strong> If you wait for real inventory, everything after it goes untested.</li>
+    <li><strong>Only developers should reach the test path.</strong> I lock it behind 7 taps and the device ID.</li>
+    <li><strong>Don't hard-code text that keeps changing.</strong> Read it from one setting and write it in one transaction.</li>
+    <li><strong>If two things go together, change both.</strong> The wording and the effect get updated at the same time.</li>
   </ul>
 
   <p class="note">This is the English version of <a href="/notes/test-ads/" hreflang="ja" lang="ja">the original Japanese article</a>.</p>
@@ -110,7 +110,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/en/" hreflang="en" lang="en">English</a><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/about/#contact" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a></nav>
+  <nav><a href="/en/works/" hreflang="en" lang="en">Works</a><a href="/en/services/" hreflang="en" lang="en">Services</a><a href="/en/notes/" hreflang="en" lang="en">Notes</a><a href="/en/calc/" hreflang="en" lang="en">Calculators</a><a href="/en/about/" hreflang="en" lang="en">About</a><a href="/en/contact/" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a><a href="/" hreflang="ja" lang="ja">日本語</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>
