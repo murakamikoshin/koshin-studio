@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=d07261d4">
+<link rel="stylesheet" href="/style.css?v=3a5ab799">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="canonical" href="https://koshinstudio.com/notes/torecadash-watchdog/">
@@ -37,12 +37,13 @@
 <body class="article">
 <canvas id="motes"></canvas>
 
+<a class="skip" href="#main">本文へスキップ</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav><a href="/works/">Works</a><a href="/works/#game">Games</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/calc/">Tools</a><a href="/about/">About</a></nav>
+  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/works/#game" style="--i:1">Games</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/picks/" style="--i:3">Picks</a><a href="/calc/" style="--i:4">Tools</a><a href="/about/" style="--i:5">About</a></nav>
 </div></header>
 
-<main><div class="wrap">
+<main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/notes/">Notes</a><i aria-hidden="true">›</i><span aria-current="page">iOS アプリが固まって強制終了される（0x8BADF00D）：SwiftUI の計算プロパティが毎回走っていた</span></nav>
   <h1>iOS アプリが固まって強制終了される（0x8BADF00D）：SwiftUI の計算プロパティが毎回走っていた</h1>  <div class="rule"></div>
 <!--lang-->
@@ -84,21 +85,22 @@ var articles: [Article] { fetched.filter…filter…map…sorted }
   <div class="ad-slot" data-slot="footer" hidden></div>
 <!--/ad-->
 
-  <div class="rule" style="margin:40px 0 22px"></div>
+  <div class="rule"></div>
   <p class="eyebrow">この話に出てくるもの</p>
   <ul class="plain">
-    <li><a href="/notes/ai-cost-cutting/#s2">「減るはず」が、二度外れた</a> — 同じアプリの、AI への問い合わせの記録</li>
-    <li><a href="/notes/torecadash-ci/">TestFlight にビルドが来ない原因を、一度間違えた</a> — 同じアプリの、別の記録</li>
+    <li><a href="/notes/ai-cost-cutting/#s2">「減るはず」が、二度外れた</a>：同じアプリの、AI への問い合わせの記録</li>
+    <li><a href="/notes/torecadash-ci/">TestFlight にビルドが来ない原因を、一度間違えた</a>：同じアプリの、別の記録</li>
   </ul>
 
 <!--related-->
-  <div class="rule" style="margin:40px 0 22px"></div>
+  <section class="related">
   <p class="eyebrow">ほかの記録</p>
-  <ul class="plain">
-    <li><a href="/notes/torecadash-ci/">TestFlight にビルドが来ない：Xcode Cloud の月25時間を使い切っていた（最初の診断は誤りだった）</a> — 「[ci skip] が原因」という最初の診断は、時系列が合わず誤りだった。Xcode Cloud の無料枠（月25時間）を使い切った本当の原因と、開始条件を絞る直し方の記録。</li>
-    <li><a href="/notes/tcg-product-matching/">商品名の照合で起きた8つの失敗：英語とカタカナ、セット商品の分け方、公式カタログ、誤字の増殖</a> — トレカの抽選記事を「どの商品の話か」に結びつける処理で起きた8つの失敗。英語表記とカタカナ、9種セットの分割、公式カタログからの商品作成、誤字の増殖、弾いた値の漏れ。</li>
-    <li><a href="/notes/silent-failures/">エラーを出さずに壊れていた7つの事例：本物の抽選を捨てる・読めていない・失敗を握りつぶす</a> — エラーが出ないまま、本物のデータを捨てていた、読めていなかった7つの実例。正規表現、年のない日付、切れたAIの返事、t.co の中継、案内ページ、try? で捨てた失敗、fail-open。</li>
+  <ul class="related-list">
+    <li><a href="/notes/torecadash-ci/"><b>TestFlight にビルドが来ない：Xcode Cloud の月25時間を使い切っていた（最初の診断は誤りだった）</b><span>「[ci skip] が原因」という最初の診断は、時系列が合わず誤りだった。Xcode Cloud の無料枠（月25時間）を使い切った本当の原因と、開始条件を絞る直し方の記録。</span></a></li>
+    <li><a href="/notes/tcg-product-matching/"><b>商品名の照合で起きた8つの失敗：英語とカタカナ、セット商品の分け方、公式カタログ、誤字の増殖</b><span>トレカの抽選記事を「どの商品の話か」に結びつける処理で起きた8つの失敗。英語表記とカタカナ、9種セットの分割、公式カタログからの商品作成、誤字の増殖、弾いた値の漏れ。</span></a></li>
+    <li><a href="/notes/silent-failures/"><b>エラーを出さずに壊れていた7つの事例：本物の抽選を捨てる・読めていない・失敗を握りつぶす</b><span>エラーが出ないまま、本物のデータを捨てていた、読めていなかった7つの実例。正規表現、年のない日付、切れたAIの返事、t.co の中継、案内ページ、try? で捨てた失敗、fail-open。</span></a></li>
   </ul>
+  </section>
 <!--/related-->
 
 <!--comments-->
@@ -119,6 +121,6 @@ var articles: [Article] { fetched.filter…filter…map…sorted }
   <div class="sns-row"></div>
   <nav><a href="/picks/">Picks</a><a href="/calc/">Tools</a><a href="/about/">運営者情報</a><a href="/about/#contact">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
-<script src="/motion.js?v=1e7447ec" defer></script>
+<script src="/motion.js?v=b21600a7" defer></script>
 </body>
 </html>

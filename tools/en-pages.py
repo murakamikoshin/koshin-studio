@@ -53,7 +53,7 @@ main = '''<main><div class="wrap">
   <h2 class="rv">About the balance</h2>
   <p>The numbers (how many pieces each side holds, the king’s protection) were tuned by AI self-play. Balance in human-versus-human games has not been verified yet. If one side feels too strong, please tell me.</p>
 
-  <p style="margin-top:40px"><a class="btn" data-play="negaeri-shogi" href="/play/negaeri-shogi/">Play now</a></p>
+  <p style="margin-top:var(--s-500)"><a class="btn" data-play="negaeri-shogi" href="/play/negaeri-shogi/">Play now</a></p>
 
   <p class="note">This is the English version of <a href="/works/negaeri-shogi/" hreflang="ja" lang="ja">the Japanese page</a>. Online play stores your name, rating and results (see the <a href="/privacy/" hreflang="ja" lang="ja">privacy page</a>, in Japanese).</p>
 </div>
@@ -162,7 +162,7 @@ main3 = '''<main><div class="wrap">
   <h3>Where do the data and the English titles come from?</h3>
   <p>The database is built from publicly available information about anime and is used only for per-title tendencies; it does not keep review text. English titles and detail links come from AniList. A few titles have no English title yet and show the original Japanese title. Streaming availability differs by country, so the buttons link to JustWatch and other services rather than to a single store.</p>
 
-  <p style="margin-top:40px"><a class="btn" href="/app/shindananime/en/">Start the quiz (free, about 1 minute)</a></p>
+  <p style="margin-top:var(--s-500)"><a class="btn" href="/app/shindananime/en/">Start the quiz (free, about 1 minute)</a></p>
 
   <p class="note">This is the English version of <a href="/works/shindananime/" hreflang="ja" lang="ja">the Japanese page</a>. The quiz’s questions and result texts are in English at the link above; the Japanese version is at <a href="/app/shindananime/" hreflang="ja" lang="ja">/app/shindananime/</a>.</p>
 </div>

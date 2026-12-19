@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """サイトで実際に使っている字だけを持つ書体を作る。
 
-Noto Serif JP（SIL Open Font License 1.1）から、このサイトの HTML に出てくる
+Noto Sans JP（SIL Open Font License 1.1）から、このサイトの HTML に出てくる
 文字だけを取り出して woff2 にする。全部入りは 1.4MB あるが、これで数十 KB に
 収まる。
 
@@ -22,8 +22,11 @@ out  = os.path.join(site, 'vendor', 'fonts')
 os.makedirs(out, exist_ok=True)
 
 SRC = os.environ.get('FONTSOURCE',
-    '/tmp/claude-0/node_modules/@fontsource/noto-serif-jp/files')
-WEIGHTS = (400, 600)
+    '/tmp/fs/node_modules/@fontsource/noto-sans-jp/files')
+FAMILY = 'noto-sans-jp'      # 元の書体（@fontsource の名前）
+NAME = 'Koshin Sans'         # style.css で使う名前
+PREFIX = 'ks'                # 書き出すファイルの頭
+WEIGHTS = (400, 500, 600)
 BASE = ('japanese', 'latin')          # まずここから引く
 
 # --- サイトに出てくる字を集める（ゲーム本体は自前で完結しているので除く） ---
@@ -70,24 +73,24 @@ for w in WEIGHTS:
     covered = set()
     # 1) 主な断片
     for tag in BASE:
-        src = os.path.join(SRC, f'noto-serif-jp-{tag}-{w}-normal.woff2')
+        src = os.path.join(SRC, f'{FAMILY}-{tag}-{w}-normal.woff2')
         if not os.path.exists(src):
             print('元の書体が無い:', src); sys.exit(1)
         have = cmap_of(src)
         take = {c for c in want if ord(c) in have}
         if not take:
             continue
-        dst = os.path.join(out, f'koshin-{tag[:2]}-{w}.woff2')
+        dst = os.path.join(out, f'{PREFIX}-{tag[:2]}-{w}.woff2')
         total += subset(src, take, dst)
         covered |= take
         rng = 'U+0000-00FF,U+2000-206F' if tag == 'latin' else None
-        faces.append((w, f'/vendor/fonts/koshin-{tag[:2]}-{w}.woff2', rng))
-        print(f'  koshin-{tag[:2]}-{w}.woff2  {os.path.getsize(dst)//1024} KB  ({len(take)} 字)')
+        faces.append((w, f'/vendor/fonts/{PREFIX}-{tag[:2]}-{w}.woff2', rng))
+        print(f'  {PREFIX}-{tag[:2]}-{w}.woff2  {os.path.getsize(dst)//1024} KB  ({len(take)} 字)')
 
     # 2) 主な断片で足りなかった字を、残り全部の断片から探す
     rest = {c for c in used if c not in covered}
     if rest:
-        pool = sorted(glob.glob(os.path.join(SRC, f'noto-serif-jp-*-{w}-normal.woff2')))
+        pool = sorted(glob.glob(os.path.join(SRC, f'{FAMILY}-*-{w}-normal.woff2')))
         bucket = {}
         for path in pool:
             name = os.path.basename(path)
@@ -101,11 +104,11 @@ for w in WEIGHTS:
             if not rest:
                 break
         for i, (path, take) in enumerate(bucket.items()):
-            dst = os.path.join(out, f'koshin-ex{i}-{w}.woff2')
+            dst = os.path.join(out, f'{PREFIX}-ex{i}-{w}.woff2')
             total += subset(path, take, dst)
             rng = ','.join(f'U+{ord(c):04X}' for c in sorted(take))
-            faces.append((w, f'/vendor/fonts/koshin-ex{i}-{w}.woff2', rng))
-            print(f'  koshin-ex{i}-{w}.woff2  {os.path.getsize(dst)//1024} KB  ({"".join(sorted(take))})')
+            faces.append((w, f'/vendor/fonts/{PREFIX}-ex{i}-{w}.woff2', rng))
+            print(f'  {PREFIX}-ex{i}-{w}.woff2  {os.path.getsize(dst)//1024} KB  ({"".join(sorted(take))})')
         if rest:
             print('⚠ どの断片にも無い字:', ''.join(sorted(rest))[:60])
 
@@ -114,7 +117,7 @@ print(f'合計 {total // 1024} KB')
 # --- @font-face を style.css へ書き戻す ---
 css = ['/* ここは site/tools/fonts.py が書きます。手で直さないこと */']
 for w, url, rng in faces:
-    css.append('@font-face{font-family:"Koshin Mincho";font-style:normal;'
+    css.append('@font-face{font-family:"'+NAME+'";font-style:normal;'
                f'font-weight:{w};font-display:swap;src:url("{url}") format("woff2");'
                + (f'unicode-range:{rng};' if rng else '') + '}')
 block = '\n'.join(css)

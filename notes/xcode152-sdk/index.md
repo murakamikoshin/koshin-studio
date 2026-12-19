@@ -69,6 +69,6 @@
 
   この話に出てくるもの
 
-- TestFlight にビルドが来ない：Xcode Cloud の月25時間を使い切っていた (https://koshinstudio.com/notes/torecadash-ci/) — 同じ環境の、Xcode Cloud の記録
+- TestFlight にビルドが来ない：Xcode Cloud の月25時間を使い切っていた (https://koshinstudio.com/notes/torecadash-ci/)：同じ環境の、Xcode Cloud の記録
 
-- ITMS-91064「無効なバイナリ」 (https://koshinstudio.com/notes/itms-91064/) — AdMob まわりの、別の記録
+- ITMS-91064「無効なバイナリ」 (https://koshinstudio.com/notes/itms-91064/)：AdMob まわりの、別の記録

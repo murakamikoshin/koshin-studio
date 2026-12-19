@@ -1,0 +1,300 @@
+{
+ "ja": {
+  "name": "還る世界",
+  "lead": "色を失った世界に、光の種をまく。<br>緑が戻ったら、人を住まわせて100年を見届ける。",
+  "cta": [
+   {
+    "label": "遊ぶ（無料）",
+    "href": "/play/kaeru-sekai/",
+    "play": "kaeru-sekai",
+    "primary": true,
+    "icon": "play"
+   }
+  ],
+  "media": {
+   "type": "phones",
+   "imgs": [
+    {
+     "src": "/assets/shots/kaeru-sekai-restore",
+     "w": 560,
+     "h": 1212,
+     "alt": "灰色の谷に光の柱が立ち、その足元から緑が広がっている画面"
+    },
+    {
+     "src": "/assets/shots/kaeru-sekai-night",
+     "w": 560,
+     "h": 1212,
+     "alt": "夜の谷。湖のほとりの村に、家々の窓の灯りがともっている"
+    },
+    {
+     "src": "/assets/shots/kaeru-sekai-house",
+     "w": 560,
+     "h": 1212,
+     "alt": "家の中。暖炉の火が板張りの床を照らし、棚に壺が並んでいる"
+    }
+   ]
+  },
+  "stats": [
+   {
+    "n": "10",
+    "label": "粒の光の種"
+   },
+   {
+    "n": "100",
+    "label": "年を見届ける"
+   },
+   {
+    "n": "300",
+    "label": "人が釣り合う目安"
+   }
+  ],
+  "sections": [
+   {
+    "h": "世界は番号で決まる",
+    "html": [
+     "<p>世界は1から99999までの番号から作られます。谷、草原、フィヨルド、砂漠、島、火山、群島、雪原。同じ番号なら、だれが開いても同じ世界になります。番号つきのリンクを送れば、相手も同じ世界で遊べます。何も選ばなければ、その日の世界が出ます。</p>",
+     "<p>ときどき、めずらしい世界に当たります。桜が咲きそろう世界、空の色がおかしい世界、天を衝く一本岩が立つ世界、巨大なカルデラ、湖だらけの世界。家の作りも土地に合わせて変わり、北の国の赤い木の家、白い壁と青い丸屋根、日干し煉瓦の家が建ちます。</p>"
+    ]
+   },
+   {
+    "h": "歩いて、撮る",
+    "html": [
+     "<p>「歩く」を押すと、世界の中を一人称で歩けます。スマートフォンは画面の左側で歩き、右側で見回します。パソコンは WASD で歩き、ドラッグで見回します。足元の草は風で揺れ、村では人が行き交います。</p>",
+     "<p>家に近づくと、中に入れます。暖炉の火、食卓、棚の壺。家ごとに暮らしている人数が違います。シャッターを押すと、その場面を写真に残せます。</p>"
+    ]
+   },
+   {
+    "h": "作りについて",
+    "html": [
+     "<p>景色はすべて、その場で計算して描いています。地形はノイズを重ねて作り、世界の種類ごとに山、入り江、砂丘、台地、火口の作り方を変えています。地面の色は、高さと傾きと「緑の戻り具合」から一画素ずつ決めています。空は大気の散乱を計算し、雲が流れ、水面は周りの景色を映します。</p>",
+     "<p>スマートフォンでも動くように、端末の速さを見ながら描く細かさを自動で下げています。表示が重いときは、少し待つと軽くなります。</p>"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "無料ですか？",
+    "a": "無料です。インストールも登録も要りません。"
+   },
+   {
+    "q": "友達と同じ世界で遊べますか？",
+    "a": "遊べます。世界は番号から作られ、同じ番号ならだれが開いても同じ世界になります。番号つきのリンクを送れば、相手も同じ世界で遊べます。"
+   },
+   {
+    "q": "操作は？",
+    "a": "スマートフォンは画面の左側で歩き、右側で見回します。パソコンは WASD で歩き、ドラッグで見回します。"
+   },
+   {
+    "q": "表示が重いときは？",
+    "a": "端末の速さを見ながら、描く細かさを自動で下げています。少し待つと軽くなります。"
+   }
+  ],
+  "title": "還る世界｜灰色の世界を緑に戻す3D箱庭ゲーム（無料・ブラウザ）",
+  "description": "灰色に枯れた世界に光の種をまいて、緑をよみがえらせる無料の3D景色ゲーム。谷・島・フィヨルド・砂漠・火山など、番号ごとに違う世界が生まれ、ときどきめずらしい世界に当たります。人を住まわせて100年を見届け、歩いて写真を撮れます。",
+  "proof": "無料・登録なし。スマホでもパソコンでも、ブラウザで動きます",
+  "proofIcon": "browser",
+  "feats": [
+   {
+    "icon": "plant",
+    "h": "種をまくと、緑が戻る",
+    "p": "地面をタップすると光の種が落ち、そこから緑が広がります。種は10粒。どこにまくかで、戻る速さが変わります。"
+   },
+   {
+    "icon": "house-line",
+    "h": "村が育つ",
+    "p": "住む人の数を選ぶと、家と畑が増え、道がつながり、やがて教会や塔が建ちます。多すぎれば、景色はまた灰色に。"
+   },
+   {
+    "icon": "mountains",
+    "h": "世界は番号で決まる",
+    "p": "1から99999までの番号から、谷・草原・フィヨルド・砂漠・島・火山などが生まれます。同じ番号なら、だれが開いても同じ世界です。"
+   },
+   {
+    "icon": "film-strip",
+    "h": "歩いて、撮る",
+    "p": "一人称で世界の中を歩いて、家の中まで入れます。シャッターで、その場面を写真に残せます。"
+   }
+  ],
+  "tagline": [
+   "灰色の",
+   "世界に、",
+   "\n",
+   "もう一度、",
+   "緑を。"
+  ],
+  "steps": [
+   {
+    "h": "種をまく",
+    "p": "灰色の地面をタップして、10粒の光の種をまきます。"
+   },
+   {
+    "h": "人を住まわせる",
+    "p": "緑が戻ったら、住む人の数を選びます。何人までなら持つのかは、遊んで確かめてください。"
+   },
+   {
+    "h": "100年を見届ける",
+    "p": "昼と夜がめぐり、村が育っていくのを見守ります。歩いて見て回ることもできます。"
+   }
+  ],
+  "final": {
+   "h": "今日の世界は、どんな景色か。",
+   "p": "何も選ばなければ、その日の世界が出ます。無料、ブラウザですぐ。"
+  },
+  "about": {
+   "h": "枯れた景色を、よみがえらせる",
+   "p": [
+    "はじめの景色は、草も木も枯れて灰色です。地面をタップすると光の種が落ち、そこから緑が広がります。種は10粒。どこにまくかで、戻る速さが変わります。種が尽きても、緑の縁はゆっくり広がり続けます。",
+    "緑が戻ったら、住む人の数を選びます。少なければ、家と畑が増え、道がつながり、やがて村の真ん中に教会や塔が建ちます。夜には窓に灯りがともります。多すぎれば、緑が削られ、景色はまた灰色に戻っていきます。何人までなら持つのかは、遊んで確かめてください。"
+   ]
+  }
+ },
+ "en": {
+  "name": "Kaeru Sekai (Returning World)",
+  "lead": "Plant seeds of light in a world that lost its color.<br>When the green returns, settle people and watch a hundred years go by.",
+  "cta": [
+   {
+    "label": "Play now (free)",
+    "href": "/play/kaeru-sekai/",
+    "play": "kaeru-sekai",
+    "primary": true,
+    "icon": "play"
+   }
+  ],
+  "media": {
+   "type": "phones",
+   "imgs": [
+    {
+     "src": "/assets/shots/kaeru-sekai-restore",
+     "w": 560,
+     "h": 1212,
+     "alt": "A gray valley with a pillar of light; green spreads out from its base"
+    },
+    {
+     "src": "/assets/shots/kaeru-sekai-night",
+     "w": 560,
+     "h": 1212,
+     "alt": "The valley at night. In a village by the lake, house windows are lit"
+    },
+    {
+     "src": "/assets/shots/kaeru-sekai-house",
+     "w": 560,
+     "h": 1212,
+     "alt": "Inside a house. A fire in the hearth lights the wooden floor; jars line a shelf"
+    }
+   ]
+  },
+  "stats": [
+   {
+    "n": "10",
+    "label": "seeds of light"
+   },
+   {
+    "n": "100",
+    "label": "years to watch"
+   },
+   {
+    "n": "300",
+    "label": "people, roughly, before it tips"
+   }
+  ],
+  "sections": [
+   {
+    "h": "A world from a number",
+    "html": [
+     "<p>Each world is generated from a number between 1 and 99,999: valleys, meadows, fjords, deserts, islands, volcanoes, archipelagos and snowfields. The same number always makes the same world, for anyone. Send a link with the number and a friend can play the same world. If you pick nothing, you get the world of the day.</p>",
+     "<p>Sometimes you land on a rare one: a world in full cherry blossom, a world with a strange sky, a single rock spire piercing the clouds, a huge caldera, a land of lakes. Houses follow the land too: red wooden houses of the north, white walls with blue domes, sun-dried brick.</p>"
+    ]
+   },
+   {
+    "h": "Walk, and take photos",
+    "html": [
+     "<p>Press “walk” (歩く) to walk through the world in first person. On a phone, the left side of the screen moves and the right side looks around. On a computer, WASD moves and dragging looks around. Grass sways in the wind underfoot, and people come and go in the village.</p>",
+     "<p>Get close to a house and you can go inside: a fire in the hearth, a dining table, jars on a shelf. Each house has a different number of people living in it. Press the shutter to keep the scene as a photo.</p>"
+    ]
+   },
+   {
+    "h": "How it is made",
+    "html": [
+     "<p>Everything is computed and drawn on the spot. The terrain is built from layered noise, with mountains, inlets, dunes, plateaus and craters shaped differently for each kind of world. Each pixel of the ground gets its color from height, slope and how far the green has returned. The sky is computed from atmospheric scattering, clouds drift, and water reflects its surroundings.</p>",
+     "<p>So that it runs on phones, the level of detail drops automatically depending on the device’s speed. If it feels heavy at first, wait a moment and it gets lighter.</p>"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Is it free?",
+    "a": "Yes. No install and no sign-up."
+   },
+   {
+    "q": "Can I play the same world as a friend?",
+    "a": "Yes. Worlds are made from a number, and the same number gives the same world. Send a link with the number."
+   },
+   {
+    "q": "How do I move?",
+    "a": "On a phone, the left side of the screen walks and the right side looks around. On a computer, WASD walks and dragging looks around."
+   }
+  ],
+  "title": "Kaeru Sekai — a free 3D sandbox game: bring a gray world back to green",
+  "description": "Free 3D browser game: plant seeds of light to turn a withered gray world green, settle people and watch 100 years pass. Worlds made from a number.",
+  "proof": "Free, no sign-up. Runs in the browser on phones and computers",
+  "proofIcon": "browser",
+  "feats": [
+   {
+    "icon": "plant",
+    "h": "Seeds bring the green back",
+    "p": "Tap the ground to drop a seed of light and watch the green spread. You get ten. Where you plant them changes how fast it returns."
+   },
+   {
+    "icon": "house-line",
+    "h": "A village grows",
+    "p": "Choose how many people settle. Houses, fields, roads and in time a church or tower appear. Too many, and the land turns gray again."
+   },
+   {
+    "icon": "mountains",
+    "h": "A world from a number",
+    "p": "Numbers from 1 to 99999 make valleys, plains, fjords, deserts, islands and volcanoes. The same number gives everyone the same world."
+   },
+   {
+    "icon": "film-strip",
+    "h": "Walk, and take photos",
+    "p": "Walk the world in first person, step inside houses, and press the shutter to keep the moment."
+   }
+  ],
+  "tagline": [
+   "Bring",
+   "the",
+   "green",
+   "back",
+   "\n",
+   "to",
+   "a",
+   "gray",
+   "world."
+  ],
+  "steps": [
+   {
+    "h": "Plant the seeds",
+    "p": "Tap the gray ground to plant your ten seeds of light."
+   },
+   {
+    "h": "Settle people",
+    "p": "When the green is back, choose how many people move in. How many the land can hold is yours to find out."
+   },
+   {
+    "h": "Watch a century",
+    "p": "Day and night turn as the village grows. You can walk around and look."
+   }
+  ],
+  "final": {
+   "h": "What does today’s world look like?",
+   "p": "If you pick nothing, you get the world of the day. Free, in your browser."
+  },
+  "about": {
+   "h": "Bring a withered land back to life",
+   "p": [
+    "The first view is gray: grass and trees have withered. Tap the ground and a seed of light falls, and green spreads from there. You have 10 seeds. Where you plant them changes how fast the world recovers. Even after the seeds run out, the edge of the green keeps creeping outward.",
+    "When the green is back, you choose how many people will live there. With few, houses and fields multiply, roads connect, and in time a church or a tower rises in the middle of the village. At night the windows light up. With too many, the green is worn away and the land turns gray again. How many it can hold is for you to find out."
+   ]
+  }
+ }
+}

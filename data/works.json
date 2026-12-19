@@ -1,5 +1,36 @@
 [
   {
+    "slug": "nazotterun",
+    "title": "なぞってラン",
+    "kind": "game",
+    "category": "GameApplication",
+    "year": "2026",
+    "status": "公開中",
+    "url": "/works/nazotterun/",
+    "cover": "/assets/nazotterun-square",
+    "coverW": 720,
+    "coverH": 720,
+    "image": "/assets/nazotterun-wide.jpg",
+    "genre": [
+      "ランゲーム",
+      "お絵かき",
+      "アクション"
+    ],
+    "blurb": "止まらない棒人間の足元に、指で道を描き続ける iPhone・iPad のランゲーム。全80ステージ、毎日変わるエンドレスと世界ランキング、最大4人で走れる「みんなで遊ぶ」。App Store で配信中。",
+    "tags": [
+      "iOS",
+      "全80ステージ",
+      "世界ランキング"
+    ],
+    "featured": true,
+    "os": "iOS",
+    "appStoreUrl": "https://apps.apple.com/jp/app/id6840343445",
+    "playMode": [
+      "SinglePlayer",
+      "MultiPlayer"
+    ]
+  },
+  {
     "slug": "best-answer",
     "title": "ベストアンサーを当てろ！",
     "kind": "game",
@@ -209,7 +240,7 @@
       "弾幕",
       "ステージ作成"
     ],
-    "blurb": "弾幕ステージを自分で作って投稿し、世界中のプレイヤーが作ったステージを遊べる iPhone・iPad の弾幕ゲーム。発射台は最大8個、遊び方は4つ。10言語対応、App Store で配信中。",
+    "blurb": "弾幕ステージを自分で作って投稿し、世界中のプレイヤーが作ったステージを遊べる iPhone・iPad の弾幕ゲーム。発射台は最大16個、遊び方は4つ。10言語対応、App Store で配信中。",
     "tags": [
       "iOS",
       "ブラウザ版あり",
@@ -226,7 +257,7 @@
         "label": "本の公式ステージ"
       },
       {
-        "n": 8,
+        "n": 16,
         "label": "個まで置ける発射台"
       }
     ],
@@ -418,7 +449,7 @@
     "kind": "app",
     "category": "UtilitiesApplication",
     "year": "2026",
-    "status": "公開中",
+    "status": "配信終了",
     "url": "/works/torecadash/",
     "cover": "/assets/torecadash-square",
     "blurb": "トレカの抽選・予約・先着販売の情報を、店舗やジャンルごとにまとめて通知する iPhone アプリ。締切カレンダーと応募の記録つき。2026年11月22日にサービスを終了しました。",

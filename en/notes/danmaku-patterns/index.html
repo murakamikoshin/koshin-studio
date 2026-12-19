@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=d07261d4">
+<link rel="stylesheet" href="/style.css?v=3a5ab799">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="canonical" href="https://koshinstudio.com/en/notes/danmaku-patterns/">
@@ -38,12 +38,13 @@
 <body class="article">
 <canvas id="motes"></canvas>
 
+<a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav><a href="/en/works/">Works</a><a href="/en/works/#game">Games</a><a href="/en/notes/">Notes</a><a href="/en/calc/">Tools</a><a href="/en/about/">About</a><a href="/" hreflang="ja" lang="ja">日本語</a></nav>
+  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/works/#game" style="--i:1">Games</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/calc/" style="--i:3">Tools</a><a href="/en/about/" style="--i:4">About</a><a href="/" hreflang="ja" lang="ja" style="--i:5">日本語</a></nav>
 </div></header>
 
-<main><div class="wrap">
+<main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="You are here"><a href="/en/">Koshin Studio</a><i aria-hidden="true">›</i><span aria-current="page">How bullet-hell patterns work</span></nav>
   <h1>How bullet-hell patterns work: ring, aimed, rain, spiral and homing, with formulas and live demos</h1>
   <div class="rule"></div>
@@ -71,7 +72,7 @@
   <p>The most basic pattern: <code>c</code> bullets in directions that divide the circle evenly.</p>
   <p><code>θ = 2π × j ÷ c + k × r°</code></p>
   <p>With <code>r = 0</code> every shot goes the same way, so rings spread as concentric circles. The demo fires 16 bullets every second.</p>
-  <figure class="rv" style="flex:1 1 140px;max-width:300px;margin:18px auto">
+  <figure class="rv" style="flex:1 1 140px;max-width:300px;margin:var(--s-200) auto">
     <canvas data-demo="ring" data-label="Ring (16 bullets, no rotation)" width="360" height="540" style="width:100%;aspect-ratio:2/3;border-radius:8px;display:block;touch-action:none"></canvas>
     <label style="display:flex;gap:8px;align-items:center;font-size:13px">Bullets<input type="range" id="d-ring-c" data-k="c" min="1" max="36" step="1" style="flex:1"><output for="d-ring-c"></output></label>
     <figcaption>Ring (16 bullets, no rotation)</figcaption>
@@ -81,7 +82,7 @@
 
   <h2 class="rv" id="s3">A rotating ring is not a real spiral</h2>
   <p>Set the ring’s <code>r</code> to something other than 0 and the whole ring turns by <code>r</code> degrees each shot. With a short interval (0.12 s) and few bullets (3), the trails look like the arms of a spiral.</p>
-  <figure class="rv" style="flex:1 1 140px;max-width:300px;margin:18px auto">
+  <figure class="rv" style="flex:1 1 140px;max-width:300px;margin:var(--s-200) auto">
     <canvas data-demo="rotate" data-label="Rotating ring (3 bullets, every 0.12 s, turning 11°)" width="360" height="540" style="width:100%;aspect-ratio:2/3;border-radius:8px;display:block;touch-action:none"></canvas>
     <label style="display:flex;gap:8px;align-items:center;font-size:13px">Rotation<input type="range" id="d-rotate-r" data-k="r" min="-30" max="30" step="1" style="flex:1"><output for="d-rotate-r"></output></label>
     <figcaption>Rotating ring (3 bullets, every 0.12 s, turning 11°)</figcaption>
@@ -89,7 +90,7 @@
 
   <p>But <strong>every bullet flies straight.</strong> It only looks like a spiral because the firing direction shifts a little each time. Danmaku Maker originally called this “spiral” too.</p>
   <p>Later I added a real spiral where the bullets themselves curve: for 8 seconds after firing, each one turns 30° per second in the same direction.</p>
-  <figure class="rv" style="flex:1 1 140px;max-width:300px;margin:18px auto">
+  <figure class="rv" style="flex:1 1 140px;max-width:300px;margin:var(--s-200) auto">
     <canvas data-demo="swirl" data-label="Real spiral (bullets curve 30° per second)" width="360" height="540" style="width:100%;aspect-ratio:2/3;border-radius:8px;display:block;touch-action:none"></canvas>
     
     <figcaption>Real spiral (bullets curve 30° per second)</figcaption>
@@ -107,12 +108,12 @@
     <li><strong>Even (e.g. 6)</strong>: there is no middle bullet, so <strong>where you are now is exactly a gap</strong>. Standing still dodges it; panicking into a move gets you hit.</li>
   </ul>
   <div class="rv" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start">
-  <figure class="rv" style="flex:1 1 140px;max-width:300px;margin:18px auto">
+  <figure class="rv" style="flex:1 1 140px;max-width:300px;margin:var(--s-200) auto">
     <canvas data-demo="aimOdd" data-label="Aimed, odd (5 bullets)" width="360" height="540" style="width:100%;aspect-ratio:2/3;border-radius:8px;display:block;touch-action:none"></canvas>
     
     <figcaption>Aimed, odd (5 bullets)</figcaption>
   </figure>
-  <figure class="rv" style="flex:1 1 140px;max-width:300px;margin:18px auto">
+  <figure class="rv" style="flex:1 1 140px;max-width:300px;margin:var(--s-200) auto">
     <canvas data-demo="aimEven" data-label="Aimed, even (6 bullets)" width="360" height="540" style="width:100%;aspect-ratio:2/3;border-radius:8px;display:block;touch-action:none"></canvas>
     
     <figcaption>Aimed, even (6 bullets)</figcaption>
@@ -123,7 +124,7 @@
   <h2 class="rv" id="s5">Rain: scattered from the top of the screen</h2>
   <p>Rain ignores the emitter’s position: bullets start at a random x along the top edge and head almost straight down, varying by only <code>±0.15</code> radians (about ±8.6°).</p>
   <p><code>x = random × 360, y = −8, θ = 90° + (random − 0.5) × 0.3</code></p>
-  <figure class="rv" style="flex:1 1 140px;max-width:300px;margin:18px auto">
+  <figure class="rv" style="flex:1 1 140px;max-width:300px;margin:var(--s-200) auto">
     <canvas data-demo="rain" data-label="Rain (2 bullets every 0.25 s)" width="360" height="540" style="width:100%;aspect-ratio:2/3;border-radius:8px;display:block;touch-action:none"></canvas>
     
     <figcaption>Rain (2 bullets every 0.25 s)</figcaption>
@@ -134,7 +135,7 @@
   <h2 class="rv" id="s6">Sweeping fan: swinging around straight down</h2>
   <p>Centered on straight down (90°), the fan swings left and right on a sine wave from shot to shot. Its width is fixed at 0.5 radians (about 29°).</p>
   <p><code>center = 90° + sin(0.25 × k) × r°</code></p>
-  <figure class="rv" style="flex:1 1 140px;max-width:300px;margin:18px auto">
+  <figure class="rv" style="flex:1 1 140px;max-width:300px;margin:var(--s-200) auto">
     <canvas data-demo="sweep" data-label="Sweeping fan (swing 60°)" width="360" height="540" style="width:100%;aspect-ratio:2/3;border-radius:8px;display:block;touch-action:none"></canvas>
     <label style="display:flex;gap:8px;align-items:center;font-size:13px">Swing<input type="range" id="d-sweep-r" data-k="r" min="0" max="90" step="1" style="flex:1"><output for="d-sweep-r"></output></label>
     <figcaption>Sweeping fan (swing 60°)</figcaption>
@@ -144,7 +145,7 @@
 
   <h2 class="rv" id="s7">Homing: it only turns for the first 2.5 seconds</h2>
   <p>Each frame, a homing bullet turns toward the player, but the turn per second is capped (<code>max(25°, 2 × |r|°)</code>), and it <strong>only homes for 2.5 seconds</strong> after firing. After that it flies straight.</p>
-  <figure class="rv" style="flex:1 1 140px;max-width:300px;margin:18px auto">
+  <figure class="rv" style="flex:1 1 140px;max-width:300px;margin:var(--s-200) auto">
     <canvas data-demo="homing" data-label="Homing (3 bullets)" width="360" height="540" style="width:100%;aspect-ratio:2/3;border-radius:8px;display:block;touch-action:none"></canvas>
     
     <figcaption>Homing (3 bullets)</figcaption>
@@ -171,7 +172,7 @@
 
   <p class="note">This is the English version of <a href="/notes/danmaku-patterns/" hreflang="ja" lang="ja">the original Japanese article</a>.</p>
 
-  <div class="rule" style="margin:40px 0 22px"></div>
+  <div class="rule"></div>
   <p class="eyebrow">More in English</p>
   <ul class="plain">
     <li><a href="/en/">All English pages</a></li>
@@ -184,7 +185,7 @@
   <div class="sns-row"></div>
   <nav><a href="/en/" hreflang="en" lang="en">English</a><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/about/#contact" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a></nav>
 </div></footer>
-<script src="/motion.js?v=1e7447ec" defer></script>
+<script src="/motion.js?v=b21600a7" defer></script>
 <script src="/notes/danmaku-patterns/demo.js" defer></script>
 </body>
 </html>

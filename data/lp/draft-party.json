@@ -1,0 +1,302 @@
+{
+ "ja": {
+  "name": "ドラフト会議ごっこ",
+  "lead": "選手の能力を見て指名して、被ったらくじ引き。<br>みんなで盛り上がる、ブラウザのドラフト会議。",
+  "cta": [
+   {
+    "label": "遊ぶ（無料）",
+    "href": "/draft/",
+    "primary": true,
+    "icon": "play"
+   },
+   {
+    "label": "世界ランキング",
+    "href": "/draft/ranking",
+    "primary": false
+   }
+  ],
+  "media": {
+   "type": "square",
+   "imgs": [
+    {
+     "src": "/assets/draft-party-square@2x",
+     "w": 720,
+     "h": 720,
+     "alt": "ドラフト会議ごっこの表紙"
+    }
+   ]
+  },
+  "stats": [
+   {
+    "n": "12",
+    "label": "球団まで"
+   },
+   {
+    "n": "2",
+    "label": "つのモード"
+   },
+   {
+    "n": "4",
+    "label": "言語"
+   }
+  ],
+  "sections": [
+   {
+    "h": "ドラフトのあと：その後の人生と世界ランキング",
+    "html": [
+     "<p>ドラフトが終わると、指名された選手が<strong>どんな人生を歩んだか</strong>を読めます。1年目から活躍、二軍からの這い上がり、移籍、戦力外からの復活、海外挑戦、そして引退まで。各球団の目玉選手から順に見られて、全員分も開けます。見つけた出来事と結末は「人生図鑑」に溜まっていきます。</p>",
+     "<p>メジャー志望の選手は入団を断ることがあり、交渉の発表の前に<strong>「前兆」</strong>が出ることがあります。前兆が出ても入団することもあります。</p>",
+     "<p>ドラフトの出来は「<strong>ドラフトスコア</strong>」（CPU球団の平均が50点）になり、<a href=\"/draft/ranking\">世界ランキング</a>（今日・今週・歴代）に載ります。12球団・6巡の標準設定の部屋が対象で、人間が2人以上の「みんなで」と、ひとり遊びの「ひとり」は別の表です。結果は画像つきのカードで、Xに共有できます。</p>"
+    ]
+   },
+   {
+    "h": "友達と、知らない人と",
+    "html": [
+     "<ul>",
+     "<li><strong>友達部屋</strong>：6文字の合言葉かURLで入ります。球団数・巡目数・制限時間・入団拒否・モードはホストが自由に決め、「開始」を押すまで始まりません。公開すると、募集中の部屋の一覧に載って、知らない人も入ってきます。ホストは、困った人を退室させることもできます。</li>",
+     "<li><strong>募集中の部屋を探す</strong>：公開されている部屋を、ルール（球団数・巡数・制限時間・入団拒否）を見てから選んで参加できます。</li>",
+     "<li><strong>おまかせ</strong>：探すのが面倒なときは、ワンタップで募集中の部屋に入ります。なければCPU球団が加わり、待たされずに始まります。</li>",
+     "</ul>",
+     "<p>球団には、オリジナルのエンブレムが自動で付きます（選び直せます）。自分の画像もどの部屋でも使えます（不適切な画像は通報で隠れます）。</p>"
+    ]
+   },
+   {
+    "h": "作りについて",
+    "html": [
+     "<p>進行と判定はすべてサーバー（Cloudflare Workers の Durable Objects）が行います。1巡目の入札は公開まで他の人に送られず、くじ引きの当たりの位置も、全員が引き終わるまでサーバーだけが知っています。ホストでも、入札を覗いたり抽選を操作したりはできません。ログイン機能はなく、効果音とBGMはブラウザで作っています（音声ファイルは使っていません）。</p>",
+     "<p>スカウトモードの選手は、毎回ランダムに作られる架空の人物です。実在の選手・球団・成績とは関係ありません。このゲームはNPBや各球団とも関係がありません。</p>"
+    ]
+   },
+   {
+    "h": "預かるもの",
+    "html": [
+     "<p>部屋の中でのやり取りのために、<strong>端末が作った番号、球団名、指名した内容、チャットの発言、部屋の設定</strong>を、その部屋のあいだだけ預かります。ゲーム終了の10分後に、すべて削除されます。<strong>世界ランキング</strong>には、ゲーム終了時に<strong>球団名・ドラフトスコア・評価（S〜D）・日時</strong>だけを記録します（端末の番号やチャットは含みません）。Xへ画像つきで共有するときは、共有する結果の画像と文章を7日間だけサーバーに置きます。くわしくは<a href=\"/privacy/\">プライバシーポリシー</a>に書いています。</p>"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "無料ですか？登録は要りますか？",
+    "a": "無料で、ブラウザだけで遊べます。登録も要りません。"
+   },
+   {
+    "q": "人が集まらなくても遊べますか？",
+    "a": "遊べます。おまかせで募集中の部屋に入り、なければCPU球団が加わって、待たされずに始まります。"
+   },
+   {
+    "q": "実在の選手や球団は出てきますか？",
+    "a": "出てきません。スカウトモードの選手は毎回ランダムに作られる架空の人物で、NPBや各球団とも関係がありません。"
+   },
+   {
+    "q": "くじや入札は、ホストが操作できますか？",
+    "a": "できません。進行と判定はすべてサーバーが行い、入札は公開まで他の人に送られず、くじの当たりの位置も全員が引き終わるまでサーバーだけが知っています。"
+   }
+  ],
+  "title": "ドラフトゲーム・ドラフトシミュレーター｜ドラフト会議ごっこ — Koshin Studio",
+  "description": "友達とも知らない人とも遊べる無料のドラフトゲーム（ドラフトシミュレーター）。自分の選手を育てて、1巡目の入札・くじ引き・入団交渉まで。数年後の成績や選手の人生、世界ランキングも。",
+  "proof": "無料・登録なし。日本語・英語・韓国語・繁体字中国語",
+  "proofIcon": "translate",
+  "feats": [
+   {
+    "icon": "ticket",
+    "h": "1巡目は入札、被ればくじ",
+    "p": "全員が同時に、見えないように入札。一斉に公開して、同じ選手が被った球団はくじ引きです。"
+   },
+   {
+    "icon": "baseball",
+    "h": "スカウトモード",
+    "p": "自分の選手を高校3年間で育ててから、ドラフトへ。入団した選手は数年かけて成長し、全チームで総当たりを戦います。"
+   },
+   {
+    "icon": "list-checks",
+    "h": "選択肢モード",
+    "p": "ホストが用意した選択肢（クラスの全員、好きなアニメ50本など）から指名。友達どうしの盛り上がり向けです。"
+   },
+   {
+    "icon": "ranking",
+    "h": "その後の人生と世界ランキング",
+    "p": "指名された選手の1年目から引退までが読めます。ドラフトの出来はドラフトスコアになり、世界ランキングに載ります。"
+   }
+  ],
+  "tagline": [
+   "被ったら、",
+   "くじ引き。",
+   "\n",
+   "運命は、",
+   "一枚の紙で",
+   "決まる。"
+  ],
+  "steps": [
+   {
+    "h": "部屋を作る・入る",
+    "p": "友達部屋は6文字の合言葉かURLで。募集中の部屋を探すことも、おまかせで入ることもできます。"
+   },
+   {
+    "h": "指名する",
+    "p": "1巡目は全員同時に入札。2巡目からは1球団ずつ順番に（順番は巡目ごとに反転）。"
+   },
+   {
+    "h": "交渉結果を見る",
+    "p": "最後に「入団合意」と「入団拒否」の発表。結果は画像にして、Xでシェアできます。"
+   }
+  ],
+  "final": {
+   "h": "今夜は、ドラフト会議だ。",
+   "p": "無料、ブラウザだけで、12球団まで。"
+  },
+  "about": {
+   "h": "架空の新人を、みんなで取り合う",
+   "p": [
+    "球団名を決めて、架空の新人選手を指名していくゲームです。1巡目は全員が同時に、ほかの人に見えないように入札します。一斉に公開して、同じ選手が被った球団は<strong>くじ引き</strong>です。競合した球団が順番に伏せた紙を1枚ずつ取り、全員が取り終わったら一斉に開けます。当たった球団だけが交渉権を得て、外れた球団は別の選手で入札し直します（外れ1位）。",
+    "2巡目からは、1球団ずつ順番に指名します（順番は巡目ごとに反転）。最後に交渉結果の発表があり、「入団合意」と「入団拒否」が出ます。結果は画像にして、Xでシェアできます。",
+    "ドラフトゲームやドラフトシミュレーターを探している人向けに、流れや仕組みを別のページにまとめています：<a href=\"/draft/simulator/\">ドラフトシミュレーター</a>／<a href=\"/draft/game/\">無料のドラフトゲーム</a>／<a href=\"/draft/guide/\">ドラフト会議の仕組み（1巡目入札・外れ1位・ウェーバー方式）</a>。"
+   ]
+  }
+ },
+ "en": {
+  "name": "Draft Party",
+  "lead": "Read the scouting reports, make your picks, and draw lots when you clash.<br>A draft party for the whole group, right in the browser.",
+  "cta": [
+   {
+    "label": "Play now (free)",
+    "href": "/draft/",
+    "primary": true,
+    "icon": "play"
+   }
+  ],
+  "media": {
+   "type": "square",
+   "imgs": [
+    {
+     "src": "/assets/draft-party-square@2x",
+     "w": 720,
+     "h": 720,
+     "alt": "Draft Party cover"
+    }
+   ]
+  },
+  "stats": [
+   {
+    "n": "12",
+    "label": "teams at most"
+   },
+   {
+    "n": "2",
+    "label": "modes"
+   },
+   {
+    "n": "4",
+    "label": "languages"
+   }
+  ],
+  "sections": [
+   {
+    "h": "After the draft: careers and the world ranking",
+    "html": [
+     "<p>When the draft ends you can read <strong>how each drafted player’s life turned out</strong>: a breakout rookie year, a climb up from the minors, a trade, a comeback after being released, a move overseas, and finally retirement. You see each team’s headline pick first, and can open everyone’s. The events and endings you find collect in a “career log”.</p>",
+     "<p>Players eyeing the majors may refuse to sign, and an <strong>“omen”</strong> can appear before the result is announced：though sometimes they sign anyway.</p>",
+     "<p>Your draft becomes a <strong>Draft Score</strong> (the CPU teams’ average is 50) and enters the <a href=\"/draft/ranking\">world ranking</a> (today, this week, all time). Rooms with the standard settings (12 teams, 6 rounds) count; “multiplayer” (two or more humans) and “solo” are separate boards. You can share the result on X as an image card.</p>"
+    ]
+   },
+   {
+    "h": "With friends, or with strangers",
+    "html": [
+     "<ul>",
+     "<li><strong>Friends room</strong>: enter with a 6-character room code or a link. The host freely chooses the number of teams, rounds, time limit, refusals and mode, and nothing starts until the host presses Start. A public room is listed so strangers can join. The host can also remove anyone who causes trouble.</li>",
+     "<li><strong>Find an open room</strong>: browse public rooms and see their rules (teams, rounds, time limit, refusals) before you join.</li>",
+     "<li><strong>Quick join</strong>: don’t want to search? One tap puts you in an open room, or starts one with CPU teams so there is no wait.</li>",
+     "</ul>",
+     "<p>Every team gets an original emblem automatically (you can pick another), and you can use your own image in any room (inappropriate images are hidden after reports).</p>"
+    ]
+   },
+   {
+    "h": "How it is built",
+    "html": [
+     "<p>The server (Cloudflare Workers with Durable Objects) runs all the progress and judging. Round 1 bids are not sent to anyone until the reveal, and the winning paper of a lottery is known only to the server until everyone has drawn. Even the host cannot peek at bids or rig a lottery. There is no login, and the sound effects and music are generated in the browser (no audio files).</p>",
+     "<p>The players in Scout mode are fictional people generated at random each time. They have no connection to real players, teams or results, and this game has no connection to any professional league or team.</p>"
+    ]
+   },
+   {
+    "h": "What is stored",
+    "html": [
+     "<p>For the sake of play inside a room, <strong>a device-generated number, your team name, what you pick, chat messages and the room settings</strong> are kept only for the life of that room, and are all deleted 10 minutes after the game ends. The <strong>world ranking</strong> records only <strong>your team name, Draft Score, grade (S–D) and date</strong> when a game ends (no device number and no chat). When you share an image card on X, the shared result image and its text are kept on the server for 7 days. Details are on the <a href=\"/en/privacy/\">privacy page</a>.</p>"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Is it free?",
+    "a": "Yes. It runs in your browser with no sign-up."
+   },
+   {
+    "q": "Can I play without a full group?",
+    "a": "Yes. Quick join puts you in an open room, and CPU teams fill in if nobody is there."
+   },
+   {
+    "q": "Are real players or teams used?",
+    "a": "No. Scout mode players are fictional people made at random each time, and the game is not affiliated with NPB or any team."
+   }
+  ],
+  "title": "Draft Party — a free multiplayer baseball draft game in your browser",
+  "description": "Draft Party is a free browser game. Scout fictional rookies by their abilities and draw lots on ties, then watch several seasons of results together.",
+  "proof": "Free, no sign-up. Japanese, English, Korean and Traditional Chinese",
+  "proofIcon": "translate",
+  "feats": [
+   {
+    "icon": "ticket",
+    "h": "Sealed first-round bids",
+    "p": "Everyone bids at the same time, hidden from the others. Reveal together, and teams that picked the same player draw lots."
+   },
+   {
+    "icon": "baseball",
+    "h": "Scout mode",
+    "p": "Raise your own player through three years of high school first. Drafted players develop over seasons and every team plays a round robin."
+   },
+   {
+    "icon": "list-checks",
+    "h": "Choices mode",
+    "p": "The host prepares the options, such as everyone in class or 50 favorite anime, and you draft from those."
+   },
+   {
+    "icon": "ranking",
+    "h": "Careers and a world ranking",
+    "p": "Read each pick’s career from rookie year to retirement. Your draft earns a score on the world ranking."
+   }
+  ],
+  "tagline": [
+   "Clash",
+   "on",
+   "a",
+   "pick?",
+   "\n",
+   "Draw",
+   "lots."
+  ],
+  "steps": [
+   {
+    "h": "Make or join a room",
+    "p": "Friends join with a six-letter code or a link. You can also browse open rooms or jump into one."
+   },
+   {
+    "h": "Draft",
+    "p": "Round one is sealed bids. From round two, teams pick one at a time, with the order reversing each round."
+   },
+   {
+    "h": "See who signs",
+    "p": "The negotiation results reveal who signs and who refuses. Share the result as an image."
+   }
+  ],
+  "final": {
+   "h": "Tonight is draft night.",
+   "p": "Free, in your browser, up to 12 teams."
+  },
+  "about": {
+   "h": "Draft fictional rookies with friends",
+   "p": [
+    "Name your team and pick fictional rookies. In Round 1 everyone bids at the same time, hidden from the others, and all bids are revealed together. If teams chose the same player, they <strong>draw lots</strong>: the competing teams take turns picking one hidden paper, and when everyone has picked, all papers open at once. Only the winner gets the rights; the others re-bid on a different player.",
+    "From Round 2, teams pick one at a time, and the order flips every round. At the end, the contract talks are announced：“signed” or “refused”. You can turn your result into an image and share it on X.",
+    "Looking for a draft game or a draft simulator? The flow and rules are laid out on their own pages: <a href=\"/draft/en/simulator/\">Baseball draft simulator</a>."
+   ]
+  }
+ }
+}

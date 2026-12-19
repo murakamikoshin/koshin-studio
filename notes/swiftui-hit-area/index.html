@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=d07261d4">
+<link rel="stylesheet" href="/style.css?v=3a5ab799">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="canonical" href="https://koshinstudio.com/notes/swiftui-hit-area/">
@@ -37,12 +37,13 @@
 <body class="article">
 <canvas id="motes"></canvas>
 
+<a class="skip" href="#main">本文へスキップ</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav><a href="/works/">Works</a><a href="/works/#game">Games</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/calc/">Tools</a><a href="/about/">About</a></nav>
+  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/works/#game" style="--i:1">Games</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/picks/" style="--i:3">Picks</a><a href="/calc/" style="--i:4">Tools</a><a href="/about/" style="--i:5">About</a></nav>
 </div></header>
 
-<main><div class="wrap">
+<main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/notes/">Notes</a><i aria-hidden="true">›</i><span aria-current="page">同じ報告が 3 回目：SwiftUI のボタンが「文字の上でしか」反応しなかった。過去 2 回の「修正」は効いていなかった</span></nav>
   <h1>同じ報告が 3 回目：SwiftUI のボタンが「文字の上でしか」反応しなかった。過去 2 回の「修正」は効いていなかった</h1>  <div class="rule"></div>
 <!--lang-->
@@ -84,23 +85,24 @@
   <div class="ad-slot" data-slot="footer" hidden></div>
 <!--/ad-->
 
-  <div class="rule" style="margin:40px 0 22px"></div>
+  <div class="rule"></div>
   <p class="eyebrow">この話に出てくるもの</p>
   <ul class="plain">
-    <li><a href="/works/torecadash/">トレカダッシュ</a> — トレカの抽選・予約・先着の情報を集める iPhone アプリ</li>
-    <li><a href="/notes/torecadash-watchdog/">iOS アプリが固まって強制終了される</a> — アプリの別の不具合</li>
-    <li><a href="/notes/silent-failures/#s6">失敗を捨てると、画面は嘘をつく</a> — アプリの別の失敗</li>
-    <li><a href="/notes/data-repair/#s5">関門を直しても、すでにあるデータは直らない</a> — 直したのに直っていない話</li>
+    <li><a href="/works/torecadash/">トレカダッシュ</a>：トレカの抽選・予約・先着の情報を集める iPhone アプリ</li>
+    <li><a href="/notes/torecadash-watchdog/">iOS アプリが固まって強制終了される</a>：アプリの別の不具合</li>
+    <li><a href="/notes/silent-failures/#s6">失敗を捨てると、画面は嘘をつく</a>：アプリの別の失敗</li>
+    <li><a href="/notes/data-repair/#s5">関門を直しても、すでにあるデータは直らない</a>：直したのに直っていない話</li>
   </ul>
 
 <!--related-->
-  <div class="rule" style="margin:40px 0 22px"></div>
+  <section class="related">
   <p class="eyebrow">ほかの記録</p>
-  <ul class="plain">
-    <li><a href="/notes/icloud-overwrite/">「iCloud が新しければ取り込む」の関数が、何も比べていなかった：応募の記録が 20 件から 1 件になりうる</a> — iCloud 同期の関数は、名前に反して新しいかを見ず、変更があると丸ごと置き換えていた。新しい端末の空の状態で保存すると、別の端末の 20 件が 1 件に上書きされうる。更新時刻を比べ、空では上書きしないようにした。</li>
-    <li><a href="/notes/test-ads/">広告が出ないと、実機チェックの 25 項目が止まった：開発者モードだけテスト広告を使い、賞品名を直書きしない</a> — 配信前は広告の在庫が無く、実機チェックリスト 163 項目のうち 25 項目が確認できなかった。開発者モードのときだけ、Google のテスト用の広告枠に切り替えた。賞品名は 1 つの設定から読み、チェックリストにも直書きしない。</li>
-    <li><a href="/notes/tcg-store-matching/">店名の照合で起きた4つの取り違え：表記ゆれ・あいまいな地図検索・「同じ応募ページ＝同じ店」・1ページ複数案件</a> — トレカの抽選情報を集めるアプリで、店名の照合が間違えた4つの記録。ヤマダ電機とヤマダデンキの表記ゆれ、地図検索が静岡を返す件、同じ応募ページでも別の店、1つのフォームで6商品。</li>
+  <ul class="related-list">
+    <li><a href="/notes/icloud-overwrite/"><b>「iCloud が新しければ取り込む」の関数が、何も比べていなかった：応募の記録が 20 件から 1 件になりうる</b><span>iCloud 同期の関数は、名前に反して新しいかを見ず、変更があると丸ごと置き換えていた。新しい端末の空の状態で保存すると、別の端末の 20 件が 1 件に上書きされうる。更新時刻を比べ、空では上書きしないようにした。</span></a></li>
+    <li><a href="/notes/test-ads/"><b>広告が出ないと、実機チェックの 25 項目が止まった：開発者モードだけテスト広告を使い、賞品名を直書きしない</b><span>配信前は広告の在庫が無く、実機チェックリスト 163 項目のうち 25 項目が確認できなかった。開発者モードのときだけ、Google のテスト用の広告枠に切り替えた。賞品名は 1 つの設定から読み、チェックリストにも直書きしない。</span></a></li>
+    <li><a href="/notes/tcg-store-matching/"><b>店名の照合で起きた4つの取り違え：表記ゆれ・あいまいな地図検索・「同じ応募ページ＝同じ店」・1ページ複数案件</b><span>トレカの抽選情報を集めるアプリで、店名の照合が間違えた4つの記録。ヤマダ電機とヤマダデンキの表記ゆれ、地図検索が静岡を返す件、同じ応募ページでも別の店、1つのフォームで6商品。</span></a></li>
   </ul>
+  </section>
 <!--/related-->
 
 <!--comments-->
@@ -121,6 +123,6 @@
   <div class="sns-row"></div>
   <nav><a href="/picks/">Picks</a><a href="/calc/">Tools</a><a href="/about/">運営者情報</a><a href="/about/#contact">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
-<script src="/motion.js?v=1e7447ec" defer></script>
+<script src="/motion.js?v=b21600a7" defer></script>
 </body>
 </html>

@@ -102,8 +102,8 @@
 
   この話に出てくるもの
 
-- ガチアニメ診断（作品ページ） (https://koshinstudio.com/works/shindananime/) — 何を作ったのか、画面と数字で
+- ガチアニメ診断（作品ページ） (https://koshinstudio.com/works/shindananime/)：何を作ったのか、画面と数字で
 
-- 6つの軸 (https://koshinstudio.com/anime/axes/) — 診断が測っているもの
+- 6つの軸 (https://koshinstudio.com/anime/axes/)：診断が測っているもの
 
   診断する (https://koshinstudio.com/app/shindananime/)作品ページへ (https://koshinstudio.com/works/shindananime/)

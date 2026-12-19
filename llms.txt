@@ -69,11 +69,12 @@ English: a one-person studio making browser games and an iPhone app, with develo
 - [抽選の当選確率計算機](https://koshinstudio.com/calc/lottery/): 倍率と応募の回数から、ひとつ以上当たる確率を出す。応募先ごとに確率が違っても使える。トレカの抽選販売の考え方つき。
 
 ## Works（作ったもの）
+- [なぞってラン](https://koshinstudio.com/works/nazotterun/): 止まらない棒人間の足元に、指で道を描き続ける iPhone・iPad のランゲーム。全80ステージ、毎日変わるエンドレスと世界ランキング、最大4人で走れる「みんなで遊ぶ」。App Store で配信中。
 - [ベストアンサーを当てろ！](https://koshinstudio.com/works/best-answer/): 相談サイト風の質問と4つの回答から、質問者が選んだベストアンサーを当てるブラウザゲーム。正しい回答が選ばれるとは限らない。ランダム5問のチャレンジと、連続正解のエンドレス。
 - [1+1=4 前提パズル](https://koshinstudio.com/works/zentei/): 「1+1=4」を正しくする前提（ルール）をカードで作る、数字と論理のひらめきパズル。全300ステージと日替わりの1問。iPhone 用に App Store で配信中、ブラウザでも試せます。
 - [Tube Drift](https://koshinstudio.com/works/tube-drift/): 左右スワイプでネオンのトンネルを回して、壁ギリギリをすり抜ける3Dランゲーム。1回30秒、登録なしでスマホのブラウザからすぐ遊べる無料ゲームです。
 - [ドパガキ脱出！！](https://koshinstudio.com/works/dopagaki/): 脱出ゲームなのに謎は解かない。殴る・投げる・叫ぶで扉ごと壊して出てくる3Dブラウザゲーム。眠る見張りを起こさない壊し方を考える、全200ステージ・1000コース。
-- [弾幕メーカー](https://koshinstudio.com/works/danmaku-maker/): 弾幕ステージを自分で作って投稿し、世界中のプレイヤーが作ったステージを遊べる iPhone・iPad の弾幕ゲーム。発射台は最大8個、遊び方は4つ。10言語対応、App Store で配信中。
+- [弾幕メーカー](https://koshinstudio.com/works/danmaku-maker/): 弾幕ステージを自分で作って投稿し、世界中のプレイヤーが作ったステージを遊べる iPhone・iPad の弾幕ゲーム。発射台は最大16個、遊び方は4つ。10言語対応、App Store で配信中。
 - [還る世界](https://koshinstudio.com/works/kaeru-sekai/): 灰色に枯れた世界に光の種をまいて緑をよみがえらせる3Dの景色ゲーム。谷・島・砂漠・火山など番号ごとに違う世界が生まれ、人を住まわせて100年を見届けられます。
 - [すし積む](https://koshinstudio.com/works/sushitsumu/): シャリから始めて、同じネタ同士をぶつけて育てる落ち物パズル。行き着く先は金のすし桶。ブラウザだけで遊べます。
 - [10秒ピッタリで止めろ！](https://koshinstudio.com/works/stopwatch10/): 頭の中で10秒を数えて止めるだけ。3回勝負で、1回あたりの誤差が小さいほど強い。導入も登録も要らず、開いた瞬間に始まります。
@@ -135,7 +136,8 @@ English: a one-person studio making browser games and an iPhone app, with develo
 - [Kaeru Sekai (Returning World) — a free 3D game: bring a gray world back to green](https://koshinstudio.com/en/works/kaeru-sekai/): A free 3D browser game. Plant seeds of light to bring a withered gray world back to green, then settle people and watch 100 years pass. Valleys, islands, deserts and volcanoes, generated from a number. No install.
 - [Notes — development logs with measured numbers](https://koshinstudio.com/en/notes/): Development logs from building browser games and an iOS app, in English: App Store review, ads, duplicates, crawling, cost cuts and API migrations, each with measured numbers.
 - [Tools — free gacha, lottery and TCG box calculators](https://koshinstudio.com/en/calc/): Free in-browser calculators: gacha completion, gacha drop rate and pity, lottery win chance, and TCG booster box price per pack.
-- [Danmaku Maker — build and share bullet-hell stages (iPhone game)](https://koshinstudio.com/en/works/danmaku-maker/): A free iPhone and iPad bullet-hell game in 10 languages: build stages with up to 8 emitters, publish them, and play stages made by players worldwide. Four modes, 30 official stages.
+- [Nazotte Run — draw-the-road stickman runner (iPhone game)](https://koshinstudio.com/en/works/nazotterun/): A free iPhone and iPad runner: the stick figure never stops, and you keep drawing the road under its feet. 80 stages, a daily Endless course with world rankings, and races with up to 4 players.
+- [Danmaku Maker — build and share bullet-hell stages (iPhone game)](https://koshinstudio.com/en/works/danmaku-maker/): A free iPhone and iPad bullet-hell game in 10 languages: build stages with up to 16 emitters, publish them, and play stages made by players worldwide. Four modes, 30+ official stages.
 - [Danmaku Maker (browser) — free bullet hell maker & pattern generator](https://koshinstudio.com/en/works/danmaku-maker/try/): Make bullet-hell patterns and stages in your browser for free: ring, aimed and rain patterns, a live preview, and share links. The browser version of Danmaku Maker.
 - [How bullet-hell patterns work: ring, aimed, rain, spiral and homing, with formulas and live demos](https://koshinstudio.com/en/notes/danmaku-patterns/): The exact math behind ring, aimed (odd vs even), rain, spiral and homing bullet-hell patterns, from a real danmaku game, with live demos.
 - [Four store-matching mistakes in a TCG lottery app: spelling variants, vague map lookups, shared entry pages, and one page with many products](https://koshinstudio.com/en/notes/tcg-store-matching/): Four real cases where matching store names went wrong in a trading-card lottery app: spelling variants, a map lookup that returned Shizuoka, one entry page used by different stores, and one form for six products.

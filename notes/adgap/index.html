@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=d07261d4">
+<link rel="stylesheet" href="/style.css?v=3a5ab799">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="canonical" href="https://koshinstudio.com/notes/adgap/">
@@ -37,12 +37,13 @@
 <body class="article">
 <canvas id="motes"></canvas>
 
+<a class="skip" href="#main">本文へスキップ</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav><a href="/works/">Works</a><a href="/works/#game">Games</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/calc/">Tools</a><a href="/about/">About</a></nav>
+  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/works/#game" style="--i:1">Games</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/picks/" style="--i:3">Picks</a><a href="/calc/" style="--i:4">Tools</a><a href="/about/" style="--i:5">About</a></nav>
 </div></header>
 
-<main><div class="wrap">
+<main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/notes/">Notes</a><i aria-hidden="true">›</i><span aria-current="page">広告の間隔を、回数ではなく時間で測る</span></nav>
   <h1>広告の間隔を、回数ではなく時間で測る</h1>  <div class="rule"></div>
 <!--lang-->
@@ -100,22 +101,23 @@
   <div class="ad-slot" data-slot="footer" hidden></div>
 <!--/ad-->
 
-  <div class="rule" style="margin:40px 0 22px"></div>
+  <div class="rule"></div>
   <p class="eyebrow">この話に出てくるもの</p>
   <ul class="plain">
-    <li><a href="/works/sushitsumu/">すし積む（作品ページ）</a> — 落ち物パズルのゲーム</li>
-    <li><a href="/notes/anago/">穴子がデカすぎた話</a> — 一戦の長さを測った記録</li>
+    <li><a href="/works/sushitsumu/">すし積む（作品ページ）</a>：落ち物パズルのゲーム</li>
+    <li><a href="/notes/anago/">穴子がデカすぎた話</a>：一戦の長さを測った記録</li>
   </ul>
-  <p style="margin-top:32px"><a class="btn ghost" href="/works/sushitsumu/">作品ページへ</a></p>
+  <p style="margin-top:var(--s-400)"><a class="btn ghost" href="/works/sushitsumu/">作品ページへ</a></p>
 
 <!--related-->
-  <div class="rule" style="margin:40px 0 22px"></div>
+  <section class="related">
   <p class="eyebrow">ほかの記録</p>
-  <ul class="plain">
-    <li><a href="/notes/anago/">穴子がデカすぎた話</a> — 落ち物パズルの最後の一手に、どうしても届かない。勘で直す前に、自動プレイで三百戦以上の統計を取って原因を突き止めた記録。</li>
-    <li><a href="/notes/rank-verify-mismatch/">すし積むの番付に載らなくなった：ゲームの数字を変えて、サーバーの検算を直し忘れていた（しかも二つ）</a> — 番付に、普通に遊んでも載らなくなった。ゲームの数字を変えて、サーバーの検算を直し忘れていた。金の桶の褒美（8,000→25,000）と、降るネタ（3種→5種）の二つ。注意書きでは守れず、同じ種で出題を比べる検査を足した。</li>
-    <li><a href="/notes/first-visit/">押すものを六つから一つに絞った：初めての人は、どれを押せばいいか分からなかった</a> — タイトル画面に押せるものが六つ並んでいた。初めての人に必要なのは最初の一歩だと考えて一つに絞った。iframeで保存が消える問題と、画面を離れたら止まる直しも含めた記録。</li>
+  <ul class="related-list">
+    <li><a href="/notes/anago/"><b>穴子がデカすぎた話</b><span>落ち物パズルの最後の一手に、どうしても届かない。勘で直す前に、自動プレイで三百戦以上の統計を取って原因を突き止めた記録。</span></a></li>
+    <li><a href="/notes/rank-verify-mismatch/"><b>すし積むの番付に載らなくなった：ゲームの数字を変えて、サーバーの検算を直し忘れていた（しかも二つ）</b><span>番付に、普通に遊んでも載らなくなった。ゲームの数字を変えて、サーバーの検算を直し忘れていた。金の桶の褒美（8,000→25,000）と、降るネタ（3種→5種）の二つ。注意書きでは守れず、同じ種で出題を比べる検査を足した。</span></a></li>
+    <li><a href="/notes/first-visit/"><b>押すものを六つから一つに絞った：初めての人は、どれを押せばいいか分からなかった</b><span>タイトル画面に押せるものが六つ並んでいた。初めての人に必要なのは最初の一歩だと考えて一つに絞った。iframeで保存が消える問題と、画面を離れたら止まる直しも含めた記録。</span></a></li>
   </ul>
+  </section>
 <!--/related-->
 
 <!--comments-->
@@ -136,6 +138,6 @@
   <div class="sns-row"></div>
   <nav><a href="/picks/">Picks</a><a href="/calc/">Tools</a><a href="/about/">運営者情報</a><a href="/about/#contact">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
-<script src="/motion.js?v=1e7447ec" defer></script>
+<script src="/motion.js?v=b21600a7" defer></script>
 </body>
 </html>

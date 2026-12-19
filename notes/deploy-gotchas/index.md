@@ -57,6 +57,6 @@ Koshin Studio 開発の記録 ／ 2026年10月
 
   この話に出てくるもの
 
-- JSONLを読んだら壊れた (https://koshinstudio.com/notes/u2028/) — 「見た目では分からない」食い違いの、別の記録
+- JSONLを読んだら壊れた (https://koshinstudio.com/notes/u2028/)：「見た目では分からない」食い違いの、別の記録
 
-- 10秒ピッタリのランキングを、公平にする (https://koshinstudio.com/notes/stopwatch-rank/) — 公開した日のつまずきも書いた、別の記録
+- 10秒ピッタリのランキングを、公平にする (https://koshinstudio.com/notes/stopwatch-rank/)：公開した日のつまずきも書いた、別の記録

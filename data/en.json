@@ -324,11 +324,18 @@
     "blurb": "Free in-browser calculators: gacha completion, gacha drop rate and pity, lottery win chance, and TCG booster box price per pack."
   },
   {
+    "ja": "/works/nazotterun/",
+    "en": "/en/works/nazotterun/",
+    "title": "Nazotte Run — draw-the-road stickman runner (iPhone game)",
+    "date": "2026-12-19",
+    "blurb": "A free iPhone and iPad runner: the stick figure never stops, and you keep drawing the road under its feet. 80 stages, a daily Endless course with world rankings, and races with up to 4 players."
+  },
+  {
     "ja": "/works/danmaku-maker/",
     "en": "/en/works/danmaku-maker/",
     "title": "Danmaku Maker — build and share bullet-hell stages (iPhone game)",
     "date": "2026-11-07",
-    "blurb": "A free iPhone and iPad bullet-hell game in 10 languages: build stages with up to 8 emitters, publish them, and play stages made by players worldwide. Four modes, 30 official stages."
+    "blurb": "A free iPhone and iPad bullet-hell game in 10 languages: build stages with up to 16 emitters, publish them, and play stages made by players worldwide. Four modes, 30+ official stages."
   },
   {
     "ja": "/works/danmaku-maker/try/",

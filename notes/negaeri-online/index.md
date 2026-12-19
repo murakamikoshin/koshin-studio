@@ -120,8 +120,8 @@ clock.turnStartedAt = now;
 
   この話に出てくるもの
 
-- 寝返り将棋 (https://koshinstudio.com/works/negaeri-shogi/) — 6×6 の盤で、挟まれた駒が敵に寝返り、出世する将棋
+- 寝返り将棋 (https://koshinstudio.com/works/negaeri-shogi/)：6×6 の盤で、挟まれた駒が敵に寝返り、出世する将棋
 
-- 寝返り将棋のルールを、AI 同士の対局で決めた (https://koshinstudio.com/notes/negaeri-balance/) — 同じゲームの、ルールの調整の記録
+- 寝返り将棋のルールを、AI 同士の対局で決めた (https://koshinstudio.com/notes/negaeri-balance/)：同じゲームの、ルールの調整の記録
 
-- 10秒ピッタリのランキングを、公平にする (https://koshinstudio.com/notes/stopwatch-rank/) — 同じ作者の、別のゲームのランキングの設計
+- 10秒ピッタリのランキングを、公平にする (https://koshinstudio.com/notes/stopwatch-rank/)：同じ作者の、別のゲームのランキングの設計

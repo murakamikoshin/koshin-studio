@@ -1212,7 +1212,7 @@ function exPad(c) {
 }
 function exPlay() {
   const c = V.cur, p = c.p, T = t();
-  return `<main class="play"><header><button class="back" data-a="toex">‹ EX</button><div class="where">EX ${c.n}</div><button class="hintb${hintOk(c) ? (c.tries >= 2 && !c.hinted ? ' nudge' : '') : ' spent'}" data-a="hint"${c.won ? ' disabled' : ''}>${T.hint} ${P.premium ? '∞' : P.hints}</button></header>` +
+  return `<main id="main" class="play"><header><button class="back" data-a="toex">‹ EX</button><div class="where">EX ${c.n}</div><button class="hintb${hintOk(c) ? (c.tries >= 2 && !c.hinted ? ' nudge' : '') : ' spent'}" data-a="hint"${c.won ? ' disabled' : ''}>${T.hint} ${P.premium ? '∞' : P.hints}</button></header>` +
     `<p class="ask">${p.k === 'op' ? T.exAskOp : p.k === 'sym' ? T.exAskSym : T.exAskBoth}</p><section class="board"><div class="inner">${exBoard(c)}</div></section>` +
     (V.sheet ? sheetView() : `<p class="msg${c.err && !V.notice ? '' : ' info'}" role="status">${V.notice || c.msg || '&nbsp;'}</p><section class="answer ex">${exPad(c)}</section>`) + `</main>`;
 }

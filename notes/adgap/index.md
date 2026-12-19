@@ -76,8 +76,8 @@
 
   この話に出てくるもの
 
-- すし積む（作品ページ） (https://koshinstudio.com/works/sushitsumu/) — 落ち物パズルのゲーム
+- すし積む（作品ページ） (https://koshinstudio.com/works/sushitsumu/)：落ち物パズルのゲーム
 
-- 穴子がデカすぎた話 (https://koshinstudio.com/notes/anago/) — 一戦の長さを測った記録
+- 穴子がデカすぎた話 (https://koshinstudio.com/notes/anago/)：一戦の長さを測った記録
 
   作品ページへ (https://koshinstudio.com/works/sushitsumu/)

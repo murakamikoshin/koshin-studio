@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=d07261d4">
+<link rel="stylesheet" href="/style.css?v=3a5ab799">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="canonical" href="https://koshinstudio.com/works/tube-drift/">
@@ -27,82 +27,90 @@
 <link rel="alternate" hreflang="x-default" href="https://koshinstudio.com/en/works/tube-drift/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="Koshin Studio — Notes" href="https://koshinstudio.com/feed.xml">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Tube Drift","url":"https://koshinstudio.com/works/tube-drift/","description":"左右スワイプでネオンのトンネルを回して、壁ギリギリをすり抜ける3Dランゲーム。1回30秒、登録なしでスマホのブラウザからすぐ遊べる無料ゲームです。","inLanguage":"ja","image":"https://koshinstudio.com/assets/tube-drift-square@2x.jpg","applicationCategory":"GameApplication","operatingSystem":"Web","datePublished":"2026","gamePlatform":"Web browser","playMode":"SinglePlayer","genre":["アクション","ランゲーム"],"author":{"@id":"https://koshinstudio.com#studio"},"publisher":{"@id":"https://koshinstudio.com#studio"},"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Koshin Studio","item":"https://koshinstudio.com/"},{"@type":"ListItem","position":2,"name":"Works","item":"https://koshinstudio.com/works/"},{"@type":"ListItem","position":3,"name":"Tube Drift","item":"https://koshinstudio.com/works/tube-drift/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Tube Drift","url":"https://koshinstudio.com/works/tube-drift/","description":"左右スワイプでネオンのトンネルを回して、壁ギリギリをすり抜ける3Dランゲーム。1回30秒、登録なしでスマホのブラウザからすぐ遊べる無料ゲームです。","inLanguage":"ja","image":"https://koshinstudio.com/assets/tube-drift-square@2x.jpg","applicationCategory":"GameApplication","operatingSystem":"Web","datePublished":"2026","gamePlatform":"Web browser","playMode":"SinglePlayer","genre":["アクション","ランゲーム"],"author":{"@id":"https://koshinstudio.com#studio"},"publisher":{"@id":"https://koshinstudio.com#studio"},"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Koshin Studio","item":"https://koshinstudio.com/"},{"@type":"ListItem","position":2,"name":"Works","item":"https://koshinstudio.com/works/"},{"@type":"ListItem","position":3,"name":"Tube Drift","item":"https://koshinstudio.com/works/tube-drift/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"無料ですか？","acceptedAnswer":{"@type":"Answer","text":"無料です。インストールも登録もいりません。ハイスコアやジェムは、お使いの端末の中だけに保存されます。"}},{"@type":"Question","name":"どの端末で遊べますか？","acceptedAnswer":{"@type":"Answer","text":"iPhone・Android のブラウザで遊べます。パソコンでも動きますが、スワイプ操作のため、スマホの縦画面がいちばん快適です。"}},{"@type":"Question","name":"音は出ますか？","acceptedAnswer":{"@type":"Answer","text":"BGM と効果音が出ます。画面右下のボタンでいつでも切り替えられます。音声ファイルは持たず、その場で作っています。"}}]}]}</script>
 <meta property="og:image" content="https://koshinstudio.com/assets/og/og_works_tube-drift.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 </head>
-<body class="article doc">
+<body class="article doc lp">
 <canvas id="motes"></canvas>
 
+<a class="skip" href="#main">本文へスキップ</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav><a href="/works/">Works</a><a href="/works/#game">Games</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/calc/">Tools</a><a href="/about/">About</a></nav>
+  <nav aria-label="メイン"><a href="/works/" aria-current="page" style="--i:0">Works</a><a href="/works/#game" style="--i:1">Games</a><a href="/notes/" style="--i:2">Notes</a><a href="/picks/" style="--i:3">Picks</a><a href="/calc/" style="--i:4">Tools</a><a href="/about/" style="--i:5">About</a></nav>
 </div></header>
 
-<main><div class="wrap">
+<main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/works/">Works</a><i aria-hidden="true">›</i><span aria-current="page">Tube Drift</span></nav>
-  <h1>Tube Drift</h1>  <div class="rule"></div>
+
+  <section class="lp-hero">
+    <div>
+      <h1>Tube Drift</h1>
+      <p class="lead">ネオンのトンネルを、指で回す。<br>壁ギリギリをすり抜けろ。</p>
+      <div class="lp-cta"><a class="btn" data-play="tube-drift" href="/play/tube-drift/"><svg class="ico" data-ico="play" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M232.4,114.49,88.32,26.35a16,16,0,0,0-16.2-.3A15.86,15.86,0,0,0,64,39.87V216.13A15.94,15.94,0,0,0,80,232a16.07,16.07,0,0,0,8.36-2.35L232.4,141.51a15.81,15.81,0,0,0,0-27ZM80,215.94V40l143.83,88Z"/></svg>遊ぶ（無料）</a></div>
+      <p class="lp-proof"><svg class="ico" data-ico="hand-swipe-right" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M216,140v36c0,25.59-8.49,42.85-8.85,43.58A8,8,0,0,1,200,224a7.9,7.9,0,0,1-3.57-.85,8,8,0,0,1-3.58-10.73c.06-.12,7.16-14.81,7.16-36.42V140a12,12,0,0,0-24,0v4a8,8,0,0,1-16,0V124a12,12,0,0,0-24,0v12a8,8,0,0,1-16,0V68a12,12,0,0,0-24,0V176a8,8,0,0,1-14.79,4.23l-18.68-30-.14-.23A12,12,0,1,0,41.6,162L70.89,212A8,8,0,1,1,57.08,220l-29.32-50a28,28,0,0,1,48.41-28.17L80,148V68a28,28,0,0,1,56,0V98.7a28,28,0,0,1,38.65,16.69A28,28,0,0,1,216,140Zm37.66-89.66-32-32a8,8,0,0,0-11.31,11.32L228.68,48H176a8,8,0,0,0,0,16h52.69L210.34,82.34a8,8,0,0,0,11.31,11.32l32-32A8,8,0,0,0,253.66,50.34Z"/></svg>無料・登録なし。スマホは縦持ちで、指を離さずに左右へスワイプ</p>
+    </div>
+    <div class="lp-media square"><picture><source srcset="/assets/tube-drift-square@2x.webp" type="image/webp"><img src="/assets/tube-drift-square@2x.jpg" alt="ピンクの壁がせまるネオンのトンネルと、中央の光る機体。タイトル TUBE DRIFT" width="720" height="720" fetchpriority="high" decoding="async"></picture></div>
+  </section>
+
+  <div class="lp-stats rv"><div><b>30</b><span>秒で1回</span></div><div><b>4</b><span>つのテーマ</span></div><div><b>3</b><span>つの毎日ミッション</span></div></div>
+
+  <section class="lp-sec narrow">
+    <h2 class="rv">まっすぐ奥へ伸びる、3Dのランゲーム</h2>
+    <p class="rv">Tube Drift は、まっすぐ奥へ伸びるネオンのトンネルを飛ぶ<strong>3Dのランゲーム</strong>です。操作は左右のスワイプだけ。指でトンネルをぐるりと回して、迫ってくる壁の切れ目へ機体を滑り込ませます。</p>
+    <p class="rv">壁に当たれば終わり。1回はだいたい30秒で、スコアを少しずつ伸ばしていく遊びなので、通勤の合間にも、寝る前の一回にも向いています。</p>
+  </section>
+
+  <section class="lp-sec">
+    <h2 class="rv">特徴</h2>
+    <ul class="feat-grid">
+      <li class="feat rv"><svg class="ico" data-ico="lightning" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></svg><h3>壁ギリギリで稼ぐ</h3><p>壁のすぐそばをすり抜けるとニアミスのボーナス。連続で決めるとコンボがつながり、倍率は最大×8まで上がります。</p></li>
+      <li class="feat rv"><svg class="ico" data-ico="fire" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M183.89,153.34a57.6,57.6,0,0,1-46.56,46.55A8.75,8.75,0,0,1,136,200a8,8,0,0,1-1.32-15.89c16.57-2.79,30.63-16.85,33.44-33.45a8,8,0,0,1,15.78,2.68ZM216,144a88,88,0,0,1-176,0c0-27.92,11-56.47,32.66-84.85a8,8,0,0,1,11.93-.89l24.12,23.41,22-60.41a8,8,0,0,1,12.63-3.41C165.21,36,216,84.55,216,144Zm-16,0c0-46.09-35.79-85.92-58.21-106.33L119.52,98.74a8,8,0,0,1-13.09,3L80.06,76.16C64.09,99.21,56,122,56,144a72,72,0,0,0,144,0Z"/></svg><h3>FEVER で2倍</h3><p>コンボが10に届くと FEVER。約7秒間、スコアが2倍になります。攻めるか守るかの判断が腕の見せどころです。</p></li>
+      <li class="feat rv"><svg class="ico" data-ico="sparkle" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z"/></svg><h3>ジェムで景色が変わる</h3><p>集めたジェムの累計で、テーマが夕焼け・深海・翡翠・白夜と増えていきます。</p></li>
+      <li class="feat rv"><svg class="ico" data-ico="calendar-check" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-38.34-85.66a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L116,164.69l42.34-42.35A8,8,0,0,1,169.66,122.34Z"/></svg><h3>毎日のミッション</h3><p>日替わりで3つ。「1回でスコア1500」「ニアミス8回」「コンボ12」など。達成するとジェムがもらえます。</p></li>
+    </ul>
+  </section>
+
+  <section class="tagline-reveal" aria-label="ひとこと"><div class="narrow">
+    <p><span class="w">1回</span><span class="w">30秒。</span><br><span class="w">壁の切れ目へ、</span><span class="w">滑り込め。</span></p>
+  </div></section>
+
+  <section class="lp-sec">
+    <h2 class="rv">遊び方</h2>
+    <ol class="lp-steps">
+      <li class="rv"><span class="n" aria-hidden="true">1</span><h3>縦持ちで開く</h3><p>インストールも登録もなし。ページを開けば、すぐ始まります。</p></li>
+      <li class="rv"><span class="n" aria-hidden="true">2</span><h3>左右にスワイプ</h3><p>指でトンネルをぐるりと回して、迫ってくる壁の切れ目へ機体を滑り込ませます。</p></li>
+      <li class="rv"><span class="n" aria-hidden="true">3</span><h3>スコアを伸ばす</h3><p>壁に当たれば終わり。ニアミスとコンボで、少しずつ自己ベストを伸ばしていきます。</p></li>
+    </ol>
+  </section>
+
+  <section class="lp-sec narrow">
+    <h2 class="rv">作りについて</h2>
+    <p>3D の描画には three.js を使い、ゲーム全体が<strong>HTML ファイル1枚</strong>に収まる小さなつくりです。BGM もその場で合成していて、コンボや FEVER に合わせて曲の厚みが変わります。</p>
+    <p style="margin-top:var(--s-500)">
+  </section>
+
+  <section class="lp-sec">
+    <h2 class="rv">よくある質問</h2>
+    <div class="faq">
+      <details class="rv"><summary>無料ですか？<svg class="ico" data-ico="plus" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></summary><div class="a"><p>無料です。インストールも登録もいりません。ハイスコアやジェムは、お使いの端末の中だけに保存されます。</p></div></details>
+      <details class="rv"><summary>どの端末で遊べますか？<svg class="ico" data-ico="plus" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></summary><div class="a"><p>iPhone・Android のブラウザで遊べます。パソコンでも動きますが、スワイプ操作のため、スマホの縦画面がいちばん快適です。</p></div></details>
+      <details class="rv"><summary>音は出ますか？<svg class="ico" data-ico="plus" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></summary><div class="a"><p>BGM と効果音が出ます。画面右下のボタンでいつでも切り替えられます。音声ファイルは持たず、その場で作っています。</p></div></details>
+    </div>
+  </section>
+
+  <section class="lp-final rv">
+    <h2>通勤の合間に、1回だけ。</h2>
+    <p>無料で、ブラウザですぐ遊べます。</p>
+    <div class="lp-cta"><a class="btn" data-play="tube-drift" href="/play/tube-drift/"><svg class="ico" data-ico="play" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M232.4,114.49,88.32,26.35a16,16,0,0,0-16.2-.3A15.86,15.86,0,0,0,64,39.87V216.13A15.94,15.94,0,0,0,80,232a16.07,16.07,0,0,0,8.36-2.35L232.4,141.51a15.81,15.81,0,0,0,0-27ZM80,215.94V40l143.83,88Z"/></svg>遊ぶ（無料）</a></div>
+  </section>
+
+  <div class="lp-foot narrow"><div class="rule"></div>
 <!--lang-->
   <p class="note"><a href="/en/works/tube-drift/" hreflang="en" lang="en">English version</a></p>
-<!--/lang-->  <p class="lead">ネオンのトンネルを、指で回す。<br>壁ギリギリをすり抜けろ。</p>
-
-  <p><a class="btn" data-play="tube-drift" href="/play/tube-drift/">遊ぶ</a></p>
-  <p class="note">無料。ブラウザですぐ遊べます（インストール・登録なし）。スマホは縦持ちで、指を離さずに左右へスワイプ。</p>
-
-  <div class="shots rv">
-    <figure>
-      <picture>
-        <source srcset="/assets/tube-drift-square.webp 360w, /assets/tube-drift-square@2x.webp 720w" type="image/webp">
-        <img src="/assets/tube-drift-square@2x.jpg" alt="ピンクの壁がせまるネオンのトンネルと、中央の光る機体。タイトル TUBE DRIFT" width="720" height="720" loading="lazy" decoding="async">
-      </picture>
-      <figcaption>壁の切れ目へ、機体を回して滑り込む</figcaption>
-    </figure>
-  </div>
-
-  <div class="stats rv">
-    <div><b data-count="30">30</b><span>秒で1回</span></div>
-    <div><b data-count="4">4</b><span>つのテーマ</span></div>
-    <div><b data-count="3">3</b><span>つの毎日ミッション</span></div>
-  </div>
-
-  <h2 class="rv">どんな遊びか</h2>
-  <p>Tube Drift は、まっすぐ奥へ伸びるネオンのトンネルを飛ぶ<strong>3Dのランゲーム</strong>です。操作は左右のスワイプだけ。指でトンネルをぐるりと回して、迫ってくる壁の切れ目へ機体を滑り込ませます。</p>
-  <p>壁に当たれば終わり。1回はだいたい30秒で、スコアを少しずつ伸ばしていく遊びなので、通勤の合間にも、寝る前の一回にも向いています。</p>
-
-  <h2 class="rv">遊び方とスコアのコツ</h2>
-  <h3>壁ギリギリがいちばん稼げる</h3>
-  <p>壁のすぐそばをすり抜けると<strong>ニアミス</strong>のボーナス。連続で決めると<strong>コンボ</strong>がつながり、倍率が最大×8まで上がります。</p>
-  <h3>FEVER で倍率がさらに2倍</h3>
-  <p>コンボが10に届くと<strong>FEVER</strong>が発動。約7秒間、スコアが2倍になります。いちど外すとコンボは途切れるので、攻めるか守るかの判断が腕の見せどころです。</p>
-  <h3>ジェムを集めて、景色を変える</h3>
-  <p>トンネルに浮かぶ<strong>ジェム</strong>は、取るほど貯まります。貯めた累計で、画面のテーマが<strong>夕焼け・深海・翡翠・白夜</strong>と増えていきます。同じ操作でも、色が変わるだけで気分が変わります。</p>
-  <h3>毎日のミッション</h3>
-  <p>日替わりで3つのミッション（「1回でスコア1500」「ニアミス8回」「コンボ12」など）が出ます。達成するとジェムがもらえます。</p>
-
-  <h2 class="rv">よくある質問</h2>
-  <h3>無料ですか？</h3>
-  <p>無料です。インストールも登録もいりません。ハイスコアやジェムは、お使いの端末の中だけに保存されます。</p>
-  <h3>どの端末で遊べますか？</h3>
-  <p>iPhone・Android のブラウザで遊べます。パソコンでも動きますが、スワイプ操作のため、スマホの縦画面がいちばん快適です。</p>
-  <h3>音は出ますか？</h3>
-  <p>BGM と効果音が出ます。画面右下のボタンでいつでも切り替えられます。音声ファイルは持たず、その場で作っています。</p>
-
-  <h2 class="rv">作りについて</h2>
-  <p>3D の描画には three.js を使い、ゲーム全体が<strong>HTML ファイル1枚</strong>に収まる小さなつくりです。BGM もその場で合成していて、コンボや FEVER に合わせて曲の厚みが変わります。</p>
-
-  <p style="margin-top:40px">
-    <a class="btn" data-play="tube-drift" href="/play/tube-drift/">遊ぶ</a>
-  </p>
-
-  <div class="rule" style="margin:40px 0 22px"></div>
-  <p class="eyebrow">ほかのゲームも遊ぶ</p>
-  <ul class="plain">
-    <li><a href="/works/stopwatch10/">10秒ピッタリで止めろ！</a> — 頭の中で10秒を数えて止めるだけ。誤差が小さいほど強い。</li>
-    <li><a href="/works/sushitsumu/">すし積む</a> — 同じネタを合体させて、黄金の寿司桶を目指すパズル。</li>
-    <li><a href="/works/">作品の一覧へ</a></li>
-  </ul>
+<!--/lang--></div>
 </div></main>
 
 <footer class="site"><div class="wrap">
@@ -110,8 +118,6 @@
   <div class="sns-row"></div>
   <nav><a href="/picks/">Picks</a><a href="/calc/">Tools</a><a href="/about/">運営者情報</a><a href="/about/#contact">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
-<script src="/vendor/gsap.min.js?v=9396f256" defer></script>
-<script src="/vendor/ScrollTrigger.min.js?v=05ca5ad8" defer></script>
-<script src="/motion.js?v=1e7447ec" defer></script>
+<script src="/motion.js?v=b21600a7" defer></script>
 </body>
 </html>

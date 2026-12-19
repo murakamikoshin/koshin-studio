@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=d07261d4">
+<link rel="stylesheet" href="/style.css?v=3a5ab799">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="canonical" href="https://koshinstudio.com/notes/anago/">
@@ -37,12 +37,13 @@
 <body class="article">
 <canvas id="motes"></canvas>
 
+<a class="skip" href="#main">本文へスキップ</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav><a href="/works/">Works</a><a href="/works/#game">Games</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/calc/">Tools</a><a href="/about/">About</a></nav>
+  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/works/#game" style="--i:1">Games</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/picks/" style="--i:3">Picks</a><a href="/calc/" style="--i:4">Tools</a><a href="/about/" style="--i:5">About</a></nav>
 </div></header>
 
-<main><div class="wrap">
+<main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/notes/">Notes</a><i aria-hidden="true">›</i><span aria-current="page">穴子がデカすぎた話</span></nav>
   <h1>穴子がデカすぎた話</h1>  <div class="rule"></div>
 <!--lang-->
@@ -63,7 +64,7 @@
   <p>まず、素の状態で百戦。</p>
   <pre><code>点   最低 12,337 / 中央 21,664 / 最高 44,622
 到達した最高ネタ   大トロ 43戦  穴子 52戦  伊勢海老 4戦  金の桶 0戦</code></pre>
-  <p>金の桶はゼロ。では、どこで詰まっているのか。<strong>一段上げる歩留まり</strong>——下から二つ合体して一つ作れた割合——を並べると、はっきりしました。</p>
+  <p>金の桶はゼロ。では、どこで詰まっているのか。<strong>一段上げる歩留まり</strong>、下から二つ合体して一つ作れた割合、を並べると、はっきりしました。</p>
   <div class="scroll rv"><table>
     <tr><th>合体</th><th class="n">歩留まり</th></tr>
     <tr><td>サーモン → マグロ</td><td class="n">94.0%</td></tr>
@@ -125,7 +126,7 @@
     <tr><td>等倍</td><td class="n">24,858</td><td class="n">47,392</td><td class="n">0 / 100戦</td><td class="n">12%</td><td class="n">3.7分</td></tr>
     <tr><td><strong>0.8 倍</strong></td><td class="n"><strong>58,741</strong></td><td class="n"><strong>103,630</strong></td><td class="n"><strong>7%</strong></td><td class="n"><strong>65%</strong></td><td class="n">7.7分</td></tr>
   </table></div>
-  <p>ようやく道が通りました。伊勢海老はほぼ毎回そこまで行き、金の桶も十数戦に一度は出ます。<strong>双子は、それでも六十戦で一度も出ませんでした</strong>——これは失敗ではなく、たぶん正しい状態です。手が届く場所にある伝説になった、ということなので。</p>
+  <p>ようやく道が通りました。伊勢海老はほぼ毎回そこまで行き、金の桶も十数戦に一度は出ます。<strong>双子は、それでも六十戦で一度も出ませんでした</strong>、これは失敗ではなく、たぶん正しい状態です。手が届く場所にある伝説になった、ということなので。</p>
 
   <h2 class="rv" id="s7">番付も引き直した</h2>
   <p>点の出方が 2.4 倍になったので、番付の判定値も全部やり直しです。最上段は、金の桶に届いた試合の点が揃って 86,000 以上だったのに合わせて <strong>85,000</strong>。数字は前と同じですが、意味が変わりました。前は誰にも出せない飾りで、いまは「<strong>金の桶を出したら伝説</strong>」です。</p>
@@ -167,23 +168,24 @@
   <div class="ad-slot" data-slot="footer" hidden></div>
 <!--/ad-->
 
-  <div class="rule" style="margin:40px 0 22px"></div>
+  <div class="rule"></div>
   <p class="eyebrow">この話に出てくるもの</p>
   <ul class="plain">
-    <li><a href="/works/sushitsumu/">すし積む（作品ページ）</a> — 何を作ったのか、画面と数字で</li>
-    <li><a href="/works/sushitsumu/guide">すし積む 遊び方</a> — ネタ十一段、合体の点数、連鎖、ガリ</li>
-    <li><a href="/about/">使っている道具</a> — 測る仕掛けに使った Playwright と Matter.js</li>
+    <li><a href="/works/sushitsumu/">すし積む（作品ページ）</a>：何を作ったのか、画面と数字で</li>
+    <li><a href="/works/sushitsumu/guide">すし積む 遊び方</a>：ネタ十一段、合体の点数、連鎖、ガリ</li>
+    <li><a href="/about/">使っている道具</a>：測る仕掛けに使った Playwright と Matter.js</li>
   </ul>
-  <p style="margin-top:32px"><a class="btn" data-play="sushitsumu" href="/play/sushitsumu/">遊ぶ</a><a class="btn ghost" href="/works/sushitsumu/">作品ページへ</a></p>
+  <p style="margin-top:var(--s-400)"><a class="btn" data-play="sushitsumu" href="/play/sushitsumu/">遊ぶ</a><a class="btn ghost" href="/works/sushitsumu/">作品ページへ</a></p>
 
 <!--related-->
-  <div class="rule" style="margin:40px 0 22px"></div>
+  <section class="related">
   <p class="eyebrow">ほかの記録</p>
-  <ul class="plain">
-    <li><a href="/notes/rank-verify-mismatch/">すし積むの番付に載らなくなった：ゲームの数字を変えて、サーバーの検算を直し忘れていた（しかも二つ）</a> — 番付に、普通に遊んでも載らなくなった。ゲームの数字を変えて、サーバーの検算を直し忘れていた。金の桶の褒美（8,000→25,000）と、降るネタ（3種→5種）の二つ。注意書きでは守れず、同じ種で出題を比べる検査を足した。</li>
-    <li><a href="/notes/first-visit/">押すものを六つから一つに絞った：初めての人は、どれを押せばいいか分からなかった</a> — タイトル画面に押せるものが六つ並んでいた。初めての人に必要なのは最初の一歩だと考えて一つに絞った。iframeで保存が消える問題と、画面を離れたら止まる直しも含めた記録。</li>
-    <li><a href="/notes/webaudio/">音は聴けないので、波形を測った：すし積むの和楽器を、WebAudioで作る</a> — 音声ファイルを使わず、箏・太鼓・拍子木・鉦をブラウザで合成した。聴けないので、波形のピークを測って音量を決めた。番付のしきい値も、自動プレイの実測で引き直した記録。</li>
+  <ul class="related-list">
+    <li><a href="/notes/rank-verify-mismatch/"><b>すし積むの番付に載らなくなった：ゲームの数字を変えて、サーバーの検算を直し忘れていた（しかも二つ）</b><span>番付に、普通に遊んでも載らなくなった。ゲームの数字を変えて、サーバーの検算を直し忘れていた。金の桶の褒美（8,000→25,000）と、降るネタ（3種→5種）の二つ。注意書きでは守れず、同じ種で出題を比べる検査を足した。</span></a></li>
+    <li><a href="/notes/first-visit/"><b>押すものを六つから一つに絞った：初めての人は、どれを押せばいいか分からなかった</b><span>タイトル画面に押せるものが六つ並んでいた。初めての人に必要なのは最初の一歩だと考えて一つに絞った。iframeで保存が消える問題と、画面を離れたら止まる直しも含めた記録。</span></a></li>
+    <li><a href="/notes/webaudio/"><b>音は聴けないので、波形を測った：すし積むの和楽器を、WebAudioで作る</b><span>音声ファイルを使わず、箏・太鼓・拍子木・鉦をブラウザで合成した。聴けないので、波形のピークを測って音量を決めた。番付のしきい値も、自動プレイの実測で引き直した記録。</span></a></li>
   </ul>
+  </section>
 <!--/related-->
 
 <!--comments-->
@@ -203,6 +205,6 @@
   <div class="sns-row"></div>
   <nav><a href="/picks/">Picks</a><a href="/calc/">Tools</a><a href="/about/">運営者情報</a><a href="/about/#contact">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
-<script src="/motion.js?v=1e7447ec" defer></script>
+<script src="/motion.js?v=b21600a7" defer></script>
 </body>
 </html>

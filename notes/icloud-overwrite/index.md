@@ -59,10 +59,10 @@
 
   この話に出てくるもの
 
-- トレカダッシュ (https://koshinstudio.com/works/torecadash/) — トレカの抽選・予約・先着の情報を集める iPhone アプリ
+- トレカダッシュ (https://koshinstudio.com/works/torecadash/)：トレカの抽選・予約・先着の情報を集める iPhone アプリ
 
-- Firebase Auth：アプリを完全に終了すると、匿名アカウントが量産された (https://koshinstudio.com/notes/apple-signin/) — 端末とアカウントの別の問題
+- Firebase Auth：アプリを完全に終了すると、匿名アカウントが量産された (https://koshinstudio.com/notes/apple-signin/)：端末とアカウントの別の問題
 
-- iOS アプリが固まって強制終了される (https://koshinstudio.com/notes/torecadash-watchdog/) — アプリ側の別の失敗
+- iOS アプリが固まって強制終了される (https://koshinstudio.com/notes/torecadash-watchdog/)：アプリ側の別の失敗
 
-- 確認できなかったときに、通していた (https://koshinstudio.com/notes/silent-failures/#s7) — 名前と中身が違った別の例
+- 確認できなかったときに、通していた (https://koshinstudio.com/notes/silent-failures/#s7)：名前と中身が違った別の例

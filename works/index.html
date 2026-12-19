@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=d07261d4">
+<link rel="stylesheet" href="/style.css?v=3a5ab799">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <link rel="canonical" href="https://koshinstudio.com/works/">
 <meta property="og:url" content="https://koshinstudio.com/works/">
@@ -23,7 +23,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="Koshin Studio — Notes" href="https://koshinstudio.com/feed.xml">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Koshin Studio","item":"https://koshinstudio.com/"},{"@type":"ListItem","position":2,"name":"Works","item":"https://koshinstudio.com/works/"}]},{"@type":"CollectionPage","name":"Works","url":"https://koshinstudio.com/works/","inLanguage":"ja","isPartOf":{"@id":"https://koshinstudio.com#studio"}},{"@type":"ItemList","name":"作ったもの","itemListElement":[{"@type":"ListItem","position":1,"url":"https://koshinstudio.com/works/best-answer/","name":"ベストアンサーを当てろ！"},{"@type":"ListItem","position":2,"url":"https://koshinstudio.com/works/zentei/","name":"1+1=4 前提パズル"},{"@type":"ListItem","position":3,"url":"https://koshinstudio.com/works/tube-drift/","name":"Tube Drift"},{"@type":"ListItem","position":4,"url":"https://koshinstudio.com/works/dopagaki/","name":"ドパガキ脱出！！"},{"@type":"ListItem","position":5,"url":"https://koshinstudio.com/works/danmaku-maker/","name":"弾幕メーカー"},{"@type":"ListItem","position":6,"url":"https://koshinstudio.com/works/kaeru-sekai/","name":"還る世界"},{"@type":"ListItem","position":7,"url":"https://koshinstudio.com/works/sushitsumu/","name":"すし積む"},{"@type":"ListItem","position":8,"url":"https://koshinstudio.com/works/stopwatch10/","name":"10秒ピッタリで止めろ！"},{"@type":"ListItem","position":9,"url":"https://koshinstudio.com/works/shindananime/","name":"ガチアニメ診断"},{"@type":"ListItem","position":10,"url":"https://koshinstudio.com/works/torecadash/","name":"トレカダッシュ"},{"@type":"ListItem","position":11,"url":"https://koshinstudio.com/works/negaeri-shogi/","name":"寝返り将棋"},{"@type":"ListItem","position":12,"url":"https://koshinstudio.com/works/draft-party/","name":"ドラフト会議ごっこ"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Koshin Studio","item":"https://koshinstudio.com/"},{"@type":"ListItem","position":2,"name":"Works","item":"https://koshinstudio.com/works/"}]},{"@type":"CollectionPage","name":"Works","url":"https://koshinstudio.com/works/","inLanguage":"ja","isPartOf":{"@id":"https://koshinstudio.com#studio"}},{"@type":"ItemList","name":"作ったもの","itemListElement":[{"@type":"ListItem","position":1,"url":"https://koshinstudio.com/works/nazotterun/","name":"なぞってラン"},{"@type":"ListItem","position":2,"url":"https://koshinstudio.com/works/best-answer/","name":"ベストアンサーを当てろ！"},{"@type":"ListItem","position":3,"url":"https://koshinstudio.com/works/zentei/","name":"1+1=4 前提パズル"},{"@type":"ListItem","position":4,"url":"https://koshinstudio.com/works/tube-drift/","name":"Tube Drift"},{"@type":"ListItem","position":5,"url":"https://koshinstudio.com/works/dopagaki/","name":"ドパガキ脱出！！"},{"@type":"ListItem","position":6,"url":"https://koshinstudio.com/works/danmaku-maker/","name":"弾幕メーカー"},{"@type":"ListItem","position":7,"url":"https://koshinstudio.com/works/kaeru-sekai/","name":"還る世界"},{"@type":"ListItem","position":8,"url":"https://koshinstudio.com/works/sushitsumu/","name":"すし積む"},{"@type":"ListItem","position":9,"url":"https://koshinstudio.com/works/stopwatch10/","name":"10秒ピッタリで止めろ！"},{"@type":"ListItem","position":10,"url":"https://koshinstudio.com/works/shindananime/","name":"ガチアニメ診断"},{"@type":"ListItem","position":11,"url":"https://koshinstudio.com/works/torecadash/","name":"トレカダッシュ"},{"@type":"ListItem","position":12,"url":"https://koshinstudio.com/works/negaeri-shogi/","name":"寝返り将棋"},{"@type":"ListItem","position":13,"url":"https://koshinstudio.com/works/draft-party/","name":"ドラフト会議ごっこ"}]}]}</script>
 <meta property="og:image" content="https://koshinstudio.com/assets/og/og_works.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -32,36 +32,50 @@
 <body>
 <canvas id="motes"></canvas>
 
+<a class="skip" href="#main">本文へスキップ</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav><a href="/works/">Works</a><a href="/works/#game">Games</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/calc/">Tools</a><a href="/about/">About</a></nav>
+  <nav aria-label="メイン"><a href="/works/" aria-current="page" style="--i:0">Works</a><a href="/works/#game" style="--i:1">Games</a><a href="/notes/" style="--i:2">Notes</a><a href="/picks/" style="--i:3">Picks</a><a href="/calc/" style="--i:4">Tools</a><a href="/about/" style="--i:5">About</a></nav>
 </div></header>
-<main><div class="wrap">
+<main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><span aria-current="page">Works</span></nav>
   <h1>Works</h1>
   <div class="rule"></div>
   <p class="lead">作ったものの一覧です。</p>
-  <p class="rv">ブラウザですぐ遊べるゲームが 8 つ、診断が 1 つ、iPhone のアプリが 3 つあります。ブラウザのものは、登録なしで始められます（iPhone のアプリは、App Store から入れます）。それぞれのページに、<strong>遊び方、仕組み、預かる情報、まだ確かめていないこと</strong>を書いています。</p>
+  <p class="rv">ブラウザですぐ遊べるゲームが 8 つ、診断が 1 つ、iPhone のアプリが 3 つ（ほかに配信を終えたものが 1 つ）あります。ブラウザのものは、登録なしで始められます（iPhone のアプリは、App Store から入れます）。それぞれのページに、<strong>遊び方、仕組み、預かる情報、まだ確かめていないこと</strong>を書いています。</p>
   <ul class="rv">
-    <li><a href="/works/best-answer/"><strong>ベストアンサーを当てろ！</strong></a> — 相談サイト風の質問と4つの回答から、質問者が選んだベストアンサーを当てるブラウザゲーム。</li>
-    <li><a href="/works/zentei/"><strong>1+1=4 前提パズル</strong></a> — 「1+1=4」を正しくする前提（ルール）をカードで作る、数字と論理のひらめきパズル。</li>
-    <li><a href="/works/tube-drift/"><strong>Tube Drift</strong></a> — 左右スワイプでネオンのトンネルを回して、壁ギリギリをすり抜ける3Dランゲーム。</li>
-    <li><a href="/works/dopagaki/"><strong>ドパガキ脱出！！</strong></a> — 脱出ゲームなのに謎は解かない。</li>
-    <li><a href="/works/danmaku-maker/"><strong>弾幕メーカー</strong></a> — 弾幕ステージを自分で作って投稿し、世界中のプレイヤーが作ったステージを遊べる iPhone・iPad の弾幕ゲーム。</li>
-    <li><a href="/works/kaeru-sekai/"><strong>還る世界</strong></a> — 灰色に枯れた世界に光の種をまいて緑をよみがえらせる3Dの景色ゲーム。</li>
-    <li><a href="/works/sushitsumu/"><strong>すし積む</strong></a> — シャリから始めて、同じネタ同士をぶつけて育てる落ち物パズル。</li>
-    <li><a href="/works/stopwatch10/"><strong>10秒ピッタリで止めろ！</strong></a> — 頭の中で10秒を数えて止めるだけ。</li>
-    <li><a href="/works/shindananime/"><strong>ガチアニメ診断</strong></a> — 12問から6つの軸に分解して、あなたのアニメタイプと、6千作を超えるデータベースから今いちばん刺さる運命の1作を選ぶ診断。</li>
-    <li><a href="/works/torecadash/"><strong>トレカダッシュ</strong></a> — トレカの抽選・予約・先着販売の情報を、店舗やジャンルごとにまとめて通知する iPhone アプリ。</li>
-    <li><a href="/works/negaeri-shogi/"><strong>寝返り将棋</strong></a> — 挟まれた駒は敵に寝返り、出世する。</li>
-    <li><a href="/works/draft-party/"><strong>ドラフト会議ごっこ</strong></a> — 選手の能力を見て指名して、被ったらくじ引き。</li>
+    <li><a href="/works/nazotterun/"><strong>なぞってラン</strong></a>：止まらない棒人間の足元に、指で道を描き続ける iPhone・iPad のランゲーム。</li>
+    <li><a href="/works/best-answer/"><strong>ベストアンサーを当てろ！</strong></a>：相談サイト風の質問と4つの回答から、質問者が選んだベストアンサーを当てるブラウザゲーム。</li>
+    <li><a href="/works/zentei/"><strong>1+1=4 前提パズル</strong></a>：「1+1=4」を正しくする前提（ルール）をカードで作る、数字と論理のひらめきパズル。</li>
+    <li><a href="/works/tube-drift/"><strong>Tube Drift</strong></a>：左右スワイプでネオンのトンネルを回して、壁ギリギリをすり抜ける3Dランゲーム。</li>
+    <li><a href="/works/dopagaki/"><strong>ドパガキ脱出！！</strong></a>：脱出ゲームなのに謎は解かない。</li>
+    <li><a href="/works/danmaku-maker/"><strong>弾幕メーカー</strong></a>：弾幕ステージを自分で作って投稿し、世界中のプレイヤーが作ったステージを遊べる iPhone・iPad の弾幕ゲーム。</li>
+    <li><a href="/works/kaeru-sekai/"><strong>還る世界</strong></a>：灰色に枯れた世界に光の種をまいて緑をよみがえらせる3Dの景色ゲーム。</li>
+    <li><a href="/works/sushitsumu/"><strong>すし積む</strong></a>：シャリから始めて、同じネタ同士をぶつけて育てる落ち物パズル。</li>
+    <li><a href="/works/stopwatch10/"><strong>10秒ピッタリで止めろ！</strong></a>：頭の中で10秒を数えて止めるだけ。</li>
+    <li><a href="/works/shindananime/"><strong>ガチアニメ診断</strong></a>：12問から6つの軸に分解して、あなたのアニメタイプと、6千作を超えるデータベースから今いちばん刺さる運命の1作を選ぶ診断。</li>
+    <li><a href="/works/torecadash/"><strong>トレカダッシュ</strong></a>：トレカの抽選・予約・先着販売の情報を、店舗やジャンルごとにまとめて通知する iPhone アプリ。</li>
+    <li><a href="/works/negaeri-shogi/"><strong>寝返り将棋</strong></a>：挟まれた駒は敵に寝返り、出世する。</li>
+    <li><a href="/works/draft-party/"><strong>ドラフト会議ごっこ</strong></a>：選手の能力を見て指名して、被ったらくじ引き。</li>
   </ul>
   <p class="rv">作り方や、測ったことの記録は、<a href="/notes/">Notes</a> にあります。たとえば、<a href="/notes/negaeri-balance/">寝返り将棋のルールを AI 同士の対局で決めた記録</a>や、<a href="/notes/stopwatch-rank/">10 秒ゲームのランキングを公平にした記録</a>です。</p>
 
   <h2 class="sr">作品の一覧</h2>
   <div class="chips rv"><button class="chip on" data-f="all">All<i>すべて</i></button><button class="chip" data-f="game">Games<i>ゲーム</i></button><button class="chip" data-f="app">Apps<i>アプリ</i></button></div>
   <ul class="works" id="worklist">
-      <li class="rv" data-kind="game" data-delay="0"><a class="work" href="/works/best-answer/">
+      <li class="rv" data-kind="game" data-delay="0"><a class="work" href="/works/nazotterun/">
+        <picture>
+          <source srcset="/assets/nazotterun-square.webp 360w, /assets/nazotterun-square@2x.webp 720w" sizes="132px" type="image/webp">
+          <img src="/assets/nazotterun-square.jpg" srcset="/assets/nazotterun-square.jpg 360w, /assets/nazotterun-square@2x.jpg 720w" sizes="132px"
+               alt="なぞってランの表紙" width="720" height="720" loading="lazy" decoding="async">
+        </picture>
+        <div>
+          <h3>なぞってラン</h3>
+          <p>止まらない棒人間の足元に、指で道を描き続ける iPhone・iPad のランゲーム。全80ステージ、毎日変わるエンドレスと世界ランキング、最大4人で走れる「みんなで遊ぶ」。App Store で配信中。</p>
+          <div class="tags"><span class="tag tag-kind">ゲーム</span><span class="tag">iOS</span><span class="tag">全80ステージ</span><span class="tag">世界ランキング</span><span class="tag">2026</span></div>
+        </div>
+      </a></li>
+      <li class="rv" data-kind="game" data-delay="70"><a class="work" href="/works/best-answer/">
         <picture>
           <source srcset="/assets/best-answer-square.webp 360w, /assets/best-answer-square@2x.webp 720w" sizes="132px" type="image/webp">
           <img src="/assets/best-answer-square.jpg" srcset="/assets/best-answer-square.jpg 360w, /assets/best-answer-square@2x.jpg 720w" sizes="132px"
@@ -73,7 +87,7 @@
           <div class="tags"><span class="tag tag-kind">ゲーム</span><span class="tag">ブラウザ</span><span class="tag">ランダム出題</span><span class="tag">全80問</span><span class="tag">2026</span></div>
         </div>
       </a></li>
-      <li class="rv" data-kind="game" data-delay="70"><a class="work" href="/works/zentei/">
+      <li class="rv" data-kind="game" data-delay="140"><a class="work" href="/works/zentei/">
         <picture>
           <source srcset="/assets/zentei-square.webp 360w, /assets/zentei-square@2x.webp 720w" sizes="132px" type="image/webp">
           <img src="/assets/zentei-square.jpg" srcset="/assets/zentei-square.jpg 360w, /assets/zentei-square@2x.jpg 720w" sizes="132px"
@@ -85,7 +99,7 @@
           <div class="tags"><span class="tag tag-kind">ゲーム</span><span class="tag">iOS</span><span class="tag">ブラウザ版あり</span><span class="tag">7言語</span><span class="tag">2026</span></div>
         </div>
       </a></li>
-      <li class="rv" data-kind="game" data-delay="140"><a class="work" href="/works/tube-drift/">
+      <li class="rv" data-kind="game" data-delay="210"><a class="work" href="/works/tube-drift/">
         <picture>
           <source srcset="/assets/tube-drift-square.webp 360w, /assets/tube-drift-square@2x.webp 720w" sizes="132px" type="image/webp">
           <img src="/assets/tube-drift-square.jpg" srcset="/assets/tube-drift-square.jpg 360w, /assets/tube-drift-square@2x.jpg 720w" sizes="132px"
@@ -97,7 +111,7 @@
           <div class="tags"><span class="tag tag-kind">ゲーム</span><span class="tag">ブラウザ</span><span class="tag">3D</span><span class="tag">スワイプ</span><span class="tag">2026</span></div>
         </div>
       </a></li>
-      <li class="rv" data-kind="game" data-delay="210"><a class="work" href="/works/dopagaki/">
+      <li class="rv" data-kind="game" data-delay="280"><a class="work" href="/works/dopagaki/">
         <picture>
           <source srcset="/assets/dopagaki-square.webp 360w, /assets/dopagaki-square@2x.webp 720w" sizes="132px" type="image/webp">
           <img src="/assets/dopagaki-square.jpg" srcset="/assets/dopagaki-square.jpg 360w, /assets/dopagaki-square@2x.jpg 720w" sizes="132px"
@@ -109,7 +123,7 @@
           <div class="tags"><span class="tag tag-kind">ゲーム</span><span class="tag">ブラウザ</span><span class="tag">3D</span><span class="tag">全200ステージ</span><span class="tag">2026</span></div>
         </div>
       </a></li>
-      <li class="rv" data-kind="game" data-delay="280"><a class="work" href="/works/danmaku-maker/">
+      <li class="rv" data-kind="game" data-delay="350"><a class="work" href="/works/danmaku-maker/">
         <picture>
           <source srcset="/assets/danmaku-maker-square.webp 360w, /assets/danmaku-maker-square@2x.webp 720w" sizes="132px" type="image/webp">
           <img src="/assets/danmaku-maker-square.jpg" srcset="/assets/danmaku-maker-square.jpg 360w, /assets/danmaku-maker-square@2x.jpg 720w" sizes="132px"
@@ -117,11 +131,11 @@
         </picture>
         <div>
           <h3>弾幕メーカー</h3>
-          <p>弾幕ステージを自分で作って投稿し、世界中のプレイヤーが作ったステージを遊べる iPhone・iPad の弾幕ゲーム。発射台は最大8個、遊び方は4つ。10言語対応、App Store で配信中。</p>
+          <p>弾幕ステージを自分で作って投稿し、世界中のプレイヤーが作ったステージを遊べる iPhone・iPad の弾幕ゲーム。発射台は最大16個、遊び方は4つ。10言語対応、App Store で配信中。</p>
           <div class="tags"><span class="tag tag-kind">ゲーム</span><span class="tag">iOS</span><span class="tag">ブラウザ版あり</span><span class="tag">10言語</span><span class="tag">2026</span></div>
         </div>
       </a></li>
-      <li class="rv" data-kind="game" data-delay="350"><a class="work" href="/works/kaeru-sekai/">
+      <li class="rv" data-kind="game" data-delay="420"><a class="work" href="/works/kaeru-sekai/">
         <picture>
           <source srcset="/assets/kaeru-sekai-square.webp 360w, /assets/kaeru-sekai-square@2x.webp 720w" sizes="132px" type="image/webp">
           <img src="/assets/kaeru-sekai-square.jpg" srcset="/assets/kaeru-sekai-square.jpg 360w, /assets/kaeru-sekai-square@2x.jpg 720w" sizes="132px"
@@ -133,7 +147,7 @@
           <div class="tags"><span class="tag tag-kind">ゲーム</span><span class="tag">ブラウザ</span><span class="tag">3D</span><span class="tag">8種類の世界</span><span class="tag">2026</span></div>
         </div>
       </a></li>
-      <li class="rv" data-kind="game" data-delay="420"><a class="work" href="/works/sushitsumu/">
+      <li class="rv" data-kind="game" data-delay="490"><a class="work" href="/works/sushitsumu/">
         <picture>
           <source srcset="/assets/sushitsumu-square.webp 360w, /assets/sushitsumu-square@2x.webp 720w" sizes="132px" type="image/webp">
           <img src="/assets/sushitsumu-square.jpg" srcset="/assets/sushitsumu-square.jpg 360w, /assets/sushitsumu-square@2x.jpg 720w" sizes="132px"
@@ -145,7 +159,7 @@
           <div class="tags"><span class="tag tag-kind">ゲーム</span><span class="tag">ブラウザ</span><span class="tag">14 言語</span><span class="tag">オンライン番付</span><span class="tag">2026</span></div>
         </div>
       </a></li>
-      <li class="rv" data-kind="game" data-delay="490"><a class="work" href="/works/stopwatch10/">
+      <li class="rv" data-kind="game" data-delay="560"><a class="work" href="/works/stopwatch10/">
         <picture>
           <source srcset="/assets/stopwatch10-square.webp 360w, /assets/stopwatch10-square@2x.webp 720w" sizes="132px" type="image/webp">
           <img src="/assets/stopwatch10-square.jpg" srcset="/assets/stopwatch10-square.jpg 360w, /assets/stopwatch10-square@2x.jpg 720w" sizes="132px"
@@ -157,7 +171,7 @@
           <div class="tags"><span class="tag tag-kind">ゲーム</span><span class="tag">ブラウザ</span><span class="tag">3回勝負</span><span class="tag">1ファイル</span><span class="tag">2026</span></div>
         </div>
       </a></li>
-      <li class="rv" data-kind="app" data-delay="560"><a class="work" href="/works/shindananime/">
+      <li class="rv" data-kind="app" data-delay="630"><a class="work" href="/works/shindananime/">
         <picture>
           <source srcset="/assets/shindananime-square.webp 360w, /assets/shindananime-square@2x.webp 720w" sizes="132px" type="image/webp">
           <img src="/assets/shindananime-square.jpg" srcset="/assets/shindananime-square.jpg 360w, /assets/shindananime-square@2x.jpg 720w" sizes="132px"
@@ -169,7 +183,7 @@
           <div class="tags"><span class="tag tag-kind">アプリ</span><span class="tag">ブラウザ</span><span class="tag">12問から</span><span class="tag">6千作超のDB</span><span class="tag">2026</span></div>
         </div>
       </a></li>
-      <li class="rv" data-kind="app" data-delay="630"><a class="work" href="/works/torecadash/">
+      <li class="rv" data-kind="app" data-delay="700"><a class="work" href="/works/torecadash/">
         <picture>
           <source srcset="/assets/torecadash-square.webp 360w, /assets/torecadash-square@2x.webp 720w" sizes="132px" type="image/webp">
           <img src="/assets/torecadash-square.jpg" srcset="/assets/torecadash-square.jpg 360w, /assets/torecadash-square@2x.jpg 720w" sizes="132px"
@@ -181,7 +195,7 @@
           <div class="tags"><span class="tag tag-kind">アプリ</span><span class="tag">iOS</span><span class="tag">通知</span><span class="tag">15ジャンル</span><span class="tag">2026</span></div>
         </div>
       </a></li>
-      <li class="rv" data-kind="game" data-delay="700"><a class="work" href="/works/negaeri-shogi/">
+      <li class="rv" data-kind="game" data-delay="770"><a class="work" href="/works/negaeri-shogi/">
         <picture>
           <source srcset="/assets/negaeri-shogi-square.webp 360w, /assets/negaeri-shogi-square@2x.webp 720w" sizes="132px" type="image/webp">
           <img src="/assets/negaeri-shogi-square.jpg" srcset="/assets/negaeri-shogi-square.jpg 360w, /assets/negaeri-shogi-square@2x.jpg 720w" sizes="132px"
@@ -193,7 +207,7 @@
           <div class="tags"><span class="tag tag-kind">ゲーム</span><span class="tag">ブラウザ</span><span class="tag">オンライン対戦</span><span class="tag">日本語・英語</span><span class="tag">2026</span></div>
         </div>
       </a></li>
-      <li class="rv" data-kind="game" data-delay="770"><a class="work" href="/works/draft-party/">
+      <li class="rv" data-kind="game" data-delay="840"><a class="work" href="/works/draft-party/">
         <picture>
           <source srcset="/assets/draft-party-square.webp 360w, /assets/draft-party-square@2x.webp 720w" sizes="132px" type="image/webp">
           <img src="/assets/draft-party-square.jpg" srcset="/assets/draft-party-square.jpg 360w, /assets/draft-party-square@2x.jpg 720w" sizes="132px"
@@ -213,6 +227,6 @@
   <div class="sns-row"></div>
   <nav><a href="/picks/">Picks</a><a href="/calc/">Tools</a><a href="/about/">運営者情報</a><a href="/about/#contact">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
-<script src="/motion.js?v=1e7447ec" defer></script>
+<script src="/motion.js?v=b21600a7" defer></script>
 </body>
 </html>

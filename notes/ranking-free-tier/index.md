@@ -65,8 +65,8 @@
 
   この話に出てくるもの
 
-- すし積む（作品ページ） (https://koshinstudio.com/works/sushitsumu/) — 落ち物パズルのゲーム
+- すし積む（作品ページ） (https://koshinstudio.com/works/sushitsumu/)：落ち物パズルのゲーム
 
-- 10秒ピッタリのランキングを、公平にする (https://koshinstudio.com/notes/stopwatch-rank/) — 書き込み回数を数えた、別の記録
+- 10秒ピッタリのランキングを、公平にする (https://koshinstudio.com/notes/stopwatch-rank/)：書き込み回数を数えた、別の記録
 
   遊ぶ (https://koshinstudio.com/play/sushitsumu/)作品ページへ (https://koshinstudio.com/works/sushitsumu/)

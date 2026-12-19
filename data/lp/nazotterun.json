@@ -1,0 +1,281 @@
+{
+ "ja": {
+  "name": "なぞってラン",
+  "title": "なぞってラン｜指で道を描く棒人間ランゲーム（iPhone・iPad・無料）",
+  "description": "なぞってランは、止まらない棒人間の足元に、指で道を描き続ける iPhone・iPad のランゲーム。全80ステージ、毎日変わるエンドレスと世界ランキング、最大4人で走れる「みんなで遊ぶ」。無料。",
+  "lead": "棒人間は止まらない。<br>あなたが描く線が、そのまま道になる。",
+  "cta": [
+   {
+    "label": "App Store で開く",
+    "href": "https://apps.apple.com/jp/app/id6840343445",
+    "primary": true,
+    "icon": "app-store-logo"
+   }
+  ],
+  "proof": "App Store で配信中（無料）・iPhone / iPad",
+  "proofIcon": "app-store-logo",
+  "media": {
+   "type": "single",
+   "imgs": [
+    {
+     "src": "/assets/nazotterun-wide",
+     "w": 1200,
+     "h": 675,
+     "alt": "鉛筆で描いた線の上を、赤いマフラーの棒人間が走っているキービジュアル"
+    }
+   ]
+  },
+  "stats": [
+   {
+    "n": "80",
+    "label": "ステージ"
+   },
+   {
+    "n": "10",
+    "label": "種類のギミック"
+   },
+   {
+    "n": "5",
+    "label": "種類の走り方"
+   },
+   {
+    "n": "4",
+    "label": "人まで一緒に走れる"
+   }
+  ],
+  "about": {
+   "h": "描くのと走るのが、同時に進む",
+   "p": [
+    "棒人間は右へ走り続けます。あなたは指で、その足元に道を描き続けてください。描くのと走るのが同時に進む、新しい感覚のランゲームです。",
+    "線を描くとインクが減ります。道に落ちているインク瓶で満タンに。トゲ、奈落、急すぎる上り坂（壁）にぶつかるとアウトです。"
+   ]
+  },
+  "feats": [
+   {
+    "icon": "pencil-simple-line",
+    "h": "描いた線が、すぐ道になる",
+    "p": "画面をなぞると、その線が棒人間の道に。トゲのすき間にも、道を通せます。"
+   },
+   {
+    "icon": "path",
+    "h": "走り方は5種類",
+    "p": "歩き・走り・ホッピング・自転車・車。ステージごとに速さと動き方が変わります。"
+   },
+   {
+    "icon": "lightning",
+    "h": "10種類のギミック",
+    "p": "消える線、暗闇、氷の線、低重力、重力強め、動くトゲ、インク少なめ、大ジャンプ、狭い通路、加速。"
+   },
+   {
+    "icon": "trophy",
+    "h": "毎日コースで世界一を",
+    "p": "エンドレスのコースは毎日朝5時（日本時間）に変わり、その日は全員が同じコース。Game Center の「今日」と「歴代」で競えます。"
+   },
+   {
+    "icon": "users-three",
+    "h": "みんなで遊ぶ",
+    "p": "4けたのコードで部屋を作って、最大4人で同じステージを同時に走れます。相手は半透明のキャラと線で見えます。"
+   }
+  ],
+  "tagline": [
+   "止まらない",
+   "棒人間の",
+   "\n",
+   "道を、",
+   "描き続けろ。"
+  ],
+  "steps": [
+   {
+    "h": "なぞる",
+    "p": "画面をなぞると、その線が棒人間の道になります。"
+   },
+   {
+    "h": "インクを拾う",
+    "p": "描くとインクが減ります。道に落ちているインク瓶で満タンに。"
+   },
+   {
+    "h": "ゴールまで描き切る",
+    "p": "トゲ、奈落、急すぎる上り坂にぶつかるとアウト。描き切ればクリアです。"
+   }
+  ],
+  "sections": [
+   {
+    "h": "全80ステージ",
+    "html": [
+     "<p>通常ステージ60に加えて、赤い棒人間とのレースを含む EX ステージ20があります（EX ステージはアプリ内課金「EXパック」）。</p>",
+     "<p>復活なしでクリアした走りは、そのまま動画にして保存・共有できます。縦画面でも横画面でも遊べて（iPhone / iPad）、キャラの色は6色から選べます。</p>"
+    ]
+   },
+   {
+    "h": "広告と購入について",
+    "html": [
+     "<p>無料で遊べます。広告が表示されます。アプリ内課金は「広告を消す」「EXパック」と、そのセットです。</p>"
+    ]
+   },
+   {
+    "h": "作りについて",
+    "html": [
+     "<p>ブラウザで作った試作で遊びの中身を固めてから、iPhone のアプリにしました。手元の Mac が古いため、ビルドから審査への提出までを GitHub Actions で行っています。その仕組みは<a href=\"/notes/asc-api-review-submit/\">開発の記録</a>に書きました。</p>"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "無料ですか？",
+    "a": "無料で遊べます。広告が表示されます。アプリ内課金に「広告を消す」と「EXパック」（EX ステージ20）があります。"
+   },
+   {
+    "q": "ログインは必要ですか？",
+    "a": "ログインなしで遊べます。ランキングとみんなで遊ぶは Game Center を使います。"
+   },
+   {
+    "q": "ランキングに出る名前は変えられますか？",
+    "a": "変えられます。ランキングに出る名前は、アプリの中で決められます。名前のきまりは<a href=\"/nazotterun/terms/\">ランキングの名前のきまり</a>にあります。"
+   },
+   {
+    "q": "Android 版はありますか？",
+    "a": "ありません。iPhone と iPad 向けに App Store で配信しています。"
+   }
+  ],
+  "notes": [
+   "アプリのサポート：<a href=\"/nazotterun/contact/\">お問い合わせ</a> ／ <a href=\"/nazotterun/privacy/\">プライバシーポリシー</a> ／ <a href=\"/nazotterun/terms/\">ランキングの名前のきまり</a>"
+  ],
+  "final": {
+   "h": "指で、道を描け。",
+   "p": "ダウンロードは無料。iPhone と iPad で遊べます。"
+  }
+ },
+ "en": {
+  "name": "Nazotte Run",
+  "title": "Nazotte Run — draw-the-road stickman runner for iPhone and iPad (free)",
+  "description": "Nazotte Run is a free iPhone and iPad runner: a stick figure never stops, and you keep drawing the road under its feet. 80 stages, a daily Endless course with world rankings, and races with up to 4 players.",
+  "lead": "The stick figure never stops.<br>The line you draw becomes its road.",
+  "cta": [
+   {
+    "label": "Open in the App Store",
+    "href": "https://apps.apple.com/app/id6840343445",
+    "primary": true,
+    "icon": "app-store-logo"
+   }
+  ],
+  "proof": "Free on the App Store, for iPhone and iPad",
+  "proofIcon": "app-store-logo",
+  "media": {
+   "type": "single",
+   "imgs": [
+    {
+     "src": "/assets/nazotterun-wide",
+     "w": 1200,
+     "h": 675,
+     "alt": "Key art of a stick figure with a red scarf running on a pencil-drawn line"
+    }
+   ]
+  },
+  "stats": [
+   {
+    "n": "80",
+    "label": "stages"
+   },
+   {
+    "n": "10",
+    "label": "gimmicks"
+   },
+   {
+    "n": "5",
+    "label": "ways to run"
+   },
+   {
+    "n": "4",
+    "label": "players at once"
+   }
+  ],
+  "about": {
+   "h": "Drawing and running, at the same time",
+   "p": [
+    "A stick figure keeps running to the right. You keep drawing the road under its feet with your finger. Drawing and running happen at the same time, which makes it a new kind of runner.",
+    "Drawing uses ink, and ink bottles on the road refill it. Spikes, pits and walls that are too steep end the run."
+   ]
+  },
+  "feats": [
+   {
+    "icon": "pencil-simple-line",
+    "h": "Your line is the road",
+    "p": "Trace the screen and the line becomes the road at once. Thread it between spikes if you can."
+   },
+   {
+    "icon": "path",
+    "h": "Five ways to run",
+    "p": "Walk, run, pogo stick, bike and car. Each stage changes the speed and the feel."
+   },
+   {
+    "icon": "lightning",
+    "h": "Ten gimmicks",
+    "p": "Fading lines, darkness, icy lines, low and strong gravity, moving spikes, less ink, big jumps, narrow tunnels and speed-ups."
+   },
+   {
+    "icon": "trophy",
+    "h": "A new course every day",
+    "p": "Endless changes daily at 5:00 Japan time and is the same for everyone. Compete on the Game Center Today and All time boards."
+   },
+   {
+    "icon": "users-three",
+    "h": "Play together",
+    "p": "Make a room with a four-digit code and race the same stage with up to four players. Others appear as see-through runners."
+   }
+  ],
+  "tagline": [
+   "Keep",
+   "drawing",
+   "\n",
+   "the",
+   "road."
+  ],
+  "steps": [
+   {
+    "h": "Trace",
+    "p": "Your line becomes the runner’s road."
+   },
+   {
+    "h": "Grab ink",
+    "p": "Drawing uses ink. Pick up ink bottles on the road to refill."
+   },
+   {
+    "h": "Reach the goal",
+    "p": "Spikes, pits and walls that are too steep end the run. Draw all the way to clear it."
+   }
+  ],
+  "sections": [
+   {
+    "h": "80 stages",
+    "html": [
+     "<p>60 main stages plus 20 EX stages, including races against a red stick figure (EX Pack, in-app purchase).</p>",
+     "<p>A clear without revives can be saved and shared as a video. Play in portrait or landscape on iPhone and iPad, and pick your runner’s color from six.</p>"
+    ]
+   },
+   {
+    "h": "Ads and purchases",
+    "html": [
+     "<p>Free to play with ads. In-app purchases: Remove Ads and EX Pack, and a set of both.</p>"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Is it free?",
+    "a": "Yes, with ads. Remove Ads and the EX Pack (20 EX stages) are in-app purchases."
+   },
+   {
+    "q": "Do I need an account?",
+    "a": "No sign-up is needed. Rankings and playing together use Game Center."
+   },
+   {
+    "q": "Is there an Android version?",
+    "a": "No. It is on the App Store for iPhone and iPad."
+   }
+  ],
+  "final": {
+   "h": "Draw the road.",
+   "p": "Free to download for iPhone and iPad."
+  }
+ }
+}

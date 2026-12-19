@@ -1,0 +1,242 @@
+{
+ "ja": {
+  "name": "Tube Drift",
+  "lead": "ネオンのトンネルを、指で回す。<br>壁ギリギリをすり抜けろ。",
+  "cta": [
+   {
+    "label": "遊ぶ（無料）",
+    "href": "/play/tube-drift/",
+    "play": "tube-drift",
+    "primary": true,
+    "icon": "play"
+   }
+  ],
+  "media": {
+   "type": "square",
+   "imgs": [
+    {
+     "src": "/assets/tube-drift-square@2x",
+     "w": 720,
+     "h": 720,
+     "alt": "ピンクの壁がせまるネオンのトンネルと、中央の光る機体。タイトル TUBE DRIFT"
+    }
+   ]
+  },
+  "stats": [
+   {
+    "n": "30",
+    "label": "秒で1回"
+   },
+   {
+    "n": "4",
+    "label": "つのテーマ"
+   },
+   {
+    "n": "3",
+    "label": "つの毎日ミッション"
+   }
+  ],
+  "sections": [
+   {
+    "h": "作りについて",
+    "html": [
+     "<p>3D の描画には three.js を使い、ゲーム全体が<strong>HTML ファイル1枚</strong>に収まる小さなつくりです。BGM もその場で合成していて、コンボや FEVER に合わせて曲の厚みが変わります。</p>",
+     "<p style=\"margin-top:40px\">"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "無料ですか？",
+    "a": "無料です。インストールも登録もいりません。ハイスコアやジェムは、お使いの端末の中だけに保存されます。"
+   },
+   {
+    "q": "どの端末で遊べますか？",
+    "a": "iPhone・Android のブラウザで遊べます。パソコンでも動きますが、スワイプ操作のため、スマホの縦画面がいちばん快適です。"
+   },
+   {
+    "q": "音は出ますか？",
+    "a": "BGM と効果音が出ます。画面右下のボタンでいつでも切り替えられます。音声ファイルは持たず、その場で作っています。"
+   }
+  ],
+  "title": "Tube Drift｜スワイプで遊ぶ3Dランゲーム（無料） — Koshin Studio",
+  "description": "左右スワイプでネオンのトンネルを回して、壁ギリギリをすり抜ける無料の3Dランゲーム。1回30秒、登録・インストール不要でスマホのブラウザからすぐ遊べます。",
+  "proof": "無料・登録なし。スマホは縦持ちで、指を離さずに左右へスワイプ",
+  "proofIcon": "hand-swipe-right",
+  "feats": [
+   {
+    "icon": "lightning",
+    "h": "壁ギリギリで稼ぐ",
+    "p": "壁のすぐそばをすり抜けるとニアミスのボーナス。連続で決めるとコンボがつながり、倍率は最大×8まで上がります。"
+   },
+   {
+    "icon": "fire",
+    "h": "FEVER で2倍",
+    "p": "コンボが10に届くと FEVER。約7秒間、スコアが2倍になります。攻めるか守るかの判断が腕の見せどころです。"
+   },
+   {
+    "icon": "sparkle",
+    "h": "ジェムで景色が変わる",
+    "p": "集めたジェムの累計で、テーマが夕焼け・深海・翡翠・白夜と増えていきます。"
+   },
+   {
+    "icon": "calendar-check",
+    "h": "毎日のミッション",
+    "p": "日替わりで3つ。「1回でスコア1500」「ニアミス8回」「コンボ12」など。達成するとジェムがもらえます。"
+   }
+  ],
+  "tagline": [
+   "1回",
+   "30秒。",
+   "\n",
+   "壁の切れ目へ、",
+   "滑り込め。"
+  ],
+  "steps": [
+   {
+    "h": "縦持ちで開く",
+    "p": "インストールも登録もなし。ページを開けば、すぐ始まります。"
+   },
+   {
+    "h": "左右にスワイプ",
+    "p": "指でトンネルをぐるりと回して、迫ってくる壁の切れ目へ機体を滑り込ませます。"
+   },
+   {
+    "h": "スコアを伸ばす",
+    "p": "壁に当たれば終わり。ニアミスとコンボで、少しずつ自己ベストを伸ばしていきます。"
+   }
+  ],
+  "final": {
+   "h": "通勤の合間に、1回だけ。",
+   "p": "無料で、ブラウザですぐ遊べます。"
+  },
+  "about": {
+   "h": "まっすぐ奥へ伸びる、3Dのランゲーム",
+   "p": [
+    "Tube Drift は、まっすぐ奥へ伸びるネオンのトンネルを飛ぶ<strong>3Dのランゲーム</strong>です。操作は左右のスワイプだけ。指でトンネルをぐるりと回して、迫ってくる壁の切れ目へ機体を滑り込ませます。",
+    "壁に当たれば終わり。1回はだいたい30秒で、スコアを少しずつ伸ばしていく遊びなので、通勤の合間にも、寝る前の一回にも向いています。"
+   ]
+  }
+ },
+ "en": {
+  "name": "Tube Drift",
+  "lead": "Spin a neon tunnel with your finger.<br>Slip past the walls with nothing to spare.",
+  "cta": [
+   {
+    "label": "Play now (free)",
+    "href": "/play/tube-drift/",
+    "play": "tube-drift",
+    "primary": true,
+    "icon": "play"
+   }
+  ],
+  "media": {
+   "type": "square",
+   "imgs": [
+    {
+     "src": "/assets/tube-drift-square@2x",
+     "w": 720,
+     "h": 720,
+     "alt": "A neon tunnel with pink walls closing in and a glowing ship in the middle, under the title TUBE DRIFT"
+    }
+   ]
+  },
+  "stats": [
+   {
+    "n": "30",
+    "label": "seconds per run"
+   },
+   {
+    "n": "4",
+    "label": "themes"
+   },
+   {
+    "n": "3",
+    "label": "daily missions"
+   }
+  ],
+  "sections": [
+   {
+    "h": "How it is made",
+    "html": [
+     "<p>Rendering uses three.js, and the whole game fits in <strong>a single HTML file</strong>. The music is synthesized live and gets thicker with your combo and FEVER.</p>"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Is it free?",
+    "a": "Yes. No install, no sign-up. High scores and gems are saved only on your device."
+   },
+   {
+    "q": "Which devices work?",
+    "a": "Browsers on iPhone and Android. It also runs on a computer, but swiping on a phone in portrait is the most comfortable."
+   },
+   {
+    "q": "Is there sound?",
+    "a": "Yes, music and effects, with a toggle at the bottom right. There are no audio files; everything is synthesized on the spot."
+   }
+  ],
+  "title": "Tube Drift: a free 3D swipe runner for your browser | Koshin Studio",
+  "description": "Tube Drift is a free 3D browser runner. Swipe left and right to spin a neon tunnel and slip past walls by a hair. 30-second runs, no install or sign-up.",
+  "proof": "Free, no sign-up. Hold your phone upright and swipe without lifting your finger",
+  "proofIcon": "hand-swipe-right",
+  "feats": [
+   {
+    "icon": "lightning",
+    "h": "Near misses pay",
+    "p": "Skim past a wall for a near-miss bonus. Chain them into combos and the multiplier climbs up to x8."
+   },
+   {
+    "icon": "fire",
+    "h": "FEVER doubles it",
+    "p": "Reach a 10 combo to trigger FEVER: about seven seconds of double score. Push or play safe, your call."
+   },
+   {
+    "icon": "sparkle",
+    "h": "Gems unlock themes",
+    "p": "Your total gems unlock new looks: sunset, deep sea, jade and white night."
+   },
+   {
+    "icon": "calendar-check",
+    "h": "Daily missions",
+    "p": "Three new missions every day, such as score 1500 in one run or 8 near misses. Clear them for gems."
+   }
+  ],
+  "tagline": [
+   "Thirty",
+   "seconds",
+   "a",
+   "run.",
+   "\n",
+   "Find",
+   "the",
+   "gap."
+  ],
+  "steps": [
+   {
+    "h": "Open it upright",
+    "p": "No install and no sign-up. Open the page and it starts."
+   },
+   {
+    "h": "Swipe left and right",
+    "p": "Spin the tunnel to line your ship up with the gap in the next wall."
+   },
+   {
+    "h": "Beat your best",
+    "p": "Hit a wall and the run ends. Near misses and combos push your score a little further each time."
+   }
+  ],
+  "final": {
+   "h": "One more run.",
+   "p": "Free, right in your browser."
+  },
+  "about": {
+   "h": "A 3D runner down a neon tunnel",
+   "p": [
+    "Tube Drift is a <strong>3D endless runner</strong> where you fly down a neon tunnel. The only control is a left-right swipe: spin the tunnel around your finger and slide the ship through the gaps in the walls rushing toward you.",
+    "Hit a wall and the run is over. A run lasts about 30 seconds, so it fits a commute or one last round before bed."
+   ]
+  }
+ }
+}

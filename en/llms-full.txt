@@ -144,22 +144,59 @@ URL: https://koshinstudio.com/en/works/negaeri-shogi/
 
 # Negaeri Shogi
 
-  日本語版 (https://koshinstudio.com/works/negaeri-shogi/)
+      Captured pieces switch sides.
+And when they switch, they get promoted.
 
-  Sandwiched pieces defect to your side.
-Defected pieces get promoted.
+      Play now (free) (https://koshinstudio.com/play/negaeri-shogi/)
+      Free, no sign-up. In English and Japanese
 
-  Play now (https://koshinstudio.com/play/negaeri-shogi/)
+  6×6board4kinds of pieces3AI levels
 
-  Free. Runs in your browser, no install or sign-up. The game is available in English and Japanese.
+## Shogi meets Othello on a 6×6 board
 
-      The starting position
+    A small 6×6 board and shogi pieces, played like Reversi: drop a piece from your hand so that it sandwiches your opponent’s pieces in a line, and the sandwiched pieces flip to your side. Every piece that flips is also promoted (pawn to tokin, rook to dragon, bishop to horse). A promoted piece moves in new ways, so it can create new sandwiches, and the flips chain. A single move can change the whole board.
 
-      Mid-game against the AI
+## What makes it different
 
-## What it is
+-
 
-  A small 6×6 board and shogi pieces, played like Reversi: drop a piece from your hand so that it sandwiches your opponent’s pieces in a line, and the sandwiched pieces flip to your side. Every piece that flips is also promoted (pawn to tokin, rook to dragon, bishop to horse). A promoted piece moves in new ways, so it can create new sandwiches, and the flips chain. A single move can change the whole board.
+### Shogi pieces, Othello flips
+Drop a piece on an empty square and every enemy piece you sandwich in eight directions flips to your side.
+
+-
+
+### Flipped pieces promote
+A flipped piece promotes at once and moves farther. If its new moves sandwich more pieces, they flip too: a chain.
+
+-
+
+### AI opponents
+Three levels of AI that think ahead on your device. No sign-up and no connection needed.
+
+-
+
+### Online matches
+Get matched with someone waiting. Three minutes each plus five seconds a move, with ratings and a leaderboard.
+
+    Onemove
+turnsthewholeboard.
+
+## How to play
+
+- 1
+
+### Drop or move
+Each turn, drop a piece from your hand (this is when flips happen) or move a piece on the board.
+
+- 2
+
+### Sandwich and flip
+The board edge counts as the end of a sandwich. Kings, and pieces next to your own king, never flip.
+
+- 3
+
+### Take the king
+Capture the enemy king to win. If neither side can move, the side with more pieces wins.
 
 ## Rules in short
 
@@ -175,23 +212,25 @@ Defected pieces get promoted.
 
 - Online games have 3 minutes per player, plus 5 seconds per move.
 
-  The full rules with a diagram and the real values, plus tips for winning, are in How to play Negaeri Shogi (https://koshinstudio.com/en/works/negaeri-shogi/guide).
-
-## Ways to play
-
-- Two players on one device.
-
-- Against the AI at three levels (weak, medium, strong). The AI runs in your browser.
-
-- Online against another player, with an Elo-style rating and a ranking. A name is stored, and no sign-up is needed.
+    The full rules with a diagram and the real values, plus tips for winning, are in How to play Negaeri Shogi (https://koshinstudio.com/en/works/negaeri-shogi/guide).
 
 ## About the balance
 
-  The numbers (how many pieces each side holds, the king’s protection) were tuned by AI self-play. Balance in human-versus-human games has not been verified yet. If one side feels too strong, please tell me.
+    The numbers (how many pieces each side holds, the king’s protection) were tuned by AI self-play. Balance in human-versus-human games has not been verified yet. If one side feels too strong, please tell me.
 
-  Play now (https://koshinstudio.com/play/negaeri-shogi/)
+## FAQ
 
-  This is the English version of the Japanese page (https://koshinstudio.com/works/negaeri-shogi/). Online play stores your name, rating and results (see the privacy page (https://koshinstudio.com/privacy/), in Japanese).
+      Is it free?Yes. There is no sign-up screen. Online matches identify you by an ID made on your device.
+
+      Do I need to know shogi?There are only four pieces (king, pawn, rook, bishop) and they move as in shogi. The in-game guide explains the rest.
+
+## Sandwich, flip, promote.
+
+    Free. Play the AI or someone online.
+
+    Play now (free) (https://koshinstudio.com/play/negaeri-shogi/)
+
+  日本語版 (https://koshinstudio.com/works/negaeri-shogi/)
 
 
 ---
@@ -200,56 +239,91 @@ URL: https://koshinstudio.com/en/works/shindananime/
 
 # Anime Type Quiz
 
-  日本語版 (https://koshinstudio.com/works/shindananime/)
+      Twelve questions, six axes.
+Your anime type, and the one title for you right now.
 
-  12 questions, 6 axes.
-Your anime type, and the one anime that fits you right now.
+      Start the quiz (free, about 1 minute) (https://koshinstudio.com/app/shindananime/en/)Quiz guide (https://koshinstudio.com/en/anime/)
+      Free, no sign-up. Your answers never leave your device
 
-  Start the quiz (free, about 1 minute) (https://koshinstudio.com/app/shindananime/en/)
+  6,075titles to choose from12questions to start64types
 
-  Free, runs in your browser, no sign-up. Your answers never leave your device.
+## A quiz that measures taste and picks a show
 
-## What it is
+    The Anime Type Quiz is a free quiz that finds the anime that suits you right now. It asks up to 50 questions about six axes (world, aftertaste, structure, taste, visuals and viewing style), your taste in picture quality and era, and themes such as romance, gore and isekai. Twelve questions are enough to get your six-axis type; the rest are optional. From your answers it works out the direction of each axis and gives you a type code (for example RDCP-VM) and a nickname. There are 64 possible types.
 
-  The Anime Type Quiz is a free quiz that finds the anime that suits you right now. It asks up to 50 questions about six axes (world, aftertaste, structure, taste, visuals and viewing style), your taste in picture quality and era, and themes such as romance, gore and isekai. Twelve questions are enough to get your six-axis type; the rest are optional. From your answers it works out the direction of each axis and gives you a type code (for example RDCP-VM) and a nickname. There are 64 possible types.
+    Unlike most personality quizzes, it does not stop at the type. It then picks, from a database of over 6,000 anime, the one closest to you at the moment.
 
-  Unlike most personality quizzes, it does not stop at the type. It then picks, from a database of over 6,000 anime, the one closest to you at the moment.
+## What makes it different
+
+-
+
+### Six axes
+World, aftertaste, structure, taste, visuals and viewing style, plus preferences for art and era and the genres you avoid.
+
+-
+
+### It picks real titles
+It does not stop at a type. From a database of over six thousand anime it picks the closest title, plus two runners-up.
+
+-
+
+### Already seen it?
+Mark a title as seen and the next closest one takes its place.
+
+-
+
+### Answers stay private
+Everything is calculated on your device. Nothing is sent to a server.
+
+    Notjustatype.
+Atitle.
+
+## How to play
+
+- 1
+
+### Answer 12 questions
+All multiple choice, about 30 seconds. Keep going for up to 50.
+
+- 2
+
+### Get your type
+See which of the 64 types you are closest to.
+
+- 3
+
+### Get your title
+One real anime and two runners-up. Share the result as an image.
 
 ## It picks real titles
 
-  You get a “destined pick” and two runners-up. Even people with the same type get different titles, because the pick also takes into account the years you prefer and the themes you like or dislike. If you have already seen a title, press “Seen it” and the next best match moves up.
+    You get a “destined pick” and two runners-up. Even people with the same type get different titles, because the pick also takes into account the years you prefer and the themes you like or dislike. If you have already seen a title, press “Seen it” and the next best match moves up.
 
-  Closeness between titles is measured by cosine similarity of the six-axis vectors. Popularity and era preferences add only a little, on purpose: if they counted for more, the same few titles would come up for everyone.
+    Closeness between titles is measured by cosine similarity of the six-axis vectors. Popularity and era preferences add only a little, on purpose: if they counted for more, the same few titles would come up for everyone.
 
 ## The axes and the 64 types
 
-  What each of the six axes measures, all 64 type names, and how to read your result are explained in the Anime Type Quiz guide (https://koshinstudio.com/en/anime/): the six axes (https://koshinstudio.com/en/anime/axes/), all 64 types (https://koshinstudio.com/en/anime/types/) and how to choose an anime quiz (https://koshinstudio.com/en/anime/guide/).
+    What each of the six axes measures, all 64 type names, and how to read your result are explained in the Anime Type Quiz guide (https://koshinstudio.com/en/anime/): the six axes (https://koshinstudio.com/en/anime/axes/), all 64 types (https://koshinstudio.com/en/anime/types/) and how to choose an anime quiz (https://koshinstudio.com/en/anime/guide/).
 
-## Frequently asked questions
+## FAQ
 
-### How many questions, and how long does it take?
+      How many questions, and how long does it take?Twelve questions (about 30 seconds) give you your type and your destined pick. If you keep going, up to 50 questions refine the result with era and theme preferences. Every question is multiple choice.
 
-  Twelve questions (about 30 seconds) give you your type and your destined pick. If you keep going, up to 50 questions refine the result with era and theme preferences. Every question is multiple choice.
+      Are my answers or results stored anywhere?No. Your answers are calculated on your device and are not sent anywhere.
 
-### Are my answers or results stored anywhere?
+      Will the same type always get the same anime?No. The pick also reflects the years you prefer and the themes you like or avoid, so it differs from person to person.
 
-  No. Your answers are calculated on your device and are not sent anywhere.
+      Do I need to install anything?No. It works in any browser, on a phone or a computer.
 
-### Will the same type always get the same anime?
+      Where do the data and the English titles come from?The database is built from publicly available information about anime and is used only for per-title tendencies; it does not keep review text. English titles and detail links come from AniList. A few titles have no English title yet and show the original Japanese title. Streaming availability differs by country, so the buttons link to JustWatch and other services rather than to a single store.
 
-  No. The pick also reflects the years you prefer and the themes you like or avoid, so it differs from person to person.
+## Which anime fits you right now?
 
-### Do I need to install anything?
+    Free, about a minute, no install.
 
-  No. It works in any browser, on a phone or a computer.
+    Start the quiz (free, about 1 minute) (https://koshinstudio.com/app/shindananime/en/)Quiz guide (https://koshinstudio.com/en/anime/)
 
-### Where do the data and the English titles come from?
-
-  The database is built from publicly available information about anime and is used only for per-title tendencies; it does not keep review text. English titles and detail links come from AniList. A few titles have no English title yet and show the original Japanese title. Streaming availability differs by country, so the buttons link to JustWatch and other services rather than to a single store.
-
-  Start the quiz (free, about 1 minute) (https://koshinstudio.com/app/shindananime/en/)
-
-  This is the English version of the Japanese page (https://koshinstudio.com/works/shindananime/). The quiz’s questions and result texts are in English at the link above; the Japanese version is at /app/shindananime/ (https://koshinstudio.com/app/shindananime/).
+  日本語版 (https://koshinstudio.com/works/shindananime/)
 
 
 ---
@@ -352,74 +426,81 @@ URL: https://koshinstudio.com/en/works/tube-drift/
 
 # Tube Drift
 
-  日本語版 (https://koshinstudio.com/works/tube-drift/)
+      Spin a neon tunnel with your finger.
+Slip past the walls with nothing to spare.
 
-  Spin a neon tunnel with your finger.
-Slip past the walls by a hair.
+      Play now (free) (https://koshinstudio.com/play/tube-drift/)
+      Free, no sign-up. Hold your phone upright and swipe without lifting your finger
 
-  Play now (https://koshinstudio.com/play/tube-drift/)
+  30seconds per run4themes3daily missions
 
-  Free. Runs in your browser, no install or sign-up. Hold your phone upright and swipe left and right without lifting your finger. The in-game text is in Japanese, but the game is just swiping.
+## A 3D runner down a neon tunnel
 
-      Rotate the ship into the gap in the wall
+    Tube Drift is a 3D endless runner where you fly down a neon tunnel. The only control is a left-right swipe: spin the tunnel around your finger and slide the ship through the gaps in the walls rushing toward you.
 
-    30seconds per run
-    4themes
-    3daily missions
+    Hit a wall and the run is over. A run lasts about 30 seconds, so it fits a commute or one last round before bed.
 
-## What it is
+## What makes it different
 
-  Tube Drift is a 3D endless runner where you fly down a neon tunnel. The only control is a left-right swipe: spin the tunnel around your finger and slide the ship through the gaps in the walls rushing toward you.
+-
 
-  Hit a wall and the run is over. A run lasts about 30 seconds, so it fits a commute or one last round before bed.
+### Near misses pay
+Skim past a wall for a near-miss bonus. Chain them into combos and the multiplier climbs up to x8.
 
-## How to score
+-
 
-### The closer to the wall, the more you earn
+### FEVER doubles it
+Reach a 10 combo to trigger FEVER: about seven seconds of double score. Push or play safe, your call.
 
-  Slipping right past a wall gives a near-miss bonus. Chain them and your combo climbs, raising the multiplier up to ×8.
+-
 
-### FEVER doubles it again
+### Gems unlock themes
+Your total gems unlock new looks: sunset, deep sea, jade and white night.
 
-  Reach a combo of 10 and FEVER starts: about 7 seconds of double score. One mistake breaks the combo, so deciding when to push is the skill.
-
-### Collect gems, change the scenery
-
-  Gems float in the tunnel. Your running total unlocks new themes: Sunset, Deep Sea, Jade and White Night. Same controls, different mood.
+-
 
 ### Daily missions
+Three new missions every day, such as score 1500 in one run or 8 near misses. Clear them for gems.
 
-  Three missions rotate every day, such as “score 1500 in one run”, “8 near-misses” or “reach combo 12”. Complete them for bonus gems.
+    Thirtysecondsarun.
+Findthegap.
 
-## FAQ
+## How to play
 
-### Is it free?
+- 1
 
-  Yes. No install, no sign-up. High scores and gems are saved only on your device.
+### Open it upright
+No install and no sign-up. Open the page and it starts.
 
-### Which devices work?
+- 2
 
-  Browsers on iPhone and Android. It also runs on a computer, but swiping on a phone in portrait is the most comfortable.
+### Swipe left and right
+Spin the tunnel to line your ship up with the gap in the next wall.
 
-### Is there sound?
+- 3
 
-  Yes, music and effects, with a toggle at the bottom right. There are no audio files; everything is synthesized on the spot.
+### Beat your best
+Hit a wall and the run ends. Near misses and combos push your score a little further each time.
 
 ## How it is made
 
-  Rendering uses three.js, and the whole game fits in a single HTML file. The music is synthesized live and gets thicker with your combo and FEVER.
+    Rendering uses three.js, and the whole game fits in a single HTML file. The music is synthesized live and gets thicker with your combo and FEVER.
 
-  Play now (https://koshinstudio.com/play/tube-drift/)
+## FAQ
 
-  More games to play
+      Is it free?Yes. No install, no sign-up. High scores and gems are saved only on your device.
 
-- Stop at exactly 10 seconds! (https://koshinstudio.com/en/works/stopwatch10/) — count ten seconds in your head; the smaller the error, the better.
+      Which devices work?Browsers on iPhone and Android. It also runs on a computer, but swiping on a phone in portrait is the most comfortable.
 
-- Sushi Stack (https://koshinstudio.com/en/works/sushitsumu/) — merge matching toppings up to the golden sushi tub.
+      Is there sound?Yes, music and effects, with a toggle at the bottom right. There are no audio files; everything is synthesized on the spot.
 
-- All works (https://koshinstudio.com/en/works/)
+## One more run.
 
-  This is the English version of the Japanese page (https://koshinstudio.com/works/tube-drift/).
+    Free, right in your browser.
+
+    Play now (free) (https://koshinstudio.com/play/tube-drift/)
+
+  日本語版 (https://koshinstudio.com/works/tube-drift/)
 
 
 ---
@@ -428,86 +509,83 @@ URL: https://koshinstudio.com/en/works/sushitsumu/
 
 # Sushi Stack
 
-  日本語版 (https://koshinstudio.com/works/sushitsumu/)
+      Start with rice, merge matching toppings, and climb the tiers.
+The goal is a golden sushi tub.
 
-  Start with rice and merge matching toppings to grow them.
-The final piece is the golden sushi tub.
+      Play now (free) (https://koshinstudio.com/play/sushitsumu/)
+      Free, no sign-up, in 14 languages
 
-  Play now (https://koshinstudio.com/play/sushitsumu/)
+  11tiers of toppings14languages300games verified by auto-play
 
-  Free. Runs in your browser, no install or sign-up. Available in 14 languages including English.
+## Match two, climb one tier
 
-    On a computer, the score sits to the left of the tub and the ranking to the right
+    You drop pieces of rice into a tub from above. When two of the same topping touch, they become the next topping up: rice becomes egg, egg becomes shrimp, shrimp becomes salmon, and so on, up 11 tiers.
 
-      Title screen
+    You lose when the tub overflows. It is that simple, but bigger toppings take more room, so stacking without thinking ahead gets you stuck quickly. Each time you choose where to drop, and it adds up.
 
-      Playing
+    When a merge produces a topping that immediately merges again, that is a “chain.” Five in a row is a “big chain,” and the score jumps.
 
-      The sushi encyclopedia
+## What makes it different
 
-    11tiers of toppings
-    14languages
-    300games verified by auto-play
+-
 
-## What it is
+### Eleven tiers of toppings
+Rice becomes egg, egg becomes shrimp, shrimp becomes salmon. Two matching pieces that touch turn into the next tier.
 
-  You drop pieces of rice into a tub from above. When two of the same topping touch, they become the next topping up: rice becomes egg, egg becomes shrimp, shrimp becomes salmon, and so on, up 11 tiers.
+-
 
-  You lose when the tub overflows. It is that simple, but bigger toppings take more room, so stacking without thinking ahead gets you stuck quickly. Each time you choose where to drop, and it adds up.
+### Chains send the score up
+When a newly merged piece merges again right away, that is a chain. Five in a row is a big chain.
 
-  When a merge produces a topping that immediately merges again, that is a “chain.” Five in a row is a “big chain,” and the score jumps.
+-
 
-## What is in it
+### Online rankings
+Daily and all-time top scores. Every submitted run is replayed and checked on the server before it is listed.
 
-### The sushi encyclopedia
+-
 
-  You can see only the toppings you have made so far; the rest are shown as silhouettes. It is stored per device, so everyone fills it differently. There are 12 kinds in total (including gari, the pickled ginger).
+### Orders and a sushi book
+Fill the chef’s orders for a bonus, and fill in the sushi book as you make each piece.
 
-### Ranking (online leaderboard)
+    Everydropis
+achoice.
 
-  Today’s top and the all-time top. Enter a name and submit to be listed. On a computer, it is always shown at the right of the screen.
+## How to play
 
-### The menu mode
+- 1
 
-  The chef calls out orders such as “two tuna,” and if you make exactly that within the time you get a bonus. The longer you keep fulfilling orders, the higher the multiplier, and it resets to one when you miss. Scores run about 1.6 times those of normal play, so it has its own ranking.
+### Drop the rice
+On a phone, slide your finger to aim and lift to drop. On a computer, use the arrow keys and space.
 
-### Gari
+- 2
 
-  About once in twenty drops, gari comes instead of a topping. It removes one topping it touches, an escape for when you have stacked badly.
+### Merge matching pieces
+Bigger pieces take more room, so think ahead about where each one lands.
 
-## What you need to play
+- 3
 
-  Just a browser. No install and no sign-up. On a phone, drag to choose the position and release to drop. On a computer, you can also play with the left and right arrow keys and the space bar.
-
-  It supports 14 languages: Japanese, English, Spanish, Portuguese, French, German, Italian, Polish, Turkish, Russian, Indonesian, Vietnamese, Korean and Chinese.
+### Reach the golden tub
+If the tub overflows, the game is over. The pickled ginger that shows up now and then is your way out.
 
 ## How it is made
 
-  The whole thing is one HTML file. It uses Matter.js (https://brm.io/matter-js/) for physics, and the sushi is drawn on a Canvas every time rather than shown as images. The ranking runs on Cloudflare Workers and D1, and the server re-verifies the sequence of moves it receives before ranking it.
+    The whole thing is one HTML file. It uses Matter.js (https://brm.io/matter-js/) for physics, and the sushi is drawn on a Canvas every time rather than shown as images. The ranking runs on Cloudflare Workers and D1, and the server re-verifies the sequence of moves it receives before ranking it.
 
-  The balance was tuned by letting the game play itself and taking numbers first. That story is in the development log (https://koshinstudio.com/en/notes/anago/).
+    The balance was tuned by letting the game play itself and taking numbers first. That story is in the development log (https://koshinstudio.com/en/notes/anago/).
 
-  Play now (https://koshinstudio.com/play/sushitsumu/)
+## FAQ
 
-  Development logs for this game
+      Is it free?Yes. No install and no sign-up. It runs in your browser.
 
-- The conger eel was too big: finding why the last piece was out of reach (https://koshinstudio.com/en/notes/anago/)
+      Which languages are supported?Fourteen, including English, Japanese, Spanish, Portuguese, French, German and Korean.
 
-- “The pile settles at 89%” was wrong: my measurement was wrong (https://koshinstudio.com/en/notes/sushi-measure/)
+## Stack it all the way to the golden tub.
 
-- Rejected by CrazyGames with no reason given (https://koshinstudio.com/en/notes/crazygames/)
+    Free, right in your browser.
 
-- Cutting six buttons to one (https://koshinstudio.com/en/notes/first-visit/)
+    Play now (free) (https://koshinstudio.com/play/sushitsumu/)
 
-- I could not listen, so I measured the waveform (https://koshinstudio.com/en/notes/webaudio/)
-
-- Making a ranking server use half of the free tier (https://koshinstudio.com/en/notes/ranking-free-tier/)
-
-- Measuring the gap between ads in time, not plays (https://koshinstudio.com/en/notes/adgap/)
-
-- Garbled Japanese in the CrazyGames preview (https://koshinstudio.com/en/notes/ascii-text/)
-
-  This is the English version of the Japanese page (https://koshinstudio.com/works/sushitsumu/). The ranking stores the name you enter and your results (see the privacy page (https://koshinstudio.com/en/privacy/)).
+  日本語版 (https://koshinstudio.com/works/sushitsumu/)
 
 
 ---
@@ -516,70 +594,93 @@ URL: https://koshinstudio.com/en/works/stopwatch10/
 
 # Stop at exactly 10 seconds!
 
-  日本語版 (https://koshinstudio.com/works/stopwatch10/)
+      Press start and count ten seconds in your head.
+Stop when you think it is time.
 
-  Press start and count ten seconds in your head.
-When you think it is time, stop.
+      Play now (free) (https://koshinstudio.com/play/stopwatch10/)
+      Free, no install or sign-up. The screen text is Japanese, but it is just a button and numbers
 
-  Play now (https://koshinstudio.com/play/stopwatch10/)
+  3attempts per game3modes0.001second precision
 
-  Free. Runs in your browser, no install or sign-up. The screen text is in Japanese, but the game is just a start button and numbers.
+## Ten seconds with no ticks and no sound
 
-      Before starting
+    The screen shows no numbers, no ticks and no sound. Between pressing and stopping, nothing moves. All you can rely on is the second hand inside you.
 
-      While counting. Nothing moves
+    You stop three times and see your error from the target. Some people are off by 0.5 seconds, and some stop within 0.02. It is shown per attempt rather than as a total, because that makes your skill easier to feel. The best single attempt of the three is also kept. The average is skill; the best single is luck of the day.
 
-      After three attempts
+## What makes it different
 
-    3attempts per game
-    3modes
-    1,000one-thousandth of a second
+-
 
-## What it is
+### Nothing on screen moves
+No numbers, no ticks, no sound while you count. No blinking and no animation. Only the clock in your head.
 
-  The screen shows no numbers, no ticks and no sound. Between pressing and stopping, nothing moves. All you can rely on is the second hand inside you.
+-
 
-  You stop three times and see your error from the target. Some people are off by 0.5 seconds, and some stop within 0.02. It is shown per attempt rather than as a total, because that makes your skill easier to feel. The best single attempt of the three is also kept. The average is skill; the best single is luck of the day.
+### Scored per attempt
+Stop three times and see your error. It is shown per attempt, not as a total, so your skill is easy to read.
 
-## Three modes
+-
 
-### 10 seconds, no hint
+### Three modes
+Ten seconds with no hint, ten seconds with the clock shown for the first three, and one shot at 100 seconds.
 
-  The basic way to play: three attempts. There is no clue at all.
+-
 
-### 10 seconds, with a hint
+### Fair on every device
+Browser clocks differ in precision by device, so results stop at three decimals. Every device plays on the same field.
 
-  A clock is shown for the first 3 seconds only. Match your own beat to it and do the rest by yourself. The moment 3 seconds pass, the display disappears completely.
+    Theonlyclock
+istheoneinyourhead.
 
-### 100 seconds, one shot
+## How to play
 
-  One attempt only. While you count the 100 seconds there is nothing to do. If you leave the screen (switch tabs or the screen turns off), that attempt becomes invalid.
+- 1
+
+### Press start
+From that moment the screen does not move at all.
+
+- 2
+
+### Count in your head
+One, two, three. There is nothing outside to help you.
+
+- 3
+
+### Stop at ten
+See your error per attempt and your best of three.
 
 ## Why three decimals
 
-  Browser clocks differ in coarseness by device. performance.now() is deliberately made less precise as a Spectre countermeasure: Chrome in 5 µs steps, Safari and Firefox in 1 ms steps.
+    Browser clocks differ in coarseness by device. performance.now() is deliberately made less precise as a Spectre countermeasure: Chrome in 5 µs steps, Safari and Firefox in 1 ms steps.
 
-  If six decimals were shown, a device with a coarser clock would more often end in 000 and gain an advantage. In a game about being “exact,” the luck of your device would decide the ranking. So I cut at three decimals to put every device on the same ground.
+    If six decimals were shown, a device with a coarser clock would more often end in 000 and gain an advantage. In a game about being “exact,” the luck of your device would decide the ranking. So I cut at three decimals to put every device on the same ground.
 
 ## Nothing moving
 
-  While building it, I once put a blinking lamp somewhere in the display. It became a stand-in metronome. If something flashes at 1 Hz in your sight, people can count along with it, and a game about counting by yourself vanishes entirely.
+    While building it, I once put a blinking lamp somewhere in the display. It became a stand-in metronome. If something flashes at 1 Hz in your sight, people can count along with it, and a game about counting by yourself vanishes entirely.
 
-  Now there is nothing that moves periodically during measurement: no pulsing buttons, no blinking, no animation. From the moment you press until you stop, the screen is completely still.
+    Now there is nothing that moves periodically during measurement: no pulsing buttons, no blinking, no animation. From the moment you press until you stop, the screen is completely still.
 
 ## How it is made
 
-  The whole thing is one HTML file with zero external libraries. The digits are drawn as SVG polygons in a seven-segment shape, so it depends on no font either. The sound effects use no audio files and are generated on the spot.
+    The whole thing is one HTML file with zero external libraries. The digits are drawn as SVG polygons in a seven-segment shape, so it depends on no font either. The sound effects use no audio files and are generated on the spot.
 
-  The stop time is taken from event.timeStamp of pointerdown, because waiting for click adds extra delay. Your records stay in your device, per mode.
+    The stop time is taken from event.timeStamp of pointerdown, because waiting for click adds extra delay. Your records stay in your device, per mode.
 
-  Play now (https://koshinstudio.com/play/stopwatch10/)
+## FAQ
 
-  Development log for this game
+      Is it free?Yes. No install and no sign-up. Records stay on your device, per mode.
 
-- Making a 10-second stopwatch ranking fair: 3 decimals, ties and write counts (https://koshinstudio.com/en/notes/stopwatch-rank/)
+      Why only three decimals?Browser clocks are coarser on some devices. Showing six digits would favor coarse clocks, so results are cut at three.
 
-  This is the English version of the Japanese page (https://koshinstudio.com/works/stopwatch10/).
+## How far off is your ten seconds?
+
+    Free. It starts the moment you open it.
+
+    Play now (free) (https://koshinstudio.com/play/stopwatch10/)
+
+  日本語版 (https://koshinstudio.com/works/stopwatch10/)
 
 
 ---
@@ -588,46 +689,71 @@ URL: https://koshinstudio.com/en/works/draft-party/
 
 # Draft Party
 
-  日本語版 (https://koshinstudio.com/works/draft-party/)
+      Read the scouting reports, make your picks, and draw lots when you clash.
+A draft party for the whole group, right in the browser.
 
-  Scout rookies by their abilities. Tie with someone? Lottery!
-A draft day for everyone, in your browser.
+      Play now (free) (https://koshinstudio.com/draft/)
+      Free, no sign-up. Japanese, English, Korean and Traditional Chinese
 
-  Play now (https://koshinstudio.com/draft/)
+  12teams at most2modes4languages
 
-  Free. Runs in your browser, no install or sign-up. Available in Japanese, English, Korean and Traditional Chinese.
+## Draft fictional rookies with friends
 
-    12teams at most
-    2modes
-    4languages
+    Name your team and pick fictional rookies. In Round 1 everyone bids at the same time, hidden from the others, and all bids are revealed together. If teams chose the same player, they draw lots: the competing teams take turns picking one hidden paper, and when everyone has picked, all papers open at once. Only the winner gets the rights; the others re-bid on a different player.
 
-## What it is
+    From Round 2, teams pick one at a time, and the order flips every round. At the end, the contract talks are announced：“signed” or “refused”. You can turn your result into an image and share it on X.
 
-  Name your team and pick fictional rookies. In Round 1 everyone bids at the same time, hidden from the others, and all bids are revealed together. If teams chose the same player, they draw lots: the competing teams take turns picking one hidden paper, and when everyone has picked, all papers open at once. Only the winner gets the rights; the others re-bid on a different player.
+    Looking for a draft game or a draft simulator? The flow and rules are laid out on their own pages: Baseball draft simulator (https://koshinstudio.com/draft/en/simulator/).
 
-  From Round 2, teams pick one at a time, and the order flips every round. At the end, the contract talks are announced — “signed” or “refused”. You can turn your result into an image and share it on X.
+## What makes it different
 
-  Looking for a draft game or a draft simulator? The flow and rules are laid out on their own pages: Baseball draft simulator (https://koshinstudio.com/draft/en/simulator/).
+-
 
-## Two modes
+### Sealed first-round bids
+Everyone bids at the same time, hidden from the others. Reveal together, and teams that picked the same player draw lots.
+
+-
 
 ### Scout mode
+Raise your own player through three years of high school first. Drafted players develop over seasons and every team plays a round robin.
 
-  First, each participant raises their own player through three years of high school. Form and luck change the results, and training the same stat repeatedly can unlock special skills. The raised players join everyone else’s and the CPU’s in the draft (yours can be drafted by you only in the final round, if it is still there), and when one is picked, its owner decides whether to sign or refuse.
+-
 
-  Pick fictional rookies by their abilities, potential and records. The abilities are the scouts’ estimates and can differ from reality. Signed players grow over several years while every team plays every other team. You get yearly standings, head-to-head records against every team, titles such as batting champion and wins leader, Rookie of the Year and draft grades — revealed to everyone at the same time, so you can react together with stamps and chat. The host can also register the players.
+### Choices mode
+The host prepares the options, such as everyone in class or 50 favorite anime, and you draft from those.
 
-### Choice mode
+-
 
-  Pick from a list the host prepared — for example, everyone in your class or 50 favorite anime. Great for groups of friends.
+### Careers and a world ranking
+Read each pick’s career from rookie year to retirement. Your draft earns a score on the world ranking.
+
+    Clashonapick?
+Drawlots.
+
+## How to play
+
+- 1
+
+### Make or join a room
+Friends join with a six-letter code or a link. You can also browse open rooms or jump into one.
+
+- 2
+
+### Draft
+Round one is sealed bids. From round two, teams pick one at a time, with the order reversing each round.
+
+- 3
+
+### See who signs
+The negotiation results reveal who signs and who refuses. Share the result as an image.
 
 ## After the draft: careers and the world ranking
 
-  When the draft ends you can read how each drafted player’s life turned out: a breakout rookie year, a climb up from the minors, a trade, a comeback after being released, a move overseas, and finally retirement. You see each team’s headline pick first, and can open everyone’s. The events and endings you find collect in a “career log”.
+    When the draft ends you can read how each drafted player’s life turned out: a breakout rookie year, a climb up from the minors, a trade, a comeback after being released, a move overseas, and finally retirement. You see each team’s headline pick first, and can open everyone’s. The events and endings you find collect in a “career log”.
 
-  Players eyeing the majors may refuse to sign, and an “omen” can appear before the result is announced — though sometimes they sign anyway.
+    Players eyeing the majors may refuse to sign, and an “omen” can appear before the result is announced：though sometimes they sign anyway.
 
-  Your draft becomes a Draft Score (the CPU teams’ average is 50) and enters the world ranking (https://koshinstudio.com/draft/ranking) (today, this week, all time). Rooms with the standard settings (12 teams, 6 rounds) count; “multiplayer” (two or more humans) and “solo” are separate boards. You can share the result on X as an image card.
+    Your draft becomes a Draft Score (the CPU teams’ average is 50) and enters the world ranking (https://koshinstudio.com/draft/ranking) (today, this week, all time). Rooms with the standard settings (12 teams, 6 rounds) count; “multiplayer” (two or more humans) and “solo” are separate boards. You can share the result on X as an image card.
 
 ## With friends, or with strangers
 
@@ -637,19 +763,33 @@ A draft day for everyone, in your browser.
 
 - Quick join: don’t want to search? One tap puts you in an open room, or starts one with CPU teams so there is no wait.
 
-  Every team gets an original emblem automatically (you can pick another), and you can use your own image in any room (inappropriate images are hidden after reports).
+    Every team gets an original emblem automatically (you can pick another), and you can use your own image in any room (inappropriate images are hidden after reports).
 
 ## How it is built
 
-  The server (Cloudflare Workers with Durable Objects) runs all the progress and judging. Round 1 bids are not sent to anyone until the reveal, and the winning paper of a lottery is known only to the server until everyone has drawn. Even the host cannot peek at bids or rig a lottery. There is no login, and the sound effects and music are generated in the browser (no audio files).
+    The server (Cloudflare Workers with Durable Objects) runs all the progress and judging. Round 1 bids are not sent to anyone until the reveal, and the winning paper of a lottery is known only to the server until everyone has drawn. Even the host cannot peek at bids or rig a lottery. There is no login, and the sound effects and music are generated in the browser (no audio files).
 
-  The players in Scout mode are fictional people generated at random each time. They have no connection to real players, teams or results, and this game has no connection to any professional league or team.
+    The players in Scout mode are fictional people generated at random each time. They have no connection to real players, teams or results, and this game has no connection to any professional league or team.
 
 ## What is stored
 
-  For the sake of play inside a room, a device-generated number, your team name, what you pick, chat messages and the room settings are kept only for the life of that room, and are all deleted 10 minutes after the game ends. The world ranking records only your team name, Draft Score, grade (S–D) and date when a game ends (no device number and no chat). When you share an image card on X, the shared result image and its text are kept on the server for 7 days. Details are on the privacy page (https://koshinstudio.com/en/privacy/).
+    For the sake of play inside a room, a device-generated number, your team name, what you pick, chat messages and the room settings are kept only for the life of that room, and are all deleted 10 minutes after the game ends. The world ranking records only your team name, Draft Score, grade (S–D) and date when a game ends (no device number and no chat). When you share an image card on X, the shared result image and its text are kept on the server for 7 days. Details are on the privacy page (https://koshinstudio.com/en/privacy/).
 
-    Play now (https://koshinstudio.com/draft/)
+## FAQ
+
+      Is it free?Yes. It runs in your browser with no sign-up.
+
+      Can I play without a full group?Yes. Quick join puts you in an open room, and CPU teams fill in if nobody is there.
+
+      Are real players or teams used?No. Scout mode players are fictional people made at random each time, and the game is not affiliated with NPB or any team.
+
+## Tonight is draft night.
+
+    Free, in your browser, up to 12 teams.
+
+    Play now (free) (https://koshinstudio.com/draft/)
+
+  日本語版 (https://koshinstudio.com/works/draft-party/)
 
 
 ---
@@ -658,50 +798,189 @@ URL: https://koshinstudio.com/en/works/kaeru-sekai/
 
 # Kaeru Sekai (Returning World)
 
-  日本語版 (https://koshinstudio.com/works/kaeru-sekai/)
+      Plant seeds of light in a world that lost its color.
+When the green returns, settle people and watch a hundred years go by.
 
-  Plant seeds of light in a world that has lost its color.
-When the green returns, let people settle and watch 100 years go by.
+      Play now (free) (https://koshinstudio.com/play/kaeru-sekai/)
+      Free, no sign-up. Runs in the browser on phones and computers
 
-  Play now (https://koshinstudio.com/play/kaeru-sekai/)
+  10seeds of light100years to watch300people, roughly, before it tips
 
-  Free. Runs in your browser on phones and computers, no install or sign-up. The few buttons are labeled in Japanese, but the game is played by tapping the ground and looking around. “Kaeru Sekai” (還る世界) means “the world that returns.”
+## Bring a withered land back to life
 
-      Green returns from where a seed lands
+    The first view is gray: grass and trees have withered. Tap the ground and a seed of light falls, and green spreads from there. You have 10 seeds. Where you plant them changes how fast the world recovers. Even after the seeds run out, the edge of the green keeps creeping outward.
 
-      Days and nights pass while people settle
+    When the green is back, you choose how many people will live there. With few, houses and fields multiply, roads connect, and in time a church or a tower rises in the middle of the village. At night the windows light up. With too many, the green is worn away and the land turns gray again. How many it can hold is for you to find out.
 
-      You can walk right into the houses
+## What makes it different
 
-    10seeds of light
-    100years to watch
-    300people, roughly, before it tips
+-
 
-## How it plays
+### Seeds bring the green back
+Tap the ground to drop a seed of light and watch the green spread. You get ten. Where you plant them changes how fast it returns.
 
-  The first view is gray: grass and trees have withered. Tap the ground and a seed of light falls, and green spreads from there. You have 10 seeds. Where you plant them changes how fast the world recovers. Even after the seeds run out, the edge of the green keeps creeping outward.
+-
 
-  When the green is back, you choose how many people will live there. With few, houses and fields multiply, roads connect, and in time a church or a tower rises in the middle of the village. At night the windows light up. With too many, the green is worn away and the land turns gray again. How many it can hold is for you to find out.
+### A village grows
+Choose how many people settle. Houses, fields, roads and in time a church or tower appear. Too many, and the land turns gray again.
+
+-
+
+### A world from a number
+Numbers from 1 to 99999 make valleys, plains, fjords, deserts, islands and volcanoes. The same number gives everyone the same world.
+
+-
+
+### Walk, and take photos
+Walk the world in first person, step inside houses, and press the shutter to keep the moment.
+
+    Bringthegreenback
+toagrayworld.
+
+## How to play
+
+- 1
+
+### Plant the seeds
+Tap the gray ground to plant your ten seeds of light.
+
+- 2
+
+### Settle people
+When the green is back, choose how many people move in. How many the land can hold is yours to find out.
+
+- 3
+
+### Watch a century
+Day and night turn as the village grows. You can walk around and look.
 
 ## A world from a number
 
-  Each world is generated from a number between 1 and 99,999: valleys, meadows, fjords, deserts, islands, volcanoes, archipelagos and snowfields. The same number always makes the same world, for anyone. Send a link with the number and a friend can play the same world. If you pick nothing, you get the world of the day.
+    Each world is generated from a number between 1 and 99,999: valleys, meadows, fjords, deserts, islands, volcanoes, archipelagos and snowfields. The same number always makes the same world, for anyone. Send a link with the number and a friend can play the same world. If you pick nothing, you get the world of the day.
 
-  Sometimes you land on a rare one: a world in full cherry blossom, a world with a strange sky, a single rock spire piercing the clouds, a huge caldera, a land of lakes. Houses follow the land too: red wooden houses of the north, white walls with blue domes, sun-dried brick.
+    Sometimes you land on a rare one: a world in full cherry blossom, a world with a strange sky, a single rock spire piercing the clouds, a huge caldera, a land of lakes. Houses follow the land too: red wooden houses of the north, white walls with blue domes, sun-dried brick.
 
 ## Walk, and take photos
 
-  Press “walk” (歩く) to walk through the world in first person. On a phone, the left side of the screen moves and the right side looks around. On a computer, WASD moves and dragging looks around. Grass sways in the wind underfoot, and people come and go in the village.
+    Press “walk” (歩く) to walk through the world in first person. On a phone, the left side of the screen moves and the right side looks around. On a computer, WASD moves and dragging looks around. Grass sways in the wind underfoot, and people come and go in the village.
 
-  Get close to a house and you can go inside: a fire in the hearth, a dining table, jars on a shelf. Each house has a different number of people living in it. Press the shutter to keep the scene as a photo.
+    Get close to a house and you can go inside: a fire in the hearth, a dining table, jars on a shelf. Each house has a different number of people living in it. Press the shutter to keep the scene as a photo.
 
 ## How it is made
 
-  Everything is computed and drawn on the spot. The terrain is built from layered noise, with mountains, inlets, dunes, plateaus and craters shaped differently for each kind of world. Each pixel of the ground gets its color from height, slope and how far the green has returned. The sky is computed from atmospheric scattering, clouds drift, and water reflects its surroundings.
+    Everything is computed and drawn on the spot. The terrain is built from layered noise, with mountains, inlets, dunes, plateaus and craters shaped differently for each kind of world. Each pixel of the ground gets its color from height, slope and how far the green has returned. The sky is computed from atmospheric scattering, clouds drift, and water reflects its surroundings.
 
-  So that it runs on phones, the level of detail drops automatically depending on the device’s speed. If it feels heavy at first, wait a moment and it gets lighter.
+    So that it runs on phones, the level of detail drops automatically depending on the device’s speed. If it feels heavy at first, wait a moment and it gets lighter.
 
-    Play now (https://koshinstudio.com/play/kaeru-sekai/)
+## FAQ
+
+      Is it free?Yes. No install and no sign-up.
+
+      Can I play the same world as a friend?Yes. Worlds are made from a number, and the same number gives the same world. Send a link with the number.
+
+      How do I move?On a phone, the left side of the screen walks and the right side looks around. On a computer, WASD walks and dragging looks around.
+
+## What does today’s world look like?
+
+    If you pick nothing, you get the world of the day. Free, in your browser.
+
+    Play now (free) (https://koshinstudio.com/play/kaeru-sekai/)
+
+  日本語版 (https://koshinstudio.com/works/kaeru-sekai/)
+
+
+---
+
+URL: https://koshinstudio.com/en/works/nazotterun/
+
+# Nazotte Run
+
+      The stick figure never stops.
+The line you draw becomes its road.
+
+      Open in the App Store (https://apps.apple.com/app/id6840343445)
+      Free on the App Store, for iPhone and iPad
+
+  80stages10gimmicks5ways to run4players at once
+
+## Drawing and running, at the same time
+
+    A stick figure keeps running to the right. You keep drawing the road under its feet with your finger. Drawing and running happen at the same time, which makes it a new kind of runner.
+
+    Drawing uses ink, and ink bottles on the road refill it. Spikes, pits and walls that are too steep end the run.
+
+## What makes it different
+
+-
+
+### Your line is the road
+Trace the screen and the line becomes the road at once. Thread it between spikes if you can.
+
+-
+
+### Five ways to run
+Walk, run, pogo stick, bike and car. Each stage changes the speed and the feel.
+
+-
+
+### Ten gimmicks
+Fading lines, darkness, icy lines, low and strong gravity, moving spikes, less ink, big jumps, narrow tunnels and speed-ups.
+
+-
+
+### A new course every day
+Endless changes daily at 5:00 Japan time and is the same for everyone. Compete on the Game Center Today and All time boards.
+
+-
+
+### Play together
+Make a room with a four-digit code and race the same stage with up to four players. Others appear as see-through runners.
+
+    Keepdrawing
+theroad.
+
+## How to play
+
+- 1
+
+### Trace
+Your line becomes the runner’s road.
+
+- 2
+
+### Grab ink
+Drawing uses ink. Pick up ink bottles on the road to refill.
+
+- 3
+
+### Reach the goal
+Spikes, pits and walls that are too steep end the run. Draw all the way to clear it.
+
+## 80 stages
+
+    60 main stages plus 20 EX stages, including races against a red stick figure (EX Pack, in-app purchase).
+
+    A clear without revives can be saved and shared as a video. Play in portrait or landscape on iPhone and iPad, and pick your runner’s color from six.
+
+## Ads and purchases
+
+    Free to play with ads. In-app purchases: Remove Ads and EX Pack, and a set of both.
+
+## FAQ
+
+      Is it free?Yes, with ads. Remove Ads and the EX Pack (20 EX stages) are in-app purchases.
+
+      Do I need an account?No sign-up is needed. Rankings and playing together use Game Center.
+
+      Is there an Android version?No. It is on the App Store for iPhone and iPad.
+
+## Draw the road.
+
+    Free to download for iPhone and iPad.
+
+    Open in the App Store (https://apps.apple.com/app/id6840343445)
+
+  日本語版 (https://koshinstudio.com/works/nazotterun/)
 
 
 ---
@@ -710,36 +989,70 @@ URL: https://koshinstudio.com/en/works/danmaku-maker/
 
 # Danmaku Maker
 
-  日本語版 (https://koshinstudio.com/works/danmaku-maker/)
+      Build your own bullet-hell stages.
+Then dodge the ones players around the world made.
 
-  Build your own bullet-hell stages.
-Survive the ones people around the world have made.
+      Open in the App Store (https://apps.apple.com/app/id6824245206)Try it in your browser (free) (https://koshinstudio.com/en/works/danmaku-maker/try/)
+      Free on the App Store, in 10 languages
 
-  A game for iPhone and iPad, available on the App Store (free; extra patterns and items are one-time purchases). The game is fully translated into 10 languages: English, Japanese, Simplified and Traditional Chinese, Korean, Spanish, French, German, Brazilian Portuguese and Russian. Requires iOS 17.0 or later.
+  4clear conditions16emitters per stage10languages
 
-  Open in the App Store (https://apps.apple.com/app/id6824245206) Try it in your browser (free) (https://koshinstudio.com/en/works/danmaku-maker/try/)
+## More than dodging
 
-  No install needed to try it: the browser version (https://koshinstudio.com/en/works/danmaku-maker/try/) lets you play sample stages and build your own with three patterns (it works as a free bullet hell maker on its own).
+    A bullet-hell (danmaku) shooter where you build stages, publish them, and play stages made by players around the world. To play, drag anywhere on the screen: movement is relative, so your finger never hides your ship. Survive until time runs out, defeat the boss, and so on.
 
-      Weave between the bullets and survive
+    There are four ways to play: survive, defeat the boss (auto-fire chips away its HP), damage race, and boss rush (chain scenes such as mid-boss → minions only → final boss).
 
-      In boss fights, auto-fire chips away its HP
+## What makes it different
 
-      The editor previews bullets as you build
+-
 
-    4ways to play
-    30official stages
-    8emitters per stage
+### Build the pattern yourself
+Pick radial, spiral, aimed, rain and more, then place up to 16 emitters. Change color, speed and angle and watch it loop in the live preview.
 
-## What it is
+-
 
-  A bullet-hell (danmaku) shooter where you build stages, publish them, and play stages made by players around the world. To play, drag anywhere on the screen: movement is relative, so your finger never hides your ship. Survive until time runs out, defeat the boss, and so on.
+### Publish to the world
+Only stages you have cleared yourself can be published. Browse what others made by popular, new, hardest and trending.
 
-  There are four ways to play: survive, defeat the boss (auto-fire chips away its HP), damage race, and boss rush (chain scenes such as mid-boss → minions only → final boss).
+-
+
+### Compete on rankings
+Every stage has rankings for clear time or damage, plus likes, attempts and clear rate so you can tell what is hard.
+
+-
+
+### Swipe mode
+The best moments of world stages stream in one after another. Swipe to the next and chase an uncapped score on the world ranking.
+
+-
+
+### Bosses that awaken
+Bosses come with their own look and signature moves, and change form as the fight goes on. Boss stages are free for everyone to play.
+
+    Youmakeit.
+Someone,somewhere,dodgesit.
+
+## How to play
+
+- 1
+
+### Build in the editor
+Choose patterns, place emitters and set the boss, enemies, music and background. The preview shows the bullets as you edit.
+
+- 2
+
+### Clear it yourself
+You can only publish a stage you have cleared. Impossible stages never go public.
+
+- 3
+
+### Publish it
+It joins the world list and the rankings start moving. Share it with a stage ID or a link.
 
 ## Create
 
-- Pick bullet patterns such as ring, spiral, aimed, rain and sweeping fan, and place up to 8 emitters. Tune color, speed, interval, angle and pattern direction.
+- Pick bullet patterns such as ring, spiral, aimed, rain and sweeping fan, and place up to 16 emitters. Tune color, speed, interval, angle and pattern direction.
 
 - Choose the boss size and look, minion looks, shot style, music, and bullet and background looks for each stage.
 
@@ -749,7 +1062,7 @@ Survive the ones people around the world have made.
 
 - To publish, you must clear your own stage. Impossible stages never go out.
 
-  How to play, how to dodge and the publishing rules are in the Danmaku Maker guide (https://koshinstudio.com/en/works/danmaku-maker/guide). How the patterns are calculated is explained, with live demos, in how bullet-hell patterns work (https://koshinstudio.com/en/notes/danmaku-patterns/).
+    How to play, how to dodge and the publishing rules are in the Danmaku Maker guide (https://koshinstudio.com/en/works/danmaku-maker/guide). How the patterns are calculated is explained, with live demos, in how bullet-hell patterns work (https://koshinstudio.com/en/notes/danmaku-patterns/).
 
 ## Play together
 
@@ -761,35 +1074,35 @@ Survive the ones people around the world have made.
 
 - Likes, attempts and clear rate show how popular and how hard a stage is.
 
-- 30 official sample stages to start with, from easy to hard.
+- 30+ official sample stages to start with, from easy to hard.
 
 ## Price and ads
 
-  Free to download, and every stage can be played without paying. Purchases add creation tools (shot styles, pattern packs, looks, Pattern Maker) and remove ads; all are one-time. A Lifetime Pack includes everything.
+    Free to download, and every stage can be played without paying. Purchases add creation tools (shot styles, pattern packs, looks, Pattern Maker) and remove ads; all are one-time. A Lifetime Pack includes everything.
 
-  Ads appear when you choose to revive after being hit (once per play) and as a banner at the bottom of the menu. There is no ad at the start of every stage.
-
-## FAQ
-
-### Where can I get it?
-
-  On the App Store, for iPhone and iPad. There is no Android version, but there is a free browser trial (https://koshinstudio.com/en/works/danmaku-maker/try/) (no install, no sign-up).
-
-### Do I need to sign in?
-
-  Not to play. Publishing, liking and reporting stages use Sign in with Apple.
-
-### Are any stages locked behind a purchase?
-
-  No. Purchases add patterns and looks for building stages. Stages made with paid items can be played by everyone.
+    Ads appear when you choose to revive after being hit (once per play) and as a banner at the bottom of the menu. There is no ad at the start of every stage.
 
 ## How it is made
 
-  The interface is SwiftUI and the play screen is SpriteKit. Bullet movement is computed in a separate Swift package, and the same code lets a bot play every official stage automatically to confirm it can be cleared. Publishing and rankings run on Firebase.
+    The interface is SwiftUI and the play screen is SpriteKit. Bullet movement is computed in a separate Swift package, and the same code lets a bot play every official stage automatically to confirm it can be cleared. Publishing and rankings run on Firebase.
 
-  App support, terms and privacy: Support (https://danmaku-maker.web.app/en/support) / Terms (https://danmaku-maker.web.app/en/terms) / Privacy (https://danmaku-maker.web.app/en/privacy) (pages for the app)
+    App support, terms and privacy: Support (https://danmaku-maker.web.app/en/support) / Terms (https://danmaku-maker.web.app/en/terms) / Privacy (https://danmaku-maker.web.app/en/privacy) (pages for the app)
 
-  Open in the App Store (https://apps.apple.com/app/id6824245206)
+## FAQ
+
+      Where can I get it?On the App Store, for iPhone and iPad. There is no Android version, but there is a free browser trial (https://koshinstudio.com/en/works/danmaku-maker/try/) (no install, no sign-up).
+
+      Do I need to sign in?Not to play. Publishing, liking and reporting stages use Sign in with Apple.
+
+      Are any stages locked behind a purchase?No. Purchases add patterns and looks for building stages. Stages made with paid items can be played by everyone.
+
+## Your bullet hell, played by the world.
+
+    Free to download. You can also try stage building in your browser first.
+
+    Open in the App Store (https://apps.apple.com/app/id6824245206)Try it in your browser (free) (https://koshinstudio.com/en/works/danmaku-maker/try/)
+
+  日本語版 (https://koshinstudio.com/works/danmaku-maker/)
 
 
 ---
@@ -798,26 +1111,72 @@ URL: https://koshinstudio.com/en/works/zentei/
 
 # 1+1=4: Make the Rule
 
-  日本語版 (https://koshinstudio.com/works/zentei/)
+      1+1=4. It looks wrong.
+Make the rule that makes it right.
 
-  1+1=4 looks wrong.
-Write the rule that makes it right.
+      Open in the App Store (https://apps.apple.com/app/id6840276053)Play 60 stages in your browser (free) (https://koshinstudio.com/works/zentei/try/)
+      Free on the App Store, in 7 languages
 
-  A number and logic puzzle for iPhone, free on the App Store. 300 stages, plus a new daily puzzle, in 7 languages.
+  300stages7languages14kinds of conditions
 
-  Open in the App Store (https://apps.apple.com/app/id6840276053) Play 60 stages in your browser (free) (https://koshinstudio.com/works/zentei/try/)
+## One equation is never enough
 
-      Build the rule with two cards
+    A number and logic puzzle. The screen shows equations that are wrong by normal arithmetic. Your job is to make a rule, with cards, that makes all of them true at once.
 
-      One idea makes them all true
+    Free on the App Store for iPhone, with 300 stages and a daily puzzle.
 
-      Ten puzzles, one grade
+## What makes it different
+
+-
+
+### Solve the rule, not the sum
+Pick one blue condition card and one red effect card so that every equation on screen becomes true at once.
+
+-
+
+### 300 stages
+Ten chapters. The first stage is easy for anyone, and later chapters bring multiplication, subtraction and three-number equations.
+
+-
+
+### Daily puzzle
+One new puzzle a day, the same for everyone in the world, with a streak counter.
+
+-
+
+### Rule exam
+Ten puzzles without hints decide your rank. There is also a three-minute challenge.
+
+-
+
+### Works offline
+No sign-up, no login. Every puzzle is inside the app.
+
+    Theequationisnotwrong.
+Theruleis.
 
 ## How to play
 
-  You see a few equations that are false in ordinary arithmetic. Pick one blue condition card and one orange effect card. If the rule they form makes every equation true at once, you solved it.
+- 1
 
-  Take the rule “both numbers match → the answer is 4”:
+### Compare the equations
+Find the ones that are already right and the ones that are not. What the wrong ones share is your clue.
+
+- 2
+
+### Pick two cards
+Choose one condition and one effect to build a rule.
+
+- 3
+
+### Make them all true
+When every equation is true at the same time, you clear the stage. Solved rules collect in your notebook.
+
+## How to play
+
+    You see a few equations that are false in ordinary arithmetic. Pick one blue condition card and one orange effect card. If the rule they form makes every equation true at once, you solved it.
+
+    Take the rule “both numbers match → the answer is 4”:
 
 - 1+1: the numbers match, so the answer is 4
 
@@ -825,7 +1184,7 @@ Write the rule that makes it right.
 
 - 1+3: they don’t match, so calculate normally: 4
 
-  “Any calculation → double the answer” also makes 1+1=4, but it turns 1+3 into 8. One equation is never enough, and that is the puzzle.
+    “Any calculation → double the answer” also makes 1+1=4, but it turns 1+3 into 8. One equation is never enough, and that is the puzzle.
 
 ## Tips for solving
 
@@ -853,29 +1212,25 @@ Write the rule that makes it right.
 
 ## Price and ads
 
-  All 300 stages are free, with ads. You can buy “No ads + unlimited hints” once, or extra hints, inside the app.
+    All 300 stages are free, with ads. You can buy “No ads + unlimited hints” once, or extra hints, inside the app.
 
 ## FAQ
 
-### How can 1+1=4 be true?
+      How can 1+1=4 be true?With ordinary arithmetic, 1+1 is 2. In this game you first decide one rule. If the rule is “both numbers match → the answer is 4”, then 1+1 becomes 4. You solve for the rule, not for the answer.
 
-  With ordinary arithmetic, 1+1 is 2. In this game you first decide one rule. If the rule is “both numbers match → the answer is 4”, then 1+1 becomes 4. You solve for the rule, not for the answer.
+      Do I need to be good at math?No. The numbers are mostly single digits. What matters is comparing the equations and spotting what they share. There are no lives and no waiting.
 
-### Do I need to be good at math?
+      Where can I play?On iPhone through the App Store (free, iOS 15 or later). There is no Android version. You can also play the first 60 stages in your browser.
 
-  No. The numbers are mostly single digits. What matters is comparing the equations and spotting what they share. There are no lives and no waiting.
+      Do I need an account or a connection?No account. Every puzzle is inside the app, so you can play offline (ads and purchases use a connection).
 
-### Where can I play?
+## Make 1+1=4 true.
 
-  On iPhone through the App Store (free, iOS 15 or later). There is no Android version. You can also play the first 60 stages in your browser.
+    The app is free, and you can play 60 stages in your browser without installing it.
 
-### Do I need an account or a connection?
+    Open in the App Store (https://apps.apple.com/app/id6840276053)Play 60 stages in your browser (free) (https://koshinstudio.com/works/zentei/try/)
 
-  No account. Every puzzle is inside the app, so you can play offline (ads and purchases use a connection).
-
-  Support (https://koshinstudio.com/zentei/contact/#en) / Privacy Policy (https://koshinstudio.com/zentei/privacy/)
-
-  Open in the App Store (https://apps.apple.com/app/id6840276053)
+  日本語版 (https://koshinstudio.com/works/zentei/)
 
 
 ---
@@ -1301,9 +1656,9 @@ Each has two sides, and the side you lean to becomes a letter.
 
   Whether the story’s world continues from the lives we live now, or runs on entirely different rules. People who lean R (Realistic) are moved by grounded settings such as school, work and family. People who lean F (Fantasy) get drawn in most by settings that let them forget reality for a while: magic, other worlds, invented civilizations. Neither side is better.
 
-    R — RealisticYou are moved by grounded human drama.
+    R：RealisticYou are moved by grounded human drama.
 
-    F — FantasyYou get fired up by a world far from reality.
+    F：FantasyYou get fired up by a world far from reality.
 
 ## Aftertaste D / H
 
@@ -1311,9 +1666,9 @@ Each has two sides, and the side you lean to becomes a letter.
 
   An axis about how stories end and how intense they get on the way. D (Dark) people can savor merciless turns and a heavy afterglow as part of the work. H (Happy) people want things to pay off in the end, however hard the middle gets. The quiz asks about genre likes such as gore or romance separately; this axis looks at your taste in aftertaste itself.
 
-    D — DarkYou remember stories most when there is no salvation.
+    D：DarkYou remember stories most when there is no salvation.
 
-    H — HappyYou want reversals and a happy finale.
+    H：HappyYou want reversals and a happy finale.
 
 ## Structure & pace C / S
 
@@ -1321,9 +1676,9 @@ Each has two sides, and the side you lean to becomes a letter.
 
   Your taste in how a story is built. C (Foreshadowing) puts weight on small oddities early on that pay off later, and on the fun of solving a setting’s mysteries. S (Pace & momentum) wants to be pulled along by fast developments and episode-by-episode highs rather than fine logic. The difference is whether you watch while thinking ahead, or ride the moment.
 
-    C — ForeshadowingYou love picking up foreshadowing and theorizing.
+    C：ForeshadowingYou love picking up foreshadowing and theorizing.
 
-    S — Pace & momentumYou want to be swept along by momentum and tempo.
+    S：Pace & momentumYou want to be swept along by momentum and tempo.
 
 ## Sub-taste P / A
 
@@ -1331,9 +1686,9 @@ Each has two sides, and the side you lean to becomes a letter.
 
   Your taste in what kind of highlight you want. P (Mind games) enjoys reading what lies beneath words and the maneuvering between characters. A (Action) gets fired up by animation showpieces and powerful fights. In the type code, one letter is given depending on which side your answers lean to on average.
 
-    P — Mind gamesYou like mind games and drama between the lines.
+    P：Mind gamesYou like mind games and drama between the lines.
 
-    A — ActionYou like animation showpieces and powerful battles.
+    A：ActionYou like animation showpieces and powerful battles.
 
 ## Visual vs story V / T
 
@@ -1341,9 +1696,9 @@ Each has two sides, and the side you lean to becomes a letter.
 
   An axis about what draws you to a work. V (Visuals) people come in through color, composition and a sense of direction. T (Story) people will follow a show with plain art if the script is good. The quiz asks about picture quality and era as a separate item, and that is not part of the type code.
 
-    V — VisualsYou get hooked by visuals and directing.
+    V：VisualsYou get hooked by visuals and directing.
 
-    T — StoryYou choose by script and story.
+    T：StoryYou choose by script and story.
 
 ## Viewing style M / L
 
@@ -1351,9 +1706,9 @@ Each has two sides, and the side you lean to becomes a letter.
 
   An axis about viewing habits. M (Deep-dive) people savor one episode at a time and read reactions and analyses afterward. L (Binge) people watch something fun all at once and move on to the next show. It looks at how you watch, not at how heavy the work is.
 
-    M — Deep-diveYou savor one episode at a time, then read every analysis.
+    M：Deep-diveYou savor one episode at a time, then read every analysis.
 
-    L — BingeYou binge what is fun, then move on to the next.
+    L：BingeYou binge what is fun, then move on to the next.
 
 ## About picture quality and era
 

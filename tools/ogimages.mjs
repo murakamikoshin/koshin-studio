@@ -10,7 +10,9 @@ const OUT = SITE_DIR + '/assets/og';
 mkdirSync(OUT, { recursive: true });
 const CHROME = process.env.CHROME || '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
 const logo = readFileSync(SITE_DIR + '/assets/logotype.svg', 'utf8');
-const css = readFileSync(SITE_DIR + '/style.css', 'utf8');
+/* OG_BASE（手元のサーバーの住所）を渡すと、書体（Koshin Sans）をそこから読む。無ければ端末の書体 */
+const css = readFileSync(SITE_DIR + '/style.css', 'utf8')
+  .replace(/url\("\/vendor\//g, 'url("' + (process.env.OG_BASE || '') + '/vendor/');
 
 function pages(dir = SITE_DIR, out = []) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
@@ -34,7 +36,7 @@ const p = await b.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleF
 for (const f of pages()) {
   const html = readFileSync(f, 'utf8');
   const rel = f.slice(SITE_DIR.length);
-  const title = (html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [, ''])[1]
+  const title = (html.match(/<h1(?! class="logo-xl")[^>]*>([\s\S]*?)<\/h1>/) || [, ''])[1]
     .replace(/<[^>]+>/g, '').replace(/&#x([0-9a-f]+);/gi, (m, h) => String.fromCodePoint(parseInt(h, 16)))
     .trim() || 'Koshin Studio';
   const lead = (html.match(/class="lead"[^>]*>([\s\S]*?)<\/p>/) || [, ''])[1]
@@ -49,20 +51,19 @@ for (const f of pages()) {
     html,body{margin:0;width:1200px;height:630px;overflow:hidden}
     .card{width:1200px;height:630px;position:relative;display:flex;flex-direction:column;
       justify-content:center;padding:0 88px;
-      background:radial-gradient(70% 60% at 14% 0%, rgba(47,111,208,.12), transparent 62%),
-        radial-gradient(52% 46% at 90% 20%, rgba(126,200,227,.16), transparent 66%),
-        linear-gradient(170deg,#fdfcf9 0%,#fbfaf7 55%,#f3f1ec 100%),#fbfaf7}
+      background:#fbfaf7}
     .card .ks-logo{width:${home ? 660 : 300}px;margin:0 0 ${home ? 40 : 34}px}
-    .card h1{font-family:var(--mincho);font-size:${home ? 42 : 52}px;letter-spacing:.08em;
-      color:#1b2433;margin:0;line-height:1.4;max-width:960px}
-    .card p{font-family:var(--gothic);font-size:20px;letter-spacing:.08em;color:#4a586c;margin:22px 0 0}
-    .card .bar{width:64px;height:3px;background:linear-gradient(90deg,#2f86c0,#2557b8);margin:26px 0 0}
+    .card h1{font-family:var(--font);font-weight:600;font-size:${home ? 48 : 60}px;letter-spacing:.01em;
+      color:#1b2433;margin:0;line-height:1.25;max-width:1000px}
+    .card p{font-family:var(--font);font-weight:500;font-size:24px;line-height:1.4;color:#4a586c;margin:24px 0 0}
+    .card .bar{width:64px;height:3px;background:#2557b8;border-radius:9999px;margin:32px 0 0}
   </style>
   <div class="card">${logo}
     ${home ? '<h1>なんでも、ひとりで挑戦する。</h1>'
            : `<h1>${title}</h1>${lead ? `<p>${lead}</p>` : ''}`}
     <div class="bar"></div>
   </div>`);
+  await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(320);
   await p.screenshot({ path: OUT + '/' + name, type: 'jpeg', quality: 86 });
   console.log('  ' + name + '  ' + title.slice(0, 24));

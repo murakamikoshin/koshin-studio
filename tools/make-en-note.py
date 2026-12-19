@@ -24,7 +24,7 @@ def make(ja_slug, title, desc, crumb, lead, body):
 {body}
   <p class="note">This is the English version of <a href="/notes/{ja_slug}/" hreflang="ja" lang="ja">the original Japanese article</a>.</p>
 
-  <div class="rule" style="margin:40px 0 22px"></div>
+  <div class="rule"></div>
   <p class="eyebrow">More in English</p>
   <ul class="plain">
     <li><a href="/en/">All English pages</a></li>

@@ -169,6 +169,6 @@
 
   この話に出てくるもの
 
-- 寝返り将棋 (https://koshinstudio.com/works/negaeri-shogi/) — 6×6 の盤で、挟まれた駒が敵に寝返り、出世する将棋
+- 寝返り将棋 (https://koshinstudio.com/works/negaeri-shogi/)：6×6 の盤で、挟まれた駒が敵に寝返り、出世する将棋
 
-- 穴子の記事 (https://koshinstudio.com/notes/anago/) — 同じ、「測る手を用意する」考え方の記録
+- 穴子の記事 (https://koshinstudio.com/notes/anago/)：同じ、「測る手を用意する」考え方の記録

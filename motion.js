@@ -494,3 +494,32 @@
   if (h) for (var v = 0; v < chips.length; v++)
     if (chips[v].getAttribute('data-f') === h) chips[v].click();
 })();
+
+/* ---------- 一言の節（土台 B11） ----------
+   .tagline-reveal の中の .w（語）を、読む順に一つずつ濃くする。
+   画面の 7 割の高さの線を越えた語から点ける。スクロールは requestAnimationFrame で間引く。
+   動きを減らす設定では、最初から全部濃い（CSS 側） */
+(function () {
+  var words = [].slice.call(document.querySelectorAll('.tagline-reveal .w'));
+  if (!words.length) return;
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (calm || !('requestAnimationFrame' in window)) {
+    words.forEach(function (w) { w.classList.add('on'); }); return;
+  }
+  var ticking = false, done = 0;
+  function update() {
+    ticking = false;
+    var line = window.innerHeight * 0.7;
+    /* 同じ行の語は同時に線を越えるので、越えた語にも 70ms ずつ遅れを付けて、一語ずつ点ける */
+    for (var i = done, k = 0; i < words.length; i++, k++) {
+      if (words[i].getBoundingClientRect().top < line) {
+        words[i].style.transitionDelay = (k * 70) + 'ms';
+        words[i].classList.add('on'); done = i + 1;
+      } else break;
+    }
+    if (done >= words.length) window.removeEventListener('scroll', onScroll);
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  update();
+})();

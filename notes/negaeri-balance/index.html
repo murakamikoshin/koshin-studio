@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=d07261d4">
+<link rel="stylesheet" href="/style.css?v=3a5ab799">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="canonical" href="https://koshinstudio.com/notes/negaeri-balance/">
@@ -37,12 +37,13 @@
 <body class="article">
 <canvas id="motes"></canvas>
 
+<a class="skip" href="#main">本文へスキップ</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav><a href="/works/">Works</a><a href="/works/#game">Games</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/calc/">Tools</a><a href="/about/">About</a></nav>
+  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/works/#game" style="--i:1">Games</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/picks/" style="--i:3">Picks</a><a href="/calc/" style="--i:4">Tools</a><a href="/about/" style="--i:5">About</a></nav>
 </div></header>
 
-<main><div class="wrap">
+<main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/notes/">Notes</a><i aria-hidden="true">›</i><span aria-current="page">寝返り将棋のルールを、AI 同士の対局で決めた：効いた 1 つの変更と、壊れた 6 つの案</span></nav>
   <h1>寝返り将棋のルールを、AI 同士の対局で決めた：効いた 1 つの変更と、壊れた 6 つの案</h1>  <div class="rule"></div>
 <!--lang-->
@@ -165,21 +166,22 @@
   <div class="ad-slot" data-slot="footer" hidden></div>
 <!--/ad-->
 
-  <div class="rule" style="margin:40px 0 22px"></div>
+  <div class="rule"></div>
   <p class="eyebrow">この話に出てくるもの</p>
   <ul class="plain">
-    <li><a href="/works/negaeri-shogi/">寝返り将棋</a> — 6×6 の盤で、挟まれた駒が敵に寝返り、出世する将棋</li>
-    <li><a href="/notes/anago/">穴子の記事</a> — 同じ、「測る手を用意する」考え方の記録</li>
+    <li><a href="/works/negaeri-shogi/">寝返り将棋</a>：6×6 の盤で、挟まれた駒が敵に寝返り、出世する将棋</li>
+    <li><a href="/notes/anago/">穴子の記事</a>：同じ、「測る手を用意する」考え方の記録</li>
   </ul>
 
 <!--related-->
-  <div class="rule" style="margin:40px 0 22px"></div>
+  <section class="related">
   <p class="eyebrow">ほかの記録</p>
-  <ul class="plain">
-    <li><a href="/notes/negaeri-online/">オンライン対戦は、端末の言うことを何も信用しない：手・持ち時間・勝敗を、サーバーが決める設計</a> — ログイン無しのオンライン対戦を作った。手の検証をルールエンジンに通す、持ち時間をサーバーだけが持つ、切断は 30 秒待つ、署名つきトークンで名乗りを防ぐ、レーティングは対局前の相手の数字で計算する。コードの実際の値つき。</li>
-    <li><a href="/notes/tcg-store-matching/">店名の照合で起きた4つの取り違え：表記ゆれ・あいまいな地図検索・「同じ応募ページ＝同じ店」・1ページ複数案件</a> — トレカの抽選情報を集めるアプリで、店名の照合が間違えた4つの記録。ヤマダ電機とヤマダデンキの表記ゆれ、地図検索が静岡を返す件、同じ応募ページでも別の店、1つのフォームで6商品。</li>
-    <li><a href="/notes/crawl-monitoring/">巡回と監視の取りこぼしを減らした7つの記録：ページ送り・X 監視・カバー率の測り方・先着の順番待ち</a> — 抽選・先着の情報を集める巡回と監視で、取りこぼしを数えて減らした7つの記録。まとめサイトのページ送り、X 監視の漏れ、カバー率の測り方、監視の間隔と配信、順番待ちページ。</li>
+  <ul class="related-list">
+    <li><a href="/notes/negaeri-online/"><b>オンライン対戦は、端末の言うことを何も信用しない：手・持ち時間・勝敗を、サーバーが決める設計</b><span>ログイン無しのオンライン対戦を作った。手の検証をルールエンジンに通す、持ち時間をサーバーだけが持つ、切断は 30 秒待つ、署名つきトークンで名乗りを防ぐ、レーティングは対局前の相手の数字で計算する。コードの実際の値つき。</span></a></li>
+    <li><a href="/notes/tcg-store-matching/"><b>店名の照合で起きた4つの取り違え：表記ゆれ・あいまいな地図検索・「同じ応募ページ＝同じ店」・1ページ複数案件</b><span>トレカの抽選情報を集めるアプリで、店名の照合が間違えた4つの記録。ヤマダ電機とヤマダデンキの表記ゆれ、地図検索が静岡を返す件、同じ応募ページでも別の店、1つのフォームで6商品。</span></a></li>
+    <li><a href="/notes/crawl-monitoring/"><b>巡回と監視の取りこぼしを減らした7つの記録：ページ送り・X 監視・カバー率の測り方・先着の順番待ち</b><span>抽選・先着の情報を集める巡回と監視で、取りこぼしを数えて減らした7つの記録。まとめサイトのページ送り、X 監視の漏れ、カバー率の測り方、監視の間隔と配信、順番待ちページ。</span></a></li>
   </ul>
+  </section>
 <!--/related-->
 
 <!--comments-->
@@ -200,6 +202,6 @@
   <div class="sns-row"></div>
   <nav><a href="/picks/">Picks</a><a href="/calc/">Tools</a><a href="/about/">運営者情報</a><a href="/about/#contact">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
-<script src="/motion.js?v=1e7447ec" defer></script>
+<script src="/motion.js?v=b21600a7" defer></script>
 </body>
 </html>

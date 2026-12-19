@@ -10,6 +10,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 
 const here = import.meta.dirname;
+const ICONS = JSON.parse(readFileSync(here + '/data/icons.json', 'utf8'));
 
 /* 公開先。独自ドメインを繋いだら data/site.json の url を書き換える。
    canonical・og・sitemap・feed・構造化データが全部ここを見ているので、
@@ -133,9 +134,9 @@ writeFileSync(here + '/works/index.html',
   <h1>Works</h1>
   <div class="rule"></div>
   <p class="lead">作ったものの一覧です。</p>
-  <p class="rv">ブラウザですぐ遊べるゲームが ${works.filter((w) => w.kind === 'game' && w.play).length} つ、診断が ${works.filter((w) => w.kind === 'app' && w.play).length} つ、iPhone のアプリが ${works.filter((w) => !w.play).length} つあります。ブラウザのものは、登録なしで始められます（iPhone のアプリは、App Store から入れます）。それぞれのページに、<strong>遊び方、仕組み、預かる情報、まだ確かめていないこと</strong>を書いています。</p>
+  <p class="rv">ブラウザですぐ遊べるゲームが ${works.filter((w) => w.kind === 'game' && w.play).length} つ、診断が ${works.filter((w) => w.kind === 'app' && w.play).length} つ、iPhone のアプリが ${works.filter((w) => !w.play && w.status === '公開中').length} つ（ほかに配信を終えたものが ${works.filter((w) => w.status === '配信終了').length} つ）あります。ブラウザのものは、登録なしで始められます（iPhone のアプリは、App Store から入れます）。それぞれのページに、<strong>遊び方、仕組み、預かる情報、まだ確かめていないこと</strong>を書いています。</p>
   <ul class="rv">
-${works.map((w) => `    <li><a href="/works/${w.slug}/"><strong>${esc(w.title)}</strong></a> — ${esc(w.blurb.split('。')[0])}。</li>`).join('\n')}
+${works.map((w) => `    <li><a href="/works/${w.slug}/"><strong>${esc(w.title)}</strong></a>：${esc(w.blurb.split('。')[0])}。</li>`).join('\n')}
   </ul>
   <p class="rv">作り方や、測ったことの記録は、<a href="/notes/">Notes</a> にあります。たとえば、<a href="/notes/negaeri-balance/">寝返り将棋のルールを AI 同士の対局で決めた記録</a>や、<a href="/notes/stopwatch-rank/">10 秒ゲームのランキングを公平にした記録</a>です。</p>
 
@@ -188,7 +189,7 @@ const flip = (t, i) => {
 };
 const opposite = (t) => typeByCode[codeOf(t.letters.map((x, i) =>
   (x === animeAxes[i].pos.l ? animeAxes[i].neg.l : animeAxes[i].pos.l)))];
-const ctaBtn = (label) => `<p class="rv" style="margin-top:30px"><a class="btn" data-play="shindananime" href="${APP}">${label}</a><a class="btn ghost" href="/works/shindananime/">この診断について</a></p>`;
+const ctaBtn = (label) => `<p class="rv" style="margin-top:var(--s-400)"><a class="btn" data-play="shindananime" href="${APP}">${label}</a><a class="btn ghost" href="/works/shindananime/">この診断について</a></p>`;
 const typeChip = (t) => `<a class="type-chip" href="${typeUrl(t.code)}"><b>${t.code}</b><span>${esc(t.nickname)}${typeof t.count === 'number' ? `・${t.count.toLocaleString('ja-JP')}作` : ''}</span></a>`;
 
 /* タイプ別ページも検索に載せる（以前は note が入るまで noindex にしていたが、やめた） */
@@ -300,7 +301,7 @@ writeAnime('/anime/guide/index.html',
 ${guideFaq.map((f) => `  <h3>${esc(f.q)}</h3>\n  <p class="rv">${esc(f.a)}</p>`).join('\n')}
   ${ctaBtn('ガチアニメ診断をはじめる（無料・1分）')}
 
-  <p class="rv" style="margin-top:34px">続けて読む：<a href="/anime/axes/">6つの軸</a> ／ <a href="/anime/types/">64タイプの一覧</a> ／ <a href="/anime/">診断ガイドの入り口</a></p>
+  <p class="rv" style="margin-top:var(--s-400)">続けて読む：<a href="/anime/axes/">6つの軸</a> ／ <a href="/anime/types/">64タイプの一覧</a> ／ <a href="/anime/">診断ガイドの入り口</a></p>
 </div></main>` + foot);
 
 /* 6 軸の解説 */
@@ -316,8 +317,8 @@ ${animeAxes.map((a) => `
   <p class="rv"><em>${esc(a.ask)}</em></p>
   <p class="rv">${esc(a.body)}</p>
   <div class="axis-sides rv">
-    <div><b>${a.pos.l} — ${esc(a.pos.name)}</b><p>${esc(a.pos.desc)}</p></div>
-    <div><b>${a.neg.l} — ${esc(a.neg.name)}</b><p>${esc(a.neg.desc)}</p></div>
+    <div><b>${a.pos.l}：${esc(a.pos.name)}</b><p>${esc(a.pos.desc)}</p></div>
+    <div><b>${a.neg.l}：${esc(a.neg.name)}</b><p>${esc(a.neg.desc)}</p></div>
   </div>`).join('\n')}
 
   <h2 class="rv">画質・年代の好みについて</h2>
@@ -497,7 +498,7 @@ writeFileSync(here + '/notes/index.html',
 `<main><div class="wrap">
   <h1>Notes</h1>
   <div class="rule"></div>
-  <p class="lead">作りながら考えたことの記録。<br>勘で直す前に、まず測る——という話が多いです。</p>
+  <p class="lead">作りながら考えたことの記録。<br>勘で直す前に、まず測る。そういう話が多いです。</p>
   <p class="rv">実際の作業の記録（コミットと、手元で測った数字）から書いています。作品ごとに、まとめました。</p>
   <h2 class="rv" id="themes">テーマ別に読む</h2>
   <p class="rv">本数が多いので、はじめての方は、次のテーマから選ぶと読みやすいです。</p>
@@ -531,7 +532,7 @@ writeFileSync(here + '/picks/index.html',
   <ul class="notes">
 ${picks.map(noteRow).join('\n')}
   </ul>
-  <p class="rv" style="margin-top:26px"><a class="btn ghost" href="/calc/">計算機（Tools）を見る</a></p>
+  <p class="rv" style="margin-top:var(--s-300)"><a class="btn ghost" href="/calc/">計算機（Tools）を見る</a></p>
 </div></main>` + foot);
 
 const tools = [
@@ -666,7 +667,7 @@ const enNick = (t) => animeEn.nick.fixed[t.code] || [animeEn.nick.wm[t.letters[0
   animeEn.nick.st[t.letters[2] + t.letters[3]], animeEn.nick.vw[t.letters[4] + t.letters[5]]].join(' ');
 const enSide = (t, i) => (t.letters[i] === animeEn.axes[i].pos.l ? animeEn.axes[i].pos : animeEn.axes[i].neg);
 const EN_APP = '/app/shindananime/en/';
-const enCta = (label) => `<p class="rv" style="margin-top:30px"><a class="btn" data-play="shindananime" href="${EN_APP}">${label}</a><a class="btn ghost" href="/en/works/shindananime/" hreflang="en" lang="en">About this quiz</a></p>`;
+const enCta = (label) => `<p class="rv" style="margin-top:var(--s-400)"><a class="btn" data-play="shindananime" href="${EN_APP}">${label}</a><a class="btn ghost" href="/en/works/shindananime/" hreflang="en" lang="en">About this quiz</a></p>`;
 const enChip = (t) => `<span class="type-chip"><b>${t.code}</b><span>${esc(enNick(t))}</span></span>`;
 const enAnimeCrumb = (here) => `<nav class="crumbs" aria-label="You are here"><a href="/en/">Koshin Studio</a><i aria-hidden="true">›</i>${here === 'Guide' ? '' : '<a href="/en/anime/">Anime Type Quiz guide</a><i aria-hidden="true">›</i>'}<span aria-current="page">${esc(here === 'Guide' ? 'Anime Type Quiz guide' : here)}</span></nav>`;
 
@@ -762,7 +763,7 @@ enPage('/en/anime/guide/', 'How to choose an anime quiz that finds shows you wil
   <h2 class="rv">FAQ</h2>
 ${enGuideFaq.map((f) => `  <h3>${esc(f.q)}</h3>\n  <p class="rv">${esc(f.a)}</p>`).join('\n')}
   ${enCta('Take the Anime Type Quiz (free, 1 minute)')}
-  <p class="rv" style="margin-top:34px">Read next: <a href="/en/anime/axes/" hreflang="en" lang="en">the six axes</a> / <a href="/en/anime/types/" hreflang="en" lang="en">all 64 types</a> / <a href="/en/anime/" hreflang="en" lang="en">guide home</a></p>
+  <p class="rv" style="margin-top:var(--s-400)">Read next: <a href="/en/anime/axes/" hreflang="en" lang="en">the six axes</a> / <a href="/en/anime/types/" hreflang="en" lang="en">all 64 types</a> / <a href="/en/anime/" hreflang="en" lang="en">guide home</a></p>
   <p class="note">The quiz’s anime titles appear in English where an English title could be matched; otherwise in Japanese.</p>
 </div></main>`);
 
@@ -778,8 +779,8 @@ ${animeEn.axes.map((a) => `
   <p class="rv"><em>${esc(a.ask)}</em></p>
   <p class="rv">${esc(a.body)}</p>
   <div class="axis-sides rv">
-    <div><b>${a.pos.l} — ${esc(a.pos.name)}</b><p>${esc(a.pos.desc)}.</p></div>
-    <div><b>${a.neg.l} — ${esc(a.neg.name)}</b><p>${esc(a.neg.desc)}.</p></div>
+    <div><b>${a.pos.l}：${esc(a.pos.name)}</b><p>${esc(a.pos.desc)}.</p></div>
+    <div><b>${a.neg.l}：${esc(a.neg.name)}</b><p>${esc(a.neg.desc)}.</p></div>
   </div>`).join('\n')}
 
   <h2 class="rv">About picture quality and era</h2>
@@ -970,6 +971,17 @@ const ogForPair = (relEn, relJa) => {
   return /\/og_en_|\/og_[a-z]{2}_/.test(own) ? own : ogFor(relJa);
 };
 
+/* 作品ページ（LP）の「よくある質問」：画面の <details> から FAQPage を作る（目に見える文と同じ） */
+function faqFromDetails(file) {
+  const src = readFileSync(file, 'utf8');
+  const box = src.match(/<div class="faq">([\s\S]*?)<\/div>\s*<\/section>/);
+  if (!box) return [];
+  const plain = (t) => t.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  const qa = [...box[1].matchAll(/<summary>([\s\S]*?)<\/summary>\s*<div class="a">([\s\S]*?)<\/div>/g)]
+    .map((m) => ({ '@type': 'Question', name: plain(m[1]), acceptedAnswer: { '@type': 'Answer', text: plain(m[2]) } }));
+  return qa.length ? [{ '@type': 'FAQPage', mainEntity: qa }] : [];
+}
+
 function ldFor(file, url) {
   const rel = file.slice(here.length);
   const page = (name) => ({ '@type': 'WebPage', name: name, url: url,
@@ -1050,7 +1062,7 @@ function ldFor(file, url) {
       crumbs([['Koshin Studio', '/'], ['Works', '/works/'], [w.title, w.url]]),
       /* よくある質問。ページの目に見える内容と揃っているものだけ書く
          （works.json の faq がそのまま本文にも出る） */
-      ...(w.faq && w.faq.length ? [{
+      ...(faqFromDetails(file).length ? faqFromDetails(file) : w.faq && w.faq.length ? [{
         '@type': 'FAQPage',
         mainEntity: w.faq.map((f) => ({
           '@type': 'Question', name: f.q,
@@ -1140,6 +1152,7 @@ function ldFor(file, url) {
           author: { '@id': SITE + '#studio' }, publisher: { '@id': SITE + '#studio' },
           offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' } },
         crumbs([['Koshin Studio', '/en/'], ['Works', '/en/works/'], [ep.title, ep.en]]),
+        ...faqFromDetails(file),
       ];
     }
     const pg = page(ep.title); pg.inLanguage = 'en';
@@ -1263,12 +1276,28 @@ for (const file of pages) {
   const rel = file.slice(here.length);
   let html = readFileSync(file, 'utf8');
   /* 脚の SNS 欄と、広告の枠を差し替える（data/site.json が元） */
-  html = html.replace(/<header class="site"><div class="wrap">\s*<a class="logo" href="\/(?:en\/)?">(?:<img[^>]*>)?Koshin Studio<\/a>\s*<nav>[\s\S]*?<\/nav>/,
-    /* 英語の頁の見出しの行は、英語の頁へ繋ぐ（日本語の一覧へ飛ばさない）。
-       Picks は日本の店の紹介なので、英語の頁には出さない */
-    (rel.startsWith('/en/')
-      ? '<header class="site"><div class="wrap">\n  <a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg" alt="" width="28" height="28">Koshin Studio</a>\n  <nav><a href="/en/works/">Works</a><a href="/en/works/#game">Games</a><a href="/en/notes/">Notes</a><a href="/en/calc/">Tools</a><a href="/en/about/">About</a><a href="/" hreflang="ja" lang="ja">日本語</a></nav>'
-      : '<header class="site"><div class="wrap">\n  <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg" alt="" width="28" height="28">Koshin Studio</a>\n  <nav><a href="/works/">Works</a><a href="/works/#game">Games</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/calc/">Tools</a><a href="/about/">About</a></nav>'));
+  /* 帯（ナビゲーション）。いまいる場所に aria-current を付け、品書きの項目には
+     順番（--i）を持たせる（スマホで開いたとき、上から順に少しずつ遅れて現れる）。
+     本文へ飛ぶリンク（キーボードで最初に止まる）も、帯の前に置く */
+  {
+    const en = rel.startsWith('/en/');
+    const items = en
+      ? [['/en/works/', 'Works'], ['/en/works/#game', 'Games'], ['/en/notes/', 'Notes'], ['/en/calc/', 'Tools'], ['/en/about/', 'About'], ['/', '日本語', 'ja']]
+      : [['/works/', 'Works'], ['/works/#game', 'Games'], ['/notes/', 'Notes'], ['/picks/', 'Picks'], ['/calc/', 'Tools'], ['/about/', 'About']];
+    const atPath = rel.replace(/index\.html$/, "");
+    const cur = (href) => !href.includes('#') && href !== '/' && href !== '/en/' && atPath.startsWith(href);
+    const nav = items.map(([href, label, lang], i) =>
+      `<a href="${href}"${lang ? ` hreflang="${lang}" lang="${lang}"` : ''}${cur(href) ? ' aria-current="page"' : ''} style="--i:${i}">${label}</a>`).join('');
+    const skip = `<a class="skip" href="#main">${en ? 'Skip to content' : '本文へスキップ'}</a>\n`;
+    html = html.replace(/(?:<a class="skip" href="#main">[^<]*<\/a>\n)?<header class="site"><div class="wrap">\s*<a class="logo" href="\/(?:en\/)?">(?:<img[^>]*>)?Koshin Studio<\/a>\s*<nav[^>]*>[\s\S]*?<\/nav>/,
+      skip + `<header class="site"><div class="wrap">\n  <a class="logo" href="${en ? '/en/' : '/'}"><img class="logo-mark" src="/favicon.svg" alt="" width="28" height="28">Koshin Studio</a>\n  <nav aria-label="${en ? 'Main' : 'メイン'}">${nav}</nav>`);
+    /* 本文へ飛ぶ先 */
+    if (!/<main[^>]*\bid=/.test(html)) html = html.replace(/<main(\s|>)/, '<main id="main"$1');
+  }
+  /* アイコン（Phosphor、MIT）。頁には <svg class="ico" data-ico="名前"></svg> とだけ書けば、
+     中身はここが入れる（組み直しても同じ形になる） */
+  html = html.replace(/<svg class="ico" data-ico="([a-z0-9-]+)"[^>]*>[\s\S]*?<\/svg>/g, (m, n) =>
+    ICONS[n] ? `<svg class="ico" data-ico="${n}" viewBox="0 0 256 256" aria-hidden="true" focusable="false">${ICONS[n]}</svg>` : m);
   /* 英語の頁は、脚が空のまま作られていた（プライバシーも連絡先も、たどれなかった）。入れる */
   html = html.replace('<footer class="site"><div class="wrap"></div></footer>',
     '<footer class="site"><div class="wrap">\n  <span>© 2026 Koshin Studio</span>\n  <nav><a href="/en/" hreflang="en" lang="en">English</a><a href="/en/works/" hreflang="en" lang="en">Works</a><a href="/en/about/" hreflang="en" lang="en">About</a><a href="/en/about/#contact" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a><a href="/" hreflang="ja" lang="ja">日本語</a></nav>\n</div></footer>');
@@ -1532,8 +1561,8 @@ for (const file of pages) {
      「この作品の記録」を入れる。印の間は組むたびに作り直すので、増えない */
   html = html.replace(/\n?<!--related-->[\s\S]*?<!--\/related-->\n?/g, '');
   const relBlock = (title, list) => !list.length ? '' :
-    `\n<!--related-->\n  <div class="rule" style="margin:40px 0 22px"></div>\n  <p class="eyebrow">${title}</p>\n`
-    + `  <ul class="plain">\n${list.map((n) => `    <li><a href="${n.url}">${esc(n.title)}</a> — ${esc(n.blurb)}</li>`).join('\n')}\n  </ul>\n<!--/related-->\n`;
+    `\n<!--related-->\n  <section class="related">\n  <p class="eyebrow">${title}</p>\n`
+    + `  <ul class="related-list">\n${list.map((n) => `    <li><a href="${n.url}"><b>${esc(n.title)}</b><span>${esc(n.blurb)}</span></a></li>`).join('\n')}\n  </ul>\n  </section>\n<!--/related-->\n`;
   const rn = rel.match(/^\/notes\/([^/]+)\/index\.html$/);
   const rw = rel.match(/^\/works\/([^/]+)\/index\.html$/);
   let relHtml = '';

@@ -1,0 +1,272 @@
+{
+ "ja": {
+  "name": "すし積む",
+  "lead": "シャリから始めて、同じネタ同士をぶつけて育てる落ち物パズル。<br>行き着く先は、金のすし桶。",
+  "cta": [
+   {
+    "label": "遊ぶ（無料）",
+    "href": "/play/sushitsumu/",
+    "play": "sushitsumu",
+    "primary": true,
+    "icon": "play"
+   },
+   {
+    "label": "遊び方をくわしく",
+    "href": "/works/sushitsumu/guide",
+    "primary": false
+   }
+  ],
+  "media": {
+   "type": "phones",
+   "imgs": [
+    {
+     "src": "/assets/shots/desktop",
+     "w": 1200,
+     "h": 831,
+     "alt": "パソコンで遊んだところ。桶の左に得点、右に番付の柱が常に出ている"
+    },
+    {
+     "src": "/assets/shots/title",
+     "w": 560,
+     "h": 844,
+     "alt": "すし積むの表紙。「すし積む」の題字の下に「遊ぶ」の札が並ぶ"
+    },
+    {
+     "src": "/assets/shots/play",
+     "w": 560,
+     "h": 1212,
+     "alt": "遊んでいるところ。桶の中に寿司が積み上がり、上には次のネタが待っている"
+    }
+   ]
+  },
+  "stats": [
+   {
+    "n": "11",
+    "label": "段のネタ"
+   },
+   {
+    "n": "14",
+    "label": "言語"
+   },
+   {
+    "n": "300",
+    "label": "戦を自動で検証"
+   }
+  ],
+  "sections": [
+   {
+    "h": "作りについて",
+    "html": [
+     "<p>全体が <strong>HTML ファイル一枚</strong>です。物理演算に <a href=\"https://brm.io/matter-js/\" rel=\"noopener\">Matter.js</a> を使い、寿司の絵は画像ではなく Canvas に毎回描いています。番付は Cloudflare Workers と D1 で動いていて、送られてきた手順を向こうで検算してから並べています。</p>",
+     "<p>釣り合いの調整は、自動で遊ばせて数字を取ってから決めました。その話は<a href=\"/notes/anago/\">開発の記録</a>に書いています。</p>"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "無料ですか？",
+    "a": "無料です。導入も、登録も要りません。ブラウザだけで遊べます。"
+   },
+   {
+    "q": "どの言語で遊べますか？",
+    "a": "日本語・英語・スペイン語・ポルトガル語・フランス語・ドイツ語・イタリア語・ポーランド語・トルコ語・ロシア語・インドネシア語・ベトナム語・韓国語・中国語の十四言語です。"
+   },
+   {
+    "q": "番付の点が、普通に遊んだときと違うのはなぜですか？",
+    "a": "お品書きは点の出方が普通の遊び方の 1.6 倍ほどになるので、番付は別枠にしています。"
+   },
+   {
+    "q": "ガリって何ですか？",
+    "a": "二十回に一度くらい、ネタの代わりに来ます。触れたネタをひとつ消します。"
+   }
+  ],
+  "title": "すし積む｜スイカゲーム風の寿司パズル。合体させて金の桶をめざす（無料・ブラウザ）",
+  "description": "シャリから始めて同じネタをぶつけて育てる、江戸前の無料の落ち物パズル（寿司マージゲーム）。ブラウザだけで遊べて、14 言語対応、オンライン番付つき。",
+  "proof": "無料・登録なし・14言語に対応",
+  "proofIcon": "translate",
+  "feats": [
+   {
+    "icon": "bowl-food",
+    "h": "11段のネタを上る",
+    "p": "シャリが玉子に、玉子がエビに、エビがサーモンに。同じネタ同士が触れると、ひとつ上のネタに変わります。"
+   },
+   {
+    "icon": "lightning",
+    "h": "連鎖で点が跳ねる",
+    "p": "合体で生まれたネタが、間を置かずさらに合体すると「連鎖」。五つ繋がれば「大連鎖」です。"
+   },
+   {
+    "icon": "ranking",
+    "h": "番付（オンラインランキング）",
+    "p": "その日の上位と、通算の上位。送られてきた手順を、向こうで検算してから並べています。"
+   },
+   {
+    "icon": "list-checks",
+    "h": "お品書きと寿司図鑑",
+    "p": "大将の注文どおりに作るとボーナス。作れたネタは図鑑に姿が出ます（全十二種、ガリを含む）。"
+   }
+  ],
+  "tagline": [
+   "どこに",
+   "落とすかを、",
+   "\n",
+   "毎回",
+   "選ぶ。"
+  ],
+  "steps": [
+   {
+    "h": "シャリを落とす",
+    "p": "スマートフォンは指でなぞって位置を決め、離すと落ちます。パソコンは左右キーとスペースでも。"
+   },
+   {
+    "h": "同じネタをぶつける",
+    "p": "触れたネタは、ひとつ上のネタに。大きいネタほど場所を取るので、後先を考えて積みます。"
+   },
+   {
+    "h": "金のすし桶を目指す",
+    "p": "桶からあふれたら、しまい。積み間違えたときは、ときどき来るガリが逃げ道です。"
+   }
+  ],
+  "final": {
+   "h": "金のすし桶まで、積み上げろ。",
+   "p": "無料で、ブラウザだけで遊べます。"
+  },
+  "about": {
+   "h": "同じネタ同士で、ひとつ上へ",
+   "p": [
+    "桶の上からシャリを落とします。同じネタ同士が触れると、ひとつ上のネタに変わる。シャリが玉子に、玉子がエビに、エビがサーモンに。そうやって十一段を上っていきます。",
+    "桶からあふれたら、しまい。ただそれだけの遊びですが、<strong>大きいネタほど場所を取る</strong>ので、後先を考えずに積むとすぐ行き詰まります。どこに落とすかを毎回選ぶ、その積み重ねです。",
+    "合体で生まれたネタが、間を置かずさらに合体すると「連鎖」。五つ繋がれば「大連鎖」で、点が跳ねます。"
+   ]
+  }
+ },
+ "en": {
+  "name": "Sushi Stack",
+  "lead": "Start with rice, merge matching toppings, and climb the tiers.<br>The goal is a golden sushi tub.",
+  "cta": [
+   {
+    "label": "Play now (free)",
+    "href": "/play/sushitsumu/",
+    "play": "sushitsumu",
+    "primary": true,
+    "icon": "play"
+   }
+  ],
+  "media": {
+   "type": "phones",
+   "imgs": [
+    {
+     "src": "/assets/shots/desktop",
+     "w": 1200,
+     "h": 831,
+     "alt": "Playing on a computer: the score is shown to the left of the tub and the ranking column to the right"
+    },
+    {
+     "src": "/assets/shots/title",
+     "w": 560,
+     "h": 844,
+     "alt": "The title screen of Sushi Stack with a Play button under the title"
+    },
+    {
+     "src": "/assets/shots/play",
+     "w": 560,
+     "h": 1212,
+     "alt": "Mid-game: sushi piled up in the tub and the next piece waiting above"
+    }
+   ]
+  },
+  "stats": [
+   {
+    "n": "11",
+    "label": "tiers of toppings"
+   },
+   {
+    "n": "14",
+    "label": "languages"
+   },
+   {
+    "n": "300",
+    "label": "games verified by auto-play"
+   }
+  ],
+  "sections": [
+   {
+    "h": "How it is made",
+    "html": [
+     "<p>The whole thing is <strong>one HTML file</strong>. It uses <a href=\"https://brm.io/matter-js/\" rel=\"noopener\">Matter.js</a> for physics, and the sushi is drawn on a Canvas every time rather than shown as images. The ranking runs on Cloudflare Workers and D1, and the server re-verifies the sequence of moves it receives before ranking it.</p>",
+     "<p>The balance was tuned by letting the game play itself and taking numbers first. That story is in <a href=\"/en/notes/anago/\" hreflang=\"en\" lang=\"en\">the development log</a>.</p>"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Is it free?",
+    "a": "Yes. No install and no sign-up. It runs in your browser."
+   },
+   {
+    "q": "Which languages are supported?",
+    "a": "Fourteen, including English, Japanese, Spanish, Portuguese, French, German and Korean."
+   }
+  ],
+  "title": "Sushi Stack — a free Suika-style (Watermelon Game) sushi merge puzzle | Koshin Studio",
+  "description": "Sushi Stack is a free browser merge puzzle. Drop rice, merge matching toppings up 11 tiers to the golden sushi tub. Online ranking, 14 languages, no sign-up.",
+  "proof": "Free, no sign-up, in 14 languages",
+  "proofIcon": "translate",
+  "feats": [
+   {
+    "icon": "bowl-food",
+    "h": "Eleven tiers of toppings",
+    "p": "Rice becomes egg, egg becomes shrimp, shrimp becomes salmon. Two matching pieces that touch turn into the next tier."
+   },
+   {
+    "icon": "lightning",
+    "h": "Chains send the score up",
+    "p": "When a newly merged piece merges again right away, that is a chain. Five in a row is a big chain."
+   },
+   {
+    "icon": "ranking",
+    "h": "Online rankings",
+    "p": "Daily and all-time top scores. Every submitted run is replayed and checked on the server before it is listed."
+   },
+   {
+    "icon": "list-checks",
+    "h": "Orders and a sushi book",
+    "p": "Fill the chef’s orders for a bonus, and fill in the sushi book as you make each piece."
+   }
+  ],
+  "tagline": [
+   "Every",
+   "drop",
+   "is",
+   "\n",
+   "a",
+   "choice."
+  ],
+  "steps": [
+   {
+    "h": "Drop the rice",
+    "p": "On a phone, slide your finger to aim and lift to drop. On a computer, use the arrow keys and space."
+   },
+   {
+    "h": "Merge matching pieces",
+    "p": "Bigger pieces take more room, so think ahead about where each one lands."
+   },
+   {
+    "h": "Reach the golden tub",
+    "p": "If the tub overflows, the game is over. The pickled ginger that shows up now and then is your way out."
+   }
+  ],
+  "final": {
+   "h": "Stack it all the way to the golden tub.",
+   "p": "Free, right in your browser."
+  },
+  "about": {
+   "h": "Match two, climb one tier",
+   "p": [
+    "You drop pieces of rice into a tub from above. When two of the same topping touch, they become the next topping up: rice becomes egg, egg becomes shrimp, shrimp becomes salmon, and so on, up 11 tiers.",
+    "You lose when the tub overflows. It is that simple, but <strong>bigger toppings take more room</strong>, so stacking without thinking ahead gets you stuck quickly. Each time you choose where to drop, and it adds up.",
+    "When a merge produces a topping that immediately merges again, that is a “chain.” Five in a row is a “big chain,” and the score jumps."
+   ]
+  }
+ }
+}

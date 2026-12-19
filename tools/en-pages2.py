@@ -79,9 +79,9 @@ main = '''<main><div class="wrap">
   <p>The whole thing is <strong>one HTML file</strong>. It uses <a href="https://brm.io/matter-js/" rel="noopener">Matter.js</a> for physics, and the sushi is drawn on a Canvas every time rather than shown as images. The ranking runs on Cloudflare Workers and D1, and the server re-verifies the sequence of moves it receives before ranking it.</p>
   <p>The balance was tuned by letting the game play itself and taking numbers first. That story is in <a href="/en/notes/anago/" hreflang="en" lang="en">the development log</a>.</p>
 
-  <p style="margin-top:40px"><a class="btn" data-play="sushitsumu" href="/play/sushitsumu/">Play now</a></p>
+  <p style="margin-top:var(--s-500)"><a class="btn" data-play="sushitsumu" href="/play/sushitsumu/">Play now</a></p>
 
-  <div class="rule" style="margin:40px 0 22px"></div>
+  <div class="rule"></div>
   <p class="eyebrow">Development logs for this game</p>
   <ul class="plain">
     <li><a href="/en/notes/anago/" hreflang="en" lang="en">The conger eel was too big: finding why the last piece was out of reach</a></li>
@@ -146,9 +146,9 @@ main = '''<main><div class="wrap">
   <p>The whole thing is <strong>one HTML file</strong> with zero external libraries. The digits are drawn as SVG polygons in a seven-segment shape, so it depends on no font either. The sound effects use no audio files and are generated on the spot.</p>
   <p>The stop time is taken from <code>event.timeStamp</code> of <code>pointerdown</code>, because waiting for <code>click</code> adds extra delay. Your records stay in your device, per mode.</p>
 
-  <p style="margin-top:40px"><a class="btn" data-play="stopwatch10" href="/play/stopwatch10/">Play now</a></p>
+  <p style="margin-top:var(--s-500)"><a class="btn" data-play="stopwatch10" href="/play/stopwatch10/">Play now</a></p>
 
-  <div class="rule" style="margin:40px 0 22px"></div>
+  <div class="rule"></div>
   <p class="eyebrow">Development log for this game</p>
   <ul class="plain">
     <li><a href="/en/notes/stopwatch-rank/" hreflang="en" lang="en">Making a 10-second stopwatch ranking fair: 3 decimals, ties and write counts</a></li>

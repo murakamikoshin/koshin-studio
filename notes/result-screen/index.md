@@ -71,8 +71,8 @@
 
   この話に出てくるもの
 
-- ガチアニメ診断（作品ページ） (https://koshinstudio.com/works/shindananime/) — 何を作ったのか、画面と数字で
+- ガチアニメ診断（作品ページ） (https://koshinstudio.com/works/shindananime/)：何を作ったのか、画面と数字で
 
-- 「82%より80%が選ばれる」 (https://koshinstudio.com/notes/match-percent/) — 結果画面の数字が食い違っていた、別の記録
+- 「82%より80%が選ばれる」 (https://koshinstudio.com/notes/match-percent/)：結果画面の数字が食い違っていた、別の記録
 
   診断する (https://koshinstudio.com/app/shindananime/)作品ページへ (https://koshinstudio.com/works/shindananime/)

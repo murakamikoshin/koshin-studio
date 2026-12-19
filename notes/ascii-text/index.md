@@ -55,8 +55,8 @@
 
   この話に出てくるもの
 
-- すし積む（作品ページ） (https://koshinstudio.com/works/sushitsumu/) — 落ち物パズルのゲーム
+- すし積む（作品ページ） (https://koshinstudio.com/works/sushitsumu/)：落ち物パズルのゲーム
 
-- CrazyGames に落ちた (https://koshinstudio.com/notes/crazygames/) — 同じポータルの、別の記録
+- CrazyGames に落ちた (https://koshinstudio.com/notes/crazygames/)：同じポータルの、別の記録
 
   遊ぶ (https://koshinstudio.com/play/sushitsumu/)作品ページへ (https://koshinstudio.com/works/sushitsumu/)

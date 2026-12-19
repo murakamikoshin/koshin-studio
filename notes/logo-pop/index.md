@@ -75,6 +75,6 @@ Koshin Studio 開発の記録 ／ 2026年10月
 
   この話に出てくるもの
 
-- 手元では動くのに、配ると壊れる (https://koshinstudio.com/notes/deploy-gotchas/) — このサイトの、別の記録
+- 手元では動くのに、配ると壊れる (https://koshinstudio.com/notes/deploy-gotchas/)：このサイトの、別の記録
 
-- アプリを完全に終了すると、サインインが消えた (https://koshinstudio.com/notes/apple-signin/) — 「終わったあとの状態」に出る問題の、別の記録
+- アプリを完全に終了すると、サインインが消えた (https://koshinstudio.com/notes/apple-signin/)：「終わったあとの状態」に出る問題の、別の記録

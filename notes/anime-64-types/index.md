@@ -174,12 +174,12 @@
 
   この話に出てくるもの
 
-- 64タイプの一覧 (https://koshinstudio.com/anime/types/) — タイプごとの作品数
+- 64タイプの一覧 (https://koshinstudio.com/anime/types/)：タイプごとの作品数
 
-- 6つの軸 (https://koshinstudio.com/anime/axes/) — 診断が測っているもの
+- 6つの軸 (https://koshinstudio.com/anime/axes/)：診断が測っているもの
 
-- 16,177作から6,091作へ (https://koshinstudio.com/notes/anime-db/) — データベースの作り方と偏り
+- 16,177作から6,091作へ (https://koshinstudio.com/notes/anime-db/)：データベースの作り方と偏り
 
-- ガチアニメ診断（作品ページ） (https://koshinstudio.com/works/shindananime/) — 何を作ったのか、画面と数字で
+- ガチアニメ診断（作品ページ） (https://koshinstudio.com/works/shindananime/)：何を作ったのか、画面と数字で
 
   診断する (https://koshinstudio.com/app/shindananime/)作品ページへ (https://koshinstudio.com/works/shindananime/)

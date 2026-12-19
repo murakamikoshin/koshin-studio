@@ -75,8 +75,8 @@ len(s.split('\n'))    # 1
 
   この話に出てくるもの
 
-- ガチアニメ診断（作品ページ） (https://koshinstudio.com/works/shindananime/) — 何を作ったのか、画面と数字で
+- ガチアニメ診断（作品ページ） (https://koshinstudio.com/works/shindananime/)：何を作ったのか、画面と数字で
 
-- 診断を12問にしたら、結果はどこまで変わるのか (https://koshinstudio.com/notes/shindan12/) — 同じ診断の、別の記録
+- 診断を12問にしたら、結果はどこまで変わるのか (https://koshinstudio.com/notes/shindan12/)：同じ診断の、別の記録
 
   診断する (https://koshinstudio.com/app/shindananime/)作品ページへ (https://koshinstudio.com/works/shindananime/)

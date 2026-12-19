@@ -1,0 +1,299 @@
+{
+ "ja": {
+  "name": "ガチアニメ診断",
+  "lead": "12問から6つの軸に分解して、<br>あなたのアニメタイプと運命の1作を選び出す。",
+  "cta": [
+   {
+    "label": "診断をはじめる（無料・1分）",
+    "href": "/app/shindananime/",
+    "play": "shindananime",
+    "primary": true,
+    "icon": "play"
+   },
+   {
+    "label": "診断ガイド",
+    "href": "/anime/",
+    "primary": false
+   }
+  ],
+  "media": {
+   "type": "phones",
+   "imgs": [
+    {
+     "src": "/assets/shots/shindananime-result",
+     "w": 576,
+     "h": 717,
+     "alt": "結果画面。タイプコードRDCP-VMと二つ名、適合度99.6%の運命の1作のカードが並ぶ"
+    },
+    {
+     "src": "/assets/shots/shindananime-intro",
+     "w": 576,
+     "h": 812,
+     "alt": "診断の表紙。6つの軸（世界観・後味・構成・テイスト・視覚・視聴）のバッジと、診断を始めるボタンが並ぶ"
+    },
+    {
+     "src": "/assets/shots/shindananime-quiz",
+     "w": 576,
+     "h": 812,
+     "alt": "質問画面。「アニメに求める非日常感はどっち寄り？」という問いにAとBの2択と、どちらかといえば・どちらともいえないの選択肢が並ぶ"
+    }
+   ]
+  },
+  "stats": [
+   {
+    "n": "6,075",
+    "label": "作品から選ぶ"
+   },
+   {
+    "n": "12",
+    "label": "問からの診断"
+   },
+   {
+    "n": "64",
+    "label": "通りのタイプ"
+   }
+  ],
+  "sections": [
+   {
+    "h": "実在の作品から選ぶ",
+    "html": [
+     "<p>「運命の1作」と、次点2作を選びます。同じタイプでも、放送年の好みや、好き・苦手なジャンルを踏まえるので、選ばれる作品は人によって変わります。すでに見た作品が出たら「見た → 別の作品にする」を押すと、次点が繰り上がります。</p>",
+     "<p>作品同士の近さは、6軸をベクトルにしてコサイン類似度で測っています。人気度や年代の好みも少しだけ加味しますが、効かせすぎると同じ作品ばかりに偏るので、上乗せの幅はあえて狭くしてあります。</p>"
+    ]
+   },
+   {
+    "h": "作りについて",
+    "html": [
+     "<p>全体が静的なサイトで、診断のロジックはブラウザの中だけで完結します。サーバーとの通信は、作品データベースを読み込む時だけです。作品のデータベースは、公開情報を定期的に取り込んで作っていて、レビュー本文そのものは持たず、作品ごとの傾向だけを使っています。</p>",
+     "<p style=\"margin-top:40px\">"
+    ]
+   },
+   {
+    "h": "この診断のガイド",
+    "html": [
+     "<ul class=\"plain\">",
+     "<li><a href=\"/anime/guide/\">アニメ診断の選び方</a>：診断の見分け方、答え方のコツ、結果の読み方</li>",
+     "<li><a href=\"/anime/\">ガチアニメ診断ガイド</a>：何を測っている診断なのか、入り口</li>",
+     "<li><a href=\"/anime/axes/\">6つの軸</a>：世界観・後味・構成・テイスト・視覚・視聴スタイルの見方</li>",
+     "<li><a href=\"/anime/types/\">64タイプの一覧</a>：二つ名とタイプコード</li>",
+     "</ul>"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "何問くらいで、どのくらい時間がかかりますか？",
+    "a": "まず12問（約30秒）でタイプと運命の1作が出ます。続けて答えると最大50問まで広がり、画質・年代や好みの要素も加味して選び直します。すべて選択式です。"
+   },
+   {
+    "q": "回答や診断結果はどこかに保存されますか？",
+    "a": "いいえ。回答はこの端末の中だけで計算していて、外部には送信しません。"
+   },
+   {
+    "q": "同じタイプなら、いつも同じ作品になりますか？",
+    "a": "なりません。放送年の好みや、好き・苦手なジャンルまで加味して選ぶので、同じタイプでも人によって変わります。すでに見た作品は「見た」を押すと次点の作品に差し替えられます。"
+   },
+   {
+    "q": "アプリのインストールは要りますか？",
+    "a": "要りません。ブラウザが動けば、スマートフォンでもパソコンでもそのまま使えます。"
+   }
+  ],
+  "title": "ガチアニメ診断 — 12問でできる無料のアニメ診断 — Koshin Studio",
+  "description": "12問から答えられる無料のアニメ診断。好みを6つの軸で測って、あなたのアニメタイプと、6千作を超えるデータベースから今いちばん刺さる運命の1作を選びます。回答は端末の中だけで計算します。",
+  "proof": "無料・登録なし。回答は端末の中だけで計算します",
+  "proofIcon": "shield-check",
+  "feats": [
+   {
+    "icon": "brain",
+    "h": "6つの軸で測る",
+    "p": "世界観・後味・構成・テイスト・視覚・視聴スタイル。画質や年代の好み、苦手なジャンルも加味します。"
+   },
+   {
+    "icon": "magnifying-glass",
+    "h": "実在の作品から選ぶ",
+    "p": "タイプを出して終わりにしません。6千作を超えるデータベースから、いまのあなたに一番近い1作と、次点2作を選びます。"
+   },
+   {
+    "icon": "arrows-clockwise",
+    "h": "見た作品は差し替え",
+    "p": "すでに見た作品が出たら「見た」を押すと、次点の作品に差し替わります。"
+   },
+   {
+    "icon": "shield-check",
+    "h": "回答は外に出ない",
+    "p": "回答はこの端末の中だけで計算していて、サーバーには何も送りません。"
+   }
+  ],
+  "tagline": [
+   "タイプを",
+   "出して",
+   "終わり、",
+   "\n",
+   "じゃない。"
+  ],
+  "steps": [
+   {
+    "h": "12問に答える",
+    "p": "すべて選択式で、約30秒。続けて答えると、最大50問まで広がります。"
+   },
+   {
+    "h": "タイプがわかる",
+    "p": "6つの軸から、64通りのタイプのどれに近いかが出ます。"
+   },
+   {
+    "h": "運命の1作が出る",
+    "p": "実在の作品から1作と次点2作。結果は1枚の画像にして共有できます。"
+   }
+  ],
+  "final": {
+   "h": "いまのあなたに刺さる1作は？",
+   "p": "無料、1分。インストールも登録も要りません。"
+  },
+  "about": {
+   "h": "好みを測って、作品を選ぶ診断",
+   "p": [
+    "ガチアニメ診断は、アニメの好みを調べて、いまの自分に合う作品を選ぶ、無料のアニメ診断です。<strong>世界観・後味・構成・テイスト・視覚・視聴スタイル</strong>の6つの軸と、画質・年代の好み、恋愛やグロ、異世界転生などジャンルの好みまで、最大50問で聞きます。まず12問で6軸のタイプを出し、続きは任意です。回答から6軸それぞれの向きを求めて、タイプコード（例: <code>RDCP-VM</code>）と二つ名を出します。組み合わせは64通りです。",
+    "よくある性格診断と違うのは、タイプを出して終わりにしないところ。6千作を超えるアニメのデータベースの中から、いまのあなたに一番近い一作を実際に選びます。"
+   ]
+  }
+ },
+ "en": {
+  "name": "Anime Type Quiz",
+  "lead": "Twelve questions, six axes.<br>Your anime type, and the one title for you right now.",
+  "cta": [
+   {
+    "label": "Start the quiz (free, about 1 minute)",
+    "href": "/app/shindananime/en/",
+    "primary": true,
+    "icon": "play"
+   },
+   {
+    "label": "Quiz guide",
+    "href": "/en/anime/",
+    "primary": false
+   }
+  ],
+  "media": {
+   "type": "square",
+   "imgs": [
+    {
+     "src": "/assets/shindananime-square@2x",
+     "w": 720,
+     "h": 720,
+     "alt": "Anime Type Quiz cover"
+    }
+   ]
+  },
+  "stats": [
+   {
+    "n": "6,075",
+    "label": "titles to choose from"
+   },
+   {
+    "n": "12",
+    "label": "questions to start"
+   },
+   {
+    "n": "64",
+    "label": "types"
+   }
+  ],
+  "sections": [
+   {
+    "h": "It picks real titles",
+    "html": [
+     "<p>You get a “destined pick” and two runners-up. Even people with the same type get different titles, because the pick also takes into account the years you prefer and the themes you like or dislike. If you have already seen a title, press “Seen it” and the next best match moves up.</p>",
+     "<p>Closeness between titles is measured by cosine similarity of the six-axis vectors. Popularity and era preferences add only a little, on purpose: if they counted for more, the same few titles would come up for everyone.</p>"
+    ]
+   },
+   {
+    "h": "The axes and the 64 types",
+    "html": [
+     "<p class=\"rv\">What each of the six axes measures, all 64 type names, and how to read your result are explained in the <a href=\"/en/anime/\" hreflang=\"en\" lang=\"en\">Anime Type Quiz guide</a>: <a href=\"/en/anime/axes/\" hreflang=\"en\" lang=\"en\">the six axes</a>, <a href=\"/en/anime/types/\" hreflang=\"en\" lang=\"en\">all 64 types</a> and <a href=\"/en/anime/guide/\" hreflang=\"en\" lang=\"en\">how to choose an anime quiz</a>.</p>"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "How many questions, and how long does it take?",
+    "a": "Twelve questions (about 30 seconds) give you your type and your destined pick. If you keep going, up to 50 questions refine the result with era and theme preferences. Every question is multiple choice."
+   },
+   {
+    "q": "Are my answers or results stored anywhere?",
+    "a": "No. Your answers are calculated on your device and are not sent anywhere."
+   },
+   {
+    "q": "Will the same type always get the same anime?",
+    "a": "No. The pick also reflects the years you prefer and the themes you like or avoid, so it differs from person to person."
+   },
+   {
+    "q": "Do I need to install anything?",
+    "a": "No. It works in any browser, on a phone or a computer."
+   },
+   {
+    "q": "Where do the data and the English titles come from?",
+    "a": "The database is built from publicly available information about anime and is used only for per-title tendencies; it does not keep review text. English titles and detail links come from AniList. A few titles have no English title yet and show the original Japanese title. Streaming availability differs by country, so the buttons link to JustWatch and other services rather than to a single store."
+   }
+  ],
+  "title": "Anime Type Quiz (12 questions) — find your anime | Koshin Studio",
+  "description": "A free anime quiz. Answer 12 questions (up to 50) to get your anime type from 6 axes and a nickname, plus your destined anime from over 6,000 real titles.",
+  "proof": "Free, no sign-up. Your answers never leave your device",
+  "proofIcon": "shield-check",
+  "feats": [
+   {
+    "icon": "brain",
+    "h": "Six axes",
+    "p": "World, aftertaste, structure, taste, visuals and viewing style, plus preferences for art and era and the genres you avoid."
+   },
+   {
+    "icon": "magnifying-glass",
+    "h": "It picks real titles",
+    "p": "It does not stop at a type. From a database of over six thousand anime it picks the closest title, plus two runners-up."
+   },
+   {
+    "icon": "arrows-clockwise",
+    "h": "Already seen it?",
+    "p": "Mark a title as seen and the next closest one takes its place."
+   },
+   {
+    "icon": "shield-check",
+    "h": "Answers stay private",
+    "p": "Everything is calculated on your device. Nothing is sent to a server."
+   }
+  ],
+  "tagline": [
+   "Not",
+   "just",
+   "a",
+   "type.",
+   "\n",
+   "A",
+   "title."
+  ],
+  "steps": [
+   {
+    "h": "Answer 12 questions",
+    "p": "All multiple choice, about 30 seconds. Keep going for up to 50."
+   },
+   {
+    "h": "Get your type",
+    "p": "See which of the 64 types you are closest to."
+   },
+   {
+    "h": "Get your title",
+    "p": "One real anime and two runners-up. Share the result as an image."
+   }
+  ],
+  "final": {
+   "h": "Which anime fits you right now?",
+   "p": "Free, about a minute, no install."
+  },
+  "about": {
+   "h": "A quiz that measures taste and picks a show",
+   "p": [
+    "The Anime Type Quiz is a free quiz that finds the anime that suits you right now. It asks up to 50 questions about six axes (<strong>world, aftertaste, structure, taste, visuals and viewing style</strong>), your taste in picture quality and era, and themes such as romance, gore and isekai. Twelve questions are enough to get your six-axis type; the rest are optional. From your answers it works out the direction of each axis and gives you a type code (for example <strong>RDCP-VM</strong>) and a nickname. There are 64 possible types.",
+    "Unlike most personality quizzes, it does not stop at the type. It then picks, from a database of over 6,000 anime, the one closest to you at the moment."
+   ]
+  }
+ }
+}

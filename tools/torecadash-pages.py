@@ -86,7 +86,7 @@ def page(code):
 
   <h2 class="rv">{c['s_faq']}</h2>
 {faq}
-  <p style="margin-top:40px"><a class="btn" href="{APP}" rel="noopener">{c['btn']}</a></p>
+  <p style="margin-top:var(--s-500)"><a class="btn" href="{APP}" rel="noopener">{c['btn']}</a></p>
   <p class="note"><a href="{ST}/support.html" rel="noopener">Support</a> / <a href="{ST}/terms.html" rel="noopener">Terms</a> / <a href="{ST}/privacy.html" rel="noopener">Privacy</a></p>
 </div>
 </main>

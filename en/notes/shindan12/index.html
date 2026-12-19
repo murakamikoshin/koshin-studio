@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=d07261d4">
+<link rel="stylesheet" href="/style.css?v=3a5ab799">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="canonical" href="https://koshinstudio.com/en/notes/shindan12/">
@@ -38,12 +38,13 @@
 <body class="article">
 <canvas id="motes"></canvas>
 
+<a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
-  <nav><a href="/en/works/">Works</a><a href="/en/works/#game">Games</a><a href="/en/notes/">Notes</a><a href="/en/calc/">Tools</a><a href="/en/about/">About</a><a href="/" hreflang="ja" lang="ja">日本語</a></nav>
+  <nav aria-label="Main"><a href="/en/works/" style="--i:0">Works</a><a href="/en/works/#game" style="--i:1">Games</a><a href="/en/notes/" aria-current="page" style="--i:2">Notes</a><a href="/en/calc/" style="--i:3">Tools</a><a href="/en/about/" style="--i:4">About</a><a href="/" hreflang="ja" lang="ja" style="--i:5">日本語</a></nav>
 </div></header>
 
-<main><div class="wrap">
+<main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="You are here"><a href="/en/">Koshin Studio</a><i aria-hidden="true">›</i><span aria-current="page">Quiz: 12 vs 50 questions</span></nav>
   <h1>What changes when an anime quiz goes from 50 questions to 12?</h1>  <div class="rule"></div>
 <!--lang-->
@@ -118,11 +119,11 @@
   <p>The current design of giving a result at 12 questions and making the rest optional does not contradict these numbers. <strong>If you only want to know your type, 12 questions are enough, and only those who want a more accurate single title need continue.</strong> I think the result screen should say it that way.</p>
   <p>What I really want to check is real people’s answers: showing the same person the 12-question and the 50-question result and asking which feels right. If I get that far, I will write it in the next record.</p>
   <p class="note">The measuring script is in the quiz’s repository (random numbers are fixed, so the same numbers can be reproduced).</p>
-  <p style="margin-top:32px"><a class="btn" href="/app/shindananime/en/">Take the quiz</a><a class="btn ghost" href="/en/works/shindananime/">About the quiz</a></p>
+  <p style="margin-top:var(--s-400)"><a class="btn" href="/app/shindananime/en/">Take the quiz</a><a class="btn ghost" href="/en/works/shindananime/">About the quiz</a></p>
 
   <p class="note">This is the English version of <a href="/notes/shindan12/" hreflang="ja" lang="ja">the original Japanese article</a>.</p>
 
-  <div class="rule" style="margin:40px 0 22px"></div>
+  <div class="rule"></div>
   <p class="eyebrow">More in English</p>
   <ul class="plain">
     <li><a href="/en/">All English pages</a></li>
@@ -135,6 +136,6 @@
   <div class="sns-row"></div>
   <nav><a href="/en/" hreflang="en" lang="en">English</a><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/about/#contact" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a></nav>
 </div></footer>
-<script src="/motion.js?v=1e7447ec" defer></script>
+<script src="/motion.js?v=b21600a7" defer></script>
 </body>
 </html>

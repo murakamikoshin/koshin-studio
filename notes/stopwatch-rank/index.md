@@ -64,8 +64,8 @@
 
   この話に出てくるもの
 
-- 10秒ピッタリで止めろ！（作品ページ） (https://koshinstudio.com/works/stopwatch10/) — 頭の中で10秒を数えるゲーム
+- 10秒ピッタリで止めろ！（作品ページ） (https://koshinstudio.com/works/stopwatch10/)：頭の中で10秒を数えるゲーム
 
-- 広告の間隔を、回数ではなく時間で測る (https://koshinstudio.com/notes/adgap/) — 数え方を決め直した、別の記録
+- 広告の間隔を、回数ではなく時間で測る (https://koshinstudio.com/notes/adgap/)：数え方を決め直した、別の記録
 
   遊ぶ (https://koshinstudio.com/play/stopwatch10/)作品ページへ (https://koshinstudio.com/works/stopwatch10/)
