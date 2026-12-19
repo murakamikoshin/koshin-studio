@@ -30,8 +30,8 @@ const btn = (b) => {
 };
 
 /* 一言の節。配列の要素が 1 語、"\n" で改行 */
-const tagline = (words, label) => `<section class="tagline-reveal" aria-label="${attr(label)}"><div class="narrow">
-    <p>${words.map((w) => w === '\n' ? '<br>' : `<span class="w">${w}</span>`).join('')}</p>
+const tagline = (words, label, sep = '') => `<section class="tagline-reveal" aria-label="${attr(label)}"><div class="narrow">
+    <p>${words.map((w) => w === '\n' ? '<br>' : `<span class="w">${w}</span>`).join(sep).replace(/ ?<br> ?/g, '<br>')}</p>
   </div></section>`;
 
 function body(d, lang, slug) {
@@ -64,7 +64,7 @@ ${d.about.p.map((p) => `    <p class="rv">${p}</p>`).join('\n')}
 ${d.feats.map((f) => `      <li class="feat rv">${ico(f.icon)}<h3>${f.h}</h3><p>${f.p}</p></li>`).join('\n')}
     </ul>
   </section>`);
-  out.push('  ' + tagline(d.tagline, T.tag));
+  out.push('  ' + tagline(d.tagline, T.tag, en ? ' ' : ''));
   /* 遊び方 */
   out.push(`  <section class="lp-sec">
     <h2 class="rv">${d.stepsH || T.how}</h2>

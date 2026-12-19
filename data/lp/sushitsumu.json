@@ -20,22 +20,22 @@
    "type": "phones",
    "imgs": [
     {
-     "src": "/assets/shots/desktop",
-     "w": 1200,
-     "h": 831,
-     "alt": "パソコンで遊んだところ。桶の左に得点、右に番付の柱が常に出ている"
-    },
-    {
      "src": "/assets/shots/title",
      "w": 560,
      "h": 844,
-     "alt": "すし積むの表紙。「すし積む」の題字の下に「遊ぶ」の札が並ぶ"
+     "alt": "すし積むの表紙"
     },
     {
      "src": "/assets/shots/play",
      "w": 560,
      "h": 1212,
-     "alt": "遊んでいるところ。桶の中に寿司が積み上がり、上には次のネタが待っている"
+     "alt": "桶にネタを積んで遊んでいる画面"
+    },
+    {
+     "src": "/assets/shots/dex",
+     "w": 560,
+     "h": 811,
+     "alt": "作ったネタが並ぶ寿司図鑑"
     }
    ]
   },
@@ -156,22 +156,22 @@
    "type": "phones",
    "imgs": [
     {
-     "src": "/assets/shots/desktop",
-     "w": 1200,
-     "h": 831,
-     "alt": "Playing on a computer: the score is shown to the left of the tub and the ranking column to the right"
-    },
-    {
      "src": "/assets/shots/title",
      "w": 560,
      "h": 844,
-     "alt": "The title screen of Sushi Stack with a Play button under the title"
+     "alt": "Sushi Stack title screen"
     },
     {
      "src": "/assets/shots/play",
      "w": 560,
      "h": 1212,
-     "alt": "Mid-game: sushi piled up in the tub and the next piece waiting above"
+     "alt": "Stacking toppings in the tub"
+    },
+    {
+     "src": "/assets/shots/dex",
+     "w": 560,
+     "h": 811,
+     "alt": "The sushi book with the toppings you made"
     }
    ]
   },
@@ -201,7 +201,7 @@
   "faq": [
    {
     "q": "Is it free?",
-    "a": "Yes. No install and no sign-up. It runs in your browser."
+    "a": "Yes. No install and no signup. It runs in your browser."
    },
    {
     "q": "Which languages are supported?",
@@ -209,8 +209,8 @@
    }
   ],
   "title": "Sushi Stack — a free Suika-style (Watermelon Game) sushi merge puzzle | Koshin Studio",
-  "description": "Sushi Stack is a free browser merge puzzle. Drop rice, merge matching toppings up 11 tiers to the golden sushi tub. Online ranking, 14 languages, no sign-up.",
-  "proof": "Free, no sign-up, in 14 languages",
+  "description": "Sushi Stack is a free browser merge puzzle. Drop rice, merge matching toppings up 11 tiers to the golden sushi tub. Online ranking, 14 languages, no signup.",
+  "proof": "Free, no signup, in 14 languages",
   "proofIcon": "translate",
   "feats": [
    {
@@ -226,7 +226,7 @@
    {
     "icon": "ranking",
     "h": "Online rankings",
-    "p": "Daily and all-time top scores. Every submitted run is replayed and checked on the server before it is listed."
+    "p": "Daily and all time top scores. Every submitted run is replayed and checked on the server before it is listed."
    },
    {
     "icon": "list-checks",

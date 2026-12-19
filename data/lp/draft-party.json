@@ -228,7 +228,7 @@
   "faq": [
    {
     "q": "Is it free?",
-    "a": "Yes. It runs in your browser with no sign-up."
+    "a": "Yes. It runs in your browser with no signup."
    },
    {
     "q": "Can I play without a full group?",
@@ -241,12 +241,12 @@
   ],
   "title": "Draft Party — a free multiplayer baseball draft game in your browser",
   "description": "Draft Party is a free browser game. Scout fictional rookies by their abilities and draw lots on ties, then watch several seasons of results together.",
-  "proof": "Free, no sign-up. Japanese, English, Korean and Traditional Chinese",
+  "proof": "Free, no signup. Japanese, English, Korean and Traditional Chinese",
   "proofIcon": "translate",
   "feats": [
    {
     "icon": "ticket",
-    "h": "Sealed first-round bids",
+    "h": "Sealed bids in round one",
     "p": "Everyone bids at the same time, hidden from the others. Reveal together, and teams that picked the same player draw lots."
    },
    {
@@ -277,7 +277,7 @@
   "steps": [
    {
     "h": "Make or join a room",
-    "p": "Friends join with a six-letter code or a link. You can also browse open rooms or jump into one."
+    "p": "Friends join with a 6 letter code or a link. You can also browse open rooms or jump into one."
    },
    {
     "h": "Draft",

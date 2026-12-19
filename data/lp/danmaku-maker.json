@@ -183,7 +183,7 @@
  },
  "en": {
   "name": "Danmaku Maker",
-  "lead": "Build your own bullet-hell stages.<br>Then dodge the ones players around the world made.",
+  "lead": "Build your own bullet hell stages.<br>Then dodge the ones players around the world made.",
   "cta": [
    {
     "label": "Open in the App Store",
@@ -278,7 +278,7 @@
   "faq": [
    {
     "q": "Where can I get it?",
-    "a": "On the App Store, for iPhone and iPad. There is no Android version, but there is a free <a href=\"/en/works/danmaku-maker/try/\" hreflang=\"en\" lang=\"en\">browser trial</a> (no install, no sign-up)."
+    "a": "On the App Store, for iPhone and iPad. There is no Android version, but there is a free <a href=\"/en/works/danmaku-maker/try/\" hreflang=\"en\" lang=\"en\">browser trial</a> (no install, no signup)."
    },
    {
     "q": "Do I need to sign in?",
@@ -290,7 +290,7 @@
    }
   ],
   "title": "Danmaku Maker — bullet hell maker game for iPhone, with a free browser version",
-  "description": "Danmaku Maker: build your own bullet-hell stages and play stages made by players worldwide. iPhone and iPad, 10 languages, plus a free browser trial.",
+  "description": "Danmaku Maker: build your own bullet hell stages and play stages made by players worldwide. iPhone and iPad, 10 languages, plus a free browser trial.",
   "proof": "Free on the App Store, in 10 languages",
   "feats": [
    {

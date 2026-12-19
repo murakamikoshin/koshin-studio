@@ -210,7 +210,7 @@
    {
     "icon": "lightning",
     "h": "Ten gimmicks",
-    "p": "Fading lines, darkness, icy lines, low and strong gravity, moving spikes, less ink, big jumps, narrow tunnels and speed-ups."
+    "p": "Fading lines, darkness, icy lines, low and strong gravity, moving spikes, less ink, big jumps, narrow tunnels and speed boosts."
    },
    {
     "icon": "trophy",
@@ -220,7 +220,7 @@
    {
     "icon": "users-three",
     "h": "Play together",
-    "p": "Make a room with a four-digit code and race the same stage with up to four players. Others appear as see-through runners."
+    "p": "Make a room with a 4 digit code and race the same stage with up to four players. Others appear as translucent runners."
    }
   ],
   "tagline": [
@@ -262,11 +262,11 @@
   "faq": [
    {
     "q": "Is it free?",
-    "a": "Yes, with ads. Remove Ads and the EX Pack (20 EX stages) are in-app purchases."
+    "a": "Yes, with ads. Remove Ads and the EX Pack (20 EX stages) are purchases in the app."
    },
    {
     "q": "Do I need an account?",
-    "a": "No sign-up is needed. Rankings and playing together use Game Center."
+    "a": "No signup is needed. Rankings and playing together use Game Center."
    },
    {
     "q": "Is there an Android version?",

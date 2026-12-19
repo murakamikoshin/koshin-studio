@@ -148,7 +148,7 @@ URL: https://koshinstudio.com/en/works/negaeri-shogi/
 And when they switch, they get promoted.
 
       Play now (free) (https://koshinstudio.com/play/negaeri-shogi/)
-      Free, no sign-up. In English and Japanese
+      Free, no signup. In English and Japanese
 
   6×6board4kinds of pieces3AI levels
 
@@ -171,15 +171,15 @@ A flipped piece promotes at once and moves farther. If its new moves sandwich mo
 -
 
 ### AI opponents
-Three levels of AI that think ahead on your device. No sign-up and no connection needed.
+Three levels of AI that think ahead on your device. No signup and no connection needed.
 
 -
 
 ### Online matches
 Get matched with someone waiting. Three minutes each plus five seconds a move, with ratings and a leaderboard.
 
-    Onemove
-turnsthewholeboard.
+    One move
+turns the whole board.
 
 ## How to play
 
@@ -220,9 +220,9 @@ Capture the enemy king to win. If neither side can move, the side with more piec
 
 ## FAQ
 
-      Is it free?Yes. There is no sign-up screen. Online matches identify you by an ID made on your device.
+      Is it free?Yes. There is no signup screen. Online matches identify you by an ID made on your device.
 
-      Do I need to know shogi?There are only four pieces (king, pawn, rook, bishop) and they move as in shogi. The in-game guide explains the rest.
+      Do I need to know shogi?There are only four pieces (king, pawn, rook, bishop) and they move as in shogi. The guide inside the game explains the rest.
 
 ## Sandwich, flip, promote.
 
@@ -243,7 +243,7 @@ URL: https://koshinstudio.com/en/works/shindananime/
 Your anime type, and the one title for you right now.
 
       Start the quiz (free, about 1 minute) (https://koshinstudio.com/app/shindananime/en/)Quiz guide (https://koshinstudio.com/en/anime/)
-      Free, no sign-up. Your answers never leave your device
+      Free, no signup. Your answers never leave your device
 
   6,075titles to choose from12questions to start64types
 
@@ -263,7 +263,7 @@ World, aftertaste, structure, taste, visuals and viewing style, plus preferences
 -
 
 ### It picks real titles
-It does not stop at a type. From a database of over six thousand anime it picks the closest title, plus two runners-up.
+It does not stop at a type. From a database of over six thousand anime it picks the closest title, plus two close seconds.
 
 -
 
@@ -275,8 +275,8 @@ Mark a title as seen and the next closest one takes its place.
 ### Answers stay private
 Everything is calculated on your device. Nothing is sent to a server.
 
-    Notjustatype.
-Atitle.
+    Not just a type.
+A title.
 
 ## How to play
 
@@ -293,7 +293,7 @@ See which of the 64 types you are closest to.
 - 3
 
 ### Get your title
-One real anime and two runners-up. Share the result as an image.
+One real anime and two close seconds. Share the result as an image.
 
 ## It picks real titles
 
@@ -315,7 +315,7 @@ One real anime and two runners-up. Share the result as an image.
 
       Do I need to install anything?No. It works in any browser, on a phone or a computer.
 
-      Where do the data and the English titles come from?The database is built from publicly available information about anime and is used only for per-title tendencies; it does not keep review text. English titles and detail links come from AniList. A few titles have no English title yet and show the original Japanese title. Streaming availability differs by country, so the buttons link to JustWatch and other services rather than to a single store.
+      Where do the data and the English titles come from?The database is built from publicly available information about anime and is used only for per title tendencies; it does not keep review text. English titles and detail links come from AniList. A few titles have no English title yet and show the original Japanese title. Streaming availability differs by country, so the buttons link to JustWatch and other services rather than to a single store.
 
 ## Which anime fits you right now?
 
@@ -430,7 +430,7 @@ URL: https://koshinstudio.com/en/works/tube-drift/
 Slip past the walls with nothing to spare.
 
       Play now (free) (https://koshinstudio.com/play/tube-drift/)
-      Free, no sign-up. Hold your phone upright and swipe without lifting your finger
+      Free, no signup. Hold your phone upright and swipe without lifting your finger
 
   30seconds per run4themes3daily missions
 
@@ -445,7 +445,7 @@ Slip past the walls with nothing to spare.
 -
 
 ### Near misses pay
-Skim past a wall for a near-miss bonus. Chain them into combos and the multiplier climbs up to x8.
+Skim past a wall for a near miss bonus. Chain them into combos and the multiplier climbs up to x8.
 
 -
 
@@ -462,15 +462,15 @@ Your total gems unlock new looks: sunset, deep sea, jade and white night.
 ### Daily missions
 Three new missions every day, such as score 1500 in one run or 8 near misses. Clear them for gems.
 
-    Thirtysecondsarun.
-Findthegap.
+    Thirty seconds a run.
+Find the gap.
 
 ## How to play
 
 - 1
 
 ### Open it upright
-No install and no sign-up. Open the page and it starts.
+No install and no signup. Open the page and it starts.
 
 - 2
 
@@ -488,7 +488,7 @@ Hit a wall and the run ends. Near misses and combos push your score a little fur
 
 ## FAQ
 
-      Is it free?Yes. No install, no sign-up. High scores and gems are saved only on your device.
+      Is it free?Yes. No install, no signup. High scores and gems are saved only on your device.
 
       Which devices work?Browsers on iPhone and Android. It also runs on a computer, but swiping on a phone in portrait is the most comfortable.
 
@@ -513,7 +513,7 @@ URL: https://koshinstudio.com/en/works/sushitsumu/
 The goal is a golden sushi tub.
 
       Play now (free) (https://koshinstudio.com/play/sushitsumu/)
-      Free, no sign-up, in 14 languages
+      Free, no signup, in 14 languages
 
   11tiers of toppings14languages300games verified by auto-play
 
@@ -540,15 +540,15 @@ When a newly merged piece merges again right away, that is a chain. Five in a ro
 -
 
 ### Online rankings
-Daily and all-time top scores. Every submitted run is replayed and checked on the server before it is listed.
+Daily and all time top scores. Every submitted run is replayed and checked on the server before it is listed.
 
 -
 
 ### Orders and a sushi book
 Fill the chef’s orders for a bonus, and fill in the sushi book as you make each piece.
 
-    Everydropis
-achoice.
+    Every drop is
+a choice.
 
 ## How to play
 
@@ -575,7 +575,7 @@ If the tub overflows, the game is over. The pickled ginger that shows up now and
 
 ## FAQ
 
-      Is it free?Yes. No install and no sign-up. It runs in your browser.
+      Is it free?Yes. No install and no signup. It runs in your browser.
 
       Which languages are supported?Fourteen, including English, Japanese, Spanish, Portuguese, French, German and Korean.
 
@@ -598,7 +598,7 @@ URL: https://koshinstudio.com/en/works/stopwatch10/
 Stop when you think it is time.
 
       Play now (free) (https://koshinstudio.com/play/stopwatch10/)
-      Free, no install or sign-up. The screen text is Japanese, but it is just a button and numbers
+      Free, no install or signup. The screen text is Japanese, but it is just a button and numbers
 
   3attempts per game3modes0.001second precision
 
@@ -630,8 +630,8 @@ Ten seconds with no hint, ten seconds with the clock shown for the first three, 
 ### Fair on every device
 Browser clocks differ in precision by device, so results stop at three decimals. Every device plays on the same field.
 
-    Theonlyclock
-istheoneinyourhead.
+    The only clock
+is the one in your head.
 
 ## How to play
 
@@ -670,7 +670,7 @@ See your error per attempt and your best of three.
 
 ## FAQ
 
-      Is it free?Yes. No install and no sign-up. Records stay on your device, per mode.
+      Is it free?Yes. No install and no signup. Records stay on your device, per mode.
 
       Why only three decimals?Browser clocks are coarser on some devices. Showing six digits would favor coarse clocks, so results are cut at three.
 
@@ -693,7 +693,7 @@ URL: https://koshinstudio.com/en/works/draft-party/
 A draft party for the whole group, right in the browser.
 
       Play now (free) (https://koshinstudio.com/draft/)
-      Free, no sign-up. Japanese, English, Korean and Traditional Chinese
+      Free, no signup. Japanese, English, Korean and Traditional Chinese
 
   12teams at most2modes4languages
 
@@ -709,7 +709,7 @@ A draft party for the whole group, right in the browser.
 
 -
 
-### Sealed first-round bids
+### Sealed bids in round one
 Everyone bids at the same time, hidden from the others. Reveal together, and teams that picked the same player draw lots.
 
 -
@@ -727,15 +727,15 @@ The host prepares the options, such as everyone in class or 50 favorite anime, a
 ### Careers and a world ranking
 Read each pick’s career from rookie year to retirement. Your draft earns a score on the world ranking.
 
-    Clashonapick?
-Drawlots.
+    Clash on a pick?
+Draw lots.
 
 ## How to play
 
 - 1
 
 ### Make or join a room
-Friends join with a six-letter code or a link. You can also browse open rooms or jump into one.
+Friends join with a 6 letter code or a link. You can also browse open rooms or jump into one.
 
 - 2
 
@@ -779,7 +779,7 @@ The negotiation results reveal who signs and who refuses. Share the result as an
 
 ## FAQ
 
-      Is it free?Yes. It runs in your browser with no sign-up.
+      Is it free?Yes. It runs in your browser with no signup.
 
       Can I play without a full group?Yes. Quick join puts you in an open room, and CPU teams fill in if nobody is there.
 
@@ -804,7 +804,7 @@ URL: https://koshinstudio.com/en/works/kaeru-sekai/
 When the green returns, settle people and watch a hundred years go by.
 
       Play now (free) (https://koshinstudio.com/play/kaeru-sekai/)
-      Free, no sign-up. Runs in the browser on phones and computers
+      Free, no signup. Runs in the browser on phones and computers
 
   10seeds of light100years to watch300people, roughly, before it tips
 
@@ -836,8 +836,8 @@ Numbers from 1 to 99999 make valleys, plains, fjords, deserts, islands and volca
 ### Walk, and take photos
 Walk the world in first person, step inside houses, and press the shutter to keep the moment.
 
-    Bringthegreenback
-toagrayworld.
+    Bring the green back
+to a gray world.
 
 ## How to play
 
@@ -876,7 +876,7 @@ Day and night turn as the village grows. You can walk around and look.
 
 ## FAQ
 
-      Is it free?Yes. No install and no sign-up.
+      Is it free?Yes. No install and no signup.
 
       Can I play the same world as a friend?Yes. Worlds are made from a number, and the same number gives the same world. Send a link with the number.
 
@@ -926,7 +926,7 @@ Walk, run, pogo stick, bike and car. Each stage changes the speed and the feel.
 -
 
 ### Ten gimmicks
-Fading lines, darkness, icy lines, low and strong gravity, moving spikes, less ink, big jumps, narrow tunnels and speed-ups.
+Fading lines, darkness, icy lines, low and strong gravity, moving spikes, less ink, big jumps, narrow tunnels and speed boosts.
 
 -
 
@@ -936,10 +936,10 @@ Endless changes daily at 5:00 Japan time and is the same for everyone. Compete o
 -
 
 ### Play together
-Make a room with a four-digit code and race the same stage with up to four players. Others appear as see-through runners.
+Make a room with a 4 digit code and race the same stage with up to four players. Others appear as translucent runners.
 
-    Keepdrawing
-theroad.
+    Keep drawing
+the road.
 
 ## How to play
 
@@ -970,9 +970,9 @@ Spikes, pits and walls that are too steep end the run. Draw all the way to clear
 
 ## FAQ
 
-      Is it free?Yes, with ads. Remove Ads and the EX Pack (20 EX stages) are in-app purchases.
+      Is it free?Yes, with ads. Remove Ads and the EX Pack (20 EX stages) are purchases in the app.
 
-      Do I need an account?No sign-up is needed. Rankings and playing together use Game Center.
+      Do I need an account?No signup is needed. Rankings and playing together use Game Center.
 
       Is there an Android version?No. It is on the App Store for iPhone and iPad.
 
@@ -991,7 +991,7 @@ URL: https://koshinstudio.com/en/works/danmaku-maker/
 
 # Danmaku Maker
 
-      Build your own bullet-hell stages.
+      Build your own bullet hell stages.
 Then dodge the ones players around the world made.
 
       Open in the App Store (https://apps.apple.com/app/id6824245206)Try it in your browser (free) (https://koshinstudio.com/en/works/danmaku-maker/try/)
@@ -1032,8 +1032,8 @@ The best moments of world stages stream in one after another. Swipe to the next 
 ### Bosses that awaken
 Bosses come with their own look and signature moves, and change form as the fight goes on. Boss stages are free for everyone to play.
 
-    Youmakeit.
-Someone,somewhere,dodgesit.
+    You make it.
+Someone, somewhere, dodges it.
 
 ## How to play
 
@@ -1092,7 +1092,7 @@ It joins the world list and the rankings start moving. Share it with a stage ID 
 
 ## FAQ
 
-      Where can I get it?On the App Store, for iPhone and iPad. There is no Android version, but there is a free browser trial (https://koshinstudio.com/en/works/danmaku-maker/try/) (no install, no sign-up).
+      Where can I get it?On the App Store, for iPhone and iPad. There is no Android version, but there is a free browser trial (https://koshinstudio.com/en/works/danmaku-maker/try/) (no install, no signup).
 
       Do I need to sign in?Not to play. Publishing, liking and reporting stages use Sign in with Apple.
 
@@ -1137,7 +1137,7 @@ Pick one blue condition card and one red effect card so that every equation on s
 -
 
 ### 300 stages
-Ten chapters. The first stage is easy for anyone, and later chapters bring multiplication, subtraction and three-number equations.
+Ten chapters. The first stage is easy for anyone, and later chapters bring multiplication, subtraction and equations with three numbers.
 
 -
 
@@ -1147,15 +1147,15 @@ One new puzzle a day, the same for everyone in the world, with a streak counter.
 -
 
 ### Rule exam
-Ten puzzles without hints decide your rank. There is also a three-minute challenge.
+Ten puzzles without hints decide your rank. There is also a 3 minute challenge.
 
 -
 
 ### Works offline
-No sign-up, no login. Every puzzle is inside the app.
+No signup, no login. Every puzzle is inside the app.
 
-    Theequationisnotwrong.
-Theruleis.
+    The equation is not wrong.
+The rule is.
 
 ## How to play
 

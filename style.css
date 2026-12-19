@@ -821,3 +821,8 @@ body.lp .crumbs{margin-top:var(--s-400)}
 .notfound .lp-cta{justify-content:center;margin:var(--s-400) 0 var(--s-300)}
 .notfound h1{font-size:48px;line-height:1.25}
 @media(max-width:720px){.notfound h1{font-size:30px;line-height:36px}}
+body.lp .lp-final p{margin:0 auto var(--s-400)}
+body.article .related-list{padding-left:0}
+/* 押しやすさ：一つだけ置くリンクは、指で押せる高さにする */
+.note>a[hreflang]:only-child,.group-link a{display:inline-flex;align-items:center;min-height:32px}
+input[type=range]{min-height:24px}

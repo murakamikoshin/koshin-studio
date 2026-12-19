@@ -1419,6 +1419,7 @@ for (const file of pages) {
     html = html.replace(/<p class="lead">/, `${by}<p class="lead">`);
   }
   const url = urlOf(file);
+  html = html.replace(/\n?\s*<link rel="preload" href="\/vendor\/fonts\/[^>]*>/g, '')
   html = html.replace(/\n?\s*<link rel="canonical"[^>]*>/g, '')
              .replace(/\n?\s*<meta property="og:url"[^>]*>/g, '')
              .replace(/\n?\s*<meta name="twitter:card"[^>]*>/g, '')
@@ -1469,6 +1470,7 @@ for (const file of pages) {
     html = html.replace('<div class="rule"></div>', `<div class="rule"></div>\n<!--lang-->\n  <p class="note">${link}</p>\n<!--/lang-->`);
   }
   const head = [
+    `<link rel="preload" href="${stamped('/vendor/fonts/ks-la-400.woff2')}" as="font" type="font/woff2" crossorigin>`,
     `<link rel="canonical" href="${url}">`,
     `<meta property="og:url" content="${url}">`,
     `<meta property="og:site_name" content="Koshin Studio">`,

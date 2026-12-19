@@ -166,7 +166,7 @@
   "faq": [
    {
     "q": "Is it free?",
-    "a": "Yes. No install, no sign-up. High scores and gems are saved only on your device."
+    "a": "Yes. No install, no signup. High scores and gems are saved only on your device."
    },
    {
     "q": "Which devices work?",
@@ -178,14 +178,14 @@
    }
   ],
   "title": "Tube Drift: a free 3D swipe runner for your browser | Koshin Studio",
-  "description": "Tube Drift is a free 3D browser runner. Swipe left and right to spin a neon tunnel and slip past walls by a hair. 30-second runs, no install or sign-up.",
-  "proof": "Free, no sign-up. Hold your phone upright and swipe without lifting your finger",
+  "description": "Tube Drift is a free 3D browser runner. Swipe left and right to spin a neon tunnel and slip past walls by a hair. 30-second runs, no install or signup.",
+  "proof": "Free, no signup. Hold your phone upright and swipe without lifting your finger",
   "proofIcon": "hand-swipe-right",
   "feats": [
    {
     "icon": "lightning",
     "h": "Near misses pay",
-    "p": "Skim past a wall for a near-miss bonus. Chain them into combos and the multiplier climbs up to x8."
+    "p": "Skim past a wall for a near miss bonus. Chain them into combos and the multiplier climbs up to x8."
    },
    {
     "icon": "fire",
@@ -216,7 +216,7 @@
   "steps": [
    {
     "h": "Open it upright",
-    "p": "No install and no sign-up. Open the page and it starts."
+    "p": "No install and no signup. Open the page and it starts."
    },
    {
     "h": "Swipe left and right",

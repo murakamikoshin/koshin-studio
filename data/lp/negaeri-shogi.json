@@ -217,16 +217,16 @@
   "faq": [
    {
     "q": "Is it free?",
-    "a": "Yes. There is no sign-up screen. Online matches identify you by an ID made on your device."
+    "a": "Yes. There is no signup screen. Online matches identify you by an ID made on your device."
    },
    {
     "q": "Do I need to know shogi?",
-    "a": "There are only four pieces (king, pawn, rook, bishop) and they move as in shogi. The in-game guide explains the rest."
+    "a": "There are only four pieces (king, pawn, rook, bishop) and they move as in shogi. The guide inside the game explains the rest."
    }
   ],
   "title": "Negaeri Shogi: Free 6×6 Board Game, Pieces Defect | Koshin Studio",
   "description": "A free 6×6 browser board game: sandwiched pieces defect to your side and get promoted, and chains flip many at once. Play locally, vs AI, or online.",
-  "proof": "Free, no sign-up. In English and Japanese",
+  "proof": "Free, no signup. In English and Japanese",
   "proofIcon": "translate",
   "feats": [
    {
@@ -242,7 +242,7 @@
    {
     "icon": "robot",
     "h": "AI opponents",
-    "p": "Three levels of AI that think ahead on your device. No sign-up and no connection needed."
+    "p": "Three levels of AI that think ahead on your device. No signup and no connection needed."
    },
    {
     "icon": "users",

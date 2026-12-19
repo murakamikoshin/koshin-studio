@@ -232,12 +232,12 @@
    },
    {
     "q": "Where do the data and the English titles come from?",
-    "a": "The database is built from publicly available information about anime and is used only for per-title tendencies; it does not keep review text. English titles and detail links come from AniList. A few titles have no English title yet and show the original Japanese title. Streaming availability differs by country, so the buttons link to JustWatch and other services rather than to a single store."
+    "a": "The database is built from publicly available information about anime and is used only for per title tendencies; it does not keep review text. English titles and detail links come from AniList. A few titles have no English title yet and show the original Japanese title. Streaming availability differs by country, so the buttons link to JustWatch and other services rather than to a single store."
    }
   ],
   "title": "Anime Type Quiz (12 questions) — find your anime | Koshin Studio",
   "description": "A free anime quiz. Answer 12 questions (up to 50) to get your anime type from 6 axes and a nickname, plus your destined anime from over 6,000 real titles.",
-  "proof": "Free, no sign-up. Your answers never leave your device",
+  "proof": "Free, no signup. Your answers never leave your device",
   "proofIcon": "shield-check",
   "feats": [
    {
@@ -248,7 +248,7 @@
    {
     "icon": "magnifying-glass",
     "h": "It picks real titles",
-    "p": "It does not stop at a type. From a database of over six thousand anime it picks the closest title, plus two runners-up."
+    "p": "It does not stop at a type. From a database of over six thousand anime it picks the closest title, plus two close seconds."
    },
    {
     "icon": "arrows-clockwise",
@@ -281,7 +281,7 @@
    },
    {
     "h": "Get your title",
-    "p": "One real anime and two runners-up. Share the result as an image."
+    "p": "One real anime and two close seconds. Share the result as an image."
    }
   ],
   "final": {

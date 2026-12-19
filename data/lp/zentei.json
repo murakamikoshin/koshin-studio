@@ -309,7 +309,7 @@
    {
     "icon": "stack",
     "h": "300 stages",
-    "p": "Ten chapters. The first stage is easy for anyone, and later chapters bring multiplication, subtraction and three-number equations."
+    "p": "Ten chapters. The first stage is easy for anyone, and later chapters bring multiplication, subtraction and equations with three numbers."
    },
    {
     "icon": "calendar-check",
@@ -319,12 +319,12 @@
    {
     "icon": "medal",
     "h": "Rule exam",
-    "p": "Ten puzzles without hints decide your rank. There is also a three-minute challenge."
+    "p": "Ten puzzles without hints decide your rank. There is also a 3 minute challenge."
    },
    {
     "icon": "wifi-slash",
     "h": "Works offline",
-    "p": "No sign-up, no login. Every puzzle is inside the app."
+    "p": "No signup, no login. Every puzzle is inside the app."
    }
   ],
   "tagline": [

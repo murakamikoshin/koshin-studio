@@ -218,7 +218,7 @@
   "faq": [
    {
     "q": "Is it free?",
-    "a": "Yes. No install and no sign-up. Records stay on your device, per mode."
+    "a": "Yes. No install and no signup. Records stay on your device, per mode."
    },
    {
     "q": "Why only three decimals?",
@@ -227,7 +227,7 @@
   ],
   "title": "Stop at exactly 10 seconds! A free stopwatch game | Koshin Studio",
   "description": "A free browser game: press start and count ten seconds in your head, with no numbers or sound. Three modes, millisecond precision, and a fair daily ranking.",
-  "proof": "Free, no install or sign-up. The screen text is Japanese, but it is just a button and numbers",
+  "proof": "Free, no install or signup. The screen text is Japanese, but it is just a button and numbers",
   "proofIcon": "timer",
   "feats": [
    {

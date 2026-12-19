@@ -1,13 +1,28 @@
 # Koshin Studio — koshinstudio.com
 
 Cloudflare Pages に置く静的サイト。枠組み（Next.js など）は使っていない。
-動きに使う library（GSAP / ScrollTrigger / Lenis）は `vendor/` に置いて
+動きに使う library（GSAP / ScrollTrigger。数字を数え上げる頁だけ）は `vendor/` に置いて
 自前で配る。外部 CDN には繋がない。
 
 **作った物そのものは、ここには入っていない。** 作品はそれぞれ自分の
 リポジトリから自分の Pages に出していて、このサイトが持つのは
 「紹介するページ」と「そこへの行き先」だけ。実物は `worker/` が
 `koshinstudio.com/play/…` に中継している（→「作り物の置き場所」）。
+
+---
+
+## 見た目の決まり（2026-12-19）
+
+文字・余白・角丸・色・動きは、`style.css` の先頭の変数（トークン）からだけ取る。
+決まりの中身は `.claude/skills/koshinstudio-design/SKILL.md`（土台は elayadesign/ai-design-skills の
+landing-page-design、MIT。写しを同じフォルダに置いてある）。
+
+- 書体はゴシック 1 本「Koshin Sans」（Noto Sans JP から使う字だけ。`python3 tools/fonts.py`、元は `@fontsource/noto-sans-jp`）
+- アイコンは Phosphor（MIT）。頁に `<svg class="ico" data-ico="名前"></svg>` と書けば build.mjs が中身を入れる。
+  使える名前は `data/icons.json`
+- 作品ページ（`/works/<名前>/` と英語版）は LP の形。**手で直さず**、`data/lp/<名前>.json` を直して
+  `node tools/works-lp.mjs <名前>` → `node build.mjs`。トレカダッシュ（配信終了）だけは手書きのまま
+- 共有カードは `FORCE=1 OG_BASE=http://localhost:8800 node tools/ogimages.mjs`（手元でサイトを配っておくと書体が載る）
 
 ---
 
