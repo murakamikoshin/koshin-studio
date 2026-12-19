@@ -5,8 +5,12 @@
 料金の目安・代表作・進め方・よくある質問は、このファイルの中の表を直す（表紙と Services で同じものを使う）。
 head と脚は about のページから借りる。帯・構造化データ・canonical は build.mjs が入れる。
 """
-import re,os
+import re,os,json
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# 表紙の最初の画面に出す本数は、data/works.json から数える（作品が増えたら勝手に合う）
+_w=json.load(open(R+'/data/works.json')); _w=_w if isinstance(_w,list) else _w['works']
+N_APPS=sum(1 for w in _w if w.get('os')=='iOS' and w.get('status')=='公開中')
+N_GAMES=sum(1 for w in _w if w.get('kind')=='game' and w.get('play'))
 def pic(src,w,h,alt,eager=False):
     return f'<picture><source srcset="{src}.webp" type="image/webp"><img src="{src}.jpg" alt="{alt}" width="{w}" height="{h}"'+(' fetchpriority="high"' if eager else ' loading="lazy"')+' decoding="async"></picture>'
 def ico(n): return f'<svg class="ico" data-ico="{n}"></svg>'
@@ -109,7 +113,7 @@ home_main=f'''
       <div class="hero-text">
         <p class="lead">Koshin Studio は iPhone アプリ、ブラウザゲーム、Web サイトを制作しています。このサイトで公開しているアプリやゲームが、そのまま制作実績です。</p>
         <div class="lp-cta"><a class="btn" href="/contact/">相談する</a><a class="btn ghost" href="/works/">作ったものを見る</a></div>
-        <p class="lp-proof">{ico('seal-check')}弾幕メーカーは App Store で 2,000 ダウンロードを超えました</p>
+        <p class="lp-proof">{ico('seal-check')}iPhone アプリ {N_APPS} 本、ブラウザゲーム {N_GAMES} 本を公開中</p>
       </div>
       <div class="hero-shots">
         <div class="wide-shot">{pic('/assets/nazotterun-wide',1200,675,'鉛筆で描いた線の上を棒人間が走る、なぞってランのキービジュアル',True)}</div>
