@@ -150,7 +150,7 @@ writeFileSync(here + '/works/index.html',
   <h1>Works</h1>
   <div class="rule"></div>
   <p class="lead">作ったものの一覧です。</p>
-  <p class="rv">iPhone のアプリが ${works.filter((w) => !w.play && w.status === '公開中' && w.os === 'iOS').length} 本、ブラウザで遊べるゲームが ${works.filter((w) => w.kind === 'game' && w.play).length} 本、診断が ${works.filter((w) => w.kind === 'app' && w.play).length} 本、計算機などのツールが ${tools.length} 本あります。ブラウザのものは登録なしですぐ使えます。それぞれのページに遊び方と仕組み、保存するデータを書いています。同じようなものを作りたいときは <a href="/services/">Services</a> を見てください。</p>
+  <p class="rv">iPhone のアプリが ${works.filter((w) => !w.play && w.status === '公開中' && w.os === 'iOS').length} 本、ブラウザで遊べるゲームが ${works.filter((w) => w.kind === 'game' && w.play).length} 本、診断が ${works.filter((w) => w.kind === 'app' && w.play).length} 本、計算機などのツールが ${tools.length} 本あります。ブラウザのものは登録なしですぐ使えます。それぞれのページに遊び方と仕組み、保存するデータを書いています。同じようなものの制作をご検討の場合は <a href="/services/">Services</a> をご覧ください。</p>
 
   <h2 class="sr">作品の一覧</h2>
   <div class="chips rv">${chips}</div>

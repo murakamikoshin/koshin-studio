@@ -10396,7 +10396,7 @@ URL: https://koshinstudio.com/about/
 
     事業内容 | iPhone アプリの開発、ブラウザゲーム・Web アプリの制作、Web サイトの制作、自動化・データ収集の仕組みづくり（Services (https://koshinstudio.com/services/)）
 
-    連絡先 | お問い合わせ (https://koshinstudio.com/contact/)のページからメールで
+    連絡先 | お問い合わせ (https://koshinstudio.com/contact/)のページからメールでご連絡ください
 
 ## このサイトでできること
 
@@ -10517,7 +10517,7 @@ URL: https://koshinstudio.com/about/
 
 ## 連絡先
 
-  記事の間違いの指摘や感想、質問はこちらへどうぞ。全部には返信できないかもしれませんが、ちゃんと読んでいます。
+  記事の誤りのご指摘やご感想、ご質問はこちらからお送りください。すべてにお返事できない場合がありますが、必ず目を通しています。
 
   koshinstudio88@gmail.comメールで送る
 
