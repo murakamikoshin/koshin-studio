@@ -126,7 +126,7 @@ CASES_JA=f'''<div class="cases">
 home_main=f'''
   <div class="wide">
     <section class="home-hero" id="hero">
-      <h1><span>アプリも</span><span>ゲームも</span><span>Web サイトも、</span><br class="pc"><span>企画から</span><span>公開まで</span><span>作ります。</span></h1>
+      <h1><span>アプリも</span><wbr><span>ゲームも</span><wbr><span>Web サイトも、</span><wbr><br class="pc"><span>企画から</span><wbr><span>公開まで</span><wbr><span>作ります。</span></h1>
       <div class="hero-text">
         <p class="lead">Koshin Studio は iPhone アプリ、ブラウザゲーム、Web サイトを制作しています。このサイトで公開しているアプリやゲームが、そのまま制作実績です。</p>
         <div class="lp-cta"><a class="btn" href="/contact/">相談する</a><a class="btn ghost" href="/works/">作ったものを見る</a></div>

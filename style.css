@@ -1044,3 +1044,7 @@ body.biz .faq{max-width:none}
 .contact-grid>div>h2{font-size:24px;line-height:32px;margin:0 0 var(--s-200)}
 @media(max-width:540px){.ask{padding:var(--s-300) var(--s-200)}.ask-two{grid-template-columns:minmax(0,1fr)}}
 :lang(ja) :is(p,li,dd){text-wrap:pretty}
+/* 表紙の見出しは、句ごとの span（nowrap）と <wbr> で折り返しを決めている。keep-all を外して、どのブラウザでも span の間で折り返す */
+:lang(ja) .home-hero h1{word-break:normal;overflow-wrap:normal}
+/* 何かがはみ出しても、ページ全体が横に広がらない（スマホで縮小できてしまうのを防ぐ） */
+html,body{overflow-x:clip}

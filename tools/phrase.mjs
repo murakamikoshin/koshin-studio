@@ -10,6 +10,10 @@ const model = JSON.parse(readFileSync(root + '/data/budoux-ja.json', 'utf8'));
 const total = Object.values(model).flatMap((g) => Object.values(g)).reduce((a, b) => a + b, 0);
 const g = (k, key) => (model[k] && model[k][key]) || 0;
 const MARK = '<wbr class="bx">';
+/* 途中で切らない言葉：作品名など（モデルが「な｜ぞってラン」のように割ることがある） */
+const _works = JSON.parse(readFileSync(root + '/data/works.json', 'utf8'));
+const KEEP = [...new Set([...(Array.isArray(_works) ? _works : _works.works).map((w) => w.title), 'Koshin Studio', 'App Store', 'すうせるあ']
+  .filter((t) => t && t.length > 1))];
 const JA = /[\u3040-\u30ff\u4e00-\u9fff]/;
 const ASCII = /[A-Za-z0-9]/;
 const NO_BREAK_BEFORE = /[、。，．）」』】〕！？!?:：;・ー〜…%％）)\]]/;
@@ -33,15 +37,47 @@ export function phrases(text) {
     if (ok) { out.push(cur); cur = c[i]; } else cur += c[i];
   }
   out.push(cur);
-  return out;
+  /* 1 文字だけの切れ端と、作品名の途中の切れ目はつなぎ直す */
+  const cut = new Set(); let pos = 0;
+  for (const ph of out) { if (pos) cut.add(pos); pos += ph.length; }
+  for (const k of KEEP) { let at = text.indexOf(k); while (at >= 0) { for (let j = at + 1; j < at + k.length; j++) cut.delete(j); at = text.indexOf(k, at + 1); } }
+  const pts = [...cut].sort((x, y) => x - y); const res = []; let last = 0;
+  for (const c2 of pts) { if (c2 - last < 2) continue; res.push(text.slice(last, c2)); last = c2; }
+  res.push(text.slice(last));
+  return res;
 }
 
-/* 要素の中身（タグ混じり）の、文字の所だけに切れ目を入れる */
+/* 要素の中身（タグ混じり）に切れ目を入れる。
+   文節はタグをまたいで判定する（<span>企画から</span><span>公開まで</span> の間も切れ目になる）。
+   切れ目がタグの直後に来たら、開始タグの手前へ出す。iPhone の Safari は keep-all のとき
+   インライン要素どうしの境目では折り返さず、nowrap の中の <wbr> も効かないため */
 function inner(html) {
-  return html.split(/(<[^>]+>|&[a-zA-Z#0-9]+;|\u0000\d+\u0000)/).map((t) => {
-    if (!t || t[0] === '<' || t[0] === '&' || t[0] === '\u0000' || !JA.test(t)) return t;
-    return phrases(t).join(MARK);
-  }).join('');
+  const tok = html.split(/(<[^>]+>|&[a-zA-Z#0-9]+;|\u0000\d+\u0000)/).filter((t) => t !== '');
+  const isText = (t) => t[0] !== '<' && t[0] !== '\u0000';
+  const plain = tok.filter(isText).map((t) => (t[0] === '&' ? '\u00a0' : t)).join('');
+  if (!JA.test(plain)) return html;
+  /* 切れ目の位置（plain の何文字目の前か。UTF-16 の位置） */
+  const cuts = new Set(); let pos = 0;
+  for (const ph of phrases(plain)) { if (pos) cuts.add(pos); pos += ph.length; }
+  const out = []; pos = 0;
+  for (const t of tok) {
+    if (!isText(t)) { out.push(t); continue; }
+    if (t[0] === '&') { if (cuts.has(pos)) out.push(MARK); out.push(t); pos += 1; continue; }
+    let buf = '';
+    for (let i = 0; i < t.length; i++) {
+      if (cuts.has(pos + i)) {
+        if (i === 0) {
+          /* チャンクの先頭：直前に並ぶ開始タグの手前へ */
+          let k = out.length;
+          while (k > 0 && /^<[a-zA-Z]/.test(out[k - 1]) && !/^<(br|wbr|img|svg)\b/i.test(out[k - 1])) k--;
+          if (k === 0 || out[k - 1] !== MARK) out.splice(k, 0, MARK);
+        } else buf += MARK;
+      }
+      buf += t[i];
+    }
+    out.push(buf); pos += t.length;
+  }
+  return out.join('');
 }
 
 export const strip = (html) => html.split(MARK).join('');
