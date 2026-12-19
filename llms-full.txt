@@ -10621,7 +10621,7 @@ From the idea to App Store review and updates after launch.
 - Purchases and ads inside the app
 - Leaderboards, online play, user posts
 - Localization and App Store listingsExamples: Danmaku Maker (https://koshinstudio.com/en/works/danmaku-maker/), Nazotte Run (https://koshinstudio.com/en/works/nazotterun/), 1+1=4: Make the Rule (https://koshinstudio.com/en/works/zentei/)
-From¥300,000and up
+Simple apps¥50,000and upWith purchases, leaderboards or online play¥300,000and up
 
 -
 
@@ -10632,7 +10632,7 @@ Games, quizzes and tools that run without an install, on phones too.
 - Online matches and multiplayer
 - Leaderboards checked on the server
 - Quizzes, calculators and other toolsExamples: Draft Party (https://koshinstudio.com/en/works/draft-party/), Negaeri Shogi (https://koshinstudio.com/en/works/negaeri-shogi/), calculators (https://koshinstudio.com/en/calc/)
-From¥100,000and up
+Small tools such as calculators¥5,000and upGames and web apps¥100,000and up
 
 -
 

@@ -977,3 +977,8 @@ body.biz .faq{max-width:none}
 .hero-fig figcaption{margin-top:var(--s-200);font-size:12px;line-height:16px;font-weight:500;color:var(--dim)}
 .hero-fig figcaption a{color:var(--muted)}
 .hero-fig figcaption a:hover{color:var(--blue)}
+
+/* 料金の目安：1 つのサービスに 2 段あることがある（小さいもの／大きいもの） */
+.svc .prices{margin:auto 0 0;padding-top:var(--s-200);border-top:1px solid var(--line);display:grid;gap:var(--s-75)}
+.svc .prices .price{margin:0;padding:0;border:0;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:baseline;gap:var(--s-75)}
+.svc .prices .price b,.svc .prices .price i{white-space:nowrap}
