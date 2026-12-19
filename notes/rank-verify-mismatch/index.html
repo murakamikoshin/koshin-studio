@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=bd130e15">
+<link rel="stylesheet" href="/style.css?v=333b7664">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -46,17 +46,17 @@
 
 <main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/notes/">Notes</a><i aria-hidden="true">›</i><span aria-current="page">すし積むの番付に載らなくなった：ゲームの数字を変えて、サーバーの検算を直し忘れていた（しかも二つ）</span></nav>
-  <h1>すし積むの番付に載らなくなった：ゲームの数字を変えて、サーバーの検算を直し忘れていた（しかも二つ）</h1>  <div class="rule"></div>
+  <h1>すし積むの<wbr class="bx">番付に<wbr class="bx">載らなくなった：ゲームの<wbr class="bx">数字を<wbr class="bx">変えて、<wbr class="bx">サーバーの<wbr class="bx">検算を<wbr class="bx">直し忘れていた<wbr class="bx">（しかも<wbr class="bx">二つ）</h1>  <div class="rule"></div>
 <!--lang-->
   <p class="note"><a href="/en/notes/rank-verify-mismatch/" hreflang="en" lang="en">English version</a></p>
-<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-23</p><!--/byline--><p class="lead">すし積む 開発の記録 ／ 2026年10月</p>
+<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-23</p><!--/byline--><p class="lead">すし積む 開発の<wbr class="bx">記録 ／ 2026年10月</p>
 
   <p>ブラウザゲーム「<a href="/works/">すし積む</a>」にはオンラインの番付（ランキング）があります。この番付に、<strong>普通に遊んで終わらせても載らなくなっていました</strong>。画面には「記録の辻褄が合わなかったため、載せられませんでした」と出ます。原因は<strong>ゲームの数字を変えたのに、サーバーの検算の数字を直していなかった</strong>ことで、直したと思ったあとにももう一つ残っていました。</p>
   <p class="note">この記事は、2026 年 10 月 23 日の作業とリポジトリのコミットから書いています。</p>
 <!--toc-->
   <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">番付の検算は何をしているのか</a></li><li><a href="#s2">一つ目：金の桶の褒美が 8,000 のままだった</a></li><li><a href="#s3">二つ目：降ってくるネタが 3 種のままだった</a></li><li><a href="#s4">注意書きがあったのに起きた</a></li><li><a href="#s5">ゲームを実際に動かして確かめた</a></li><li><a href="#s6">分かったこと</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">番付の検算は何をしているのか</h2>
+  <h2 class="rv" id="s1">番付の<wbr class="bx">検算は<wbr class="bx">何を<wbr class="bx">しているのか</h2>
   <p>誰でも書き込める番付には、点を書き換えた偽の記録が入りがちです。そこで遊んだときの<strong>手順（いつ何を落として何が合体したか）を点と一緒にサーバーへ送り</strong>、サーバーが点を数え直して、申告と合わなければ載せない作りにしています（<code>server/verify.js</code>）。</p>
   <p>物理演算（ネタがどう転がったか）までは、無料枠の CPU 時間（1 回の呼び出しで 10 ミリ秒）に収まらないので再現しません。代わりに次のような帳尻だけを見ています。</p>
   <ul>
@@ -67,7 +67,7 @@
   </ul>
   <p>この方式だと、<strong>ゲーム側とサーバー側の数字が一つでもずれると、正しい記録まで弾いてしまいます</strong>。</p>
 
-  <h2 class="rv" id="s2">一つ目：金の桶の褒美が 8,000 のままだった</h2>
+  <h2 class="rv" id="s2">一つ<wbr class="bx">目：金の<wbr class="bx">桶の<wbr class="bx">褒美が 8,000 の<wbr class="bx">ままだった</h2>
   <p>9 月 10 日に、「W 金の桶」（金の桶を二つ作って合体させる）に手が届くように遊びの長さと褒美を調整しました。このとき金の桶同士の合体で入る点（<code>GOLDEN_BONUS</code>）を<strong>8,000 から 25,000 に上げました</strong>が（コミット <code>174bb2b</code>）、検算の側は 8,000 のままでした。</p>
   <div class="scroll rv"><table>
     <thead><tr><th></th><th>ゲーム（<code>index.html</code>）</th><th>検算（<code>verify.js</code>）</th></tr></thead>
@@ -77,7 +77,7 @@
   </table></div>
   <p>金の桶を二つ作って合体させると、ゲームは 25,000 を足し、サーバーは 8,000 で数えるので<strong>必ず食い違います</strong>。W 金の桶まで届いた一番良い記録だけが載らない状態でした。これを直して（コミット <code>2753293</code>）番付サーバーに反映しました。</p>
 
-  <h2 class="rv" id="s3">二つ目：降ってくるネタが 3 種のままだった</h2>
+  <h2 class="rv" id="s3">二つ<wbr class="bx">目：降ってくる<wbr class="bx">ネタが 3 種の<wbr class="bx">ままだった</h2>
   <p>直したあとで「普通に遊んで、すぐ終わったときも載らなかった」と報告がありました。金の桶に届いていない遊びなので、一つ目では説明がつきません。</p>
   <p>調べると、同じ 9 月 10 日のコミット（<code>6ebabc3</code>）で<strong>降ってくるネタを 3 種から 5 種に増やして</strong>いました。シャリ・玉子・エビにサーモンとマグロを足して、重みをつけて引く形です（<code>ROLL_W = [1, 1, 2, 3, 2]</code>）。検算の側は 3 種から同じ確率で引くままでした。</p>
   <div class="scroll rv"><table>
@@ -90,7 +90,7 @@
   <p>これだと種から作り直した出題の並びがほぼ毎回ずれて、ずれた最初の一手で「出題が合わない」と弾かれます。<strong>9 月 10 日以降のゲームでは、金の桶に届かなくても普通に遊んだ記録のほぼ全部が弾かれていた</strong>はずです。W 金の桶の件は、こちらの影に隠れていたもう一つの食い違いでした。</p>
   <p>何人が載せられなかったかは分かりません。サーバーのコードに弾いた回数を数える仕組みが無かったからです。</p>
 
-  <h2 class="rv" id="s4">注意書きがあったのに起きた</h2>
+  <h2 class="rv" id="s4">注意書きが<wbr class="bx">あったのに<wbr class="bx">起きた</h2>
   <p><code>verify.js</code> の冒頭には、最初からこう書いてありました。</p>
   <blockquote><p>ここの定数は index.html と同じ値でなければならない。片方だけ触ると正しい記録が弾かれるので、必ず両方を直すこと。</p></blockquote>
   <p>注意書きはあったのに、9 月 10 日の 14:05 から 14:34 までの約 30 分でゲームの調整のコミットを 5 つ重ねていて、その中に検算の修正は入っていませんでした。<strong>書いておくだけでは守れない</strong>と分かったので、<strong>機械に見張らせる</strong>ことにしました。</p>
@@ -102,7 +102,7 @@
   <p>直す前のコードで走らせると、金の桶の褒美の食い違いと出題の並びの食い違い（6 種すべて）をどちらも検出しました。直したあとは 12,000 手すべてが一致しています。一括検査（<code>tools/check.mjs</code>）の最初にも入れました。</p>
   <p class="note">定数を見比べるだけの検査では、二つ目（出題の重み）は見つかりませんでした。変わっていたのが<strong>引き方そのもの</strong>だったので、実際に動かして比べる検査にして初めて拾えました。</p>
 
-  <h2 class="rv" id="s5">ゲームを実際に動かして確かめた</h2>
+  <h2 class="rv" id="s5">ゲームを<wbr class="bx">実際に<wbr class="bx">動かして<wbr class="bx">確かめた</h2>
   <p>見比べる検査が通っても、実際に出てくる記録が通るとは限りません。そこでバランスを測る道具（ゲームを仮想の時計で早送りして機械に遊ばせるもの）を使って、<strong>実際のゲームが書き出した記録を検算に通して</strong>みました。</p>
   <div class="scroll rv"><table>
     <thead><tr><th>モード</th><th>遊んだ数</th><th>検算</th><th>点の範囲</th></tr></thead>
@@ -114,7 +114,7 @@
   <p>8 件とも点の数え直しまで一致しました。そのうえで番付サーバーにもう一度反映して、<strong>公開中のゲームを自分で普通に遊び、番付に載ることを確認しました</strong>。</p>
   <p class="note">機械に遊ばせた 8 件は W 金の桶までは届いていません。金の桶同士の合体を通る経路は定数の見比べだけで確かめていて、実際の記録では確かめていません。</p>
 
-  <h2 class="rv" id="s6">分かったこと</h2>
+  <h2 class="rv" id="s6">分かった<wbr class="bx">こと</h2>
   <ul>
     <li><strong>二つの場所に同じ数字を持つと、片方を変えたときにもう片方が壊れる。</strong>注意書きでは足りませんでした。</li>
     <li><strong>直ったと思っても、直ったのは一つだけかもしれない。</strong>報告された症状（金の桶に届かなくても載らない）が直した原因で説明できるかを確かめてから、直ったと言うべきでした。</li>
@@ -151,7 +151,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

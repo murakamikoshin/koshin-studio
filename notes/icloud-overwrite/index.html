@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=bd130e15">
+<link rel="stylesheet" href="/style.css?v=333b7664">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -46,10 +46,10 @@
 
 <main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/notes/">Notes</a><i aria-hidden="true">›</i><span aria-current="page">「iCloud が新しければ取り込む」の関数が、何も比べていなかった：応募の記録が 20 件から 1 件になりうる</span></nav>
-  <h1>「iCloud が新しければ取り込む」の関数が、何も比べていなかった：応募の記録が 20 件から 1 件になりうる</h1>  <div class="rule"></div>
+  <h1>「iCloud が<wbr class="bx">新しければ<wbr class="bx">取り込む」の<wbr class="bx">関数が、<wbr class="bx">何も<wbr class="bx">比べていなかった：応募の<wbr class="bx">記録が 20 件から 1 件に<wbr class="bx">なりうる</h1>  <div class="rule"></div>
 <!--lang-->
   <p class="note"><a href="/en/notes/icloud-overwrite/" hreflang="en" lang="en">English version</a></p>
-<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-17</p><!--/byline--><p class="lead">トレカダッシュ 開発の記録 ／ 2026年8月</p>
+<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-17</p><!--/byline--><p class="lead">トレカダッシュ 開発の<wbr class="bx">記録 ／ 2026年8月</p>
   <!--sunset--><p class="note"><strong>トレカダッシュは、2026年11月22日にサービスを終了しました。</strong>App Store での配信も止めています。この記事は、開発の記録として残しています。</p><!--/sunset-->
 
   <p>iOS アプリ「<a href="/works/torecadash/">トレカダッシュ</a>」には、利用者が自分で書きためる<strong>応募の記録</strong>があります。どの抽選に応募して結果はどうだったかを手で積み上げた個人の記録なので、失うと取り返せません。</p>
@@ -58,7 +58,7 @@
 <!--toc-->
   <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">名前は「新しければ取り込む」なのに中身は何も比べていなかった</a></li><li><a href="#s2">直し方：更新時刻を比べて、空では上書きしない</a></li><li><a href="#s3">やってみて分かったこと</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">名前は「新しければ取り込む」なのに中身は何も比べていなかった</h2>
+  <h2 class="rv" id="s1">名前は<wbr class="bx">「新しければ<wbr class="bx">取り込む」なのに<wbr class="bx">中身は<wbr class="bx">何も<wbr class="bx">比べていなかった</h2>
   <p>iCloud（Apple のクラウド）と同期する関数の名前は <code>loadFromICloudIfNewer</code> で、「iCloud が新しければ読み込む」という意味です。ところが中身は<strong>新しいかどうかを一切見ておらず</strong>、iCloud に変更があると<strong>その内容で丸ごと置き換えて</strong>いました。</p>
   <p>これだと次のようなことが起きえます。</p>
   <ol>
@@ -69,14 +69,14 @@
   </ol>
   <p>コードには記録の書き出し・読み込み機能もあって、その理由として「機種変更で、データが全部消えるのを防ぐため」と書かれていました。作った側も、ここが壊れやすいことは分かっていたことになります。</p>
 
-  <h2 class="rv" id="s2">直し方：更新時刻を比べて、空では上書きしない</h2>
+  <h2 class="rv" id="s2">直し方：更新時刻を<wbr class="bx">比べて、<wbr class="bx">空では<wbr class="bx">上書きしない</h2>
   <ul>
     <li><strong>更新時刻</strong>（<code>entriesUpdatedAt</code>）を端末と iCloud の両方に保存して、<strong>相手が新しいときだけ</strong>取り込む。これで関数の名前どおりに動く。</li>
     <li>更新時刻がまだ無い古いデータ同士でも、<strong>空の内容での上書きだけは必ず防ぐ</strong>。</li>
     <li>新しい端末で最初に復元するときも、iCloud 側の時刻を引き継ぐ。</li>
   </ul>
 
-  <h2 class="rv" id="s3">やってみて分かったこと</h2>
+  <h2 class="rv" id="s3">やってみて<wbr class="bx">分かった<wbr class="bx">こと</h2>
   <blockquote>関数の名前どおりに中身が動いているとは限りません。</blockquote>
   <ul>
     <li><strong>名前を信じずに中身を読む。</strong>名前は「IfNewer」なのに比べていませんでした。</li>
@@ -126,7 +126,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

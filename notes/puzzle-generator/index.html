@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=bd130e15">
+<link rel="stylesheet" href="/style.css?v=333b7664">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -43,7 +43,7 @@
 
 <main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/notes/">Notes</a><i aria-hidden="true">›</i><span aria-current="page">「答えが1つだけ」のパズルを自動で作る：1+1=4 前提パズルの300問に通している5つの検査</span></nav>
-  <h1>「答えが1つだけ」のパズルを自動で作る：1+1=4 前提パズルの300問に通している5つの検査</h1>  <div class="rule"></div><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-12-07</p><!--/byline--><p class="lead">1+1=4 前提パズル 開発の記録 ／ 2026年12月</p>
+  <h1>「答えが<wbr class="bx">1つだけ」の<wbr class="bx">パズルを<wbr class="bx">自動で<wbr class="bx">作る：1+1=4 前提パズルの<wbr class="bx">300問に<wbr class="bx">通している<wbr class="bx">5つの<wbr class="bx">検査</h1>  <div class="rule"></div><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-12-07</p><!--/byline--><p class="lead">1+1=4 前提パズル 開発の<wbr class="bx">記録 ／ 2026年12月</p>
 
   <p><a href="/works/zentei/">「1+1=4 前提パズル」</a>は、ふつうの計算では正しくない式（<code>1+1=4</code> など）を並べて、ぜんぶの式を同時に正しくする「前提」を条件カードと効果カードを1枚ずつ選んで作る数字のパズルです。全300ステージあり、導入の数問と最終問題（コードの中の <code>FIXED</code>、6問）以外は<strong>手で1問ずつ作らず、種つきの乱数でコードに作らせています</strong>。</p>
   <p>問題を自動で作るときにいちばん困るのは、答えが2つある、1本目の式を見ただけで解ける、どのカードを選んでも何も起きない、といった<strong>パズルとして壊れた問題</strong>が混ざることです。それを防ぐために生成のコードに入れている5つの検査と、できあがった300問を検査し直した結果を書きます。数字パズルやクイズを自動生成したい人がそのまま使えるように書いたつもりです。</p>
@@ -51,7 +51,7 @@
 <!--toc-->
   <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">パズルの仕組み：条件14枚 × 効果12枚</a></li><li><a href="#s2">検査1：何も変えない前提を総当たりで捨てる</a></li><li><a href="#s3">検査2：答えが本当に1つだけか</a></li><li><a href="#s4">検査3：1本目の式だけでは決まらない</a></li><li><a href="#s5">検査4：言い方が違うだけの同じ前提を見分ける</a></li><li><a href="#s6">検査5：作り直しても同じ問題になるか（固めて配る）</a></li><li><a href="#s7">おまけ：似た問題が続かないようにする決まり</a></li><li><a href="#s8">パズルを自動で作るときに確認したい5つ</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">パズルの仕組み：条件14枚 × 効果12枚</h2>
+  <h2 class="rv" id="s1">パズルの<wbr class="bx">仕組み：条件14枚 × 効果12枚</h2>
   <p>前提は「どんなとき（条件）」と「どうなる（効果）」の組です。カードはコードの中で次のように定義しています（一部）。<code>c</code> が条件、<code>e</code> が効果で、<code>w</code> は式の数、<code>o</code> は演算子です。</p>
   <pre><code>const WORDS = {
   '4':  { c: w =&gt; w[0] === 4 || w[1] === 4, e: () =&gt; 4 },        // 4が入った計算 / 答えが4になる
@@ -74,7 +74,7 @@
     </tbody>
   </table></div>
 
-  <h2 class="rv" id="s2">検査1：何も変えない前提を総当たりで捨てる</h2>
+  <h2 class="rv" id="s2">検査1：何も<wbr class="bx">変えない<wbr class="bx">前提を<wbr class="bx">総当たりで<wbr class="bx">捨てる</h2>
   <p>168 通りの中には、条件に当てはまっても答えが変わらない組があります。たとえば「偶数どうし」→「答えが奇数なら1ふやす」です。偶数どうしは足しても掛けても引いても答えが偶数なので、この前提は何もしません。これを正解にすると、ふつうに計算した式が並ぶだけの問題になってしまいます。</p>
   <p>生成のコードでは、こういう組を<strong>実際に計算して</strong>捨てています。0〜9 の数の組をすべて作り、足し算・かけ算・ひき算のどれかで1回でも答えが変わるかを見ます。</p>
   <pre><code>function badRule(c, e) {
@@ -111,7 +111,7 @@
   <p>総当たりで見つかったのは「偶数どうし」の1組だけで、残りの7組はコードに名前で書いてあるものでした。名前で書いた分は、何も変えない組というより、別の効果と同じ意味になる組が中心です。この種類は、あとの検査4で名前に頼らずに見つけています。</p>
   <p class="note">数の範囲（0〜9）と演算子（+・×・−）は、このパズルで実際に式に出るものに合わせています。もっと広い範囲を使うパズルなら、総当たりの範囲もそれに合わせないと、範囲の外でだけ効く前提を取りこぼします。</p>
 
-  <h2 class="rv" id="s3">検査2：答えが本当に1つだけか</h2>
+  <h2 class="rv" id="s3">検査2：答えが<wbr class="bx">本当に<wbr class="bx">1つだけか</h2>
   <p>カードを選ぶ型（<code>fill</code>）では、手札の条件と効果のすべての組み合わせを作って、ぜんぶの式を正しくする組が<strong>ちょうど1つ</strong>のときだけ問題として採ります。</p>
   <pre><code>const pl = [];
 for (const c of cs) for (const e of es) pl.push([c, e]);        // 手札で作れる前提をぜんぶ
@@ -134,7 +134,7 @@ if (pl.filter(p =&gt; passes(eqs, [p])).length !== 1) continue;    // ぴった�
     </tbody>
   </table></div>
 
-  <h2 class="rv" id="s4">検査3：1本目の式だけでは決まらない</h2>
+  <h2 class="rv" id="s4">検査3：1本目の<wbr class="bx">式だけでは<wbr class="bx">決まらない</h2>
   <p>答えが1つでも、<strong>1本目の式を見ただけで答えが決まる</strong>問題だと残りの式を見る意味がありません。このパズルは1本では決まらず、式を見比べて絞っていくところがおもしろいので、2章からは1本目の式だけで合う前提が2つ以上ある問題だけを採っています（<code>tricky</code>）。</p>
   <pre><code>if (cfg.tricky) {
   const per = eqs.map(q =&gt; pl.filter(p =&gt; passes([q], [p])).length);  // 式1本ごとの「合う前提の数」
@@ -164,7 +164,7 @@ if (pl.filter(p =&gt; passes(eqs, [p])).length !== 1) continue;    // ぴった�
   </table></div>
   <p>1本目の <code>8+1=8</code> は4 通りのどれとも合います。2本目で2つ、3本目で1つに絞れて、答えは「左のほうが大きいとき → かけ算の答えにする」です。<code>1+4=5</code> のように前提に当てはまらずふつうに計算して合う式が、条件を絞る役をしています。生成のコードでも、正解の前提が効く式と効かない式（<code>pla</code>）を混ぜて並べています。</p>
 
-  <h2 class="rv" id="s5">検査4：言い方が違うだけの同じ前提を見分ける</h2>
+  <h2 class="rv" id="s5">検査4：言い方が<wbr class="bx">違うだけの<wbr class="bx">同じ<wbr class="bx">前提を<wbr class="bx">見分ける</h2>
   <p>カードの名前が違っても、計算の結果がまったく同じになる前提があります。同じ意味の前提が続けて答えになると、プレイヤーにはさっきと同じ問題に見えます。名前で比べるとこれを見逃します。</p>
   <p>そこで前提の意味を、<strong>決まった入力をぜんぶ計算した結果の並び</strong>で表すことにしました。0〜12 の2つの数のすべての組を足し算・かけ算・ひき算で計算し、同じ数が3つ並ぶ式の結果も足して、1本の文字列にします。</p>
   <pre><code>const semKey = p =&gt; {
@@ -188,7 +188,7 @@ if (pl.filter(p =&gt; passes(eqs, [p])).length !== 1) continue;    // ぴった�
   <p>3組目は条件も効果も名前が違うので、表を見ても気づきにくいと思います。このキーは、同じ意味の答えを章の中で近く（4問以内）に置かない、章の中で3回以上使わない、という並べ方の決まりに使っています。日替わりの「今日の1問」でも、前の6日と同じ意味の答えを避けるのに同じキーを使っています。</p>
   <p class="note">このキーは2つの数（と同じ数3つ）の式しか計算していないので、3つの数が違う式でだけ差が出る前提どうしは同じ意味として扱われる可能性があります。このパズルでは同じ意味と判定されても近くに置かないだけなので、判定をまちがえても問題が壊れることはありません。</p>
 
-  <h2 class="rv" id="s6">検査5：作り直しても同じ問題になるか（固めて配る）</h2>
+  <h2 class="rv" id="s6">検査5：作り直しても<wbr class="bx">同じ<wbr class="bx">問題に<wbr class="bx">なるか<wbr class="bx">（固めて<wbr class="bx">配る）</h2>
   <p>乱数は、章ごとに決まった文字列（<code>'chapter-v2-' + 章の番号</code>）を種にした自前の小さな乱数（<code>rngFrom</code>）です。<code>Math.random()</code> を使わないので、同じコードならだれの端末で動かしても同じ300問ができます。</p>
   <p>それでもページで配っているのは生成した結果を固めたデータ（<code>STAGE_DATA</code>、<code>tools/freeze.js</code> が作る）で、生成のコードはデータが無いときだけ動きます。</p>
   <pre><code>const stage = n =&gt; (STAGES_FROZEN &amp;&amp; STAGES_FROZEN[n - 1]) || FIXED[n] || chapter(Math.ceil(n / 30))[(n - 1) % 30];</code></pre>
@@ -200,7 +200,7 @@ if (pl.filter(p =&gt; passes(eqs, [p])).length !== 1) continue;    // ぴった�
   <p>1問ずつ作り直しと並べ替えを何百回も繰り返すので、ページを開くたびに生成するには重すぎます。それに生成のコードを少しでも直すと乱数の使われ方が変わり、300問が丸ごと入れ替わってしまいます。固めたデータを配っておけば、コードを直しても公開済みのステージは変わりません。固めたデータが今のコードで作り直したものと一致するかを確かめれば、データが手でいじられていないことも分かります。</p>
   <p class="note">日替わりの「今日の1問」は固めておけないので、日付の文字列（<code>'daily-v2-' + 日付</code>）を種にしてその場で作ります。サーバーに問い合わせなくても、世界中で同じ日には同じ問題になります。手札の枚数は曜日で決めていて、月・火は4枚、水・木は5枚、金・土・日は6枚です。</p>
 
-  <h2 class="rv" id="s7">おまけ：似た問題が続かないようにする決まり</h2>
+  <h2 class="rv" id="s7">おまけ：似た<wbr class="bx">問題が<wbr class="bx">続かないように<wbr class="bx">する<wbr class="bx">決まり</h2>
   <p>5つの検査は壊れた問題を落とすためのものですが、壊れていなくても同じ答えが続けば飽きます。なので生成のコードには章ごとに数える決まりも入れています。</p>
   <ul>
     <li>看板の「答えが4になる」が答えになるのは、章に2回まで（1章だけ3回）</li>
@@ -210,7 +210,7 @@ if (pl.filter(p =&gt; passes(eqs, [p])).length !== 1) continue;    // ぴった�
   </ul>
   <p>この決まりで360回試しても見つからないときは、決まりを外して採ります。最後に同じ型の中で難しさの点（1本目の式で合う前提の数、途中の答えを読まないと解けない式の数など）が小さい順に並べ替えて、章の後ろほど難しくしています。</p>
 
-  <h2 class="rv" id="s8">パズルを自動で作るときに確認したい5つ</h2>
+  <h2 class="rv" id="s8">パズルを<wbr class="bx">自動で<wbr class="bx">作る<wbr class="bx">ときに<wbr class="bx">確認したい<wbr class="bx">5つ</h2>
   <ol>
     <li><strong>計算の決まりを1つの関数にまとめる。</strong>表示も正誤判定も検査も同じ関数を通す。そうすれば検査はすべて、候補を計算して式と合うかで書ける</li>
     <li><strong>答えが1つかどうかは、プレイヤーが作れる全候補で数える。</strong>おとりの組でも合ってしまう問題は、正解で確かめるだけでは見つからない</li>
@@ -248,7 +248,7 @@ if (pl.filter(p =&gt; passes(eqs, [p])).length !== 1) continue;    // ぴった�
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

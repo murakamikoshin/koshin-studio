@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=bd130e15">
+<link rel="stylesheet" href="/style.css?v=333b7664">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -45,9 +45,9 @@
 
 <main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/works/">Works</a><i aria-hidden="true">›</i><a href="/calc/">計算機</a><i aria-hidden="true">›</i><span aria-current="page">トレカの BOX・パックの単価換算計算機</span></nav>
-  <h1>トレカの BOX・パックの単価換算計算機</h1>
+  <h1>トレカの BOX・パックの<wbr class="bx">単価換算計算機</h1>
   <div class="rule"></div>
-  <p class="lead">1 パックいくら？ 定価の何倍？</p>
+  <p class="lead">1 パックいくら？ 定価の<wbr class="bx">何倍？</p>
 
   <p>BOX やセットの値段を<strong>1 パックあたり</strong>に直して、定価と比べます。トレカの定価は<strong>1 パックの値段</strong>で書かれていることが多いのに、実際に売られているのは<strong>BOX（何パックか入った箱）</strong>やセットです。BOX の値段と 1 パックの定価をそのまま比べると、「30 倍の転売価格」に見えてしまいます。単位をそろえて比べるための計算機です。</p>
 
@@ -76,14 +76,14 @@
   <div class="calc-out" id="out" aria-live="polite"></div>
   <noscript><p class="note">この計算機は JavaScript で動きます。</p></noscript>
 
-  <h2 class="rv">例 1：ONE PIECE カードの BOX 5,782 円は転売価格？</h2>
+  <h2 class="rv">例 1：ONE PIECE カードの BOX 5,782 円は<wbr class="bx">転売価格？</h2>
   <p>ONE PIECE カードのブースター BOX は、パック数が 24 で統一されています。1 パックの定価が 240 円なら、BOX の定価は 240 円 × 24 = <strong>5,760 円</strong>です。5,782 円の出品は定価に 22 円足しただけなので、<strong>ほぼ定価どおり</strong>です。でも 1 パック 240 円と BOX 5,782 円をそのまま比べると、24 倍の転売に見えます。自分のアプリの開発中に実際これが「転売価格」として報告され、調べたら誤報でした。</p>
 
-  <h2 class="rv">例 2：「30 倍」に見えたポケモンカードの BOX</h2>
+  <h2 class="rv">例 2：<wbr class="bx">「30 倍」に<wbr class="bx">見えた<wbr class="bx">ポケモンカードの BOX</h2>
   <p>ポケモンカードの拡張パックの BOX は 30 パック入りで、1 パックの定価は 180 円です。なので BOX の定価は 180 円 × 30 = <strong>5,400 円</strong>になります。この BOX が 5,400 円で売られていても、1 パックの定価 180 円と比べるとちょうど 30 倍です。アプリには、ポケモンの拡張パックのパック数を<strong>1 商品も学習できていない</strong>時期がありました。そのせいで定価 180 円と BOX の価格 5,400 円を比べてしまい、「30 倍の転売」のように表示していました。</p>
   <p>ただ、パック数は商品ごとに違います。同じポケモンカードでも「30th CELEBRATION」の BOX は 20 パックで、1 パック 360 円、定価は 7,200 円です。「ポケモンなら 30 パック」と決めつけると、今度は逆の間違いが起きます。</p>
 
-  <h2 class="rv">BOX の中身は何パック？ 179 件の出品から数えた結果</h2>
+  <h2 class="rv">BOX の<wbr class="bx">中身は<wbr class="bx">何パック？ 179 件の<wbr class="bx">出品から<wbr class="bx">数えた<wbr class="bx">結果</h2>
   <p>アプリの開発中に、フィードにあった BOX の記事 480 件のうち<strong>タイトルにパック数が書かれていた 179 件</strong>を集計しました。ジャンルごとの結果は次のとおりです。</p>
   <div class="scroll rv"><table>
     <thead><tr><th>ジャンル</th><th>目安のパック数</th><th>数えた結果</th></tr></thead>
@@ -108,7 +108,7 @@
     <li><strong>「5 パックセット」のようなまとめ売りを BOX の中身と読まないでください。</strong>BOX の定価を実際より安く見積もってしまい、普通の出品を「転売」と判定することになります。</li>
   </ul>
 
-  <h2 class="rv">使い方の流れ</h2>
+  <h2 class="rv">使い方の<wbr class="bx">流れ</h2>
   <ol>
     <li>商品ページや箱で<strong>パック数</strong>を確認して、「中のパック数」に入れる。</li>
     <li>メーカーの公式サイトで<strong>1 パックの定価</strong>を調べて入れる。</li>
@@ -116,7 +116,7 @@
     <li>「定価の何倍か」と「定価の合計との差」を見る。</li>
   </ol>
 
-  <h2 class="rv">この計算が当てはまらないとき</h2>
+  <h2 class="rv">この<wbr class="bx">計算が<wbr class="bx">当てはまらない<wbr class="bx">とき</h2>
   <ul>
     <li><strong>定価が 1 パック単位でなく BOX 単位で発表される</strong>商品もあります。その場合は「中のパック数」に 1、「1 パックの定価」に BOX の定価を入れてください。</li>
     <li>プロモカードなどの特典が封入される商品でも、特典の分の値段はこの計算に入っていません。</li>
@@ -133,7 +133,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

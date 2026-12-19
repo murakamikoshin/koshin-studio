@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=bd130e15">
+<link rel="stylesheet" href="/style.css?v=333b7664">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -46,16 +46,16 @@
 
 <main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/notes/">Notes</a><i aria-hidden="true">›</i><span aria-current="page">音は聴けないので、波形を測った：すし積むの和楽器を、WebAudioで作る</span></nav>
-  <h1>音は聴けないので、波形を測った：すし積むの和楽器を、WebAudioで作る</h1>  <div class="rule"></div>
+  <h1>音は<wbr class="bx">聴けないので、<wbr class="bx">波形を<wbr class="bx">測った：すし積むの<wbr class="bx">和楽器を、<wbr class="bx">WebAudioで<wbr class="bx">作る</h1>  <div class="rule"></div>
 <!--lang-->
   <p class="note"><a href="/en/notes/webaudio/" hreflang="en" lang="en">English version</a></p>
-<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-08</p><!--/byline--><p class="lead">すし積む 開発の記録 ／ 2026年10月</p>
+<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-08</p><!--/byline--><p class="lead">すし積む 開発の<wbr class="bx">記録 ／ 2026年10月</p>
 
   <p><a href="/works/sushitsumu/">すし積む</a>の音には音声ファイルを一つも使っていません。<strong>ブラウザの音の機能（WebAudio）で和楽器をその場で合成</strong>しています。ただ、作っている間の自分には音を聴く手段がありませんでした。なので<strong>波形を測って音量を調整しました</strong>。コミットに残っている数字をもとに書きます。</p>
 <!--toc-->
   <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">なぜ音声ファイルを使わないのか</a></li><li><a href="#s2">音が聴けないので、波形を測る</a></li><li><a href="#s3">番付も実測で引き直した</a></li><li><a href="#s4">連鎖の出し方も変えた</a></li><li><a href="#s5">分かったこと</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">なぜ音声ファイルを使わないのか</h2>
+  <h2 class="rv" id="s1">なぜ<wbr class="bx">音声ファイルを<wbr class="bx">使わないのか</h2>
   <p>外部のライブラリや音声ファイルを使うと、ゲームを1つのファイルで配る（オフラインでも動く）形が崩れてしまいます。そこで箏（爪弾き）、太鼓、拍子木、鉦（かね）を WebAudio の部品で合成して、陽旋法（日本の音階）で曲を組みました。</p>
   <ul>
     <li><strong>BGM：</strong>八分音符単位の先読みスケジューラで鳴らします。桶の埋まり具合で厚みが<strong>四段階</strong>に変わり、危なくなるほど太鼓が増えます。</li>
@@ -63,7 +63,7 @@
     <li>昇段したときと自己記録を更新したときには、お祝いのフレーズを足しました。音のオンオフのボタンもあって、設定は端末に保存します。</li>
   </ul>
 
-  <h2 class="rv" id="s2">音が聴けないので、波形を測る</h2>
+  <h2 class="rv" id="s2">音が<wbr class="bx">聴けないので、<wbr class="bx">波形を<wbr class="bx">測る</h2>
   <p>音量のバランスは本来なら耳で決めるものですが、この作業では聴けませんでした。そこで同じ合成の関数を書き出し専用の部品（<code>OfflineAudioContext</code>）につなぎ替えて、<strong>音を波形として書き出して最大の振れ幅（ピーク）を測りました</strong>。</p>
   <p>最初の状態はこうでした。</p>
   <ul>
@@ -82,7 +82,7 @@
   </table></div>
   <p>歪みはなくなりました。レアな音ほど大きくなっていることも数字で確認できます。ただし<strong>耳で聴いて心地よいか</strong>は、この方法では分かりません。</p>
 
-  <h2 class="rv" id="s3">番付も実測で引き直した</h2>
+  <h2 class="rv" id="s3">番付も<wbr class="bx">実測で<wbr class="bx">引き直した</h2>
   <p>音と同じ日に、番付（ランク）のしきい値も見直しました。自動プレイを12回まわして点の分布を取ると、こうなりました。</p>
   <div class="scroll rv"><table>
     <tr><th>モード</th><th class="n">点の範囲</th><th class="n">置いた手数</th></tr>
@@ -92,13 +92,13 @@
   <p>それまでの基準（伝説＝30,000点）だと、<strong>何も工夫しない自動プレイが最高位になっていました</strong>。なので、しきい値をその上に引き直しました（0 / 4,000 / 10,000 / 18,000 / 30,000 / 50,000 / 85,000）。お品書きは点が約1.8倍出るので、同じ比率で伸ばしています。これで両方の自動プレイが「中堅職人」で止まり、<strong>花板から上はプレイヤーの腕次第</strong>になりました。</p>
   <p>翌日には120戦まわして、どの段に入るかの割合も測りました（若手 6%、中堅 32%、花板 40%、大将 14%、伝説 8%）。自動プレイは人より上手いので、下の二段には入りません。下の二段は、人が遊んだときに使われる想定です。</p>
 
-  <h2 class="rv" id="s4">連鎖の出し方も変えた</h2>
+  <h2 class="rv" id="s4">連鎖の<wbr class="bx">出し方も<wbr class="bx">変えた</h2>
   <ul>
     <li>連鎖のボーナスをお任せにも入れました。同じ条件だと得点が倍近くになります。</li>
     <li>3連鎖は1ゲームに20回以上も出るので、出てもうれしくありませんでした。画面の中央に表示するのは<strong>4連鎖から</strong>にしました（2〜3連鎖は浮かぶ文字と音だけ）。</li>
   </ul>
 
-  <h2 class="rv" id="s5">分かったこと</h2>
+  <h2 class="rv" id="s5">分かった<wbr class="bx">こと</h2>
   <blockquote>音が聴けなくても、測ることはできました。</blockquote>
   <ul>
     <li><strong>感覚で決められないものは数字で決めました。</strong>音のバランスも番付も、実測をもとにしています。</li>
@@ -145,7 +145,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

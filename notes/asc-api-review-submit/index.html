@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=bd130e15">
+<link rel="stylesheet" href="/style.css?v=333b7664">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -43,7 +43,7 @@
 
 <main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/notes/">Notes</a><i aria-hidden="true">›</i><span aria-current="page">Mac を開かずに App Store の審査に出す：App Store Connect API で、版の作成・49言語の新機能の文・ビルド待ち・提出までを GitHub Actions に任せる</span></nav>
-  <h1>Mac を開かずに App Store の審査に出す：App Store Connect API で、版の作成・49言語の新機能の文・ビルド待ち・提出までを GitHub Actions に任せる</h1>  <div class="rule"></div><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-12-14</p><!--/byline--><p class="lead">なぞってラン 開発の記録 ／ 2026年12月</p>
+  <h1>Mac を<wbr class="bx">開かずに App Store の<wbr class="bx">審査に<wbr class="bx">出す：App Store Connect API で、<wbr class="bx">版の<wbr class="bx">作成・49言語の<wbr class="bx">新機能の<wbr class="bx">文・ビルド待ち・提出までを GitHub Actions に<wbr class="bx">任せる</h1>  <div class="rule"></div><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-12-14</p><!--/byline--><p class="lead">な<wbr class="bx">ぞって<wbr class="bx">ラン 開発の<wbr class="bx">記録 ／ 2026年12月</p>
 
   <p>「なぞってラン」は、止まらずに走り続ける棒人間のために指でコースを描き続ける iPhone ゲームです。手元の Mac は古い（2017年の機種で、Xcode 15.2 まで）ので、いまの Xcode ではビルドできません。なのでビルドは GitHub Actions の macOS ランナーでやって、TestFlight に送るところまでは自動にしていました。</p>
   <p>残っていたのが<strong>審査に出す作業</strong>です。App Store Connect の画面で新しい版を作って、言語ごとに「このバージョンの新機能」を書いて、処理が終わったビルドを選んで審査に出します。対応している言語が49あるので、新機能の文を入れるだけで画面を49回切り替えることになります。</p>
@@ -52,7 +52,7 @@
 <!--toc-->
   <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">全体の流れ：ビルドと審査を別のワークフローに分ける</a></li><li><a href="#s2">認証：ES256 の JWT を自分で作る（20分で切れるので作り直す）</a></li><li><a href="#s3">手順1：版を作る（編集できる版があれば番号を書き換えて使う）</a></li><li><a href="#s4">手順2：言語の対応表を使って新機能の文を49言語に入れる</a></li><li><a href="#s5">手順3：ビルドの処理が終わるまで1分おきに最大60分待つ</a></li><li><a href="#s6">手順4：審査に出す（提出の箱を作って版を入れて送る）</a></li><li><a href="#s7">このスクリプトが触らないもの</a></li><li><a href="#s8">ほかのアプリで使うときに確認したい5つ</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">全体の流れ：ビルドと審査を別のワークフローに分ける</h2>
+  <h2 class="rv" id="s1">全体の<wbr class="bx">流れ：ビルドと<wbr class="bx">審査を<wbr class="bx">別の<wbr class="bx">ワークフローに<wbr class="bx">分ける</h2>
   <div class="scroll rv"><table>
     <thead><tr><th>ワークフロー</th><th>動くきっかけ</th><th>すること</th><th>ランナー</th></tr></thead>
     <tbody>
@@ -88,7 +88,7 @@ jobs:
           ASC_KEY_PATH=~/private_keys/AuthKey_${ASC_KEY_ID}.p8 node tools/asc/review.mjs</code></pre>
   <p>API キー（.p8 ファイル）は base64 にしてリポジトリの Secrets に入れておき、実行のたびにファイルに戻しています。キーは TestFlight のワークフローと同じものです。</p>
 
-  <h2 class="rv" id="s2">認証：ES256 の JWT を自分で作る（20分で切れるので作り直す）</h2>
+  <h2 class="rv" id="s2">認証：ES256 の JWT を<wbr class="bx">自分で<wbr class="bx">作る<wbr class="bx">（20分で<wbr class="bx">切れるので<wbr class="bx">作り直す）</h2>
   <p>App Store Connect API は、API キーで署名した JWT を <code>Authorization: Bearer</code> に付けて呼びます。JWT は Node.js 標準の <code>crypto</code> だけで作れます。</p>
   <pre><code>import { createSign } from "node:crypto";
 function token() {
@@ -115,7 +115,7 @@ async function api(method, p, body) {
 }</code></pre>
   <p>失敗したときは、API が返す <code>errors</code> の <code>title</code> と <code>detail</code> をそのままエラーメッセージにしています。GitHub Actions のログに残るのは「何をしようとして何と言われたか」だけなので、ここをちゃんと書いておけば、直すときに画面を開かなくて済みます。</p>
 
-  <h2 class="rv" id="s3">手順1：版を作る（編集できる版があれば番号を書き換えて使う）</h2>
+  <h2 class="rv" id="s3">手順1：版を<wbr class="bx">作る<wbr class="bx">（編集できる<wbr class="bx">版が<wbr class="bx">あれば<wbr class="bx">番号を<wbr class="bx">書き換えて<wbr class="bx">使う）</h2>
   <p>新しい版（App Store Version）を作るとき、同じアプリに<strong>まだ審査に出していない版がすでにある</strong>と新しく作れません。なので次の順に見ています。</p>
   <ol>
     <li>同じ番号の版があって、編集できない状態（審査中・配信中など）なら、何もしないで終わる</li>
@@ -141,7 +141,7 @@ if (!v) {
 }</code></pre>
   <p>1つ目のルールがあるので、同じ依頼をうっかり2回 push しても審査中の版はいじりません。何度動かしても結果が同じになるように書いておけば、失敗したときももう一度 push するだけでやり直せます。</p>
 
-  <h2 class="rv" id="s4">手順2：言語の対応表を使って新機能の文を49言語に入れる</h2>
+  <h2 class="rv" id="s4">手順2：言語の<wbr class="bx">対応表を<wbr class="bx">使って<wbr class="bx">新機能の<wbr class="bx">文を<wbr class="bx">49言語に<wbr class="bx">入れる</h2>
   <p>新機能の文は、版ごとに <code>store/whats_new/&lt;版&gt;.json</code> へ言語別に書いておきます。1.0.2 のファイルには49言語ぶんの文が入っています。</p>
   <p>ここで必要になるのが<strong>言語の呼び方の対応表</strong>です。アプリの翻訳ファイルで <code>de</code> や <code>es-419</code> と書く言語を、App Store Connect は <code>de-DE</code> や <code>es-MX</code> と呼びます。スクリプトに49言語の対応表を持たせて、App Store Connect の呼び方から自分のファイルの呼び方に変換しています。</p>
   <pre><code>const LOCALES = {
@@ -160,7 +160,7 @@ console.log(`what's new set for ${wnCount}/${locs.length} locales`);</code></pre
   <p>対応表に無い言語や文が無い言語は止めずに飛ばして、最後に何言語中いくつ入れたかを出します。飛ばしたまま提出するとその言語の新機能の文が空になるので、ログのこの1行は毎回見ています。</p>
   <p class="note">呼び方がずれる言語の例：ノルウェー語は自分のファイルでは <code>nb</code>、App Store Connect では <code>no</code>。中南米のスペイン語は <code>es-419</code> と <code>es-MX</code>。ヒンディー語は <code>hi</code> のままですが、グジャラート語の <code>gu</code> と <code>gu-IN</code>、ベンガル語の <code>bn</code> と <code>bn-BD</code> のように国の記号が付くものもあります。</p>
 
-  <h2 class="rv" id="s5">手順3：ビルドの処理が終わるまで1分おきに最大60分待つ</h2>
+  <h2 class="rv" id="s5">手順<wbr class="bx">3：ビルドの<wbr class="bx">処理が<wbr class="bx">終わるまで<wbr class="bx">1分<wbr class="bx">おきに<wbr class="bx">最大60分<wbr class="bx">待つ</h2>
   <p>TestFlight に送ったビルドは、Apple の側で処理が終わる（<code>VALID</code> になる）まで版に選べません。スクリプトは、指定した版とビルド番号のビルドを1分おきに見に行きます。</p>
   <pre><code>for (let i = 0; i &lt; 60; i++) {
   build = (await listBuilds()).find(b =&gt; b.short === req.version &amp;&amp; b.attributes.version === want);
@@ -177,7 +177,7 @@ const pre = Object.fromEntries((b.included || []).map(p =&gt; [p.id, p.attribute
 return b.data.map(x =&gt; ({ ...x, short: pre[x.relationships.preReleaseVersion.data.id] }));</code></pre>
   <p>待つのは最大60分で、ワークフローの打ち切りは80分（<code>timeout-minutes: 80</code>）にしています。待ちの上限をワークフローの上限より短くしておけば、時間切れのときに「ビルドが60分たっても使えなかった」と分かるエラーで終われます。逆にすると、何が起きていたのか分からないまま打ち切られてしまいます。</p>
 
-  <h2 class="rv" id="s6">手順4：審査に出す（提出の箱を作って版を入れて送る）</h2>
+  <h2 class="rv" id="s6">手順4：審査に<wbr class="bx">出す<wbr class="bx">（提出の<wbr class="bx">箱を<wbr class="bx">作って<wbr class="bx">版を<wbr class="bx">入れて<wbr class="bx">送る）</h2>
   <p>いまの API では、審査に出すのに3つの手順があります。提出の箱（<code>reviewSubmissions</code>）を用意して、そこに版を入れて（<code>reviewSubmissionItems</code>）、箱を「送った」にします。</p>
   <pre><code>const subs = (await api("GET", `/v1/reviewSubmissions?filter[app]=${app.id}&amp;filter[platform]=IOS&amp;limit=10`)).data;
 let sub = subs.find(s =&gt; s.attributes.state === "READY_FOR_REVIEW");          // 作りかけの箱があれば使う
@@ -192,10 +192,10 @@ await api("PATCH", `/v1/reviewSubmissions/${sub.id}`,
   { data: { type: "reviewSubmissions", id: sub.id, attributes: { submitted: true } } });</code></pre>
   <p>ここもやり直せるように書いてあります。前の実行が箱を作って版を入れたところで落ちていたら、次の実行では作りかけの箱を見つけて使います。版を入れる所のエラー（もう入っている）は無視して、送るところまで進みます。</p>
 
-  <h2 class="rv" id="s7">このスクリプトが触らないもの</h2>
+  <h2 class="rv" id="s7">この<wbr class="bx">スクリプトが<wbr class="bx">触らない<wbr class="bx">もの</h2>
   <p>説明文・スクリーンショット・課金アイテムはこのスクリプトでは変えず、別のワークフロー（Store）で入れています。審査に出すたびに変わるのは版の番号・新機能の文・ビルドの3つだけです。毎回動くスクリプトはそこだけ触るようにしておけば、うっかり説明文を古いもので上書きすることもありません。</p>
 
-  <h2 class="rv" id="s8">ほかのアプリで使うときに確認したい5つ</h2>
+  <h2 class="rv" id="s8">ほかの<wbr class="bx">アプリで<wbr class="bx">使う<wbr class="bx">ときに<wbr class="bx">確認したい<wbr class="bx">5つ</h2>
   <ol>
     <li><strong>JWT の署名は <code>dsaEncoding: "ieee-p1363"</code> にする。</strong>Node.js の標準の形（DER）のままだと ES256 として受け付けてもらえない</li>
     <li><strong>長く待つならトークンを作り直す。</strong>有効期限は最長20分なので、ビルドを待っている間に切れる</li>
@@ -233,7 +233,7 @@ await api("PATCH", `/v1/reviewSubmissions/${sub.id}`,
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

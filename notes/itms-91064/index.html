@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=bd130e15">
+<link rel="stylesheet" href="/style.css?v=333b7664">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -46,10 +46,10 @@
 
 <main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/notes/">Notes</a><i aria-hidden="true">›</i><span aria-current="page">ITMS-91064「無効なバイナリ」：NSPrivacyTracking が true なのに NSPrivacyTrackingDomains が空だった</span></nav>
-  <h1>ITMS-91064「無効なバイナリ」：NSPrivacyTracking が true なのに NSPrivacyTrackingDomains が空だった</h1>  <div class="rule"></div>
+  <h1>ITMS-91064<wbr class="bx">「無効な<wbr class="bx">バイナリ」：NSPrivacyTracking が true なのに NSPrivacyTrackingDomains が<wbr class="bx">空だった</h1>  <div class="rule"></div>
 <!--lang-->
   <p class="note"><a href="/en/notes/itms-91064/" hreflang="en" lang="en">English version</a></p>
-<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-08</p><!--/byline--><p class="lead">トレカダッシュ 開発の記録 ／ 2026年10月</p>
+<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-08</p><!--/byline--><p class="lead">トレカダッシュ 開発の<wbr class="bx">記録 ／ 2026年10月</p>
   <!--sunset--><p class="note"><strong>トレカダッシュは、2026年11月22日にサービスを終了しました。</strong>App Store での配信も止めています。この記事は、開発の記録として残しています。</p><!--/sunset-->
 
   <p>iOS アプリ「トレカダッシュ」をアップロードしたら、Apple 側の自動審査でビルド877が<strong>「無効なバイナリ」</strong>として却下されました。エラーコードは <code>ITMS-91064</code> です。原因はプライバシーマニフェスト（<code>PrivacyInfo.xcprivacy</code>）の二つの項目の組み合わせでした。何が起きてどう直したかを、コミットの記録をもとに書きます。</p>
@@ -57,10 +57,10 @@
 <!--toc-->
   <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">起きたこと</a></li><li><a href="#s2">原因：「トラッキングする」と書いたのにドメインが空だった</a></li><li><a href="#s3">直し方：ドメインを書く</a></li><li><a href="#s4">確認できていないこと</a></li><li><a href="#s5">やってみて分かったこと</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">起きたこと</h2>
+  <h2 class="rv" id="s1">起きた<wbr class="bx">こと</h2>
   <p>2026年10月6日、ビルド877が Apple の自動審査で<strong>「無効なバイナリ」</strong>として却下されました。人が見る審査の前に、機械の検査で弾かれた形です。</p>
 
-  <h2 class="rv" id="s2">原因：「トラッキングする」と書いたのにドメインが空だった</h2>
+  <h2 class="rv" id="s2">原因：<wbr class="bx">「トラッキングする」と<wbr class="bx">書いたのに<wbr class="bx">ドメインが<wbr class="bx">空だった</h2>
   <p>プライバシーマニフェストには、次の二つの項目がありました。</p>
   <div class="scroll rv"><table>
     <tr><th>項目</th><th>値</th></tr>
@@ -70,7 +70,7 @@
   <p>トラッキングをすると宣言しているのにドメインが一つも書かれていないので、Apple の検査はこの組み合わせを<strong>矛盾</strong>として弾きます。</p>
   <p><code>NSPrivacyTracking</code> を false にすれば通りそうですが、それは違いました。このアプリは AdMob の広告（バナー、ネイティブ、アプリ起動広告）を、ATT（トラッキングの許可）に同意した人にはパーソナライズして出しています。<strong>トラッキングは実際にしている</strong>ので、<code>true</code> のままが正しい宣言です。直すのは空のドメインの方でした。</p>
 
-  <h2 class="rv" id="s3">直し方：ドメインを書く</h2>
+  <h2 class="rv" id="s3">直し方：ドメインを<wbr class="bx">書く</h2>
   <p>ただ Google は AdMob 向けのトラッキングドメインの<strong>公式な一覧を出していません</strong>。なので、広く使われている広告配信のドメインを追加しました。</p>
   <ul>
     <li><code>googlesyndication.com</code></li>
@@ -80,10 +80,10 @@
   </ul>
   <p>Release 構成でビルドが通る（<code>xcodebuild</code> が <code>BUILD SUCCEEDED</code>）ことは確認しています。</p>
 
-  <h2 class="rv" id="s4">確認できていないこと</h2>
+  <h2 class="rv" id="s4">確認できていない<wbr class="bx">こと</h2>
   <p>コミットに書かれているのはビルドが通るところまでです。<strong>修正したビルドを Apple が受け付けたか</strong>は、この記事を書いた時点では記録にありません。ここに挙げたドメインで AdMob のトラッキングに使われるドメインを<strong>すべて</strong>カバーできているかも、公式の一覧が無いので確かめられていません。</p>
 
-  <h2 class="rv" id="s5">やってみて分かったこと</h2>
+  <h2 class="rv" id="s5">やってみて<wbr class="bx">分かった<wbr class="bx">こと</h2>
   <blockquote>マニフェストに書いた宣言と中身が合っているかは、アップロードの時点で機械にチェックされます。</blockquote>
   <ul>
     <li><strong>トラッキングすると宣言したら、ドメインも書く。</strong>片方だけだと矛盾として弾かれます。</li>
@@ -129,7 +129,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

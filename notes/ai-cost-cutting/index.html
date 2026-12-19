@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=bd130e15">
+<link rel="stylesheet" href="/style.css?v=333b7664">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -46,18 +46,18 @@
 
 <main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/notes/">Notes</a><i aria-hidden="true">›</i><span aria-current="page">AI と Firestore の費用を、測り直して削った5つの記録：Gemini の計器・読み取りの91%・取得の費用</span></nav>
-  <h1>AI と Firestore の費用を、測り直して削った5つの記録：Gemini の計器・読み取りの91%・取得の費用</h1>
+  <h1>AI と Firestore の<wbr class="bx">費用を、<wbr class="bx">測り直して<wbr class="bx">削った<wbr class="bx">5つの<wbr class="bx">記録：Gemini の<wbr class="bx">計器・読み取りの<wbr class="bx">91%・取得の<wbr class="bx">費用</h1>
   <div class="rule"></div>
 <!--lang-->
   <p class="note"><a href="/en/notes/ai-cost-cutting/" hreflang="en" lang="en">English version</a></p>
-<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-07</p><!--/byline--><p class="lead">トレカダッシュ 開発の記録 ／ 5 件のまとめ</p>
+<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-07</p><!--/byline--><p class="lead">トレカダッシュ 開発の<wbr class="bx">記録 ／ 5 件の<wbr class="bx">まとめ</p>
   <!--sunset--><p class="note"><strong>トレカダッシュは2026年11月22日にサービスを終了しました。</strong>App Store での配信も止めています。この記事は開発の記録として残しています。</p><!--/sunset-->
   <p>アプリを続けていくうえで、毎月の費用はかなり気になります。トレカダッシュでお金がかかるのは、AI への問い合わせとデータベースの読み取り、それにページの取得です。ここには<strong>削る前に測り直した</strong>記録を5つまとめました。「減るはず」が外れたときのことも、そのまま書いています。</p>
   <p class="note">各節はもともと別々に公開していた記録です（2026 年 10 月から）。数字と出典はその時の作業記録のままで、テーマごとに読めるように1つの記事にまとめ直しました（2026 年 11 月 7 日）。</p>
 <!--toc-->
   <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">Claude API から Gemini API（gemini-3.1-flash-lite）へ移行した：16 か所の呼び出しを 1 つの関数にまとめた</a></li><li><a href="#s2">「減るはず」が二度外れた：AIへの問い合わせを減らす</a></li><li><a href="#s3">「しょうがない」を測り直したら、取得の費用は8分の1だった</a></li><li><a href="#s4">Firestore の費用を円で出したら、読み取りの 91% が 1 か所だった：キャッシュを入れても効かなかった理由</a></li><li><a href="#s5">Gemini の費用を削る前に計測を疑った：単価・内訳・キャッシュの 3 つが壊れていて、キャッシュの条件も測り直したら変わっていた</a></li><li><a href="#s6">それぞれの要点</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">Claude API から Gemini API（gemini-3.1-flash-lite）へ移行した：16 か所の呼び出しを 1 つの関数にまとめた</h2>
+  <h2 class="rv" id="s1">Claude API から Gemini API<wbr class="bx">（gemini-3.1-flash-lite）<wbr class="bx">へ<wbr class="bx">移行した：16 か<wbr class="bx">所の<wbr class="bx">呼び出しを 1 つの<wbr class="bx">関数に<wbr class="bx">まとめた</h2>
   <p class="note">2026 年 10 月 8 日の記録。</p>
 <p>iOS アプリ「トレカダッシュ」のサーバー側では、記事が「どの商品の話か」を判定するのに AI を使っています。2026 年 7 月 25 日に、この AI を<strong>Anthropic の Claude（Haiku 4.5）から Google の Gemini（<code>gemini-3.1-flash-lite</code>）へ全部移しました</strong>。何を決めて、呼び出しをどうまとめて、移行後に何を足したかを、開発の引き継ぎ記録をもとに書きます。</p>
   <p class="note">トレカダッシュの作品ページはこちらです（<a href="/works/torecadash/">トレカダッシュ</a>）。ここでは開発の記録だけを書き、料金の金額は書きません。</p>
@@ -65,7 +65,7 @@
   <h3 class="rv" id="c1-s1">きっかけ</h3>
   <p>記録によると、移行したのは<strong>Anthropic の API の利用上限に達して予定外の課金が出た</strong>からです。それ以降は Gemini だけが動いていて、Anthropic の SDK とキーはコードからも Secret Manager からも消しました。7 月 30 日の点検で、コードの中に Anthropic の記述が 0 件なのを確認しています。</p>
 
-  <h3 class="rv" id="c1-s2">モデルの選び方</h3>
+  <h3 class="rv" id="c1-s2">モデルの<wbr class="bx">選び方</h3>
   <p>モデルは <code>gemini-3.1-flash-lite</code> にしました。選ばなかったほうの理由も記録に残っています。</p>
   <ul>
     <li>もっと安い Gemini 2.5 Flash-Lite は<strong>2026 年 10 月 16 日に廃止予定</strong>だったので見送りました（記録による。2026 年 10 月 8 日に公式の廃止予定の一覧を見直したら、このモデルは「廃止日の告知なし」になっていました。当時の記載が後で変わったのかは確かめられていません）。</li>
@@ -73,25 +73,25 @@
   </ul>
   <p>安さだけで選ぶとすぐ廃止されて、また移行する羽目になります。なので「いつ廃止されるか」も選ぶ基準に入れました。</p>
 
-  <h3 class="rv" id="c1-s3">16 か所の呼び出しを1つの関数にまとめる</h3>
+  <h3 class="rv" id="c1-s3">16 か<wbr class="bx">所の<wbr class="bx">呼び出しを<wbr class="bx">1つの<wbr class="bx">関数に<wbr class="bx">まとめる</h3>
   <p>AI を呼ぶ処理は全部で 16 か所ありました（販売形式の判定、商品の照合、出品の発見など）。これを全部、<code>functions/index.js</code> の冒頭にある<strong>1 つの関数（<code>createGeminiInteraction</code>）</strong>を通るようにしました。中では <code>@google/genai</code> の <code>client.interactions.create()</code> を呼んでいます。</p>
   <p>呼び出し側は、元の Anthropic 形式に近い引数（<code>system_instruction</code>、<code>generation_config</code> の <code>max_output_tokens</code>、<code>input</code>）をそのまま渡して、テキスト（<code>output_text</code>）を受け取ります。<strong>呼び出し側をほとんど書き換えずに</strong>中身だけ入れ替えられるようにしました。</p>
 
-  <h3 class="rv" id="c1-s4">Web 検索に「回数の上限」の設定が無かった</h3>
+  <h3 class="rv" id="c1-s4">Web 検索に<wbr class="bx">「回数の<wbr class="bx">上限」の<wbr class="bx">設定が<wbr class="bx">無かった</h3>
   <p>4 か所（出品の発見、販売元の発見、楽天ブックスの調査、定価の調査）では AI に Web 検索をさせています。Gemini では <code>tools: [{type: "google_search"}]</code>（Google 検索による裏付け）を使います。</p>
   <p>ここで引っかかりました。Anthropic の Web 検索には <code>max_uses</code>（検索回数の上限）がありましたが、<strong>Gemini にはそれに当たる設定が無く</strong>、モデルが必要だと思うだけ検索します。記録には「この設定項目の不在自体が、想定外コストの原因になり得る」と書いてありました。</p>
   <p>なので移行の翌日（7 月 26 日）に、<code>createGeminiInteraction</code> の中へ<strong>1日ごとのカウンタで止める仕組み（回路遮断器）</strong>を足しました（1 日 300 回まで）。上限に達したら呼び出し元にエラーを返します。価格の審査では、このエラーを「定価が分からなかった」とは分けて除外するようにしています（<a href="/notes/silent-failures/#s7">別の記事</a>に書きました）。</p>
 
-  <h3 class="rv" id="c1-s5">止めるためのスイッチ</h3>
+  <h3 class="rv" id="c1-s5">止める<wbr class="bx">ための<wbr class="bx">スイッチ</h3>
   <p>もう一つ足したのが <code>AI_CALLS_PAUSED</code> で、<strong>AI の呼び出しを全部1か所で止められるスイッチ</strong>です。記録には 7 月 25 日の反省として「呼び出しを止めたつもりが、実際には止まっておらず、10 分おきの自動処理が、エラーを出し続けた」とあります。予算を超えそうなときは、まずこれを <code>true</code> にしてすぐ止めることにしました。</p>
 
-  <h3 class="rv" id="c1-s6">新しい処理を足すときの注意</h3>
+  <h3 class="rv" id="c1-s6">新しい<wbr class="bx">処理を<wbr class="bx">足すときの<wbr class="bx">注意</h3>
   <p>AI を呼ぶ関数（Cloud Functions）には <code>secrets: ["GEMINI_API_KEY"]</code> を必ず付けます。忘れると、デプロイしたあとに権限エラーで失敗します。</p>
 
-  <h3 class="rv" id="c1-s7">確認できていないこと</h3>
+  <h3 class="rv" id="c1-s7">確認できていない<wbr class="bx">こと</h3>
   <p>この節は引き継ぎ記録のうち AI に関する部分から書きました。移行の前後で判定の精度を比べた数字は材料に入っていないので、「Gemini のほうが良い（悪い）」という評価はここではしていません。</p>
 
-  <h3 class="rv" id="c1-s8">分かったこと</h3>
+  <h3 class="rv" id="c1-s8">分かった<wbr class="bx">こと</h3>
   <blockquote>呼び出しを1か所に集めておけば、止めるのも1か所で済む。</blockquote>
   <ul>
     <li><strong>呼び出しは1つの関数を通す。</strong>移行も上限の安全装置も止めるスイッチも、そこにまとめて置けます。</li>
@@ -99,15 +99,15 @@
     <li><strong>止めるスイッチは、本当に止まるか確認しておく。</strong>止めたつもりで止まっていないのが一番高くつきます。</li>
   </ul>
   <p class="note">この記事は、HANDOFF（AI API 関連情報、2026年7月25日・26日）の記録から書きました。</p>
-  <h2 class="rv" id="s2">「減るはず」が二度外れた：AIへの問い合わせを減らす</h2>
+  <h2 class="rv" id="s2">「減るはず」が<wbr class="bx">二度外れた：AIへの<wbr class="bx">問い合わせを<wbr class="bx">減らす</h2>
   <p class="note">2026 年 10 月 7 日の記録。</p>
 <p>iOS アプリ「トレカダッシュ」は、トレカ（ポケカ・遊戯王・ワンピース）の予約・抽選・先着販売の情報を集めて通知するアプリです。集めた記事が「どの商品の話か」を決めるのに AI（Gemini）を使っています。この問い合わせを減らそうとして、<strong>「減るはず」と書いたものが二度外れました</strong>。コミットに残っている数字で順に書きます。</p>
   <p class="note">このサイトには、トレカダッシュの作品ページはまだありません。ここに書くのは開発の記録です。</p>
 
-  <h3 class="rv" id="c2-s1">何をAIに聞いているのか</h3>
+  <h3 class="rv" id="c2-s1">何を<wbr class="bx">AIに<wbr class="bx">聞いているのか</h3>
   <p>記事の題名（たとえば「30th CELEBRATION プレミアムデッキセット エーフィ」）を最近の商品の候補リスト（直近60件）と突き合わせて、<strong>どの商品なのかを AI に答えてもらう</strong>処理です。1回の問い合わせは約 3,083 トークンで、そのうち約 1,800 は毎回同じ固定の説明文でした。</p>
 
-  <h3 class="rv" id="c2-s2">一つ目：題名が商品名そのものなら、聞かなくていい</h3>
+  <h3 class="rv" id="c2-s2">一つ<wbr class="bx">目：題名が<wbr class="bx">商品名<wbr class="bx">その<wbr class="bx">ものなら、<wbr class="bx">聞かなくていい</h3>
   <p>題名が知っている商品名とそのまま一致するなら、AI に聞く必要はありません。この「短絡」を入れると、実データでは<strong>X の監視で 43%</strong>が当てはまりました。短絡の答えと AI の答えの食い違いは 0 件だったので、<strong>約 45% 減る</strong>と記録しました。</p>
   <p>ところがデプロイして90分たっても、短絡は<strong>1回も動きませんでした</strong>。数え直した結果がこれです。</p>
   <div class="scroll rv"><table>
@@ -119,7 +119,7 @@
   <blockquote>ルールが当たる割合と、実際に減る呼び出しの数は同じではない。</blockquote>
   <p>コミットの教訓の欄には、手前に無料の経路があるなら差し引きまで数えないといけない、と書いてあります。処理自体は正しく安全だったので残していますが、AI の削減としては小さいものでした。</p>
 
-  <h3 class="rv" id="c2-s3">二つ目：まとめて聞く</h3>
+  <h3 class="rv" id="c2-s3">二つ<wbr class="bx">目：まとめて<wbr class="bx">聞く</h3>
   <p>次に期待していたのは、<strong>複数の記事を1回の問い合わせにまとめる</strong>ことです。固定の説明文が1回で済みます。候補リストも同じジャンルなら「最近の60件」を共有するので、まとめてもほとんど増えません。</p>
   <p>作るときに気をつけたのは二つです。</p>
   <ul>
@@ -135,28 +135,28 @@
     <tr><td>6件</td><td class="n">65,000字</td><td class="n">17,729字</td><td class="n">−73%</td></tr>
   </table></div>
 
-  <h3 class="rv" id="c2-s4">三つ目：デプロイしたのに一度もまとめていなかった</h3>
+  <h3 class="rv" id="c2-s4">三つ<wbr class="bx">目：デプロイしたのに<wbr class="bx">一度も<wbr class="bx">まとめていなかった</h3>
   <p>デプロイして6時間で商品照合は47回あり、<strong>まとめて聞いたのは0回</strong>でした。同じ分に2〜7件の呼び出しがあったのに、全部1件ずつ聞いていました。</p>
   <p>原因は送る条件です。「待っている数 ≧ まだ終わっていない処理の数（pending）」で判定していたのですが、<strong>待ちに入った処理も pending に数えられていました</strong>。X の監視は32アカウントを同時に回すので、先に31件が終わっていれば pending は1です。最後の1件が待ちに来た瞬間に条件が成り立って、<strong>1件のまますぐ送られて</strong>いました。</p>
   <p>直し方は「まだ待ちにも来ていない処理がゼロか」で見ることです。完全に終わった数といま待っている数の合計が全体に達したら送ります。あわせて念のための上限を20秒から6秒に縮めました。1件しか来ない回で毎回20秒待つと、X 監視1回の実行（実測17.8秒）より長くなって巡回が遅れてしまいます。</p>
   <p>この確認のついでに一つ目の短絡も見直すと、<strong>6時間で47回中28回（60%）</strong>は AI を呼ばずに済んでいて、ちゃんと効いていました。</p>
 
-  <h3 class="rv" id="c2-s5">分かったこと</h3>
+  <h3 class="rv" id="c2-s5">分かった<wbr class="bx">こと</h3>
   <ul>
     <li><strong>「当たる割合」をそのまま削減量にしない。</strong>手前に無料の経路があれば、減るのは差し引いた分だけです。</li>
     <li><strong>デプロイしただけでは動いたとは言えない。</strong>「まとめ0回」は数え直したから見つかりました。ログに「まとめた」と出すようにしておけば、もっと早く気づけたと思います。</li>
     <li>三つの数字（4.5%、−38〜73%、60%）はどれも<strong>最初の見積もりではなく</strong>、デプロイしたあとに実データで測り直したものです。</li>
   </ul>
   <p class="note">この記事の数字は、コミットの記録（2026年9月4日・5日）から取りました。料金の金額は書いていません。</p>
-  <h2 class="rv" id="s3">「しょうがない」を測り直したら、取得の費用は8分の1だった</h2>
+  <h2 class="rv" id="s3">「しょうが<wbr class="bx">ない」を<wbr class="bx">測り直したら、<wbr class="bx">取得の<wbr class="bx">費用は<wbr class="bx">8分の<wbr class="bx">1だった</h2>
   <p class="note">2026 年 10 月 8 日の記録。</p>
 <p>iOS アプリ「トレカダッシュ」は、通販サイトなどの販売ページを定期的に見に行って、抽選や先着の情報を集めています。ページの取得には外部のサービス（Scrape.do）を使っていて、<strong>取得の設定によって使うクレジットが違います</strong>。あるサイトで「これはしょうがない」と思っていたことを測り直したら、<strong>3 倍速くなって、使う量は 8 分の 1</strong>になりました。コミットの記録をもとに書きます。</p>
   <p class="note">このサイトには、トレカダッシュの作品ページはまだありません。ここに書くのは開発の記録で、金額は書かずにクレジットの数だけを書きます。</p>
 
-  <h3 class="rv" id="c3-s1">「しょうがない」と思っていた理由は費用だった</h3>
+  <h3 class="rv" id="c3-s1">「しょうが<wbr class="bx">ない」と<wbr class="bx">思っていた<wbr class="bx">理由は<wbr class="bx">費用だった</h3>
   <p>イオンスタイルオンラインとあみあみの 2 サイトは、取得の間隔を縮められないと考えていました。取得にかかる費用が重いからで、これは<strong>古い単価をもとにした結論</strong>でした。なので、もう一度測ってみることにしました。</p>
 
-  <h3 class="rv" id="c3-s2">3 つの設定で同じページを取ってみた</h3>
+  <h3 class="rv" id="c3-s2">3 つの<wbr class="bx">設定で<wbr class="bx">同じ<wbr class="bx">ページを<wbr class="bx">取ってみた</h3>
   <p>取得の設定は 3 段階あります。そのまま取る（1 クレジット）、ブラウザで描画してから取る（render、5 クレジット）、もっと強い経路で描画して取る（super＋render、25 クレジット）です。イオンの一覧ページをこの 3 つで取って中身を比べました。2 ページをそれぞれ 3 回ずつ取っています。</p>
   <div class="scroll rv"><table>
     <tr><th>設定</th><th class="n">クレジット</th><th class="n">サイズ（バイト）</th><th class="n">商品</th><th class="n">価格</th></tr>
@@ -174,7 +174,7 @@
   </ul>
   <p>ただ、あみあみの<strong>間隔は 15 分のまま</strong>にしました。その日はタイムアウトを 2 回出していて、1 回の実行に 284 秒もかかっていたからです。取得全体も混んできていたので触らないことにしました。今回測ったのは「描画が要るか」で、間隔を縮めても大丈夫かは測っていません。</p>
 
-  <h3 class="rv" id="c3-s4">分かったこと</h3>
+  <h3 class="rv" id="c3-s4">分かった<wbr class="bx">こと</h3>
   <blockquote>「しょうがない」と思ったら、それがいつ測った数字なのかを見る。</blockquote>
   <ul>
     <li><strong>古い結論は測り直す。</strong>単価も設定もサイトの作りも変わります。「イオンはしょうがない」も、測ったら違いました。</li>
@@ -182,13 +182,13 @@
     <li><strong>一つ直したら、ほかの条件も確認する。</strong>同じ測定であみあみの設定も直せましたが、間隔はタイムアウトの問題があるのでそのままにしました。</li>
   </ul>
   <p class="note">この節の数字はコミット（2026年9月7日）の記録から取りました。「4,600」はコミットの記載で、25 クレジット × 2 ページ × 96 回（15 分おき）で計算した 4,800 とは少しずれています。</p>
-  <h2 class="rv" id="s4">Firestore の費用を円で出したら、読み取りの 91% が 1 か所だった：キャッシュを入れても効かなかった理由</h2>
+  <h2 class="rv" id="s4">Firestore の<wbr class="bx">費用を<wbr class="bx">円で<wbr class="bx">出したら、<wbr class="bx">読み取りの 91% が 1 か<wbr class="bx">所だった：キャッシュを<wbr class="bx">入れても<wbr class="bx">効かなかった<wbr class="bx">理由</h2>
   <p class="note">2026 年 10 月 17 日の記録。</p>
 <p>iOS アプリ「<a href="/works/torecadash/">トレカダッシュ</a>」の裏側は、Firebase の Firestore（データベース）と定期的に動く処理でできています。Gemini（AI）と取得サービスの費用は毎日円で出して見ていましたが、<strong>Firestore の費用はレポートに載せていませんでした</strong>。</p>
   <p>9 月 4 日の深夜にはじめて円で出してみると、Gemini とほぼ同じ額でした。そこから読み取りの 91% が 1 か所に集まっていると分かり、キャッシュを入れても効かなかったので直し直しました。その記録です。</p>
   <p class="note">数字は 2026 年 9 月 4 日の作業記録から書いています。価格は東京リージョンの実際の単価です。</p>
 
-  <h3 class="rv" id="c4-s1">円で出したら、見ていなかった費用が出てきた</h3>
+  <h3 class="rv" id="c4-s1">円で<wbr class="bx">出したら、<wbr class="bx">見ていなかった<wbr class="bx">費用が<wbr class="bx">出てきた</h3>
   <p>Firestore の読み取りを日ごとに円にしました。</p>
   <div class="scroll rv"><table>
     <thead><tr><th>日</th><th>読み取り</th><th>書き込み</th><th>1 日の費用</th></tr></thead>
@@ -201,14 +201,14 @@
   <p>無料の枠は 1 日 5 万件の読み取りまでなので、その<strong>84 倍</strong>を読んでいたことになります。しかも 1 週間で 89% 増えていて、記事が増えるほど増える形でした。</p>
   <p>月に約 1 万 3 千円かかっていたのに、レポートに載っていなかったせいで、自分もまったく気にしていませんでした。</p>
 
-  <h3 class="rv" id="c4-s2">数える仕組みを入れたら3 分で分かった</h3>
+  <h3 class="rv" id="c4-s2">数える<wbr class="bx">仕組みを<wbr class="bx">入れたら<wbr class="bx">3 分で<wbr class="bx">分かった</h3>
   <p>どこで読んでいるのかを知るために、「どの処理がどのコレクション（データの置き場）をどれだけ読んだか」を数える仕組みを入れました。入れてすぐに答えが出ました。</p>
   <pre><code>8,725 件  X 監視 | products（商品）    ← 測定した 9,593 件の 91%
   197 件  X 監視 | news_items（記事）</code></pre>
   <p>X の監視は記事を 1 件処理するたびに、AI に「どの商品の話か」を聞きます。その候補を作るために、<strong>ジャンルの商品を毎回全部読み直していました</strong>。ポケモンのジャンルは商品が 693 件あるので、記事 1 件の照合で 693 件読むことになります。</p>
   <p>コードを読んで探していたら、もっと時間がかかったと思います。<strong>探す前に数えた</strong>おかげで、集計を 1 つ足しただけで読み取りの 91% が 1 か所だと分かりました。</p>
 
-  <h3 class="rv" id="c4-s3">最初のキャッシュはほとんど効かなかった</h3>
+  <h3 class="rv" id="c4-s3">最初の<wbr class="bx">キャッシュは<wbr class="bx">ほとんど<wbr class="bx">効かなかった</h3>
   <p>直し方自体は単純で、商品の一覧を一度読んだら覚えておく（キャッシュ）だけです。最初は 60 秒覚えさせましたが、<strong>ほとんど効きませんでした</strong>。</p>
   <p>X の監視が最大 32 アカウントを<strong>同時に</strong>処理していたのが原因です（<code>Promise.all</code>）。コードはこう動いていました。</p>
   <ol>
@@ -229,7 +229,7 @@ cache.set(genre, { at: Date.now(), promise: loadProducts(genre) });
   </ul>
   <p>アクセスの少ない時間帯に測ると、1 日に換算して<strong>507 万件が 27.7 万件</strong>になりました。</p>
 
-  <h3 class="rv" id="c4-s4">もう 1 つ：5 分おきに 3,085 件読んで使うのは 146 件</h3>
+  <h3 class="rv" id="c4-s4">もう 1 つ：5 分<wbr class="bx">おきに 3,085 件読んで<wbr class="bx">使うのは 146 件</h3>
   <p>商品のキャッシュを入れたあと、集計の一番上に出てきたのは別の処理でした。楽天ブックスの在庫を確認し直す処理が、<strong>5 分おき</strong>にこんな問い合わせをしていました。</p>
   <pre><code>news_items where saleType in ["reservation", "guerrilla"]</code></pre>
   <p>返ってきた 3,085 件を、プログラムの側で楽天ブックスのものだけに絞っていました。実際の対象は 146 件なので<strong>95% は無駄</strong>です。1 日 288 回で約 88.8 万件、月に約 2,400 円でした。</p>
@@ -240,7 +240,7 @@ cache.set(genre, { at: Date.now(), promise: loadProducts(genre) });
   </ul>
   <p>読み取りは 1 日 88.8 万件から約 7.9 万件になり、91% 減りました。</p>
 
-  <h3 class="rv" id="c4-s5">分かったこと</h3>
+  <h3 class="rv" id="c4-s5">分かった<wbr class="bx">こと</h3>
   <blockquote>円で出していない費用は、増えていても気づけない。</blockquote>
   <ul>
     <li><strong>まず測り方を直す。</strong>見ていない費用は、増え続けても気づけません。</li>
@@ -249,7 +249,7 @@ cache.set(genre, { at: Date.now(), promise: loadProducts(genre) });
     <li><strong>絞り込みは読む前にする。</strong>全部読んでから 5% に絞ると、95% は捨てるためだけに読んでいることになります。</li>
     <li><strong>確定した数字は翌日の記録で見る。</strong>この日の「507 万件が 27.7 万件」はアクセスの少ない時間帯に測ったものでした。</li>
   </ul>
-  <h2 class="rv" id="s5">Gemini の費用を削る前に計測を疑った：単価・内訳・キャッシュの 3 つが壊れていて、キャッシュの条件も測り直したら変わっていた</h2>
+  <h2 class="rv" id="s5">Gemini の<wbr class="bx">費用を<wbr class="bx">削る<wbr class="bx">前に<wbr class="bx">計測を<wbr class="bx">疑った：単価・内訳・キャッシュの 3 つが<wbr class="bx">壊れていて、<wbr class="bx">キャッシュの<wbr class="bx">条件も<wbr class="bx">測り直したら<wbr class="bx">変わっていた</h2>
   <p class="note">2026 年 10 月 17 日の記録。</p>
 <p>iOS アプリ「<a href="/works/torecadash/">トレカダッシュ</a>」は、記事の判定や商品の照合に Google の Gemini（AI）を使っています。使った分だけお金がかかるので、費用を減らす作業を何度かしました。ここではそのうち 2 回分を書きます。</p>
   <ul>
@@ -258,7 +258,7 @@ cache.set(genre, { at: Date.now(), promise: loadProducts(genre) });
   </ul>
   <p class="note">数字は 2026 年 9 月 4 日と 10 月 16 日の作業記録から書いています。使ったのは gemini-3.1-flash-lite です。</p>
 
-  <h3 class="rv" id="c5-s1">計測が 3 か所とも壊れていた</h3>
+  <h3 class="rv" id="c5-s1">計測が 3 か<wbr class="bx">所とも<wbr class="bx">壊れていた</h3>
   <p>「費用を削って」と言われて最初にしたのは、<strong>費用の計測が合っているかの確認</strong>です。計測がずれたまま削ると、効かない所を削って「なんで下がらないんだ」となります。実際に 3 つの欠陥が見つかりました。</p>
   <div class="scroll rv"><table>
     <thead><tr><th>計器の欠陥</th><th>起きていたこと</th></tr></thead>
@@ -271,7 +271,7 @@ cache.set(genre, { at: Date.now(), promise: loadProducts(genre) });
   <p>もう 1 つ、「費用 2 位」に見えた項目も本番の問題ではありませんでした。「ジョブ外」という項目が 1 日 195 円で 2 位でしたが、これは<strong>自分が手で実行した分</strong>です。本番の数字を見るときは、手動で動かした分を必ず除きます。</p>
   <p>直した計測で見ると、この時点で 1 日約 606 円（月 18,168 円）、キャッシュの分を引いた実質は月約 13,200 円でした。費用のほとんどは<strong>入力トークン</strong>で、中身は毎回送り直している指示文と候補の一覧です。</p>
 
-  <h3 class="rv" id="c5-s2">9 月の測定：キャッシュが効くのは約 8,000 トークンを超えてから</h3>
+  <h3 class="rv" id="c5-s2">9 月の<wbr class="bx">測定：キャッシュが<wbr class="bx">効くのは<wbr class="bx">約 8,000 トークンを<wbr class="bx">超えてから</h3>
   <p>Gemini には、同じ長い指示文を繰り返し送ると 2 回目から安くなる仕組み（暗黙のキャッシュ）があり、命中した分の単価は 1/10 です。同じ指示文を 3 回続けて送って、どこから効くかを測りました。</p>
   <div class="scroll rv"><table>
     <thead><tr><th>指示文の長さ（入力トークン）</th><th>キャッシュの命中</th></tr></thead>
@@ -284,7 +284,7 @@ cache.set(genre, { at: Date.now(), promise: loadProducts(genre) });
   <p>当時の結論は「約 8,000 トークンを超えてから効く」でした。実質のトークンは<strong>入力 − 0.9 × 命中</strong>で計算できます。</p>
   <p>計算してみると、無理に指示文を長くして基準を超えさせるのは<strong>かえって高くつきます</strong>。4,200 トークンの指示文を 8,500 に膨らませると実質は 4,814 トークンで、元より多くなります。キャッシュで得をするのは元から大きい指示文だけです。</p>
 
-  <h3 class="rv" id="c5-s3">10 月の測り直し：条件は約 4,000 トークンだった</h3>
+  <h3 class="rv" id="c5-s3">10 月の<wbr class="bx">測り直し：条件は<wbr class="bx">約 4,000 トークンだった</h3>
   <p>本番のキーでもう一度同じ測定をしました。今度は interactions API という呼び出し口で測ったところ、9 月とは違う結果になりました。</p>
   <div class="scroll rv"><table>
     <thead><tr><th>指示文の長さ（入力トークン）</th><th>キャッシュの命中</th></tr></thead>
@@ -297,7 +297,7 @@ cache.set(genre, { at: Date.now(), promise: loadProducts(genre) });
   <p>約 4,000 トークンから効いて、先頭から<strong>約 2,038 トークン単位</strong>で命中していました。9 月は 8,000 から、10 月は 4,000 からです。<strong>なぜ食い違うのかは確かめていません。</strong>測り方の違いやサービス側の変更が考えられますが、原因は分かっていません。キャッシュの条件は決まった事実として扱わず、ときどき測り直したほうがよさそうです。</p>
   <p>本番の指示文は 1,000〜2,500 トークンで、先頭の固定部分が基準に届かず<strong>命中は 1 日中 0</strong> でした。費用のほぼ全部が入力トークン（出力は約 1%）なので、キャッシュが効けばかなり節約できそうに見えました。</p>
 
-  <h3 class="rv" id="c5-s4">指示文を水増ししたら判定が 9% ずれた</h3>
+  <h3 class="rv" id="c5-s4">指示文を<wbr class="bx">水増ししたら<wbr class="bx">判定が 9% ずれた</h3>
   <p>「判定に影響しない注記」を足して指示文を約 2,300 トークンに伸ばし、基準を超えさせる案を試しました。実データ 90 件で、元の指示文との答えを比べています。</p>
   <ul>
     <li><strong>判定が 8 件（9%）食い違いました。</strong>「その他」「抽選」「ゲリラ販売」のあいだで答えが変わっています。</li>
@@ -305,11 +305,11 @@ cache.set(genre, { at: Date.now(), promise: loadProducts(genre) });
   </ul>
   <p>精度が落ちるうえに命中もしないので、この案は<strong>取り下げて</strong>本番には出していません。「影響しない」はずの文章でも AI の答えは変わるので、確認せずに足すのはやめたほうがいいです。</p>
 
-  <h3 class="rv" id="c5-s5">いま残っている、いちばん大きい項目</h3>
+  <h3 class="rv" id="c5-s5">いま残っている、<wbr class="bx">いちばん<wbr class="bx">大きい<wbr class="bx">項目</h3>
   <p>実データで内訳を見ると、一番大きいのは商品の照合でした。1 回あたり平均 7,151 入力トークンで 1 日 297 回、約 83 円です。候補の絞り込みやまとめて聞くこと、AI に聞かずに済ませることはもう入れてあります。これ以上は<strong>候補を減らして精度を下げる方向</strong>になるので見送っています。</p>
   <p>削るなら指示文を短くするほうで考えています。その場合も1 本ずつ実データで判定が一致するか確認して、末尾を水増ししてキャッシュを狙うことはしません。</p>
 
-  <h3 class="rv" id="c5-s6">分かったこと</h3>
+  <h3 class="rv" id="c5-s6">分かった<wbr class="bx">こと</h3>
   <blockquote>費用を削る前に、まず計測が合っているかを見る。</blockquote>
   <ul>
     <li><strong>単価は記憶で書かない。</strong>公式の価格ページで確認します。1/2.6 の過小表示は単価の書き写しミスでした。</li>
@@ -319,7 +319,7 @@ cache.set(genre, { at: Date.now(), promise: loadProducts(genre) });
     <li><strong>「影響しない」はずの変更も実データで確認する。</strong>90 件で試したら 9% ずれました。</li>
   </ul>
 
-  <h2 class="rv" id="s6">それぞれの要点</h2>
+  <h2 class="rv" id="s6">それぞれの<wbr class="bx">要点</h2>
   <ul>
     <li><a href="#s1">Claude API から Gemini API（gemini-3.1-flash-lite）へ移行した</a>：Anthropic の利用上限で予定外の課金が出たので Gemini へ移行。モデルの選び方（廃止予定日）、呼び出しのまとめ方、Web 検索の回数上限が無いことへの対策、止めるスイッチ。</li>
     <li><a href="#s2">「減るはず」が二度外れた</a>：AI への問い合わせを減らそうとしたら、45%減るはずが4.5%で、デプロイしたのにまとめて聞いたのは0回だった。数え直して分かったことをコミットの数字で書いた。</li>
@@ -355,7 +355,7 @@ cache.set(genre, { at: Date.now(), promise: loadProducts(genre) });
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=bd130e15">
+<link rel="stylesheet" href="/style.css?v=333b7664">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -46,29 +46,29 @@
 
 <main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/notes/">Notes</a><i aria-hidden="true">›</i><span aria-current="page">定期実行とサーバー運用で起きた9つのこと：タイムアウト・時間予算・配備のたびの再実行・VPS 移行</span></nav>
-  <h1>定期実行とサーバー運用で起きた9つのこと：タイムアウト・時間予算・配備のたびの再実行・VPS 移行</h1>
+  <h1>定期実行と<wbr class="bx">サーバー運用で<wbr class="bx">起きた<wbr class="bx">9つの<wbr class="bx">こと：タイムアウト・時間予算・配備の<wbr class="bx">たびの<wbr class="bx">再実行・VPS 移行</h1>
   <div class="rule"></div>
 <!--lang-->
   <p class="note"><a href="/en/notes/scheduled-jobs/" hreflang="en" lang="en">English version</a></p>
-<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-17</p><!--/byline--><p class="lead">トレカダッシュ 開発の記録 ／ 9 件のまとめ</p>
+<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-17</p><!--/byline--><p class="lead">トレカダッシュ 開発の<wbr class="bx">記録 ／ 9 件の<wbr class="bx">まとめ</p>
   <!--sunset--><p class="note"><strong>トレカダッシュは、2026年11月22日にサービスを終了しました。</strong>App Store での配信も止めています。この記事は開発の記録として残しています。</p><!--/sunset-->
   <p>トレカダッシュの裏では、数百本の処理が毎時・毎日動いています。止まっても動きすぎても誰も気づかないタイプの不具合が多いところです。ここでは、定期実行とサーバーの運用で起きた9つのことと直し方を、起きた順にまとめました。</p>
   <p class="note">それぞれの節は、もとは別々に公開していた記録です（2026年10月から）。数字と出典はそのときの作業の記録のままです。テーマごとに読めるように1つの記事にまとめ直しました（2026年11月7日）。</p>
 <!--toc-->
   <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">Cloud Functions から月4,300円のサーバーへ移した：1日3,700円の課金、EEA で全滅した Yahoo!、移行でハマった5つのこと</a></li><li><a href="#s2">ログに秘密のトークンが平文で残っていた：呼び忘れようがない出口で伏せる</a></li><li><a href="#s3">タイムアウトを3回直しても止まらなかった：原因は同じ鍵の中で動いていた2つ目の処理だった</a></li><li><a href="#s4">「自動化できるものは全部自動化して」：数えたら修復処理66個が一度も定期実行から呼ばれていなかった。載せたのは6個だけ</a></li><li><a href="#s5">「サーバーが落ちた。こちらからは復旧できない」は間違いだった：止まっていたのは SSH の受信だけ</a></li><li><a href="#s6">「次回へ」と出続けていた25本の点検は一度も走っていなかった：3つの時間予算を同じ開始時刻から数えていた</a></li><li><a href="#s7">同時実行の枠を増やす前に見るもの：2コアのサーバーで枠を8から14にした判断と、半分間違っていた前の結論</a></li><li><a href="#s8">監査61本を総点検して見つけた4つ：朝4時に51本が固まり、鍵の期限は55秒で、定価の補完は入れないことにした</a></li><li><a href="#s9">配備のたびに日次の処理が丸ごと走り直していた：48時間で477回、その日の Gemini 費用の46.6%</a></li><li><a href="#s10">それぞれの要点</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">Cloud Functions から月4,300円のサーバーへ移した：1日3,700円の課金、EEA で全滅した Yahoo!、移行でハマった5つのこと</h2>
+  <h2 class="rv" id="s1">Cloud Functions から<wbr class="bx">月4,300円の<wbr class="bx">サーバーへ<wbr class="bx">移した：1日3,700円の<wbr class="bx">課金、<wbr class="bx">EEA で<wbr class="bx">全滅した Yahoo!、<wbr class="bx">移行で<wbr class="bx">ハマった<wbr class="bx">5つの<wbr class="bx">こと</h2>
   <p class="note">2026年10月17日の記録。</p>
 <p>iOS アプリ「<a href="/works/torecadash/">トレカダッシュ</a>」の裏側は、もともと Google の Cloud Functions（関数ごとに動いた時間だけ課金されるサービス）で動いていました。2026年8月16日に無料のお試し期間が終わり、8月17日から<strong>1日約3,700円</strong>（月に直すと約106,000円）の実費がかかり始めました。</p>
   <p>そのコードを<strong>ほとんど書き換えずに</strong>月約4,300円のサーバー（VPS）に移したときの記録です。決めたことと、あとで直したこと、ハマったことを書きます。</p>
   <p class="note">数字は2026年8月20日の作業の記録から取っています。サーバーの住所や接続の情報は書いていません。</p>
 
-  <h3 class="rv" id="c1-s1">なぜ移したか：待ち時間にも料金がかかっていた</h3>
+  <h3 class="rv" id="c1-s1">なぜ移したか：待ち時間にも<wbr class="bx">料金が<wbr class="bx">かかっていた</h3>
   <p>Cloud Functions の料金の約97%は CPU の時間（vCPU 秒）でした。ところが、このアプリの関数はほとんど全部が<strong>スクレイピング先や AI の返事を待っているだけ</strong>で、その待ち時間にもフルに課金されていました。</p>
   <p>定額のサーバーに移せば、この無駄はなくなります。</p>
   <p>Cloudflare Workers も検討しましたが、Firestore の管理用ツール（Admin SDK）が動かず、数百か所を別の API に書き換える必要があったのでやめました。VPS なら今のコードがそのまま動きます。</p>
 
-  <h3 class="rv" id="c1-s2">選んだサーバーと、最初に間違えた場所</h3>
+  <h3 class="rv" id="c1-s2">選んだ<wbr class="bx">サーバーと、<wbr class="bx">最初に<wbr class="bx">間違えた<wbr class="bx">場所</h3>
   <div class="scroll rv"><table>
     <thead><tr><th>項目</th><th>内容</th></tr></thead>
     <tbody>
@@ -84,31 +84,31 @@
   <p>Hetzner の料金には<strong>欧州の3拠点だけ月 €7 の割引</strong>があって、いちばん安い種類（CX シリーズ）も欧州でしか売っていません。安い場所がそのまま EEA で、Yahoo! が使えない場所でもあります。安さにつられて欧州に戻さないように注意が必要です。</p>
   <p>シンガポールにしたおまけもありました。日本のサイトに近くなって、ポケモンカードの新着チェックが<strong>52.7秒から15.8秒（3.3倍速）</strong>になりました。</p>
 
-  <h3 class="rv" id="c1-s3">コードを書き換えずに動かす：require を横取りする</h3>
+  <h3 class="rv" id="c1-s3">コードを<wbr class="bx">書き換えずに<wbr class="bx">動かす：require を<wbr class="bx">横取りする</h3>
   <p>実行役のプログラム（<code>runner.js</code>）を作りました。<strong>もとのコード（<code>index.js</code>）は一切書き換えていません</strong>。</p>
   <p>定期実行の定義132個を手で書き写す代わりに、<code>require</code>（読み込み）を横取りして <code>firebase-functions</code> を自作のものに差し替えました。定期実行を登録する呼び出しを「一覧に登録するだけの関数」にしてからもとのコードを読み込むと、全部の定義が自動で集まります。回収した数は次のとおりです。</p>
   <pre><code>定期実行 132 件 / HTTP のエンドポイント 256 件 / Firestore のトリガー 9 件</code></pre>
   <p>手で書き写さなくてよかったと思います。ある定期実行の間隔は <code>`every ${X_CHECK_INTERVAL_MINUTES} minutes`</code> という<strong>テンプレート文字列</strong>で書かれていて、目で書き写していたら間違えていたはずです。132件を機械的に突き合わせて、全件一致することを確認しました。</p>
   <p>Firestore のトリガー（データの変化で動く関数）9件は VPS では発火しないので、Cloud Functions 側に残しました（イベントで動くので費用はほぼゼロです）。HTTP のエンドポイント256件も、アプリと管理画面が叩いているので Cloud Functions に残しています。</p>
 
-  <h3 class="rv" id="c1-s4">移行でハマった5つのこと</h3>
-  <h4 class="rv">1. 秘密の値は5本ではなく15本だった</h4>
+  <h3 class="rv" id="c1-s4">移行で<wbr class="bx">ハマった<wbr class="bx">5つの<wbr class="bx">こと</h3>
+  <h4 class="rv">1. 秘密の<wbr class="bx">値は<wbr class="bx">5本ではなく<wbr class="bx">15本だった</h4>
   <p>移行前の記録には「秘密の値は 5 本」と書いてありましたが、コードの中の環境変数を全部数えると<strong>15本</strong>ありました。足りていなかった10本は、楽天、Google マップ、Yahoo!、X の認証、課金の連携、会員サイトのセッション、デバッグ用などです。</p>
   <p>移し忘れてもエラーにはならず、<strong>黙って取得が0件になる</strong>ので気づきにくいです。環境変数の名前はコードから機械的に抜き出して数えるようにしました。</p>
 
-  <h4 class="rv">2. 秘密の値の中に改行が入っていた</h4>
+  <h4 class="rv">2. 秘密の<wbr class="bx">値の<wbr class="bx">中に<wbr class="bx">改行が<wbr class="bx">入っていた</h4>
   <p>会員サイトのセッションの値は「1 行に 1 つのサイト」の形式なので、<strong>値そのものに改行が入って</strong>います。そのまま設定ファイルへ書くと2行目以降が別の変数として扱われて、<strong>4つのサイトのうち3つが黙って動かなくなります</strong>。設定ファイルの読み込みを改行の書き方（<code>\n</code>）に対応させました。</p>
 
-  <h4 class="rv">3. 書き込み禁止の試運転で無限ループになった</h4>
+  <h4 class="rv">3. 書き込み禁止の<wbr class="bx">試運転で<wbr class="bx">無限ループに<wbr class="bx">なった</h4>
   <p>楽天や Yahoo! の API には、呼び出しの間隔を守るための待ち（レート制限）があります。「最後に呼んだ時刻」を Firestore に書いて、<strong>それが進むまでずっと待つ</strong>作りです。試運転で書き込みを全部握りつぶすと、時刻がいつまでも進まずループから抜けられません。（しかも Cloud Functions のほうが1.5秒ごとに時刻を更新し続けるので、「他が更新したからまだ待つ」を無限に繰り返していました。楽天市場のジョブが15分以上返ってこなくなって発覚しました。）試運転でも、この待ちの記録だけは書き込みを通すようにしました。</p>
 
-  <h4 class="rv">4. 「書き込みあり・通知なし」だと通知が黙って消える</h4>
+  <h4 class="rv">4. 「書き込みあり・通知なし」だと<wbr class="bx">通知が<wbr class="bx">黙って<wbr class="bx">消える</h4>
   <p>通知をまとめて送る処理は、送れたと判断すると送信待ちの一覧を<strong>削除</strong>します。通知だけを偽物にして書き込みを許すと、<strong>送らずに消す</strong>ことになって通知が失われます。なので試運転の段階では、通知に関わる7つの定期実行を VPS 側に登録しないようにしました。外していいのは通知を ON にするときだけです。</p>
 
-  <h4 class="rv">5. 出口の IP が変わると、取得が1つ黙って止まる</h4>
+  <h4 class="rv">5. 出口の IP が<wbr class="bx">変わると、<wbr class="bx">取得が<wbr class="bx">1つ<wbr class="bx">黙って<wbr class="bx">止まる</h4>
   <p>あるスーパーのサイトは素のリクエストで取得していて、予備の手段がありませんでした。日本からだと200、シンガポールからだと403です。全75ホストを日本とシンガポールの両方から叩いて突き合わせると、日本で見えてシンガポールで見えないのは6ホストでした。そのうち5つはもともと取得サービス経由か予備つきだったので無事で、壊れたのは1件だけです。シンガポールから403が返るだけでは壊れている証拠にならないので、取得サービス経由かどうかを必ず確認します。</p>
 
-  <h3 class="rv" id="c1-s5">移行の順番：通知を二重に送らないために</h3>
+  <h3 class="rv" id="c1-s5">移行の<wbr class="bx">順番：通知を<wbr class="bx">二重に<wbr class="bx">送らない<wbr class="bx">ために</h3>
   <ol>
     <li><strong>段階 1：</strong>読むだけ（書き込みも通知もしない）で、取得の件数を Cloud Functions と比べる。</li>
     <li><strong>段階 2：</strong>書き込みはするが、通知は Cloud Functions に任せる。</li>
@@ -117,7 +117,7 @@
   </ol>
   <p>通知を送るのは常にどちらか一方だけにしています。両方が同時に送ると、利用者に同じ通知が2回届いてしまいます。</p>
 
-  <h3 class="rv" id="c1-s6">分かったこと</h3>
+  <h3 class="rv" id="c1-s6">分かった<wbr class="bx">こと</h3>
   <blockquote>待つだけの処理に、時間で課金されるサービスは合いませんでした。</blockquote>
   <ul>
     <li><strong>課金の単位を見る。</strong>待ち時間にも課金される仕組みだと、スクレイピングや AI の呼び出しは割高になります。</li>
@@ -126,22 +126,22 @@
     <li><strong>設定の数は機械で数える。</strong>5本のはずが15本ありました。</li>
     <li><strong>段階を踏んで通知の二重送信を避ける。</strong></li>
   </ul>
-  <h2 class="rv" id="s2">ログに秘密のトークンが平文で残っていた：呼び忘れようがない出口で伏せる</h2>
+  <h2 class="rv" id="s2">ログに<wbr class="bx">秘密の<wbr class="bx">トークンが<wbr class="bx">平文で<wbr class="bx">残っていた：呼び忘れようが<wbr class="bx">ない<wbr class="bx">出口で<wbr class="bx">伏せる</h2>
   <p class="note">2026年10月17日の記録。</p>
 <p>iOS アプリ「<a href="/works/torecadash/">トレカダッシュ</a>」の裏側のログを調べていたら、<strong>外部サービスの秘密の値（API のトークン）がそのまま書かれている</strong>のを見つけました。2026年8月24日のことです。</p>
   <p>宿題として「期限なし、任意」に置いていた件でしたが、サーバーの実際のログを確認すると<strong>本当に漏れていました</strong>。その原因と、呼び忘れようがない出口で伏字にした直し方を書きます。</p>
   <p class="note">この記事は2026年8月24日の作業の記録をもとに書いています。本物の値は書いていません。</p>
 
-  <h3 class="rv" id="c2-s1">ログに本物のトークンが出ていた</h3>
+  <h3 class="rv" id="c2-s1">ログに<wbr class="bx">本物の<wbr class="bx">トークンが<wbr class="bx">出ていた</h3>
   <p>サーバーのログにこういう行がありました（トークンの部分は本物でした）。</p>
   <pre><code>WARN [再検証] 取得サービス経由での取得に失敗 [https://…]:
 request to https://api.scrape.do/?token=＜本物のトークン＞&amp;url=… failed, reason: read ETIMEDOUT</code></pre>
   <p>原因は、<strong>通信の部品（node-fetch）のエラーメッセージにリクエストの URL がそのまま入る</strong>ことでした。URL の中の<code>token=</code>の部分に秘密の値が含まれています。</p>
 
-  <h3 class="rv" id="c2-s2">前にも同じことが起きて、直したつもりだった</h3>
+  <h3 class="rv" id="c2-s2">前にも<wbr class="bx">同じことが<wbr class="bx">起きて、<wbr class="bx">直した<wbr class="bx">つもりだった</h3>
   <p>2026年8月19日にも、楽天の API の認証情報で同じことが起きていました。そのときにログの文字列から秘密の値を伏せる関数（<code>redactSecretsForLog</code>）を作ったのですが、この関数は<strong>明示的に呼んだ場所にしか効きません</strong>。取得サービスを呼ぶ場所は50か所以上あって、そこで呼び忘れていました。</p>
 
-  <h3 class="rv" id="c2-s3">直し方：すべてのログが通る出口で伏せる</h3>
+  <h3 class="rv" id="c2-s3">直し方：すべての<wbr class="bx">ログが<wbr class="bx">通る<wbr class="bx">出口で<wbr class="bx">伏せる</h3>
   <p>同じ失敗を繰り返さないように、2段構えにしました。</p>
   <ol>
     <li><strong>ログの出口（<code>fmt()</code>）で伏せる。</strong>サーバーの全部のログが必ず通る唯一の出口なので、ここで伏せれば<strong>呼び忘れようがありません</strong>。URL の中の <code>token</code>、<code>api_key</code>、<code>secret</code>、<code>applicationId</code>、<code>accessKey</code>、<code>affiliateId</code>、<code>setCookies</code> などと、X の監視で使うログイン用クッキーの生の書き方の両方を伏せます。</li>
@@ -149,10 +149,10 @@ request to https://api.scrape.do/?token=＜本物のトークン＞&amp;url=… 
   </ol>
   <p>実際のログの文字列4種で、ちゃんと伏せられることを確認しました。<strong>通常のログの行が変わらない</strong>ことも確認しています（<code>deadline=2026-08-30</code> のような無関係な <code>=</code> まで伏せてしまうと困るので）。</p>
 
-  <h3 class="rv" id="c2-s4">すでに出てしまったログをどうするか</h3>
+  <h3 class="rv" id="c2-s4">すでに<wbr class="bx">出てしまった<wbr class="bx">ログを<wbr class="bx">どうするか</h3>
   <p>直しても、<strong>すでに出てしまったログには本物のトークンが残っています</strong>。サーバーの管理者の権限でしか読めないので緊急性は低いですが、気になるならサービスの管理画面でトークンを再発行して、サーバーの設定の値を差し替えます。この記録の時点では判断待ちの項目にしていました。</p>
 
-  <h3 class="rv" id="c2-s5">分かったこと</h3>
+  <h3 class="rv" id="c2-s5">分かった<wbr class="bx">こと</h3>
   <blockquote>呼び忘れそうな場所が50あるなら、呼び忘れようがない場所で1度だけやるほうが確実です。</blockquote>
   <ul>
     <li><strong>明示的に呼ぶ対策は呼び忘れで漏れる。</strong>50か所のうち1か所でも忘れれば漏れます。</li>
@@ -161,22 +161,22 @@ request to https://api.scrape.do/?token=＜本物のトークン＞&amp;url=… 
     <li><strong>すでに出たものは直しても消えない。</strong>再発行するかどうかを判断します。</li>
     <li><strong>外部の部品のエラーメッセージを信用しない。</strong>URL をそのまま含むことがあります。</li>
   </ul>
-  <h2 class="rv" id="s3">タイムアウトを3回直しても止まらなかった：原因は同じ鍵の中で動いていた2つ目の処理だった</h2>
+  <h2 class="rv" id="s3">タイムアウトを<wbr class="bx">3回直しても<wbr class="bx">止まらなかった：原因は<wbr class="bx">同じ<wbr class="bx">鍵の<wbr class="bx">中で<wbr class="bx">動いていた<wbr class="bx">2つ目の<wbr class="bx">処理だった</h2>
   <p class="note">2026年10月17日の記録。</p>
 <p>iOS アプリ「<a href="/works/torecadash/">トレカダッシュ</a>」で楽天ブックスの在庫を確認する処理が、<strong>1日に17回タイムアウト</strong>していました。タイムアウトは、処理が時間の上限（480秒）までに終わらないことです。</p>
   <p>この不具合は<strong>3回直しても止まりませんでした</strong>。原因は3回とも見ていない場所にありました。そのときの調べ方を書きます。</p>
   <p class="note">この記事は2026年8月25日の作業の記録をもとに書いています。</p>
 
-  <h3 class="rv" id="c3-s1">1 回目：取得にタイムアウトが無かった</h3>
+  <h3 class="rv" id="c3-s1">1 回目：取得に<wbr class="bx">タイムアウトが<wbr class="bx">無かった</h3>
   <p>最初に見つけたのは、取得に時間の上限が無いことでした。外部のサイトから返事がいつまでも来ないと、処理もいつまでも待ちます。取得に上限を付けましたが、<strong>1日17回のタイムアウトは止まりませんでした</strong>。</p>
 
-  <h3 class="rv" id="c3-s2">2 回目：購入できるようになった品の審査で詰まっていた</h3>
+  <h3 class="rv" id="c3-s2">2 回目：購入できるようになった<wbr class="bx">品の<wbr class="bx">審査で<wbr class="bx">詰まっていた</h3>
   <p>次に疑ったのは、購入できるようになった品の<strong>転売価格の審査</strong>です。外部の API への問い合わせを含むので、ここで詰まる経路が残っていました。審査で見送った場合は通知が0件のままなので、症状からは気づけません。</p>
   <p>1件分の処理をまるごと1つの関数（<code>processOne()</code>）に切り出して、<strong>残り時間を上限</strong>にした <code>Promise.race</code>（先に終わったほうを取る）で包みました。デプロイして7分でタイムアウトは0件になり、「確認: 12 件（時間切れのため、続きは次回）」と正常に完了していました。</p>
   <p>ここで分かったのは、<strong>詰まりそうな1か所だけに上限を付けても足りない</strong>ことです。時間の予算はループの頭でしか見ていないので、1件の処理のどこかに上限の無い待ちが1つでも残っていれば、強制的な上限まで走り切ってしまいます。上限は<strong>1件分の処理全体</strong>に掛けます。</p>
   <p>ところが、タイムアウトは<strong>まだ止まっていませんでした</strong>。</p>
 
-  <h3 class="rv" id="c3-s3">3 回目：原因は同じ鍵の中の2つ目の処理</h3>
+  <h3 class="rv" id="c3-s3">3 回目：原因は<wbr class="bx">同じ<wbr class="bx">鍵の<wbr class="bx">中の<wbr class="bx">2つ目の<wbr class="bx">処理</h3>
   <p>3回直しても止まらなかったのは、上限を掛けた場所が<strong>どれも本当の原因ではなかった</strong>からです。</p>
   <p>原因は、同じ「二重実行を防ぐ鍵」の中で動いている<strong>2つ目の処理</strong>（<code>runRevalidateRakutenBooksAvailability</code>）でした。</p>
   <ul>
@@ -187,11 +187,11 @@ request to https://api.scrape.do/?token=＜本物のトークン＞&amp;url=… 
   <p>1つ目の処理（在庫のチェック）にいくら上限を掛けても、2つ目が480秒まで走り切っていました。ログには1つ目の完了メッセージが出るので、<strong>正常に終わっているのにタイムアウトする</strong>ように見えていました。</p>
   <p>2つ目にも残り時間の上限を掛けました。打ち切っても毎分実行されるので、取りこぼしにはなりません。デプロイして15分で、タイムアウトは<strong>0件</strong>になりました。</p>
 
-  <h3 class="rv" id="c3-s4">おまけ：毎回エラーになっていたサイト</h3>
+  <h3 class="rv" id="c3-s4">おまけ：毎回<wbr class="bx">エラーに<wbr class="bx">なっていた<wbr class="bx">サイト</h3>
   <p>ついでに見つかった別の不具合です。あるゲーム会社の通販サイトは素の取得だと<strong>リダイレクトの無限ループ</strong>（<code>maximum redirect reached</code>）になって、再検証のたびにエラーのログが出ていました（1日に十数回）。取得サービスの「昇格の記憶」で、強い設定が必要だとすでに判定されていたサイトです。</p>
   <p><strong>昇格の記憶に残っているホストは素の取得を試さず、最初から取得サービス経由</strong>にして直しました。ホスト名を並べる方式にしなかったのは、昇格の記憶なら実際の失敗から自動でたまるので、新しいサイトが増えても追加の作業が要らないからです。</p>
 
-  <h3 class="rv" id="c3-s5">分かったこと</h3>
+  <h3 class="rv" id="c3-s5">分かった<wbr class="bx">こと</h3>
   <blockquote>タイムアウトを追うときは、まずその関数が何を呼んでいるかを全部数えます。</blockquote>
   <ul>
     <li><strong>1つのスケジュール関数の中に、処理が2つ以上あることがある。</strong>3回とも1つ目だけを見ていました。</li>
@@ -200,17 +200,17 @@ request to https://api.scrape.do/?token=＜本物のトークン＞&amp;url=… 
     <li><strong>区間ごとの所要時間をログに出す。</strong>そうすれば次は一発で分かります。</li>
     <li><strong>手で書く一覧より、実際の失敗からたまる記憶を使う。</strong>新しいサイトにも自動で効きます。</li>
   </ul>
-  <h2 class="rv" id="s4">「自動化できるものは全部自動化して」：数えたら修復処理66個が一度も定期実行から呼ばれていなかった。載せたのは6個だけ</h2>
+  <h2 class="rv" id="s4">「自動化できる<wbr class="bx">ものは<wbr class="bx">全部<wbr class="bx">自動化して」：数えたら<wbr class="bx">修復処理66個が<wbr class="bx">一度も<wbr class="bx">定期実行から<wbr class="bx">呼ばれていなかった。<wbr class="bx">載せたのは<wbr class="bx">6個だけ</h2>
   <p class="note">2026年10月17日の記録。</p>
 <p>iOS アプリ「<a href="/works/torecadash/">トレカダッシュ</a>」の開発中に、ユーザーから「<strong>自動化できるものは、全部自動化して</strong>」という指示がありました。</p>
   <p>2026年8月28日、最初に<strong>数えてみました</strong>。すると、直すための処理が66個、定期実行から一度も呼ばれていませんでした。その数え方と、66個を全部は載せなかった理由を書きます。</p>
   <p class="note">数字は2026年8月28日の作業の記録から取っています。</p>
 
-  <h3 class="rv" id="c4-s1">数えた：66個が「手で URL を叩かないと動かない」状態だった</h3>
+  <h3 class="rv" id="c4-s1">数えた：66個が<wbr class="bx">「手で URL を<wbr class="bx">叩かないと<wbr class="bx">動かない」<wbr class="bx">状態だった</h3>
   <p>HTTP のエンドポイント319個と定期実行184個を、<strong>名前ではなく関数の呼び出しで</strong>突き合わせました。名前が違っても定期のジョブから呼ばれていることがあるからです。</p>
   <p>その結果、<strong>66個が手で URL を叩かないと動かない</strong>状態でした。人がそろそろ回そうと思い出すまで、直せるはずの記事が直りません。</p>
 
-  <h3 class="rv" id="c4-s2">66個を一度に定期実行にはしなかった</h3>
+  <h3 class="rv" id="c4-s2">66個を<wbr class="bx">一度に<wbr class="bx">定期実行にはしなかった</h3>
   <p>66個は3つに分かれました。</p>
   <ol>
     <li><strong>継続的に必要なもの</strong>（新しいデータが来るたびに要る）→ 定期実行に載せる。</li>
@@ -219,7 +219,7 @@ request to https://api.scrape.do/?token=＜本物のトークン＞&amp;url=… 
   </ol>
   <p>新しい定期ジョブは配備した瞬間に一度走ります。なので載せる前に、<strong>全部を書き込まない下見（ドライラン）で試して、結果を確認しました</strong>。</p>
 
-  <h3 class="rv" id="c4-s3">載せた6個</h3>
+  <h3 class="rv" id="c4-s3">載せた<wbr class="bx">6個</h3>
   <div class="scroll rv"><table>
     <thead><tr><th>処理</th><th>下見の結果</th></tr></thead>
     <tbody>
@@ -234,15 +234,15 @@ request to https://api.scrape.do/?token=＜本物のトークン＞&amp;url=… 
   <p>実行時刻はばらしました。同時に走らせると同時実行の枠を取り合って、待ち行列が伸びるからです。定期実行は184個から190個になりました。</p>
   <p>残りの候補（締切の修復、壊れた商品画像の修復、楽天のアフィリエイトリンクの修復）は、実行に2分以上かかって下見が時間内に終わらなかったので見送りました。<strong>確認できていないものは載せません。</strong></p>
 
-  <h3 class="rv" id="c4-s4">商品カタログはすでに全自動だった</h3>
+  <h3 class="rv" id="c4-s4">商品カタログは<wbr class="bx">すでに<wbr class="bx">全自動だった</h3>
   <p>「商品カタログも、自動にできるよね」と聞かれましたが、すでに自動になっていました。15ジャンルすべてに公式カタログの取り込みがあって、1時間前に更新されていました。記事と商品の紐付けも自動で、実測で1,415件中1,406件が紐付け済みです。残りは公式サイトにまだ載っていない新しい弾なので、公式が出せば自動で入ります。</p>
 
-  <h3 class="rv" id="c4-s5">待ち行列が伸び続けていた</h3>
+  <h3 class="rv" id="c4-s5">待ち行列が<wbr class="bx">伸び続けていた</h3>
   <p>数えている途中でもう1つ見つけたことがあります。待ち行列が<strong>45秒で81、86、91と増え続けて</strong>いました。</p>
   <p>原因は、ジョブを積む処理（<code>enqueue</code>）が<strong>実行中かどうか</strong>しか見ておらず、<strong>キューで順番待ちしている分を見ていなかった</strong>ことです。同時実行の上限に達している間に1分おきのジョブの時刻が何度も来ると、<strong>同じジョブが何重にも積まれ</strong>ます。</p>
   <p>順番待ちの名前も覚えておいて、<strong>二重に積まない</strong>ようにしました。待ち行列はずっと0になりました。</p>
 
-  <h3 class="rv" id="c4-s6">分かったこと</h3>
+  <h3 class="rv" id="c4-s6">分かった<wbr class="bx">こと</h3>
   <blockquote>自動化は全部を載せればいいわけではありませんでした。数えて仕分けて、確認してから載せます。</blockquote>
   <ul>
     <li><strong>まず数える。</strong>66個が一度も呼ばれていませんでした。名前ではなく呼び出しで突き合わせます。</li>
@@ -251,13 +251,13 @@ request to https://api.scrape.do/?token=＜本物のトークン＞&amp;url=… 
     <li><strong>時刻をばらす。</strong>同時に走らせると待ち行列が伸びます。</li>
     <li><strong>キューに積む前は、順番待ちしているかも見る。</strong>実行中だけを見ていると何重にも積まれます。</li>
   </ul>
-  <h2 class="rv" id="s5">「サーバーが落ちた。こちらからは復旧できない」は間違いだった：止まっていたのは SSH の受信だけ</h2>
+  <h2 class="rv" id="s5">「サーバーが<wbr class="bx">落ちた。<wbr class="bx">こちらからは<wbr class="bx">復旧できない」は<wbr class="bx">間違いだった：止まっていたのは SSH の<wbr class="bx">受信だけ</h2>
   <p class="note">2026年10月17日の記録。</p>
 <p>iOS アプリ「<a href="/works/torecadash/">トレカダッシュ</a>」のサーバーに、<strong>午前3時10分からつながらなくなりました</strong>。2026年8月28日の朝のことです。自分は「サーバーが落ちた。こちらからは、復旧できない」と記録に書きました。</p>
   <p>この見立ては<strong>間違い</strong>でした。10時15分に復旧してから初めて分かりました。なぜ間違えたのかと、そのときの作業で何が起きたかを書きます。</p>
   <p class="note">この記事は2026年8月28日の作業の記録をもとに書いています。</p>
 
-  <h3 class="rv" id="c5-s1">見たものと、そこから出した結論</h3>
+  <h3 class="rv" id="c5-s1">見た<wbr class="bx">ものと、<wbr class="bx">そこから<wbr class="bx">出した<wbr class="bx">結論</h3>
   <ul>
     <li>サーバーの22番（SSH）、80番、443番のポートが全部閉じていた。</li>
     <li>経路を調べると（traceroute）、シンガポールの通信会社の基幹回線までは届くが、その先で止まる。</li>
@@ -265,7 +265,7 @@ request to https://api.scrape.do/?token=＜本物のトークン＞&amp;url=… 
   </ul>
   <p>ここから自分は「サーバーが止まった。こちらからは、復旧できない（提供元のコンソールでの再起動が要る）」と結論しました。</p>
 
-  <h3 class="rv" id="c5-s2">実際は：サーバーはずっと動いていた</h3>
+  <h3 class="rv" id="c5-s2">実際は：サーバーは<wbr class="bx">ずっと<wbr class="bx">動いていた</h3>
   <p>10時15分につながるようになってから確認すると、次のとおりでした。</p>
   <div class="scroll rv"><table>
     <thead><tr><th>確かめたこと</th><th>結果</th></tr></thead>
@@ -278,15 +278,15 @@ request to https://api.scrape.do/?token=＜本物のトークン＞&amp;url=… 
   </table></div>
   <p>サーバーは止まっていませんでした。<strong>外からの接続（SSH）だけが遮断されていた</strong>だけで、アプリの裏側の処理は何も止まっていませんでした。</p>
 
-  <h3 class="rv" id="c5-s3">もう1つの間違い：「溜まった修復」は自分が作っていた</h3>
+  <h3 class="rv" id="c5-s3">もう<wbr class="bx">1つの<wbr class="bx">間<wbr class="bx">違い：<wbr class="bx">「溜まった<wbr class="bx">修復」は<wbr class="bx">自分が<wbr class="bx">作っていた</h3>
   <p>その間、自分は毎時のはずの修復が41件も溜まっていることにも気づいていて、これもサーバーのせいだと思っていました。</p>
   <p>実際には、<strong>ドライラン（書き込まない下見）を受け付けないエンドポイントを、自分が点検のつもりで叩いた</strong>せいで溜まったものでした。点検のつもりで本番の処理を41件も動かしていたことになります。</p>
 
-  <h3 class="rv" id="c5-s4">代わりの方法：必要な処理だけを別の場所へ配備した</h3>
+  <h3 class="rv" id="c5-s4">代わりの<wbr class="bx">方法：<wbr class="bx">必要な<wbr class="bx">処理だけを<wbr class="bx">別の<wbr class="bx">場所へ<wbr class="bx">配備した</h3>
   <p>サーバーに入れなくなったので、必要な点検と修復だけを<strong>Cloud Functions 側へ個別に配備</strong>して作業を進めました（<code>firebase deploy --only functions:名前</code>）。定期実行には一切触っていません。サーバーが復旧してもこの HTTP のエンドポイントは残るので、点検にそのまま使えます。</p>
   <p>復旧後の注意も記録しました。まずはサーバーにその日の変更を送ることです。その日は定期実行を8本足していたので、配備の直後に追い実行されます。どれも手でドライランから実行まで済ませてあったので、走っても実害はありません。</p>
 
-  <h3 class="rv" id="c5-s5">分かったこと</h3>
+  <h3 class="rv" id="c5-s5">分かった<wbr class="bx">こと</h3>
   <blockquote>つながらないからといって、止まっているとは限りません。</blockquote>
   <ul>
     <li><strong>1つの角度だけで断定しない。</strong>ポートが閉じていてもプロセスは動いていることがあります。</li>
@@ -295,13 +295,13 @@ request to https://api.scrape.do/?token=＜本物のトークン＞&amp;url=… 
     <li><strong>点検のつもりで本番を動かさない。</strong>ドライランを受け付けない入口では下見ができません。</li>
     <li><strong>入れないときの別の方法を持っておく。</strong>個別に配備できる場所が役に立ちました。</li>
   </ul>
-  <h2 class="rv" id="s6">「次回へ」と出続けていた25本の点検は一度も走っていなかった：3つの時間予算を同じ開始時刻から数えていた</h2>
+  <h2 class="rv" id="s6">「次回へ」と<wbr class="bx">出続けていた<wbr class="bx">25本の<wbr class="bx">点検は<wbr class="bx">一度も<wbr class="bx">走っていなかった：3つの<wbr class="bx">時間予算を<wbr class="bx">同じ<wbr class="bx">開始時刻から<wbr class="bx">数えていた</h2>
   <p class="note">2026年10月17日の記録。</p>
 <p>iOS アプリ「<a href="/works/torecadash/">トレカダッシュ</a>」の裏側には、記事の「販売の形式」を点検して直す処理があります。その中に、持ち回りで25本の点検を順に走らせる部分がありました。</p>
   <p>2026年9月11日に処理の各段の所要時間を測る計器をつけたところ、<strong>その25本が一度も走っていなかった</strong>ことが分かりました。ログには「時間予算のため 18 件を次回へ」と出続けていましたが、この18件は一部ではなく<strong>全部</strong>のことでした。</p>
   <p class="note">数字は2026年9月11日の作業の記録から取っています。</p>
 
-  <h3 class="rv" id="c6-s1">3つの予算が同じ開始時刻から数えられていた</h3>
+  <h3 class="rv" id="c6-s1">3つの<wbr class="bx">予算が<wbr class="bx">同じ<wbr class="bx">開始時刻から<wbr class="bx">数えられていた</h3>
   <p>この処理は3段構えで、それぞれに時間の予算があります。</p>
   <div class="scroll rv"><table>
     <thead><tr><th>段</th><th>予算</th><th>実測</th></tr></thead>
@@ -314,7 +314,7 @@ request to https://api.scrape.do/?token=＜本物のトークン＞&amp;url=… 
   <p>3つの予算は<strong>同じ開始時刻から数えられて</strong>いました。①が420秒、②は通算で780秒、③は通算で700秒です。一見すると段ごとに余裕があるように見えますが、②は通算780秒のうち、①が425秒を使ったあとの360秒しか使えません。②が終わった時点（861秒）では、③の通算700秒はとっくに過ぎています。③は毎回始まる前に予算切れと判断されて、<strong>0本</strong>でした。</p>
   <p>ログの「時間予算のため 18 件を次回へ」は、毎回<strong>全部を次回へ回して</strong>いて、その次回は永久に来ませんでした。</p>
 
-  <h3 class="rv" id="c6-s2">直し方：勘で広げずに制限時間から割り付ける</h3>
+  <h3 class="rv" id="c6-s2">直し方：勘で<wbr class="bx">広げずに<wbr class="bx">制限時間から<wbr class="bx">割り<wbr class="bx">付ける</h3>
   <p>予算の数字を勘で広げるのはやめて、<strong>ジョブそのものの制限時間から割り付ける</strong>形にしました。制限時間は1か所（<code>REPAIR_SALE_TYPES_TIMEOUT_SEC</code>）にだけ書いて、各段の締め切りはそれに割合を掛けて出します。</p>
   <div class="scroll rv"><table>
     <thead><tr><th>段</th><th>締め切り（制限時間に対する割合）</th></tr></thead>
@@ -326,7 +326,7 @@ request to https://api.scrape.do/?token=＜本物のトークン＞&amp;url=… 
   </table></div>
   <p>制限時間は1,800秒にしました。段の締め切りは前の段の続きではなく全体に対する割合なので、前の段が使い切っても後ろの段の予算は残ります。</p>
 
-  <h3 class="rv" id="c6-s3">計器を足す：どの段が重いのか見えていなかった</h3>
+  <h3 class="rv" id="c6-s3">計器を<wbr class="bx">足す：どの<wbr class="bx">段が<wbr class="bx">重いのか<wbr class="bx">見えていなかった</h3>
   <p>もう1つの原因は、<strong>12本のうちどれが重いのか分からないまま上限だけを広げていた</strong>ことです。なので1ステップごとの所要秒数をログに出すようにしました。実測で重い順に並べると次のとおりです。</p>
   <div class="scroll rv"><table>
     <thead><tr><th>ステップ</th><th>所要</th></tr></thead>
@@ -339,7 +339,7 @@ request to https://api.scrape.do/?token=＜本物のトークン＞&amp;url=… 
     </tbody>
   </table></div>
 
-  <h3 class="rv" id="c6-s4">分かったこと</h3>
+  <h3 class="rv" id="c6-s4">分かった<wbr class="bx">こと</h3>
   <blockquote>「次回へ」に意味があるのは、次回が来ると決まっているときだけです。</blockquote>
   <ul>
     <li><strong>予算を同じ開始時刻から数えると、後ろの段に時間が回らない。</strong>前の段が使い切れば後ろは0です。</li>
@@ -347,13 +347,13 @@ request to https://api.scrape.do/?token=＜本物のトークン＞&amp;url=… 
     <li><strong>上限は勘で広げず、全体の制限時間から割り付ける。</strong></li>
     <li><strong>まず各段の所要時間を測る。</strong>どれが重いか分からないまま上限だけ広げても直りません。</li>
   </ul>
-  <h2 class="rv" id="s7">同時実行の枠を増やす前に見るもの：2コアのサーバーで枠を8から14にした判断と、半分間違っていた前の結論</h2>
+  <h2 class="rv" id="s7">同時実行の<wbr class="bx">枠を<wbr class="bx">増やす前に<wbr class="bx">見る<wbr class="bx">もの：2コアの<wbr class="bx">サーバーで<wbr class="bx">枠を<wbr class="bx">8から<wbr class="bx">14に<wbr class="bx">した<wbr class="bx">判断と、<wbr class="bx">半分間<wbr class="bx">違っていた<wbr class="bx">前の<wbr class="bx">結論</h2>
   <p class="note">2026年10月17日の記録。</p>
 <p>iOS アプリ「<a href="/works/torecadash/">トレカダッシュ</a>」の裏側では、1台の小さなサーバー（2コア、メモリ3.8GB）で200を超える定期処理を動かしています。同時に走れる処理の数には上限があります（<strong>同時実行の枠</strong>）。</p>
   <p>2026年9月7日、先着の監視を速くしようとして処理の間隔を詰めたら、<strong>いちばん速く見たい監視が枠の順番待ちで遅くなりました</strong>。そこで枠を8から11、さらに14に増やしました。そのときの判断と、判断の決め手になった見るべき数字を書きます。</p>
   <p class="note">数字は2026年9月7日の作業の記録から取っています。</p>
 
-  <h3 class="rv" id="c7-s1">枠が8では足りなかった</h3>
+  <h3 class="rv" id="c7-s1">枠が<wbr class="bx">8では<wbr class="bx">足りなかった</h3>
   <p>先着への反応を速くするために、いくつかの処理の間隔を詰めました。すると、1分おきの「瞬殺監視」（在庫が数分で消える先着を見る処理）が見送られるようになりました。同時実行の枠8がいっぱいになったからです。</p>
   <div class="scroll rv"><table>
     <thead><tr><th></th><th>枠 8（詰めた後）</th><th>枠 11</th></tr></thead>
@@ -368,7 +368,7 @@ request to https://api.scrape.do/?token=＜本物のトークン＞&amp;url=… 
   <p>枠を11に増やすと待ちは0になり、負荷もメモリもむしろ下がりました。処理のほとんどは通信の返事を待っているだけで、CPU を使っていません。<strong>上限は CPU ではなく枠のほうでした</strong>。</p>
   <p>注意点として、枠の値はサーバーの設定ファイル（<code>runner.env</code>）にだけ書かれていて、<strong>git（コードの履歴）には入りません</strong>。配備用のスクリプトがこのファイルを送らないので、リポジトリを見てもこの変更は分かりません。作り直すときに忘れないように記録に残して、元の値の控えも作りました。</p>
 
-  <h3 class="rv" id="c7-s2">「2コアだからこれ以上は無理」は半分間違いだった</h3>
+  <h3 class="rv" id="c7-s2">「2コアだから<wbr class="bx">これ以上は<wbr class="bx">無理」は<wbr class="bx">半分間違いだった</h3>
   <p>その後、人気の弾を速く回す枠と最速で見る枠を足しました。すると同時実行は11で張り付き、待ちが15件まで伸びて、瞬殺監視が2回見送られました（実質の間隔が1.0分から1.4分）。</p>
   <p>調べると次のとおりでした。</p>
   <ul>
@@ -397,7 +397,7 @@ request to https://api.scrape.do/?token=＜本物のトークン＞&amp;url=… 
     </tbody>
   </table></div>
 
-  <h3 class="rv" id="c7-s3">判断の分かれ目は CPU を使うか待っているか</h3>
+  <h3 class="rv" id="c7-s3">判断の<wbr class="bx">分かれ目は CPU を<wbr class="bx">使うか<wbr class="bx">待っているか</h3>
   <p>枠を増やしていいかどうかは、処理が<strong>CPU を使っているのか、待っているのか</strong>で決まります。</p>
   <ul>
     <li>待っている処理が枠を握っているなら、枠を増やしていい。負荷（<code>uptime</code>）が上がらないことを確認する。</li>
@@ -406,7 +406,7 @@ request to https://api.scrape.do/?token=＜本物のトークン＞&amp;url=… 
   <p>見る場所は2つです。まずは<strong>順番待ちの数</strong>（ヘルスチェックの <code>queued</code>）で、いつも1以上なら空きがありません。もう1つは、処理ごとの<strong>平均の所要秒数</strong>を長い順に並べたものです。楽天の API を使う長い処理が上位に並んでいたら、それが枠を握って眠っている原因です。</p>
   <p>この日だけで、同じパターンの回帰を<strong>4回</strong>出しました。Amazon の5分おき、あみあみの5分おき、楽天の人気枠のまとめ回し、楽天の人気枠の10分おきです。速くしたつもりが枠を食って、いちばん速く見たいものを遅くしていました。</p>
 
-  <h3 class="rv" id="c7-s4">分かったこと</h3>
+  <h3 class="rv" id="c7-s4">分かった<wbr class="bx">こと</h3>
   <blockquote>枠は数だけでなく、何が握っているかを見る必要があります。</blockquote>
   <ul>
     <li><strong>「1 回の所要時間 ≧ 間隔」の処理は枠を占有する。</strong>速くするほどほかが待たされます。</li>
@@ -415,13 +415,13 @@ request to https://api.scrape.do/?token=＜本物のトークン＞&amp;url=… 
     <li><strong>git に入らない設定は記録に残す。</strong>サーバーにだけある値はリポジトリを見ても分かりません。</li>
     <li><strong>何かを速くすると、何かが遅くなる。</strong>どれを守るかを先に決めておきます。</li>
   </ul>
-  <h2 class="rv" id="s8">監査61本を総点検して見つけた4つ：朝4時に51本が固まり、鍵の期限は55秒で、定価の補完は入れないことにした</h2>
+  <h2 class="rv" id="s8">監査61本を<wbr class="bx">総点検して<wbr class="bx">見つけた<wbr class="bx">4つ：朝4時に<wbr class="bx">51本が<wbr class="bx">固まり、<wbr class="bx">鍵の<wbr class="bx">期限は<wbr class="bx">55秒で、<wbr class="bx">定価の<wbr class="bx">補完は<wbr class="bx">入れない<wbr class="bx">ことにした</h2>
   <p class="note">2026年10月17日の記録。</p>
 <p>iOS アプリ「<a href="/works/torecadash/">トレカダッシュ</a>」の裏側には、異常を見つける<strong>監査</strong>が61本あります。2026年9月8日の未明に全部を流して、<strong>0件ではなかった項目を1つずつ実データで確認する</strong>作業をしました。</p>
   <p>そこで見つけた4つのことを書きます。3つは直した話で、1つは<strong>測ったうえであえて入れなかった</strong>話です。</p>
   <p class="note">数字は2026年9月7日夕方〜8日朝の作業の記録から取っています。</p>
 
-  <h3 class="rv" id="c8-s1">1. 1日1回の処理51本が朝4〜5時に固まっていた</h3>
+  <h3 class="rv" id="c8-s1">1. 1日1回の<wbr class="bx">処理51本が<wbr class="bx">朝4〜5時に<wbr class="bx">固まっていた</h3>
   <p>朝4時53分の実測は次のとおりでした。</p>
   <ul>
     <li>同時実行の枠14がいっぱいに張り付いていて、待ちが8。</li>
@@ -432,7 +432,7 @@ request to https://api.scrape.do/?token=＜本物のトークン＞&amp;url=… 
   <p>1本ずつ時刻を書き換えると、後から足した処理には効きません。なので<strong>時刻をずらす幅の仕組みそのもの</strong>を直しました。ずらす幅は一律270秒だったのを、間隔が6時間以上の処理は最大1,800秒（30分）まで散らすようにしています。27本を30分に散らすと約67秒おきになって、同時に走るのは3〜5本です。</p>
   <p>30分までにしたのは、次の時刻の枠にはみ出さないようにするためです。「2時に点検して3時に補完する」のような時刻による順番を壊したくありませんでした。</p>
 
-  <h3 class="rv" id="c8-s2">2. 1分おきのはずの巡回が1回181〜480秒かかっていた</h3>
+  <h3 class="rv" id="c8-s2">2. 1分<wbr class="bx">おきのはずの<wbr class="bx">巡回が<wbr class="bx">1回181〜480秒かかっていた</h3>
   <p>楽天市場の巡回は1分おきのつもりでしたが、実測では1回に181〜480秒かかっていました。そのせいで問題が重なっていました。</p>
   <ul>
     <li>同時実行の枠をほぼ常に1つ占有する。</li>
@@ -451,7 +451,7 @@ request to https://api.scrape.do/?token=＜本物のトークン＞&amp;url=… 
   </table></div>
   <p>ここでもう1つ見つけました。前回がまだ走っているなら始めないための鍵（二重実行を防ぐ仕組み）の<strong>有効期限が55秒</strong>しかありませんでした。上限480秒、実測181〜480秒の処理なので、実行係の見送りをすり抜けた回（手動の実行、再起動直後の追い実行）では<strong>二重に走る可能性がある</strong>状態でした。楽天 API を2倍使うので、先着の監視に直接響きます。期限はどちらも480,000ミリ秒に直しました。<strong>鍵の期限は処理のタイムアウト以上にします。</strong></p>
 
-  <h3 class="rv" id="c8-s3">3. 数えても直せない異常を数え続けない</h3>
+  <h3 class="rv" id="c8-s3">3. 数えても<wbr class="bx">直せない<wbr class="bx">異常を<wbr class="bx">数え続けない</h3>
   <p>直す手段がないものを数え続けると、本物の異常が埋もれてしまいます。3つを見直しました。</p>
   <ul>
     <li><strong>「抽選なのに締切なし 77 件」を0件に。</strong>実データ89件の本文を全部調べると、締切らしい日付があるのは5件だけで、その5件も「抽選発表 9/5」「受け取りは 9/13 まで」のような応募の締切ではない日付でした。<strong>店が書いていない</strong>だけなので直しようがありません。本文に締切の言い回しと日付が両方あるものだけを異常として数えることにしました。</li>
@@ -460,7 +460,7 @@ request to https://api.scrape.do/?token=＜本物のトークン＞&amp;url=… 
   </ul>
   <p>ただ、取得0件には<strong>2つの意味</strong>があります。(a) 条件に合う商品が無い（正常）。(b) ページの作りが変わって1件も読めない（故障）。区別できないと本物の故障が埋もれます（<a href="/notes/silent-failures/#s4">前日のポケモンセンター</a>がまさにこれでした）。なので<strong>走査した件数</strong>を完了のメッセージに出すようにしました。</p>
 
-  <h3 class="rv" id="c8-s4">4. 測ったうえであえて入れなかった案</h3>
+  <h3 class="rv" id="c8-s4">4. 測ったうえであえて<wbr class="bx">入れなかった<wbr class="bx">案</h3>
   <p>定価が分からない商品が397件ありました。定価が無いと先着の通知が止まります。補完の処理を<strong>実測すると成果はゼロ</strong>でした。</p>
   <pre><code>定価が未設定: 397 件
 正規の店の価格がある: 51 件
@@ -474,7 +474,7 @@ request to https://api.scrape.do/?token=＜本物のトークン＞&amp;url=… 
     <li>入れたあとで<strong>非表示になった記事の数を前後で数える</strong>。</li>
   </ol>
 
-  <h3 class="rv" id="c8-s5">分かったこと</h3>
+  <h3 class="rv" id="c8-s5">分かった<wbr class="bx">こと</h3>
   <blockquote>偏りは数えるまで見えません。入れないと決めたことも記録しておきます。</blockquote>
   <ul>
     <li><strong>時刻の偏りを数える。</strong>4時に27本、10〜21時に0本でした。</li>
@@ -483,17 +483,17 @@ request to https://api.scrape.do/?token=＜本物のトークン＞&amp;url=… 
     <li><strong>「0 件」の意味を区別する。</strong>走査した件数を出します。</li>
     <li><strong>入れないと決めたら、理由と入れる条件を残す。</strong>測って成果が出ても、消しすぎる危険があるなら入れません。</li>
   </ul>
-  <h2 class="rv" id="s9">配備のたびに日次の処理が丸ごと走り直していた：48時間で477回、その日の Gemini 費用の46.6%</h2>
+  <h2 class="rv" id="s9">配備の<wbr class="bx">たびに<wbr class="bx">日次の<wbr class="bx">処理が<wbr class="bx">丸ごと<wbr class="bx">走り直していた：48時間で<wbr class="bx">477回、<wbr class="bx">その<wbr class="bx">日の Gemini 費用の<wbr class="bx">46.6%</h2>
   <p class="note">2026年10月17日の記録。</p>
 <p>iOS アプリ「<a href="/works/torecadash/">トレカダッシュ</a>」の裏側では、定期的に動く処理がたくさんあります。その中に1日に1回だけ動くはずの処理があったのですが、ある日のログを数えると<strong>その処理が43回動いていました</strong>。</p>
   <p>そこから見つかった、配備（コードを入れ替えて再起動すること）のたびに日次の処理が丸ごと走り直していた不具合について書きます。</p>
   <p class="note">数字は2026年9月1日の作業の記録から取っています。</p>
 
-  <h3 class="rv" id="c9-s1">48時間で477回の追い実行</h3>
+  <h3 class="rv" id="c9-s1">48時間で<wbr class="bx">477回の<wbr class="bx">追い<wbr class="bx">実行</h3>
   <p>処理は時刻になると動く仕組み（cron）で実行しています。再起動するとその瞬間にあった予定は消えるので、起動したときに前回の実行が古すぎる処理を探して、取りこぼしとして追いかけて動かす仕組みを入れていました。追い実行するかどうかは、前回の実行時刻が間隔の1.05倍より古いかで判断します。</p>
   <p>この日の48時間で数えると、追い実行は<strong>477回</strong>ありました。中でも、記事に商品の紐付けを直す日次の処理は、1日1回のはずが<strong>43回</strong>動いていて、その日の Gemini（AI）の費用の<strong>46.6%</strong>、呼び出し回数にして1,295回を占めていました。同じ記事にもう一度 AI で値段を付けているだけなので、得るものは何もありません。</p>
 
-  <h3 class="rv" id="c9-s2">原因：終わったという記録が残っていなかった</h3>
+  <h3 class="rv" id="c9-s2">原因：終わったと<wbr class="bx">いう<wbr class="bx">記録が<wbr class="bx">残っていなかった</h3>
   <p>この処理は時間の上限（540秒）を超えると「タイムアウトした」と記録されます。ただ、JavaScript には動いている処理を途中で止める仕組みがないので、<strong>タイムアウトと記録されたあとも本体は最後まで動き続けます</strong>。</p>
   <p>問題は、最後の実行時刻を書き込むのが成功して終わったときだけだったことです。タイムアウトした回は、本体が最後まで終わっても実行時刻が書かれません。すると再起動のたびに次のように判断されます。</p>
   <ol>
@@ -503,17 +503,17 @@ request to https://api.scrape.do/?token=＜本物のトークン＞&amp;url=… 
   </ol>
   <p>こうして日次の処理が再起動のたびに丸ごと走っていました。配備を1日に何度かするだけで、日に43回になります。</p>
 
-  <h3 class="rv" id="c9-s3">直し方：「タイムアウトを記録した」と「走らなかった」を分ける</h3>
+  <h3 class="rv" id="c9-s3">直し方：<wbr class="bx">「タイムアウトを<wbr class="bx">記録した」と<wbr class="bx">「走らなかった」を<wbr class="bx">分ける</h3>
   <p>タイムアウトと記録されても、<strong>本体が最後まで終わったならその回は走ったものとして記録する</strong>ようにしました。失敗して終わったときだけは記録しません。</p>
   <p>この修正は、時間の上限を下げる対策と必ずセットにする必要がありました。上限だけ下げても、実行時刻が残らなければ追い実行は止まりません。</p>
 
-  <h3 class="rv" id="c9-s4">逆の問題：追いかけすぎても足りなくても困る</h3>
+  <h3 class="rv" id="c9-s4">逆の<wbr class="bx">問題：追いかけすぎても<wbr class="bx">足りなくても<wbr class="bx">困る</h3>
   <p>この追い実行には逆の問題もありました。8月31日に、自分の配備が朝8時ちょうどに重なりました。時刻で動く仕組みはその瞬間にしか発火しないので、<strong>8時のダイジェスト通知が1通も送られませんでした</strong>。</p>
   <p>ダイジェストは1日に5回（6・8・12・18・21時）です。平均の間隔は4.8時間で、追い実行の下限（6時間）に届かないので、待てば次が来ると見なされていました。でも利用者から見れば、その時刻を選んでいた人の1日分が消えたことになります。</p>
   <p><strong>利用者への届け物に関わる処理だけ</strong>、起動時に直前の55分の予定を取りこぼしていないかを見て、1回流すようにしました。予定から10分たつまでは、まだ走っていないだけかもしれないので待ちます。</p>
   <p>ただし<strong>全部の処理に広げてはいけません</strong>。実データで数えたら、再起動のたびに33件が取りこぼしと判定されていて、ほとんどは再起動で中断されただけでした。全部を追いかけると取得サービスや API の上限を無駄に食います。追い実行の対象に足すかどうかは、<strong>取りこぼすと利用者への届け物が消えるかどうか</strong>で決めています。</p>
 
-  <h3 class="rv" id="c9-s5">分かったこと</h3>
+  <h3 class="rv" id="c9-s5">分かった<wbr class="bx">こと</h3>
   <blockquote>記録が無いからといって、走らなかったとは限りません。</blockquote>
   <ul>
     <li><strong>実行の記録は結果のあとに必ず書く。</strong>成功のときだけ書くと、タイムアウトした回が未実行に見えます。</li>
@@ -522,7 +522,7 @@ request to https://api.scrape.do/?token=＜本物のトークン＞&amp;url=… 
     <li><strong>同じ記事に同じ仕事を繰り返すと、費用が無駄に消えていく。</strong>その日の費用の46.6%が何も生まない呼び出しでした。</li>
   </ul>
 
-  <h2 class="rv" id="s10">それぞれの要点</h2>
+  <h2 class="rv" id="s10">それぞれの<wbr class="bx">要点</h2>
   <ul>
     <li><a href="#s1">Cloud Functions から月 4,300 円のサーバーへ移した</a>：無料のお試しが終わると1日約3,700円（月約10.6万円）かかった。待ち時間にも課金される仕組みが原因で、コードをほぼ書き換えずにシンガポールの VPS（月約4,300円）へ移した。ヘルシンキでは Yahoo! が全滅し、秘密の値は5本のはずが15本あった。</li>
     <li><a href="#s2">ログに秘密のトークンが平文で残っていた</a>：通信の部品のエラーメッセージに URL がそのまま入り、取得サービスのトークンがログに出ていた。前に作った伏字の関数は明示的に呼ぶ場所にしか効かず、呼び出し元は50か所以上あった。ログの唯一の出口で伏せる形に直した。</li>
@@ -562,7 +562,7 @@ request to https://api.scrape.do/?token=＜本物のトークン＞&amp;url=… 
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

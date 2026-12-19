@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=bd130e15">
+<link rel="stylesheet" href="/style.css?v=333b7664">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -46,10 +46,10 @@
 
 <main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/notes/">Notes</a><i aria-hidden="true">›</i><span aria-current="page">「山は89%で落ち着く」は誤りだった：測定のほうが間違っていた話</span></nav>
-  <h1>「山は89%で落ち着く」は誤りだった：測定のほうが間違っていた話</h1>  <div class="rule"></div>
+  <h1>「山は<wbr class="bx">89%で<wbr class="bx">落ち着く」は<wbr class="bx">誤りだった：測定の<wbr class="bx">ほうが<wbr class="bx">間違っていた<wbr class="bx">話</h1>  <div class="rule"></div>
 <!--lang-->
   <p class="note"><a href="/en/notes/sushi-measure/" hreflang="en" lang="en">English version</a></p>
-<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-07</p><!--/byline--><p class="lead">すし積む 開発の記録 ／ 2026年10月</p>
+<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-07</p><!--/byline--><p class="lead">すし積む 開発の<wbr class="bx">記録 ／ 2026年10月</p>
 
   <p><a href="/works/sushitsumu/">すし積む</a>は、同じネタをぶつけて合体させて桶いっぱいに育てていく落ち物パズルです。バランスを直していたとき、<strong>自分が出した測定結果が間違っていた</strong>ことに気づきました。何が間違っていて、どう見つけてどう直したかを、コミットに残っている数字で書きます。</p>
 
@@ -57,14 +57,14 @@
 <!--toc-->
   <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">「89%で落ち着く」は間違いだった</a></li><li><a href="#s2">原因は三つあった</a></li><li><a href="#s3">直したあとの数字</a></li><li><a href="#s4">分かったこと</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">「89%で落ち着く」は間違いだった</h2>
+  <h2 class="rv" id="s1">「89%で<wbr class="bx">落ち着く」は<wbr class="bx">間違いだった</h2>
   <p>最初の測定では、山が桶の89%の高さで落ち着くという結果が出ていました。積んでも溢れないので、負けないゲームになっていることになります。</p>
   <p>測りなおすと、これは<strong>落下中のネタまで数えていたせいでそう見えていただけ</strong>でした。実際の山は上がり続けていましたが、上がり方が遅すぎて<strong>240回落としても桶の3分の1しか埋まりません</strong>。負けないのは<strong>負けようがないほど山が育たない</strong>からでした。</p>
 
-  <h2 class="rv" id="s2">原因は三つあった</h2>
+  <h2 class="rv" id="s2">原因は<wbr class="bx">三つ<wbr class="bx">あった</h2>
   <p>コミットでは原因を三つに分けています。どれも計測で確認してから直しました。</p>
 
-  <h3>1. 三か所で合体後のほうが小さかった</h3>
+  <h3>1. 三か<wbr class="bx">所で合体後の<wbr class="bx">ほうが<wbr class="bx">小さかった</h3>
   <p>ネタの大きさを同じ面積の円の半径（等価半径）で比べると、次の三か所で合体したあとのほうが小さくなっていました。</p>
   <ul>
     <li>玉子がシャリより小さい</li>
@@ -73,13 +73,13 @@
   </ul>
   <p>これだと合体するたびに前より小さい塊ができます。いちばんよく通る「シャリ → 玉子」では、<strong>落とした分の半分以上がその場で消えていました</strong>。なので大きさの比を1.19にして、<strong>段階ごとに必ず大きくなる</strong>ように組み直しました。</p>
 
-  <h3>2. 桶に対してネタが小さすぎた</h3>
+  <h3>2. 桶に<wbr class="bx">対して<wbr class="bx">ネタが<wbr class="bx">小さすぎた</h3>
   <p>9:16の縦長の画面をそのまま落下領域にしていたので、すし桶というより<strong>縦穴</strong>になっていました。桶を画面の下半分に収まる浅い形にして、上の空いた所には暖簾（すし積む）と板壁を描きました。デッドライン（これを超えたら負け）は桶の縁にしています。</p>
 
-  <h3>3. 大きなネタが床をすり抜けていた</h3>
+  <h3>3. 大きな<wbr class="bx">ネタが<wbr class="bx">床を<wbr class="bx">すり抜けていた</h3>
   <p>壁と床の物理的な厚みが見た目と同じ12しかなかったので、重くなったネタが板を<strong>貫通</strong>して桶の外へ落ちていました。厚みを80にして、合体で生まれたネタが壁に食い込むときの位置も補正しました。こぼれたネタを片付ける処理（<code>sweepStrays</code>）も入れています。</p>
 
-  <h2 class="rv" id="s3">直したあとの数字</h2>
+  <h2 class="rv" id="s3">直した<wbr class="bx">あとの<wbr class="bx">数字</h2>
   <div class="scroll rv"><table>
     <tr><th>測ったもの</th><th class="n">直す前</th><th class="n">直した後</th></tr>
     <tr><td>240回落としたときの桶の埋まり方</td><td class="n">約3分の1</td><td class="n">—</td></tr>
@@ -88,7 +88,7 @@
   </table></div>
   <p>山が縁の手前で上下して、大きな合体で一気に空くようになり、この手のゲームらしい緊張感が出ました。得点が伸びたのは、すり抜けて消えていた分が戻ってきたからです。iPhone SE から15 Pro Max、横向き、デスクトップで、9:16が保たれることとはみ出しやエラーが無いこと、満杯の状態で60fpsが出ることを確認しています。</p>
 
-  <h2 class="rv" id="s4">分かったこと</h2>
+  <h2 class="rv" id="s4">分かった<wbr class="bx">こと</h2>
   <blockquote>測っているものが知りたいものとずれていることがあります。</blockquote>
   <p>最初の89%は落下中のネタまで数えていたので、山の高さを測れていませんでした。<strong>測定の結果が良すぎたとき</strong>は、数字よりも何を数えているのかを疑ったほうがいいと思います。直したあとの数字は、<a href="/notes/anago/">穴子の記事</a>と同じやり方（自動プレイで何百戦も回す）で測り直しました。</p>
   <p class="note">この記事の数字はコミット（2026年9月7日）の記録から取りました。</p>
@@ -131,7 +131,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

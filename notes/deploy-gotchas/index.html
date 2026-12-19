@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=bd130e15">
+<link rel="stylesheet" href="/style.css?v=333b7664">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -46,21 +46,21 @@
 
 <main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/notes/">Notes</a><i aria-hidden="true">›</i><span aria-current="page">手元では動くのに、配ると壊れる：このサイトで起きた四つの事故</span></nav>
-  <h1>手元では動くのに、配ると壊れる：このサイトで起きた四つの事故</h1>  <div class="rule"></div>
+  <h1>手元では<wbr class="bx">動くのに、<wbr class="bx">配ると<wbr class="bx">壊れる：この<wbr class="bx">サイトで<wbr class="bx">起きた<wbr class="bx">四つの<wbr class="bx">事故</h1>  <div class="rule"></div>
 <!--lang-->
   <p class="note"><a href="/en/notes/deploy-gotchas/" hreflang="en" lang="en">English version</a></p>
-<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-08</p><!--/byline--><p class="lead">Koshin Studio 開発の記録 ／ 2026年10月</p>
+<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-08</p><!--/byline--><p class="lead">Koshin Studio 開発の<wbr class="bx">記録 ／ 2026年10月</p>
 
   <p>このサイトは HTML を組み立てて Cloudflare Pages に配っています。作っていた 9 月のある 1 日のうちに、手元では動くのに配ると壊れるという事故が 4 つ続きました。コミットに残っている記録をもとに順に書きます。</p>
 <!--toc-->
   <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">1. 直したのに古いものが動き続けた</a></li><li><a href="#s2">2. 組み直すたびに中身が増えていった</a></li><li><a href="#s3">3. 自分の環境の中を指す symlink を git に入れていた</a></li><li><a href="#s4">4. 手元でだけ動いていた</a></li><li><a href="#s5">分かったこと</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">1. 直したのに古いものが動き続けた</h2>
+  <h2 class="rv" id="s1">1. 直したのに<wbr class="bx">古い<wbr class="bx">ものが<wbr class="bx">動き続けた</h2>
   <p>ロゴの弾け方を直したのに、戻ってきた人には古い動きのままに見えていました。原因は <code>style.css</code> と <code>motion.js</code> の<strong>名前が変わらない</strong>ことです。一度読み込んだブラウザが 1 日持ち続けていました。配り直しても自分の画面は新しくなっているので気づきません。</p>
   <p>ファイルの中身から作った印（sha1 の頭 8 桁）を名前の後ろに付けて直しました（<code>style.css?v=19008d13</code> のような形）。中身を直せば別のファイルとして取りに行きます。書体にも同じ印を付けました。文字を足して作り直したのに古い書体を掴むと、文字が出なくなる（豆腐になる）からです。</p>
   <p>名前が変わるようになったので、保持の期間は 1 日から <strong>30 日</strong>に延ばしました。組み直しても印は増えず、中身が同じなら同じ印になることも確認してあります。</p>
 
-  <h2 class="rv" id="s2">2. 組み直すたびに中身が増えていった</h2>
+  <h2 class="rv" id="s2">2. 組み直すたびに<wbr class="bx">中身が<wbr class="bx">増えていった</h2>
   <p>すし積むの作品ページで、パンくずリストが <strong>14 個</strong>に増えていました。このサイトの組み立ては、出来上がった HTML を書き換える作りです。差し込む前に前回の差し込みを消す処理があるのですが、その<strong>消す側が一致していない</strong>と、組むたびに積み重なっていきます。</p>
   <ul>
     <li>パンくず：消す側の正規表現が <code>class="crumbs"</code> だけを見ていて、<code>aria-label</code> の付いた実物に一致していなかった。</li>
@@ -68,14 +68,14 @@
   </ul>
   <p>同じ形の事故を機械で見つけられるようにしました。中心になるのは、<strong>二度組んで一文字でも変わったページを知らせる</strong>検査です。あわせてメニュー・フッター・本文・パンくず・見出しが二重に出ていないかも見ます。この検査を入れた直後に RSS のほうが引っかかりました。</p>
 
-  <h2 class="rv" id="s3">3. 自分の環境の中を指す symlink を git に入れていた</h2>
+  <h2 class="rv" id="s3">3. 自分の<wbr class="bx">環境の<wbr class="bx">中を<wbr class="bx">指す symlink を git に<wbr class="bx">入れていた</h2>
   <p><code>tools/node_modules</code> が<strong>この環境の中を指すシンボリックリンク</strong>になっていました。それを git に入れると、他の機械では実体が無いので、Cloudflare に配るもの（wrangler）を数える所で止まります。実際に止まりました。追跡から外して、追跡されているファイルにシンボリックリンクがあれば検査で知らせるようにもしました。</p>
 
   <h2 class="rv" id="s4">4. 手元でだけ動いていた</h2>
   <p>手元には git に入れていない画像や、前に作ったままの残りがあります。そのせいで<strong>手元では動くのに、配ると 404 になる</strong>ことがあります。遊ぶページの favicon が実際にそうなっていました。</p>
   <p>そこで、コミット済みの中身だけを別の場所へ写して組み直し、全ページを読み込んでみる検査を足しました。配らないと決めたもの（<code>.assetsignore</code> に並べたもの）も、写しから同じように落として確認します。このときは 8 件を落として、12 ページとも欠けはありませんでした。</p>
 
-  <h2 class="rv" id="s5">分かったこと</h2>
+  <h2 class="rv" id="s5">分かった<wbr class="bx">こと</h2>
   <blockquote>いちばん信用できないのは自分の手元。</blockquote>
   <ul>
     <li><strong>名前が変わらないファイルは、直した中身が届かない。</strong>名前に中身の印を付けます。</li>
@@ -122,7 +122,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

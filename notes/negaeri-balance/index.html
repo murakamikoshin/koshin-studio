@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=bd130e15">
+<link rel="stylesheet" href="/style.css?v=333b7664">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -46,10 +46,10 @@
 
 <main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/notes/">Notes</a><i aria-hidden="true">›</i><span aria-current="page">寝返り将棋のルールを、AI 同士の対局で決めた：効いた 1 つの変更と、壊れた 6 つの案</span></nav>
-  <h1>寝返り将棋のルールを、AI 同士の対局で決めた：効いた 1 つの変更と、壊れた 6 つの案</h1>  <div class="rule"></div>
+  <h1>寝返り将棋の<wbr class="bx">ルールを、<wbr class="bx">AI 同士の<wbr class="bx">対局で<wbr class="bx">決めた：効いた 1 つの<wbr class="bx">変更と、<wbr class="bx">壊れた 6 つの<wbr class="bx">案</h1>  <div class="rule"></div>
 <!--lang-->
   <p class="note"><a href="/en/notes/negaeri-balance/" hreflang="en" lang="en">English version</a></p>
-<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-17</p><!--/byline--><p class="lead">寝返り将棋 制作の記録 ／ 2026年9月</p>
+<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-17</p><!--/byline--><p class="lead">寝返り将棋 制作の<wbr class="bx">記録 ／ 2026年9月</p>
 
   <p><a href="/works/negaeri-shogi/">寝返り将棋</a>は、6×6 の盤で将棋の駒を使い、オセロのように挟んで裏返すゲームです。挟まれた駒は敵に寝返り、同時に成ります。成った駒の新しい動きでさらに挟みが成り立てば、続けて裏返ります。これを<strong>連鎖</strong>と呼んでいます。</p>
   <p>ルールを決める数字は、盤の広さ、持ち駒の数、どの方向で挟めるか、連鎖は何段までかなど、十個ほどあります。これを<strong>勘で決めず、AI 同士の対局を何十局も回して数字で測って</strong>決めました。その記録を書きます。うまくいった変更は 1 つだけで、残りの案はほとんど壊れたので、壊れ方も残しておきます。</p>
@@ -57,7 +57,7 @@
 <!--toc-->
   <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">何をどう測ったか</a></li><li><a href="#s2">最初のルールではほとんど何も起きなかった</a></li><li><a href="#s3">いちばん効いたのは「盤の端も挟みの終わり」</a></li><li><a href="#s4">試してやめた案</a></li><li><a href="#s5">玉のまわりを守るルールは外せない</a></li><li><a href="#s6">いまの数字（AI 同士 100 局、深さ 3）</a></li><li><a href="#s7">まだ解決していないこと：先手と後手の差</a></li><li><a href="#s8">分かったこと</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">何をどう測ったか</h2>
+  <h2 class="rv" id="s1">何を<wbr class="bx">どう<wbr class="bx">測ったか</h2>
   <p>AI は先読みの探索（アルファベータ探索）で動く自作のものです。深さ 3 の AI 同士を戦わせて、次の数字を数えました。</p>
   <ul>
     <li><strong>打つ手のうち、反転が起きる割合。</strong>低いと、挟んでも何も起きない手ばかりになります。</li>
@@ -68,7 +68,7 @@
   </ul>
   <p>案を並べて比べるときは 1 案あたり 40 局、最終の数字は 100 局で出しています。同じ測定は README の手順（<code>npm run report</code>、<code>npm run sweep</code>）で誰でも回し直せます。</p>
 
-  <h2 class="rv" id="s2">最初のルールではほとんど何も起きなかった</h2>
+  <h2 class="rv" id="s2">最初の<wbr class="bx">ルールでは<wbr class="bx">ほとんど<wbr class="bx">何も<wbr class="bx">起きなかった</h2>
   <p>最初は、駒の「利き」（将棋で動ける方向）の向きだけで挟めるかどうかを判定していました。AI 同士で回すと<strong>反転が起きた打ち手は 2% だけ</strong>で、平均 16 手で終わり、先手が 71% 勝ちました。裏返すゲームなのに、ほとんど裏返っていませんでした。</p>
   <p>そこからルールを 1 つずつ変えて測り直しました。</p>
   <div class="scroll rv"><table>
@@ -84,7 +84,7 @@
   </table></div>
   <p>先手勝率が 71% から 33%、47%、59% と動いているのは、ルールを変えるたびに有利不利が入れ替わったからです。1 つの変更が別の部分のバランスを崩すので、1 つ直すたびに測り直しが必要でした。</p>
 
-  <h2 class="rv" id="s3">いちばん効いたのは「盤の端も挟みの終わり」</h2>
+  <h2 class="rv" id="s3">いちばん<wbr class="bx">効いたのは<wbr class="bx">「盤の<wbr class="bx">端も<wbr class="bx">挟みの<wbr class="bx">終わり」</h2>
   <p>相手の駒が続いた先が盤の外なら、それも「挟んだ」と数えるようにしました。端に追い込まれた駒はまとめて寝返ります。この変更で、反転が起きた打ち手は 42% から<strong>81%</strong> に増えました。</p>
   <p>この案とほかの案を同じ条件（各 40 局）で並べて比べたのが次の表です。</p>
   <div class="scroll rv"><table>
@@ -100,7 +100,7 @@
   </table></div>
   <p>「打った駒も出世」を足すと、反転はさらに増えます。ただリード交代が 9.9 回まで上がって、毎手ひっくり返る展開になりました。それだと将棋側の戦略性が薄れるので入れていません（設定の値を 1 つ変えればいつでも試せるようにしてあります）。</p>
 
-  <h2 class="rv" id="s4">試してやめた案</h2>
+  <h2 class="rv" id="s4">試してやめた<wbr class="bx">案</h2>
   <p>同じやり方で測っていまの設定より悪かったものも、同じ失敗を繰り返さないように残してあります。</p>
   <div class="scroll rv"><table>
     <thead><tr><th>案</th><th>何が起きたか</th></tr></thead>
@@ -115,11 +115,11 @@
   </table></div>
   <p>この表でいちばん勉強になったのは<strong>「連鎖の上限を 8 にしても変わらない」</strong>でした。上限を上げれば連鎖が増えそうに思えますが、測ってみると結果はほとんど変わらず、上限の 5 はほとんど効いていませんでした。危うく、効いていない数字をいじるところでした。</p>
 
-  <h2 class="rv" id="s5">玉のまわりを守るルールは外せない</h2>
+  <h2 class="rv" id="s5">玉の<wbr class="bx">まわりを<wbr class="bx">守る<wbr class="bx">ルールは<wbr class="bx">外せない</h2>
   <p>このゲームでは<strong>自分の玉に隣り合う駒は寝返りません</strong>。なので玉のまわりが安定した守りの場所になります。このルールを外した実験が上の表の 3 行目で、平均 17 手、先手の 95% 勝ちでした。守りの駒が一手で全部寝返って、序盤で一方的に玉が取られていました。</p>
   <p>ルールの説明では地味な一文ですが、これが無いとゲームが成り立ちません。</p>
 
-  <h2 class="rv" id="s6">いまの数字（AI 同士 100 局、深さ 3）</h2>
+  <h2 class="rv" id="s6">いまの<wbr class="bx">数字<wbr class="bx">（AI 同士 100 局、<wbr class="bx">深さ 3）</h2>
   <div class="scroll rv"><table>
     <thead><tr><th>指標</th><th>値</th></tr></thead>
     <tbody>
@@ -138,7 +138,7 @@
   </table></div>
   <p>盤の色が何度も入れ替わって最後までもつれますが、運だけのゲームにはなっていません。<strong>深さ 3 の AI は深さ 2 の AI に 24 局中 20 局勝ちました</strong>（先手でも後手でも）。先を読めば勝てるということです。決着の 98% は玉を取ったもので、挟むのは手段で将棋の勝ち方が目的という関係も保たれています。</p>
 
-  <h2 class="rv" id="s7">まだ解決していないこと：先手と後手の差</h2>
+  <h2 class="rv" id="s7">まだ<wbr class="bx">解決していない<wbr class="bx">こと：先手と<wbr class="bx">後手の<wbr class="bx">差</h2>
   <p>最終の測定で、先手の勝率は 61% でした（途中の測定では 59% でしたが、別の測定なので数字が少し違います）。50% から 11 ポイントずれています。ハンデの付け方を 5 通り測りましたが、これよりはっきり良いものは見つかっていません。</p>
   <div class="scroll rv"><table>
     <thead><tr><th>ハンデ</th><th>先手の勝率</th></tr></thead>
@@ -153,7 +153,7 @@
   <p>詰められない理由は、駒が 1 枚単位でしか置けないことに加えて、<strong>同じ「歩 1 枚」でも置く場所で価値が全く違う</strong>ことです。点対称な位置に同じものを足しても、一方では +5 ポイント、もう一方では −34 ポイントになりました。細かい足し算では 50% に寄せられません。</p>
   <p>実戦では、対戦相手を決めるときにレーティングの低い側を先手にしています。弱い側が有利な先手を持つので差は部分的に埋まりますが、解決とは言えません。人間同士の対局での確認もこれからです。</p>
 
-  <h2 class="rv" id="s8">分かったこと</h2>
+  <h2 class="rv" id="s8">分かった<wbr class="bx">こと</h2>
   <blockquote>感覚で面白そうと思った変更は、測ってみると半分は壊れていた。</blockquote>
   <ul>
     <li><strong>数字を決めるなら、測る手段を先に作る。</strong>AI 同士の対局を自動で回す道具があったので、6 つの案を同じ条件で比べられました。</li>
@@ -200,7 +200,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

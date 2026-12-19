@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=bd130e15">
+<link rel="stylesheet" href="/style.css?v=333b7664">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -43,7 +43,7 @@
 
 <main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/notes/">Notes</a><i aria-hidden="true">›</i><span aria-current="page">「出たか」の確認が、他人のサイトで通っていた：Cloudflare Pages のプロジェクト名と *.pages.dev の住所は、同じとは限らない</span></nav>
-  <h1>「出たか」の確認が、他人のサイトで通っていた：Cloudflare Pages のプロジェクト名と *.pages.dev の住所は、同じとは限らない</h1>  <div class="rule"></div><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-11-15</p><!--/byline--><p class="lead">ドパガキ脱出！！ 開発の記録 ／ 2026年11月</p>
+  <h1>「出たか」の<wbr class="bx">確認が、<wbr class="bx">他人の<wbr class="bx">サイトで<wbr class="bx">通っていた：Cloudflare Pages の<wbr class="bx">プロジェクト名と *.pages.dev の<wbr class="bx">住所は、<wbr class="bx">同じとは<wbr class="bx">限らない</h1>  <div class="rule"></div><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-11-15</p><!--/byline--><p class="lead">ドパガキ脱出！！ 開発の<wbr class="bx">記録 ／ 2026年11月</p>
 
   <p>新しいブラウザゲーム<a href="/works/dopagaki/">「ドパガキ脱出！！」</a>を Cloudflare Pages に出しました。GitHub Actions で <code>dopagaki</code> という名前の Pages プロジェクトを作って配り、最後に <code>https://dopagaki.pages.dev/</code> を開いて<strong>状態コードが 200 なら成功</strong>とみなす確認を入れていました。</p>
   <p>確認は通りましたが、<code>dopagaki.pages.dev</code> は<strong>他の人のサイト</strong>でした。このプロジェクトに割り振られたアドレスは <code>dopagaki-36i.pages.dev</code> で、確認は他人のサイトが返した 200 を見て、出たと判断していました。</p>
@@ -52,7 +52,7 @@
 <!--toc-->
   <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">起きたこと：名前は dopagaki、アドレスは dopagaki-36i</a></li><li><a href="#s2">なぜ通ったか：200 はどのサイトでも返る</a></li><li><a href="#s3">直し方</a></li><li><a href="#s4">まだ残っている穴：/game.js の 200</a></li><li><a href="#s5">Pages を CI から出すときに確認したい 4 つ</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">起きたこと：名前は dopagaki、アドレスは dopagaki-36i</h2>
+  <h2 class="rv" id="s1">起きた<wbr class="bx">こと：名前は dopagaki、<wbr class="bx">アドレスは dopagaki-36i</h2>
   <p>最初のデプロイの手順は次の 3 つでした。</p>
   <pre><code># 1. プロジェクトを作る（2 回目以降は「既にある」で失敗するので、握りつぶす）
 npx -y wrangler@3 pages project create dopagaki --production-branch main || echo "既にある"
@@ -73,7 +73,7 @@ done</code></pre>
   <p>wrangler はプロジェクトを作った時点で<strong>本当のアドレス（<code>dopagaki-36i.pages.dev</code>）を表示していました</strong>。プロジェクト名の <code>dopagaki</code> はそのまま通ったものの、<code>dopagaki.pages.dev</code> はすでに他の人が使っていたので、後ろに <code>-36i</code> が付いたアドレスが割り振られていました。<strong>プロジェクトが作れても、<code>&lt;名前&gt;.pages.dev</code> が自分のものになるとは限らない</strong>ということです。</p>
   <p>それでも確認は<strong>成功</strong>で終わり、ジョブは緑のままでした。</p>
 
-  <h2 class="rv" id="s2">なぜ通ったか：200 はどのサイトでも返る</h2>
+  <h2 class="rv" id="s2">なぜ<wbr class="bx">通ったか：200 は<wbr class="bx">どの<wbr class="bx">サイトでも<wbr class="bx">返る</h2>
   <p>確認は <code>/</code> と <code>/game.js</code> が 200 かどうかだけを見ていました。<code>dopagaki.pages.dev</code> には他の人のサイトが出ているので、<code>/</code> が 200 なのは当然です。不思議なのは <code>/game.js</code> まで 200 だったことで、他人のサイトに同じ名前のファイルがあるとは限りません。</p>
   <p>あとから（2026 年 11 月 15 日）curl で測った結果が次の表です。</p>
   <div class="scroll rv"><table>
@@ -94,7 +94,7 @@ done</code></pre>
   <h2 class="rv" id="s3">直し方</h2>
   <p>最初のデプロイから約 3 分後のコミット（<code>a52d290</code>）で、次の 3 つを直しました。</p>
 
-  <h3>1. アドレスは推測せずに API で聞く</h3>
+  <h3>1. アドレスは<wbr class="bx">推測せずに API で<wbr class="bx">聞く</h3>
   <p>Pages のプロジェクトの情報には、割り振られたアドレスが <code>subdomain</code> として入っています。これをデプロイのたびに取得して、後の手順で使うようにしました。</p>
   <pre><code>- name: 住所を聞く
   run: |
@@ -104,7 +104,7 @@ done</code></pre>
     echo "住所: $host"; echo "HOST=$host" &gt;&gt; "$GITHUB_ENV"</code></pre>
   <p>次のデプロイのログには <code>住所: dopagaki-36i.pages.dev</code> と出ました。トークンは Pages を配るときに使っているもの（GitHub の Secrets に置いたもの）をそのまま使っています。</p>
 
-  <h3>2. 状態コードに加えて中身も確認する</h3>
+  <h3>2. 状態コードに<wbr class="bx">加えて<wbr class="bx">中身も<wbr class="bx">確認する</h3>
   <p>確認するアドレスを <code>$HOST</code> に変えて、<strong>トップページに自分のゲームの名前が入っているか</strong>も見るようにしました。他人のサイトや空のページが出ていれば、ここで止まります。</p>
   <pre><code>- name: 出たか確かめる
   run: |
@@ -114,7 +114,7 @@ done</code></pre>
     done
     curl -s "https://$HOST/" | grep -q 'ドパガキ脱出' || { echo "別の中身が出ている"; exit 1; }</code></pre>
 
-  <h3>3. アドレスをファイルに書き残す</h3>
+  <h3>3. アドレスを<wbr class="bx">ファイルに<wbr class="bx">書き残す</h3>
   <p>このサイトでは <code>koshinstudio.com/play/dopagaki/</code> を Worker で Pages へ中継しています（<a href="/notes/deploy-gotchas/">配り方の別の記録</a>）。中継先を書くときにまた <code>dopagaki.pages.dev</code> と書いてしまわないように、取得したアドレスを <code>PAGES_HOST</code> というファイルに書いて Actions からコミットするようにしました。<code>contents: write</code> の権限を足し、コミットには <code>[skip ci]</code> を付けて、デプロイが自分自身を呼び直さないようにしています。</p>
   <pre><code>$ cat PAGES_HOST
 dopagaki-36i.pages.dev</code></pre>
@@ -126,14 +126,14 @@ dopagaki: 'https://dopagaki-36i.pages.dev',
 await check('/play/dopagaki/', { status: 200, asked: 'https://dopagaki-36i.pages.dev/' });
 await check('/play/dopagaki/game.js', { status: 200, asked: 'https://dopagaki-36i.pages.dev/game.js' });</code></pre>
 
-  <h2 class="rv" id="s4">まだ残っている穴：/game.js の 200</h2>
+  <h2 class="rv" id="s4">まだ<wbr class="bx">残っている<wbr class="bx">穴：/game.js の 200</h2>
   <p>直したあとの確認でも、<code>/game.js</code> は状態コードしか見ていません。上の表のとおり 404.html の無い Pages では <code>game.js</code> を入れ忘れても HTML が 200 で返るので、この行は<strong>今もほぼ何も確認できていません</strong>。トップの中身を見るようにしたのでアドレスの取り違えは捕まりますが、ファイルの入れ忘れは捕まりません。</p>
   <p>塞ぐなら、たとえば Content-Type を見るのが手軽です（このリポジトリにはまだ入れていません）。</p>
   <pre><code>t=$(curl -s -o /dev/null -w "%{content_type}" "https://$HOST/game.js")
 case "$t" in application/javascript*|text/javascript*) ;; *) echo "game.js が JS でない: $t"; exit 1;; esac</code></pre>
   <p>一番上に <code>404.html</code> を置く手もあります。そうすれば無いパスは 404 を返すので、状態コードの確認がそのまま意味を持ちます。ただしシングルページアプリとしての扱いも無くなるので、パスごとの HTML を持たない作りでは使えません。</p>
 
-  <h2 class="rv" id="s5">Pages を CI から出すときに確認したい 4 つ</h2>
+  <h2 class="rv" id="s5">Pages を CI から<wbr class="bx">出す<wbr class="bx">ときに<wbr class="bx">確認したい 4 つ</h2>
   <ul>
     <li><strong><code>&lt;プロジェクト名&gt;.pages.dev</code> を手で組み立てない。</strong><code>pages project create</code> の表示か API の <code>result.subdomain</code> で本当のアドレスを確認する。</li>
     <li><strong>404.html が無いなら、200 は何かが返ったという意味しかない。</strong>アドレスの間違いもファイルの入れ忘れも 200 で返る。</li>
@@ -170,7 +170,7 @@ case "$t" in application/javascript*|text/javascript*) ;; *) echo "game.js が J
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

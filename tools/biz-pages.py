@@ -80,7 +80,7 @@ def svc_rows(items):
     for x in items:
         out.append(f'      <section class="svc-row"><h3>{ico(x["icon"])}{x["h"]}</h3><div><p>{x["p"]}</p><ul>'+''.join(f'<li>{l}</li>' for l in x['li'])+f'</ul><p class="eg">{x["eg"]}</p></div></section>')
     return '<div class="svc-rows">\n'+'\n'.join(out)+'\n    </div>'
-FLOW_JA=[('ご相談','作りたいものとご希望の時期、ご予算をメールでお知らせください。決まっていないことがあっても問題ありません。'),
+FLOW_JA=[('ご相談','作りたいものとご希望の時期、ご予算を、フォームかメールでお知らせください。決まっていないことがあっても問題ありません。'),
  ('お見積もり','内容をうかがったうえで、制作の範囲と金額、進め方をご提案します。'),
  ('制作','途中で動くものをご確認いただきながら進めます。気になる点はその都度修正します。'),
  ('公開と運用','App Store やサーバーへの公開まで対応します。公開後の修正や機能の追加もご相談いただけます。')]
@@ -159,7 +159,7 @@ home_main=f'''
   </div></section>
 
   <section class="block" id="flow"><div class="wide">
-    <div class="sec-head"><div><h2>進め方</h2></div></div>
+    <div class="sec-head"><div><h2>進め方</h2><p>やり取りはすべてメールで行います。打ち合わせの日程を合わせていただく必要はなく、決まったことが文面で残ります。</p></div></div>
     {flow(FLOW_JA)}
   </div></section>
 
@@ -206,6 +206,8 @@ FAQ_JA=[('相談だけでも大丈夫ですか','はい。作りたいものが�
  ('料金はどう決まりますか','このページの金額は目安です。機能や画面の数、公開後の運用をどこまで含めるかで変わるため、内容をうかがったうえでお見積もりします。'),
  ('どのくらいの期間でできますか','内容によって変わります。ご相談の際にご希望の時期をお知らせください。'),
  ('公開したあとの修正や運用もお願いできますか','はい、対応します。このサイトで公開しているアプリも、公開後に機能の追加と不具合の修正を続けています。'),
+ ('打ち合わせや電話は必要ですか','必要ありません。ご相談から納品まで、やり取りはすべてメールで行います。お電話やビデオ会議での打ち合わせは行っていません。画面の確認が必要な所は、動くものや画像をお送りします。'),
+ ('アカウントやパスワードを渡す必要はありますか','パスワードをうかがうことはありません。アプリの配信やサーバーはお客さまの名義でご用意いただき、作業が必要な所にメンバーとして招待していただきます。くわしくは<a href="/services/prepare/">ご用意いただくもの</a>にまとめています。'),
  ('Android アプリは作れますか','現在は iPhone・iPad 向けのアプリを制作しています。Android でも使いたい場合は、ブラウザで動く形での制作をご提案できます。')]
 def faq(items): return '<div class="faq">\n'+'\n'.join(f'      <details><summary>{q}{ico("plus")}</summary><div class="a"><p>{a}</p></div></details>' for q,a in items)+'\n    </div>'
 svc_main=f'''  <div class="wide">
@@ -221,12 +223,12 @@ svc_main=f'''  <div class="wide">
   </div>
 
   <section class="block" id="detail"><div class="wide">
-    <div class="sec-head"><div><h2>くわしい内容</h2></div></div>
+    <div class="sec-head"><div><h2>くわしい内容</h2><p>アカウントやお知らせいただく情報は、<a href="/services/prepare/">ご用意いただくもの</a>にまとめています。</p></div></div>
     {svc_rows(SVC_JA)}
   </div></section>
 
   <section class="block tint" id="flow"><div class="wide">
-    <div class="sec-head"><div><h2>進め方</h2></div></div>
+    <div class="sec-head"><div><h2>進め方</h2><p>やり取りはすべてメールで行います。打ち合わせの日程を合わせていただく必要はなく、決まったことが文面で残ります。</p></div></div>
     {flow(FLOW_JA)}
   </div></section>
 
@@ -245,30 +247,78 @@ svc_main=f'''  <div class="wide">
   </div>'''
 write('/services/index.html',shell('/about/index.html','Services：アプリ・ゲーム・Web サイトの制作と料金の目安 — Koshin Studio','Koshin Studio ができること。料金の目安：iPhone アプリ 5万円から、ブラウザゲーム 1.2万円から、計算機などの小さなツール 5,000円から、Web サイト 1ページ3万円から、自動化・データ収集 3万円から。直接のご依頼なので仲介サイトの手数料はかかりません。進め方とよくある質問。','biz',svc_main))
 
+
+# ---------- ご相談フォーム ----------
+# 送信はしない。選んだ内容でメールの下書きを開く（mailto）。メールアプリがない人のためにコピーもできる
+MAIL='koshinstudio88@gmail.com'
+ASK_JA=dict(h='ご相談フォーム',p='選んで入力すると、ご相談のメールの下書きができます。決まっていない所は空欄のままで問題ありません。',
+ subject='制作のご相談',
+ what=('作りたいもの',['iPhone アプリ','ブラウザゲーム・Web アプリ','小さなツール','Web サイト','自動化・データ収集','まだ決まっていない']),
+ when=('ご希望の時期',['決まっていない','1か月以内','2〜3か月以内','半年以内']),
+ budget=('ご予算の目安',['相談して決めたい','3万円まで','3万〜10万円','10万〜30万円','30万円以上']),
+ body=('内容','作りたいものの内容や、参考にされているアプリやサイトなど'),name=('お名前',''),
+ send='メールを作成する',copy='内容をコピーする',
+ note='入力した内容は、このページからは送信されません。お使いのメールアプリが開きます。',
+ copied='コピーしました。メールに貼り付けて '+MAIL+' までお送りください。',sep='：')
+ASK_EN=dict(h='Inquiry form',p='Pick the options and fill in what you can. It makes a draft email for you. Leave blank anything that is undecided.',
+ subject='Work inquiry',
+ what=('What you want to build',['iPhone app','Browser game or web app','Small tool','Website','Automation or data collection','Not decided yet']),
+ when=('When you need it',['Not decided','Within 1 month','Within 2 to 3 months','Within 6 months']),
+ budget=('Budget range',['Decide after talking','Up to ¥30,000','¥30,000 to ¥100,000','¥100,000 to ¥300,000','Over ¥300,000']),
+ body=('Details','What you want to build, and any apps or sites you have in mind as references'),name=('Your name',''),
+ send='Create the email',copy='Copy the text',
+ note='Nothing you enter is sent from this page. Your mail app opens with the draft.',
+ copied='Copied. Paste it into an email to '+MAIL+'.',sep=': ')
+def ask_form(a):
+    chips=''.join(f'<label><input type="radio" name="what" value="{v}"><span>{v}</span></label>' for v in a['what'][1])
+    opt=lambda xs:''.join(f'<option>{v}</option>' for v in xs)
+    return f'''<form class="ask" id="ask" data-mail="{MAIL}" data-subject="{a['subject']}" data-sep="{a['sep']}" data-copied="{a['copied']}" novalidate>
+        <h2>{a['h']}</h2>
+        <p>{a['p']}</p>
+        <fieldset><legend>{a['what'][0]}</legend><div class="chips">{chips}</div></fieldset>
+        <div class="ask-two">
+          <label><span>{a['when'][0]}</span><select name="when" data-label="{a['when'][0]}">{opt(a['when'][1])}</select></label>
+          <label><span>{a['budget'][0]}</span><select name="budget" data-label="{a['budget'][0]}">{opt(a['budget'][1])}</select></label>
+        </div>
+        <label><span>{a['body'][0]}</span><textarea name="body" rows="5" data-label="{a['body'][0]}" placeholder="{a['body'][1]}"></textarea></label>
+        <label><span>{a['name'][0]}</span><input type="text" name="name" data-label="{a['name'][0]}" autocomplete="name"></label>
+        <div class="link-row"><button class="btn" type="submit">{a['send']}</button><button class="btn ghost" type="button" data-copy>{a['copy']}</button></div>
+        <p class="note" data-status aria-live="polite">{a['note']}</p>
+      </form>'''
+ASK_JS='''<script>
+(function(){var f=document.getElementById('ask');if(!f)return;
+var sep=f.dataset.sep,st=f.querySelector('[data-status]');
+function text(){var w=f.querySelector('input[name=what]:checked'),L=[];
+  L.push(f.querySelector('legend').textContent+sep+(w?w.value:''));
+  ['name','when','budget'].forEach(function(n){var e=f.elements[n];L.push(e.dataset.label+sep+e.value)});
+  L.push('');L.push(f.elements.body.dataset.label+sep);L.push(f.elements.body.value);return L.join('\\n')}
+function subject(){var w=f.querySelector('input[name=what]:checked');return f.dataset.subject+(w?' ('+w.value+')':'')}
+f.addEventListener('submit',function(e){e.preventDefault();
+  location.href='mailto:'+f.dataset.mail+'?subject='+encodeURIComponent(subject())+'&body='+encodeURIComponent(text())});
+f.querySelector('[data-copy]').addEventListener('click',function(){var t=text();
+  function done(){st.textContent=f.dataset.copied}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fallback)}else fallback();
+  function fallback(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(_){}document.body.removeChild(a)}})})();
+</script>'''
+
 # ---------- Contact ----------
 contact_main=f'''  <div class="wide">
     <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><span aria-current="page">Contact</span></nav>
     <header class="page-head">
       <h1>お問い合わせ</h1>
-      <p class="lead">制作のご相談、記事の誤りのご指摘、ご質問はメールで受け付けています。</p>
+      <p class="lead">制作のご相談、記事の誤りのご指摘、ご質問を受け付けています。やり取りはすべてメールで行います。</p>
     </header>
     <div class="contact-grid">
+      {ask_form(ASK_JA)}
       <div>
+        <h2>メールで直接送る</h2>
         <div class="contact-box"><!--contact:start--><!--contact:end--></div>
+        <p class="note">料金の目安は <a href="/services/">Services</a> に、必要になるアカウントや情報は<a href="/services/prepare/">ご用意いただくもの</a>に掲載しています。</p>
         <p class="note">アプリについてのお問い合わせは、アプリごとのページからもお送りいただけます：<a href="/nazotterun/contact/">なぞってラン</a>、<a href="/zentei/contact/">1+1=4 前提パズル</a>。個人情報の取り扱いは<a href="/privacy/">プライバシーポリシー</a>に記載しています。</p>
       </div>
-      <div>
-        <h2>ご相談の際に教えていただきたいこと</h2>
-        <ul>
-          <li>作りたいもの（アプリ、ゲーム、Web サイト、自動化など）</li>
-          <li>ご希望の時期</li>
-          <li>ご予算の目安</li>
-          <li>参考にされているアプリやサイトがあれば、その名前</li>
-        </ul>
-        <p>すべてが決まっていなくても問題ありません。料金の目安は <a href="/services/">Services</a> に掲載しています。</p>
-      </div>
     </div>
-  </div>'''
+  </div>
+  {ASK_JS}'''
 write('/contact/index.html',shell('/about/index.html','お問い合わせ — Koshin Studio','Koshin Studio へのお問い合わせ。アプリ・ゲーム・Web サイト制作のご相談、記事の誤りのご指摘、ご質問をメールで受け付けています。','biz',contact_main))
 
 # ---------- 英語 ----------
@@ -294,12 +344,14 @@ SVC_EN=[
   eg='Examples: data collection and alerts for <a href="/en/works/torecadash/">Toreca Dash</a>',
   rows=[('Automation and data collection','Crawling, alerts, scheduled jobs','¥30,000')]),
 ]
-FLOW_EN=[('Tell me what you need','Email what you want to build, when you need it and your budget. It is fine if some of it is undecided.'),
+FLOW_EN=[('Tell me what you need','Use the form or email to say what you want to build, when you need it and your budget. It is fine if some of it is undecided.'),
  ('Estimate','After hearing the details I send the scope, the price and how the work will go.'),
  ('Build','You see working versions along the way, and I fix what you point out.'),
  ('Launch and after','I handle the release to the App Store or the server. Fixes and new features after launch can be arranged.')]
 FAQ_EN=[('Can I just ask a question first?','Yes. Email me even if the idea is not settled yet.'),
  ('How is the price decided?','The prices on this page are starting points. The number of features and screens, and how much work after launch is included, change the total, so I send an estimate after hearing the details.'),
+ ('Do we need a call or a meeting?','No. Everything from the first inquiry to delivery happens by email. I do not do phone calls or video meetings. Where something needs to be seen, I send a working version or images.'),
+ ('Do I have to hand over an account or a password?','No. I never ask for a password. The developer account and servers stay in your name, and you invite me as a member where the work needs it. The details are on <a href="/en/services/prepare/">What to prepare</a>.'),
  ('Do you build Android apps?','Right now I build for iPhone and iPad. If you also need Android, I can suggest building it to run in the browser.')]
 CASES_EN=CASES_JA
 for a,b in [('iPhone・iPad アプリ','iPhone and iPad app'),('<h3>弾幕メーカー</h3>','<h3>Danmaku Maker</h3>'),('<h3>なぞってラン</h3>','<h3>Nazotte Run</h3>'),
@@ -329,12 +381,12 @@ en_svc=f'''  <div class="wide">
   </div>
 
   <section class="block" id="detail"><div class="wide">
-    <div class="sec-head"><div><h2>What is included</h2></div></div>
+    <div class="sec-head"><div><h2>What is included</h2><p>The accounts and information each kind of work needs are listed on <a href="/en/services/prepare/">What to prepare</a>.</p></div></div>
     {svc_rows(SVC_EN)}
   </div></section>
 
   <section class="block tint" id="flow"><div class="wide">
-    <div class="sec-head"><div><h2>How it works</h2></div></div>
+    <div class="sec-head"><div><h2>How it works</h2><p>Everything happens by email. There is nothing to schedule, and what we agree on stays in writing.</p></div></div>
     {flow(FLOW_EN)}
   </div></section>
 
@@ -356,23 +408,134 @@ en_contact=f'''  <div class="wide">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Koshin Studio</a><i aria-hidden="true">›</i><span aria-current="page">Contact</span></nav>
     <header class="page-head">
       <h1>Contact</h1>
-      <p class="lead">Email me about work, corrections to an article, or questions.</p>
+      <p class="lead">Get in touch about work, corrections to an article, or questions. Everything happens by email.</p>
     </header>
     <div class="contact-grid">
+      {ask_form(ASK_EN)}
       <div>
+        <h2>Or email directly</h2>
         <div class="contact-box"><a class="ct-main" href="mailto:koshinstudio88@gmail.com?subject=Inquiry">koshinstudio88@gmail.com<span>Send an email</span></a></div>
+        <p class="note">Starting prices are on the <a href="/en/services/">Services</a> page, and the accounts and information you will need are on <a href="/en/services/prepare/">What to prepare</a>.</p>
         <p class="note">How personal information is handled is on the <a href="/en/privacy/">privacy page</a>.</p>
       </div>
-      <div>
-        <h2>For work inquiries, please include</h2>
-        <ul>
-          <li>What you want to build (app, game, website, automation)</li>
-          <li>When you need it</li>
-          <li>Your budget range</li>
-          <li>Apps or sites you have in mind as references</li>
-        </ul>
-        <p>It is fine if not everything is decided. Starting prices are on the <a href="/en/services/">Services</a> page.</p>
-      </div>
     </div>
-  </div>'''
+  </div>
+  {ASK_JS}'''
 write('/en/contact/index.html',shell('/en/about/index.html','Contact | Koshin Studio','Contact Koshin Studio by email about app, game and website work, corrections to an article, or questions.','biz',en_contact,en=True))
+
+# ---------- ご用意いただくもの（アカウントと情報） ----------
+# 1 行：dict(icon, h, p, groups=[(見出し, [項目…], 'no' ならうかがわないもの)], note)
+APPLE_ENROLL='https://developer.apple.com/jp/programs/enroll/'
+APPLE_FEES='https://developer.apple.com/programs/whats-included/jp'
+def ext(href,label): return f'<a href="{href}" rel="noopener">{label}</a>'
+def points(items): return '<ul class="points">\n'+'\n'.join(f'      <li>{ico(i)}<h3>{h}</h3><p>{p}</p></li>' for i,h,p in items)+'\n    </ul>'
+def prep_rows(items):
+    out=[]
+    for x in items:
+        g=''.join(f'<h4>{h}</h4><ul class="one{" no" if kind=="no" else ""}">'+''.join(f'<li>{l}</li>' for l in li)+'</ul>' for h,li,kind in x['groups'])
+        note=f'<p class="eg">{x["note"]}</p>' if x.get('note') else ''
+        out.append(f'      <section class="svc-row prep" id="{x["id"]}"><h3>{ico(x["icon"])}{x["h"]}</h3><div><p>{x["p"]}</p>{g}{note}</div></section>')
+    return '<div class="svc-rows">\n'+'\n'.join(out)+'\n    </div>'
+POINTS_JA=[('users','アカウントはお客さまの名義で','アプリの配信、サーバー、ドメインの契約は、お客さまご自身の名義でご用意いただきます。制作が終わったあとも、アプリと売上とデータはお客さまのものとして残ります。'),
+ ('lock-key','パスワードはうかがいません','Apple や Google のアカウントのパスワードをうかがうことはありません。作業が必要な所には、メンバーとして招待していただく形で入ります。'),
+ ('shield-check','権限はいつでも外せます','招待はお客さまの側でいつでも取り消せます。制作が終わったら外していただいて問題ありません。公開後の運用もご依頼いただく場合は、そのまま残していただきます。')]
+PREP_JA=[
+ dict(id='app',icon='device-mobile',h='iPhone アプリ',p='App Store での公開には、Apple Developer Program への登録が必要です。登録は Apple のサイトからお客さまご自身で行っていただきます。手順はご案内します。',
+  groups=[('必要なアカウント',['Apple Developer Program：年間の登録料は 99 米ドル相当です。金額は'+ext(APPLE_FEES,'Apple のページ')+'でご確認ください','個人で登録すると、App Store の販売元にご本人のお名前が表示されます','法人で登録すると法人名が表示されます。登録には D-U-N-S 番号が必要です（'+ext(APPLE_ENROLL,'登録に必要なもの')+'）'],''),
+   ('お願いすること',['App Store Connect の「ユーザとアクセス」から、こちらのメールアドレスを招待していただきます。役割は「App Manager」をお願いしています','アプリの名前、説明文のもとになる情報、アイコンや画像の素材','アプリのサポート先として載せる連絡先'],''),
+   ('うかがわないもの',['Apple のアカウントのパスワードと確認コード','クレジットカードの情報'],'no')],
+  note='ビルドを送るために、API キーの発行など追加の設定をお願いする場合があります。その際は手順をご案内します。'),
+ dict(id='iap',icon='coins',h='アプリ内課金・<wbr>有料アプリ・広告',p='売上を受け取るための契約は、Apple の決まりでアカウントの持ち主ご本人しか同意できません。口座と納税の情報もお客さまの画面で入力していただくので、こちらにお知らせいただく必要はありません。',
+  groups=[('お客さまに行っていただくこと',['App Store Connect の「ビジネス」で、有料アプリの契約に同意する','売上を受け取る銀行口座を登録する','納税フォームを提出する'],''),
+   ('こちらで行うこと',['課金アイテムやサブスクリプションの登録と価格の設定','アプリ側の購入の処理と、購入の復元','審査に出すための説明と画面写真の用意'],''),
+   ('うかがわないもの',['銀行口座の番号','納税に関する情報'],'no')],
+  note='売上からは Apple の手数料（30%。条件を満たす場合は 15%）が引かれます。くわしくは'+ext(APPLE_FEES,'Apple のページ')+'をご覧ください。広告を入れる場合は、広告の収益を受け取るアカウント（AdMob など）もお客さまの名義で作成していただきます。'),
+ dict(id='server',icon='ranking',h='ランキング・<wbr>オンライン対戦・<wbr>投稿機能',p='データを保存するサーバーが必要です。Firebase や Cloudflare などのサービスを、お客さまの名義でご用意いただきます。どれを使うかは内容に合わせてご提案します。',
+  groups=[('必要なアカウント',['Firebase を使う場合は Google アカウント','Cloudflare を使う場合は Cloudflare のアカウント'],''),
+   ('お願いすること',['プロジェクトに、こちらのメールアドレスをメンバーとして追加していただきます','利用が増えると料金がかかるサービスでは、お支払い方法をお客さまの画面で登録していただきます'],''),
+   ('うかがわないもの',['アカウントのパスワード','お支払いの情報'],'no')]),
+ dict(id='game',icon='game-controller',h='ブラウザゲーム・<wbr>小さなツール',p='アカウントのご用意は、ほとんどの場合必要ありません。完成したものはファイル一式でお渡しするか、公開まで対応します。',
+  groups=[('お願いすること',['ゲームやツールの内容（ルール、計算の式、参考にされているもの）','ロゴやキャラクターなどの素材があれば、そのデータ','お客さまのサイトに置く場合は、そのページの URL'],''),
+   ('必要なアカウント',['こちらで公開まで行う場合のみ、公開先のサービス（Cloudflare Pages など）のアカウント'],'')]),
+ dict(id='site',icon='browser',h='Web サイト',p='ドメインとサーバーは、お客さまの名義で契約していただきます。まだお持ちでない場合は、取得の手順をご案内します。',
+  groups=[('必要なアカウント',['ドメイン：すでにお持ちの場合は、管理しているサービスの名前をお知らせください','サーバー、または公開先のサービス','検索での表示を確認する Google Search Console（任意）'],''),
+   ('お願いすること',['載せる文章、写真、ロゴ','会社やお店の情報（名前、所在地、連絡先、営業時間など）','公開先のサービスに、こちらをメンバーとして追加していただきます。招待の仕組みがないサービスでは、作業用のアカウントを作っていただきます'],''),
+   ('うかがわないもの',['ふだんお使いのパスワード','お支払いの情報'],'no')]),
+ dict(id='auto',icon='arrows-clockwise',h='自動化・<wbr>データ収集',p='対象のサイトやサービスと、結果の届け先をうかがいます。対象のサイトの利用規約を確認し、収集が認められていない場合はお受けできません。',
+  groups=[('お願いすること',['対象のサイトやサービスの URL と、集めたい項目','結果の届け先（メール、Slack、スプレッドシートなど）','ログインが必要なサービスでは、作業用のアカウントか、お客さまの側で発行した API キー'],''),
+   ('うかがわないもの',['ふだんお使いのアカウントのパスワード'],'no')],
+  note='API キーは、作業が終わったあとにお客さまの側で作り直していただけます。'),
+]
+prep_main=f"""  <div class="wide">
+    <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/services/">Services</a><i aria-hidden="true">›</i><span aria-current="page">ご用意いただくもの</span></nav>
+    <header class="page-head">
+      <h1>ご用意いただくもの</h1>
+      <p class="lead">ご依頼の内容ごとに、必要になるアカウントと、お知らせいただく情報をまとめました。</p>
+    </header>
+    <section id="policy">
+      {points(POINTS_JA)}
+    </section>
+  </div>
+
+  <section class="block" id="detail"><div class="wide">
+    <div class="sec-head"><div><h2>作るものごとの内容</h2><p>ここにないサービスを使う場合も、同じ考え方で進めます。</p></div></div>
+    {prep_rows(PREP_JA)}
+    <p class="note">お知らせいただいた個人情報の取り扱いは<a href="/privacy/">プライバシーポリシー</a>に記載しています。</p>
+  </div></section>
+
+  <div class="wide">
+    {cta_band('わからない所はご相談ください','アカウントの作り方や登録の手順も、ご相談の際にご案内します。','相談する','/contact/')}
+  </div>"""
+write('/services/prepare/index.html',shell('/about/index.html','ご用意いただくもの：必要なアカウントと情報 — Koshin Studio','Koshin Studio にアプリやゲーム、Web サイトの制作をご依頼いただく際に、必要になるアカウントとお知らせいただく情報のまとめ。アカウントはお客さまの名義でご用意いただき、パスワードはうかがいません。','biz',prep_main))
+
+POINTS_EN=[('users','Accounts stay in your name','The developer account, servers and domain are set up in your own name. After the work is done, the app, the revenue and the data remain yours.'),
+ ('lock-key','No passwords','I never ask for the password of your Apple or Google account. Where the work needs access, you invite me as a member.'),
+ ('shield-check','You can remove access any time','You can cancel the invitation whenever you like. Remove it once the work is done, or leave it in place if you also want updates after launch.')]
+PREP_EN=[
+ dict(id='app',icon='device-mobile',h='iPhone apps',p='Releasing on the App Store requires enrollment in the Apple Developer Program. You enroll on Apple’s site yourself, and I walk you through the steps.',
+  groups=[('Accounts you need',['Apple Developer Program: the annual fee is 99 US dollars or the local equivalent. See '+ext('https://developer.apple.com/programs/whats-included/','Apple’s page')+' for the current price','Enrolling as an individual shows your legal name as the seller on the App Store','Enrolling as an organization shows the legal entity name and requires a D-U-N-S number'],''),
+   ('What I ask you to do',['Invite my email address from Users and Access in App Store Connect, with the App Manager role','Send the app name, the information for the description, and icon or image assets','Give a support contact to show on the App Store'],''),
+   ('What I never ask for',['Your Apple account password or verification codes','Credit card details'],'no')],
+  note='To upload builds I may ask for one more setting, such as creating an API key. I send the steps when that is needed.'),
+ dict(id='iap',icon='coins',h='In-app purchases, paid apps and ads',p='Apple only lets the account holder accept the agreement needed to receive sales. You also enter the bank and tax details on your own screen, so you do not need to send them to me.',
+  groups=[('What you do',['Accept the Paid Apps Agreement under Business in App Store Connect','Add the bank account that receives the proceeds','Submit the tax forms'],''),
+   ('What I do',['Set up the purchase items or subscriptions and their prices','Build the purchase flow in the app, including restoring purchases','Prepare the notes and screenshots for review'],''),
+   ('What I never ask for',['Bank account numbers','Tax information'],'no')],
+  note='Apple takes a commission from sales (30%, or 15% when you qualify). See '+ext('https://developer.apple.com/programs/whats-included/','Apple’s page')+' for details. If the app shows ads, the account that receives ad revenue, such as AdMob, is also created in your name.'),
+ dict(id='server',icon='ranking',h='Leaderboards, online play and user posts',p='These features need a server to store data. A service such as Firebase or Cloudflare is set up in your name, and I suggest which one fits the project.',
+  groups=[('Accounts you need',['A Google account if the project uses Firebase','A Cloudflare account if it uses Cloudflare'],''),
+   ('What I ask you to do',['Add my email address to the project as a member','Where a service charges as usage grows, register the payment method on your own screen'],''),
+   ('What I never ask for',['Account passwords','Payment details'],'no')]),
+ dict(id='game',icon='game-controller',h='Browser games and small tools',p='In most cases you do not need any account. You receive the finished files, or I handle the release as well.',
+  groups=[('What I ask you to do',['Describe the game or tool: the rules, the formulas, anything you have in mind as a reference','Send a logo or character art if you have it','Give the URL of the page if it will sit on your own site'],''),
+   ('Accounts you need',['Only if I handle the release: an account on the hosting service, such as Cloudflare Pages'],'')]),
+ dict(id='site',icon='browser',h='Websites',p='The domain and the hosting are contracted in your name. If you do not have them yet, I send the steps for getting them.',
+  groups=[('Accounts you need',['A domain. If you already have one, tell me which service manages it','Hosting, or the service the site is published on','Google Search Console, to check how the site shows in search (optional)'],''),
+   ('What I ask you to do',['Send the text, photos and logo','Send the company or shop details: name, address, contact, opening hours','Add me as a member on the hosting service. If it has no invitations, create a separate account for the work'],''),
+   ('What I never ask for',['Passwords you use every day','Payment details'],'no')]),
+ dict(id='auto',icon='arrows-clockwise',h='Automation and data collection',p='I ask which sites or services are involved and where the results should go. I check the terms of the target site and cannot take the work if collecting the data is not allowed.',
+  groups=[('What I ask you to do',['Give the URLs of the sites or services and the fields you want collected','Say where the results should go: email, Slack, a spreadsheet','For services that need a login, provide a separate account for the work or an API key you issue yourself'],''),
+   ('What I never ask for',['The password of an account you use every day'],'no')],
+  note='You can replace the API key yourself once the work is done.'),
+]
+en_prep=f"""  <div class="wide">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/en/services/">Services</a><i aria-hidden="true">›</i><span aria-current="page">What to prepare</span></nav>
+    <header class="page-head">
+      <h1>What to prepare</h1>
+      <p class="lead">The accounts each kind of work needs, and the information I ask you for.</p>
+    </header>
+    <section id="policy">
+      {points(POINTS_EN)}
+    </section>
+  </div>
+
+  <section class="block" id="detail"><div class="wide">
+    <div class="sec-head"><div><h2>By kind of work</h2><p>Services not listed here are handled the same way.</p></div></div>
+    {prep_rows(PREP_EN)}
+    <p class="note">How personal information is handled is on the <a href="/en/privacy/">privacy page</a>.</p>
+  </div></section>
+
+  <div class="wide">
+    {cta_band('Ask about anything that is unclear','I also explain how to create the accounts and enroll when you get in touch.','Get in touch','/en/contact/')}
+  </div>"""
+write('/en/services/prepare/index.html',shell('/en/about/index.html','What to prepare: accounts and information | Koshin Studio','The accounts and information needed when you hire Koshin Studio for an app, a game or a website. Accounts stay in your name, and you are never asked for a password.','biz',en_prep,en=True))

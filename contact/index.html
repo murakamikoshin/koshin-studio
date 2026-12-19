@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=bd130e15">
+<link rel="stylesheet" href="/style.css?v=333b7664">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="https://koshinstudio.com/contact/">
@@ -42,31 +42,51 @@
   <div class="wide">
     <header class="page-head">
       <h1>お問い合わせ</h1>
-      <p class="lead">制作のご相談、記事の誤りのご指摘、ご質問はメールで受け付けています。</p>
+      <p class="lead">制作の<wbr class="bx">ご相談、<wbr class="bx">記事の<wbr class="bx">誤りの<wbr class="bx">ご指摘、<wbr class="bx">ご質問を<wbr class="bx">受け付けています。<wbr class="bx">やり取りは<wbr class="bx">すべて<wbr class="bx">メールで<wbr class="bx">行います。</p>
     </header>
     <div class="contact-grid">
+      <form class="ask" id="ask" data-mail="koshinstudio88@gmail.com" data-subject="制作のご相談" data-sep="：" data-copied="コピーしました。メールに貼り付けて koshinstudio88@gmail.com までお送りください。" novalidate>
+        <h2>ご相談フォーム</h2>
+        <p>選んで入力すると、ご相談のメールの下書きができます。決まっていない所は空欄のままで問題ありません。</p>
+        <fieldset><legend>作りたいもの</legend><div class="chips"><label><input type="radio" name="what" value="iPhone アプリ"><span>iPhone アプリ</span></label><label><input type="radio" name="what" value="ブラウザゲーム・Web アプリ"><span>ブラウザゲーム・Web アプリ</span></label><label><input type="radio" name="what" value="小さなツール"><span>小さなツール</span></label><label><input type="radio" name="what" value="Web サイト"><span>Web サイト</span></label><label><input type="radio" name="what" value="自動化・データ収集"><span>自動化・データ収集</span></label><label><input type="radio" name="what" value="まだ決まっていない"><span>まだ決まっていない</span></label></div></fieldset>
+        <div class="ask-two">
+          <label><span>ご希望の時期</span><select name="when" data-label="ご希望の時期"><option>決まっていない</option><option>1か月以内</option><option>2〜3か月以内</option><option>半年以内</option></select></label>
+          <label><span>ご予算の目安</span><select name="budget" data-label="ご予算の目安"><option>相談して決めたい</option><option>3万円まで</option><option>3万〜10万円</option><option>10万〜30万円</option><option>30万円以上</option></select></label>
+        </div>
+        <label><span>内容</span><textarea name="body" rows="5" data-label="内容" placeholder="作りたいものの内容や、参考にされているアプリやサイトなど"></textarea></label>
+        <label><span>お名前</span><input type="text" name="name" data-label="お名前" autocomplete="name"></label>
+        <div class="link-row"><button class="btn" type="submit">メールを作成する</button><button class="btn ghost" type="button" data-copy>内容をコピーする</button></div>
+        <p class="note" data-status aria-live="polite">入力した内容は、このページからは送信されません。お使いのメールアプリが開きます。</p>
+      </form>
       <div>
+        <h2>メールで<wbr class="bx">直接送る</h2>
         <div class="contact-box"><!--contact:start--><a class="ct-main" href="mailto:koshinstudio88@gmail.com?subject=%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B">koshinstudio88@gmail.com<span>メールで送る</span></a><!--contact:end--></div>
+        <p class="note">料金の目安は <a href="/services/">Services</a> に、必要になるアカウントや情報は<a href="/services/prepare/">ご用意いただくもの</a>に掲載しています。</p>
         <p class="note">アプリについてのお問い合わせは、アプリごとのページからもお送りいただけます：<a href="/nazotterun/contact/">なぞってラン</a>、<a href="/zentei/contact/">1+1=4 前提パズル</a>。個人情報の取り扱いは<a href="/privacy/">プライバシーポリシー</a>に記載しています。</p>
-      </div>
-      <div>
-        <h2>ご相談の際に教えていただきたいこと</h2>
-        <ul>
-          <li>作りたいもの（アプリ、ゲーム、Web サイト、自動化など）</li>
-          <li>ご希望の時期</li>
-          <li>ご予算の目安</li>
-          <li>参考にされているアプリやサイトがあれば、その名前</li>
-        </ul>
-        <p>すべてが決まっていなくても問題ありません。料金の目安は <a href="/services/">Services</a> に掲載しています。</p>
       </div>
     </div>
   </div>
+  <script>
+(function(){var f=document.getElementById('ask');if(!f)return;
+var sep=f.dataset.sep,st=f.querySelector('[data-status]');
+function text(){var w=f.querySelector('input[name=what]:checked'),L=[];
+  L.push(f.querySelector('legend').textContent+sep+(w?w.value:''));
+  ['name','when','budget'].forEach(function(n){var e=f.elements[n];L.push(e.dataset.label+sep+e.value)});
+  L.push('');L.push(f.elements.body.dataset.label+sep);L.push(f.elements.body.value);return L.join('\n')}
+function subject(){var w=f.querySelector('input[name=what]:checked');return f.dataset.subject+(w?' ('+w.value+')':'')}
+f.addEventListener('submit',function(e){e.preventDefault();
+  location.href='mailto:'+f.dataset.mail+'?subject='+encodeURIComponent(subject())+'&body='+encodeURIComponent(text())});
+f.querySelector('[data-copy]').addEventListener('click',function(){var t=text();
+  function done(){st.textContent=f.dataset.copied}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fallback)}else fallback();
+  function fallback(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(_){}document.body.removeChild(a)}})})();
+</script>
 </main>
 
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

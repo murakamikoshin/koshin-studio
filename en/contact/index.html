@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=bd130e15">
+<link rel="stylesheet" href="/style.css?v=333b7664">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="https://koshinstudio.com/en/contact/">
@@ -45,31 +45,51 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Koshin Studio</a><i aria-hidden="true">›</i><span aria-current="page">Contact</span></nav>
     <header class="page-head">
       <h1>Contact</h1>
-      <p class="lead">Email me about work, corrections to an article, or questions.</p>
+      <p class="lead">Get in touch about work, corrections to an article, or questions. Everything happens by email.</p>
     </header>
     <div class="contact-grid">
+      <form class="ask" id="ask" data-mail="koshinstudio88@gmail.com" data-subject="Work inquiry" data-sep=": " data-copied="Copied. Paste it into an email to koshinstudio88@gmail.com." novalidate>
+        <h2>Inquiry form</h2>
+        <p>Pick the options and fill in what you can. It makes a draft email for you. Leave blank anything that is undecided.</p>
+        <fieldset><legend>What you want to build</legend><div class="chips"><label><input type="radio" name="what" value="iPhone app"><span>iPhone app</span></label><label><input type="radio" name="what" value="Browser game or web app"><span>Browser game or web app</span></label><label><input type="radio" name="what" value="Small tool"><span>Small tool</span></label><label><input type="radio" name="what" value="Website"><span>Website</span></label><label><input type="radio" name="what" value="Automation or data collection"><span>Automation or data collection</span></label><label><input type="radio" name="what" value="Not decided yet"><span>Not decided yet</span></label></div></fieldset>
+        <div class="ask-two">
+          <label><span>When you need it</span><select name="when" data-label="When you need it"><option>Not decided</option><option>Within 1 month</option><option>Within 2 to 3 months</option><option>Within 6 months</option></select></label>
+          <label><span>Budget range</span><select name="budget" data-label="Budget range"><option>Decide after talking</option><option>Up to ¥30,000</option><option>¥30,000 to ¥100,000</option><option>¥100,000 to ¥300,000</option><option>Over ¥300,000</option></select></label>
+        </div>
+        <label><span>Details</span><textarea name="body" rows="5" data-label="Details" placeholder="What you want to build, and any apps or sites you have in mind as references"></textarea></label>
+        <label><span>Your name</span><input type="text" name="name" data-label="Your name" autocomplete="name"></label>
+        <div class="link-row"><button class="btn" type="submit">Create the email</button><button class="btn ghost" type="button" data-copy>Copy the text</button></div>
+        <p class="note" data-status aria-live="polite">Nothing you enter is sent from this page. Your mail app opens with the draft.</p>
+      </form>
       <div>
+        <h2>Or email directly</h2>
         <div class="contact-box"><a class="ct-main" href="mailto:koshinstudio88@gmail.com?subject=Inquiry">koshinstudio88@gmail.com<span>Send an email</span></a></div>
+        <p class="note">Starting prices are on the <a href="/en/services/">Services</a> page, and the accounts and information you will need are on <a href="/en/services/prepare/">What to prepare</a>.</p>
         <p class="note">How personal information is handled is on the <a href="/en/privacy/">privacy page</a>.</p>
-      </div>
-      <div>
-        <h2>For work inquiries, please include</h2>
-        <ul>
-          <li>What you want to build (app, game, website, automation)</li>
-          <li>When you need it</li>
-          <li>Your budget range</li>
-          <li>Apps or sites you have in mind as references</li>
-        </ul>
-        <p>It is fine if not everything is decided. Starting prices are on the <a href="/en/services/">Services</a> page.</p>
       </div>
     </div>
   </div>
+  <script>
+(function(){var f=document.getElementById('ask');if(!f)return;
+var sep=f.dataset.sep,st=f.querySelector('[data-status]');
+function text(){var w=f.querySelector('input[name=what]:checked'),L=[];
+  L.push(f.querySelector('legend').textContent+sep+(w?w.value:''));
+  ['name','when','budget'].forEach(function(n){var e=f.elements[n];L.push(e.dataset.label+sep+e.value)});
+  L.push('');L.push(f.elements.body.dataset.label+sep);L.push(f.elements.body.value);return L.join('\n')}
+function subject(){var w=f.querySelector('input[name=what]:checked');return f.dataset.subject+(w?' ('+w.value+')':'')}
+f.addEventListener('submit',function(e){e.preventDefault();
+  location.href='mailto:'+f.dataset.mail+'?subject='+encodeURIComponent(subject())+'&body='+encodeURIComponent(text())});
+f.querySelector('[data-copy]').addEventListener('click',function(){var t=text();
+  function done(){st.textContent=f.dataset.copied}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fallback)}else fallback();
+  function fallback(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(_){}document.body.removeChild(a)}})})();
+</script>
 </main>
 
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/en/works/" hreflang="en" lang="en">Works</a><a href="/en/services/" hreflang="en" lang="en">Services</a><a href="/en/notes/" hreflang="en" lang="en">Notes</a><a href="/en/calc/" hreflang="en" lang="en">Calculators</a><a href="/en/about/" hreflang="en" lang="en">About</a><a href="/en/contact/" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a><a href="/" hreflang="ja" lang="ja">日本語</a></nav>
+  <nav><a href="/en/works/" hreflang="en" lang="en">Works</a><a href="/en/services/" hreflang="en" lang="en">Services</a><a href="/en/notes/" hreflang="en" lang="en">Notes</a><a href="/en/about/" hreflang="en" lang="en">About</a><a href="/en/contact/" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a><a href="/" hreflang="ja" lang="ja">日本語</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

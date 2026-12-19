@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=bd130e15">
+<link rel="stylesheet" href="/style.css?v=333b7664">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -46,16 +46,16 @@
 
 <main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/notes/">Notes</a><i aria-hidden="true">›</i><span aria-current="page">押すものを六つから一つに絞った：初めての人は、どれを押せばいいか分からなかった</span></nav>
-  <h1>押すものを六つから一つに絞った：初めての人は、どれを押せばいいか分からなかった</h1>  <div class="rule"></div>
+  <h1>押すものを<wbr class="bx">六つから<wbr class="bx">一つに<wbr class="bx">絞った：初めての<wbr class="bx">人は、<wbr class="bx">どれを<wbr class="bx">押せばいいか<wbr class="bx">分からなかった</h1>  <div class="rule"></div>
 <!--lang-->
   <p class="note"><a href="/en/notes/first-visit/" hreflang="en" lang="en">English version</a></p>
-<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-08</p><!--/byline--><p class="lead">すし積む 開発の記録 ／ 2026年10月</p>
+<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-08</p><!--/byline--><p class="lead">すし積む 開発の<wbr class="bx">記録 ／ 2026年10月</p>
 
   <p><a href="/works/sushitsumu/">すし積む</a>のタイトル画面には押せるものが<strong>六つ</strong>並んでいて、初めて開いた人はどれを押せばいいか分からない状態でした。ゲームポータルに出すときに、初めての人がまず押すものを一つに絞りました。そのとき一緒に直した保存が消える問題と、画面を離れたときの問題についても、コミットの記録をもとに書きます。</p>
 <!--toc-->
   <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">ポータルに出すと何で評価されるか</a></li><li><a href="#s2">押すものを一つに絞った</a></li><li><a href="#s3">二度目からは続きがあることを見せる</a></li><li><a href="#s4">ポータルの中では保存が消える</a></li><li><a href="#s5">画面を離れたら止まるようにした</a></li><li><a href="#s6">確認したこと</a></li><li><a href="#s7">やってみて分かったこと</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">ポータルに出すと何で評価されるか</h2>
+  <h2 class="rv" id="s1">ポータルに<wbr class="bx">出すと<wbr class="bx">何で<wbr class="bx">評価されるか</h2>
   <p>コミットによると、出すことにしたポータル（CrazyGames）には、まず限られたユーザーに二週間だけ出す試用の段階（Basic Launch）があります。次の段階（Full Launch）に上がれるかどうかは、その間の次の三つで決まるそうです。</p>
   <ul>
     <li>遊び始めた人の割合</li>
@@ -64,7 +64,7 @@
   </ul>
   <p>試用の間は広告が無効なので、見られるのはこれだけです。なので<strong>開いた人が遊び始めることと、また来ること</strong>の二つを設計で良くしたいと考えました。</p>
 
-  <h2 class="rv" id="s2">押すものを一つに絞った</h2>
+  <h2 class="rv" id="s2">押すものを<wbr class="bx">一つに<wbr class="bx">絞った</h2>
   <p>タイトルには、「遊ぶ」「お品書き」「番付」「図鑑」「言葉」「あつかい」の六つが並んでいて、初めての人にはどれも同じ重さに見えます。そこで次のように並べ直しました。</p>
   <ul>
     <li>「<strong>遊ぶ</strong>」だけを大きく置く。</li>
@@ -73,25 +73,25 @@
   </ul>
   <p>番付と図鑑はまた遊びに来る理由にはなっても、<strong>初めて開いた人が最初に押すものではない</strong>と考えました。</p>
 
-  <h2 class="rv" id="s3">二度目からは続きがあることを見せる</h2>
+  <h2 class="rv" id="s3">二度<wbr class="bx">目からは<wbr class="bx">続きが<wbr class="bx">ある<wbr class="bx">ことを<wbr class="bx">見せる</h2>
   <p>高得点と図鑑の埋まり具合をタイトルに出すようにしました。ただ0点・0種と見せても意味がないので、<strong>初めての人には出しません</strong>。</p>
 
-  <h2 class="rv" id="s4">ポータルの中では保存が消える</h2>
+  <h2 class="rv" id="s4">ポータルの<wbr class="bx">中では<wbr class="bx">保存が<wbr class="bx">消える</h2>
   <p>ポータルは別のドメインの <code>iframe</code>（枠の中）でゲームを動かします。ブラウザによってはこの中だと端末への保存（<code>localStorage</code>）ができず、<strong>高得点も図鑑も毎回消えます</strong>。</p>
   <p>そこで、ポータルが用意している保存の仕組み（CrazyGames の Data Module）があればそちらに保存し、無ければこれまでどおり端末に保存するようにしました。ポータル側の部品はあとから読み込まれるので、見つかるまで毎回探します。</p>
   <p>確認には偽の保存先を差し込みました。保存先があるときはそちらに書いて端末側には書かないことと、端末への保存がエラーを投げる環境でも起動して遊べることを見ています。</p>
 
-  <h2 class="rv" id="s5">画面を離れたら止まるようにした</h2>
+  <h2 class="rv" id="s5">画面を<wbr class="bx">離れたら<wbr class="bx">止まるように<wbr class="bx">した</h2>
   <p>それまでは別のタブに移ると<strong>締切だけが進んで</strong>、戻ったときにはもう終わっている作りでした。今は裏に回ったら一時停止して音も止めます。画面が隠れたときのイベント（<code>visibilitychange</code>）を実際に起こして、止まることと1.5秒放っても点が動かないこと、続けると戻ることを確認しました。</p>
 
-  <h2 class="rv" id="s6">確認したこと</h2>
+  <h2 class="rv" id="s6">確認した<wbr class="bx">こと</h2>
   <ul>
     <li>14言語すべてで iPhone SE の画面に収まる。</li>
     <li>7つの画面 × 3言語で縦横比9:16が崩れない。</li>
     <li>通しプレイ二本（日本語163手、英語263手）で60fps、エラー0件。</li>
   </ul>
 
-  <h2 class="rv" id="s7">やってみて分かったこと</h2>
+  <h2 class="rv" id="s7">やってみて<wbr class="bx">分かった<wbr class="bx">こと</h2>
   <blockquote>初めての人には、ボタンをたくさん並べるより最初に押すものを一つ見せる方がいいです。</blockquote>
   <ul>
     <li><strong>また来る理由と最初に押すものは別。</strong>番付も図鑑も大事ですが、初めての人が最初に押すものではありません。</li>
@@ -138,7 +138,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

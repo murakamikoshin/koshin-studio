@@ -10658,6 +10658,7 @@ Crawling, alerts, scheduled jobs
 from¥30,000
 
 ## What is included
+The accounts and information each kind of work needs are listed on What to prepare (https://koshinstudio.com/en/services/prepare/).
 
 ### iPhone apps
 From the idea to App Store review and updates after launch.
@@ -10698,11 +10699,12 @@ Turning repeated lookups, reports and alerts into something that runs by itself.
 - Automated builds and releases (GitHub Actions)Examples: data collection and alerts for Toreca Dash (https://koshinstudio.com/en/works/torecadash/)
 
 ## How it works
+Everything happens by email. There is nothing to schedule, and what we agree on stays in writing.
 
 -
 
 ### Tell me what you need
-Email what you want to build, when you need it and your budget. It is fine if some of it is undecided.
+Use the form or email to say what you want to build, when you need it and your budget. It is fine if some of it is undecided.
 
 -
 
@@ -10761,6 +10763,10 @@ See all works (https://koshinstudio.com/en/works/)
 
       How is the price decided?The prices on this page are starting points. The number of features and screens, and how much work after launch is included, change the total, so I send an estimate after hearing the details.
 
+      Do we need a call or a meeting?No. Everything from the first inquiry to delivery happens by email. I do not do phone calls or video meetings. Where something needs to be seen, I send a working version or images.
+
+      Do I have to hand over an account or a password?No. I never ask for a password. The developer account and servers stay in your name, and you invite me as a member where the work needs it. The details are on What to prepare (https://koshinstudio.com/en/services/prepare/).
+
       Do you build Android apps?Right now I build for iPhone and iPad. If you also need Android, I can suggest building it to run in the browser.
 
 ## Tell me what you want to build
@@ -10771,26 +10777,114 @@ It is fine if the idea is still rough. I take inquiries by email.
 
 ---
 
+URL: https://koshinstudio.com/en/services/prepare/
+
+# What to prepare
+
+      The accounts each kind of work needs, and the information I ask you for.
+
+-
+
+### Accounts stay in your name
+The developer account, servers and domain are set up in your own name. After the work is done, the app, the revenue and the data remain yours.
+
+-
+
+### No passwords
+I never ask for the password of your Apple or Google account. Where the work needs access, you invite me as a member.
+
+-
+
+### You can remove access any time
+You can cancel the invitation whenever you like. Remove it once the work is done, or leave it in place if you also want updates after launch.
+
+## By kind of work
+Services not listed here are handled the same way.
+
+### iPhone apps
+Releasing on the App Store requires enrollment in the Apple Developer Program. You enroll on Apple’s site yourself, and I walk you through the steps.
+Accounts you need
+- Apple Developer Program: the annual fee is 99 US dollars or the local equivalent. See Apple’s page (https://developer.apple.com/programs/whats-included/) for the current price
+- Enrolling as an individual shows your legal name as the seller on the App Store
+- Enrolling as an organization shows the legal entity name and requires a D-U-N-S numberWhat I ask you to do
+- Invite my email address from Users and Access in App Store Connect, with the App Manager role
+- Send the app name, the information for the description, and icon or image assets
+- Give a support contact to show on the App StoreWhat I never ask for
+- Your Apple account password or verification codes
+- Credit card detailsTo upload builds I may ask for one more setting, such as creating an API key. I send the steps when that is needed.
+
+### In-app purchases, paid apps and ads
+Apple only lets the account holder accept the agreement needed to receive sales. You also enter the bank and tax details on your own screen, so you do not need to send them to me.
+What you do
+- Accept the Paid Apps Agreement under Business in App Store Connect
+- Add the bank account that receives the proceeds
+- Submit the tax formsWhat I do
+- Set up the purchase items or subscriptions and their prices
+- Build the purchase flow in the app, including restoring purchases
+- Prepare the notes and screenshots for reviewWhat I never ask for
+- Bank account numbers
+- Tax informationApple takes a commission from sales (30%, or 15% when you qualify). See Apple’s page (https://developer.apple.com/programs/whats-included/) for details. If the app shows ads, the account that receives ad revenue, such as AdMob, is also created in your name.
+
+### Leaderboards, online play and user posts
+These features need a server to store data. A service such as Firebase or Cloudflare is set up in your name, and I suggest which one fits the project.
+Accounts you need
+- A Google account if the project uses Firebase
+- A Cloudflare account if it uses CloudflareWhat I ask you to do
+- Add my email address to the project as a member
+- Where a service charges as usage grows, register the payment method on your own screenWhat I never ask for
+- Account passwords
+- Payment details
+
+### Browser games and small tools
+In most cases you do not need any account. You receive the finished files, or I handle the release as well.
+What I ask you to do
+- Describe the game or tool: the rules, the formulas, anything you have in mind as a reference
+- Send a logo or character art if you have it
+- Give the URL of the page if it will sit on your own siteAccounts you need
+- Only if I handle the release: an account on the hosting service, such as Cloudflare Pages
+
+### Websites
+The domain and the hosting are contracted in your name. If you do not have them yet, I send the steps for getting them.
+Accounts you need
+- A domain. If you already have one, tell me which service manages it
+- Hosting, or the service the site is published on
+- Google Search Console, to check how the site shows in search (optional)What I ask you to do
+- Send the text, photos and logo
+- Send the company or shop details: name, address, contact, opening hours
+- Add me as a member on the hosting service. If it has no invitations, create a separate account for the workWhat I never ask for
+- Passwords you use every day
+- Payment details
+
+### Automation and data collection
+I ask which sites or services are involved and where the results should go. I check the terms of the target site and cannot take the work if collecting the data is not allowed.
+What I ask you to do
+- Give the URLs of the sites or services and the fields you want collected
+- Say where the results should go: email, Slack, a spreadsheet
+- For services that need a login, provide a separate account for the work or an API key you issue yourselfWhat I never ask for
+- The password of an account you use every dayYou can replace the API key yourself once the work is done.
+
+    How personal information is handled is on the privacy page (https://koshinstudio.com/en/privacy/).
+
+## Ask about anything that is unclear
+I also explain how to create the accounts and enroll when you get in touch.
+
+      Get in touch (https://koshinstudio.com/en/contact/)
+
+
+---
+
 URL: https://koshinstudio.com/en/contact/
 
 # Contact
 
-      Email me about work, corrections to an article, or questions.
+      Get in touch about work, corrections to an article, or questions. Everything happens by email.
+
+## Or email directly
 
         koshinstudio88@gmail.comSend an email
+        Starting prices are on the Services (https://koshinstudio.com/en/services/) page, and the accounts and information you will need are on What to prepare (https://koshinstudio.com/en/services/prepare/).
+
         How personal information is handled is on the privacy page (https://koshinstudio.com/en/privacy/).
-
-## For work inquiries, please include
-
-- What you want to build (app, game, website, automation)
-
-- When you need it
-
-- Your budget range
-
-- Apps or sites you have in mind as references
-
-        It is fine if not everything is decided. Starting prices are on the Services (https://koshinstudio.com/en/services/) page.
 
 
 ---

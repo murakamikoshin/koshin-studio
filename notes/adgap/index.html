@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=bd130e15">
+<link rel="stylesheet" href="/style.css?v=333b7664">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -46,20 +46,20 @@
 
 <main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/notes/">Notes</a><i aria-hidden="true">›</i><span aria-current="page">広告の間隔を、回数ではなく時間で測る</span></nav>
-  <h1>広告の間隔を、回数ではなく時間で測る</h1>  <div class="rule"></div>
+  <h1>広告の<wbr class="bx">間隔を、<wbr class="bx">回数ではなく<wbr class="bx">時間で<wbr class="bx">測る</h1>  <div class="rule"></div>
 <!--lang-->
   <p class="note"><a href="/en/notes/adgap/" hreflang="en" lang="en">English version</a></p>
-<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-07</p><!--/byline--><p class="lead">すし積む 開発の記録 ／ 2026年10月</p>
+<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-07</p><!--/byline--><p class="lead">すし積む 開発の<wbr class="bx">記録 ／ 2026年10月</p>
 
   <p><a href="/works/sushitsumu/">すし積む</a>には、一戦が終わって次に移る「区切り」で広告を一本挟める仕組みがあります。最初は「5プレイに一本」にしていましたが、翌日には<strong>時間で数える</strong>やり方に変えました。変えた理由と、変えたあとの動きをまとめます。</p>
   <p class="note">いまのサイトでは広告はまだ出していません（広告の読み込み先を空にしてあります）。ここに書くのは、出すときに備えて先に作っておいた仕組みです。</p>
 <!--toc-->
   <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">最初の決め方：5プレイに一本</a></li><li><a href="#s2">合っていなかった理由</a></li><li><a href="#s3">変えたあとの決まり</a></li><li><a href="#s4">書きながら気づいたこと</a></li><li><a href="#s5">分かったこと</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">最初の決め方：5プレイに一本</h2>
+  <h2 class="rv" id="s1">最初の<wbr class="bx">決め方：5プレイに<wbr class="bx">一本</h2>
   <p>9月7日の最初の版では、広告は「5プレイごとに一本、「もう一丁」の前に挟む。最初の1プレイは出さない」にしました。最初の一戦で嫌な印象を持たれないように、そこだけは必ず出さないことにしています。広告の読み込みは、CrazyGames・Poki・Google のどこで動いているかをゲームが自分で見分けて、SDK があれば使い、無ければ何もしない作りでした。</p>
 
-  <h2 class="rv" id="s2">合っていなかった理由</h2>
+  <h2 class="rv" id="s2">合っていなかった<wbr class="bx">理由</h2>
   <p>翌9月8日、この数え方をやめました。コミットに書いた理由は二つです。</p>
   <ul>
     <li><strong>一戦が長いと出ない。</strong>一戦が30分にもなるので、5プレイ目は2時間半後です。そこまで遊ぶ人はほとんどいません。</li>
@@ -67,7 +67,7 @@
   </ul>
   <p>どちらも回数で数えたせいで起きています。遊ぶ人にとって邪魔かどうかは、本数よりも<strong>広告と広告の間の時間</strong>で決まると考えて、数えるものを時間に変えました。</p>
 
-  <h2 class="rv" id="s3">変えたあとの決まり</h2>
+  <h2 class="rv" id="s3">変えた<wbr class="bx">あとの<wbr class="bx">決まり</h2>
   <ul>
     <li>最初の一戦は出さない（前のまま）。</li>
     <li>広告をまだ一度も出していない人には、2戦目の区切りで一本。</li>
@@ -84,7 +84,7 @@
   </table></div>
   <p>前の版（5プレイに一本）は、偽の CrazyGames SDK で7戦まわして「5戦目のあと1回だけ出る」「SDK が無ければ一度も出ず、エラーも0」を確認していました。時間で数える版でも、広告が終わったら必ず元の画面に戻ることは確認しています。</p>
 
-  <h2 class="rv" id="s4">書きながら気づいたこと</h2>
+  <h2 class="rv" id="s4">書きながら<wbr class="bx">気づいた<wbr class="bx">こと</h2>
   <p>「7分」をどう決めたかはコミットに残っていません。根拠は記録に無いので、そのまま書いておきます。</p>
   <p>いちばん気になるのは一戦の長さです。コミットにある「一戦は30分にもなる」について、あとのコミット（9月10日）には<strong>「自動プレイでは中央値 7分半、人が遊べば30分」</strong>と書かれていました。30分は見立てで、<strong>実際に測った数字ではありません</strong>。測った値は自動プレイの 7分半（<a href="/notes/anago/">穴子の記事</a>の 7.7 分）のほうです。</p>
   <p>さらに9月10日には、一戦が<strong>半分の長さ</strong>に変わりました（<a href="/notes/anago/">穴子の記事の「その後」</a>）。なので上の表はもう古くなっています。計算し直すと次のようになります（自動プレイの一戦は7.7分の半分で約3.8分としました）。</p>
@@ -95,7 +95,7 @@
   </table></div>
   <p>人が遊んだときの一戦の長さは、いまも測っていません。これが分からないと、7分が長いのか短いのかも決められないので、<strong>広告を出す前にまず一戦の長さを測る</strong>つもりです。</p>
 
-  <h2 class="rv" id="s5">分かったこと</h2>
+  <h2 class="rv" id="s5">分かった<wbr class="bx">こと</h2>
   <blockquote>回数で数えると、遊び方しだいで広告の頻度が大きく変わる。時間で数えればそうならない。</blockquote>
   <p>ただ、時間に変えただけで<strong>頻度がちょうどよくなった</strong>とは言えません。7分が適切かどうかは人の一戦の長さ次第なので、広告を出す準備ができたらまずそこを測ります。</p>
 
@@ -137,7 +137,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

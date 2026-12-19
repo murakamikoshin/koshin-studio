@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=bd130e15">
+<link rel="stylesheet" href="/style.css?v=333b7664">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -43,7 +43,7 @@
 
 <main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/notes/">Notes</a><i aria-hidden="true">›</i><span aria-current="page">SwiftUI で翻訳キーがそのまま画面に出た：LocalizedStringKey に \(値) を埋め込むと、キーが別物になる（同じ間違いを 2 回）</span></nav>
-  <h1>SwiftUI で翻訳キーがそのまま画面に出た：LocalizedStringKey に \(値) を埋め込むと、キーが別物になる（同じ間違いを 2 回）</h1>  <div class="rule"></div><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-11-23</p><!--/byline--><p class="lead">弾幕メーカー 開発の記録 ／ 2026年11月</p>
+  <h1>SwiftUI で<wbr class="bx">翻訳キーが<wbr class="bx">そのまま<wbr class="bx">画面に<wbr class="bx">出た：LocalizedStringKey に \(値) を<wbr class="bx">埋め込むと、<wbr class="bx">キーが<wbr class="bx">別物に<wbr class="bx">なる<wbr class="bx">（同じ<wbr class="bx">間違いを 2 回）</h1>  <div class="rule"></div><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-11-23</p><!--/byline--><p class="lead">弾幕メーカー 開発の<wbr class="bx">記録 ／ 2026年11月</p>
 
   <p>iOS アプリ<a href="/works/danmaku-maker/">「弾幕メーカー」</a>では、画面の文字を String Catalog（<code>Localizable.xcstrings</code>）で10言語に訳しています。そのアプリで<strong>訳した文字の代わりに <code>battle.rank.gold</code> や <code>pattern.twinRing</code> のようなキーがそのまま画面に出る</strong>不具合を、10月と11月の2回、同じ原因で出してしまいました。</p>
   <p>原因はどちらもこの形の1行です。</p>
@@ -53,7 +53,7 @@
 <!--toc-->
   <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">起きたこと：2回ともキーがそのまま出た</a></li><li><a href="#s2">なぜキーが別物になるのか</a></li><li><a href="#s3">書き方ごとに引かれるキー</a></li><li><a href="#s4">直し方：キーを String として作ってから渡す</a></li><li><a href="#s5">2回目を防げなかった理由と grep で探す方法</a></li><li><a href="#s6">SwiftUI で翻訳を引くときに確認する4つのこと</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">起きたこと：2回ともキーがそのまま出た</h2>
+  <h2 class="rv" id="s1">起きた<wbr class="bx">こと：2回とも<wbr class="bx">キーが<wbr class="bx">そのまま<wbr class="bx">出た</h2>
   <div class="scroll rv"><table>
     <thead><tr><th></th><th>1回目</th><th>2回目</th></tr></thead>
     <tbody>
@@ -66,7 +66,7 @@
   <p>2回目の3か所は、対戦モードの画面を作ったコミット（<code>dbc2f80</code>、2026年11月11日）で入ったものです。1.3.0 を公開したあとの確認で見つけて、11月17日に直しました。</p>
   <p>どちらも<strong>翻訳そのものは String Catalog にちゃんと入っていました</strong>。たとえば <code>battle.rank.gold</code> には、日本語の「ゴールド」を含む10言語（de・en・es・fr・ja・ko・pt-BR・ru・zh-Hans・zh-Hant）の訳があります。翻訳はあったのに、<strong>別のキーで引いていた</strong>せいで出なかったわけです。</p>
 
-  <h2 class="rv" id="s2">なぜキーが別物になるのか</h2>
+  <h2 class="rv" id="s2">なぜ<wbr class="bx">キーが<wbr class="bx">別物に<wbr class="bx">なるのか</h2>
   <p>Swift の言語の決まりと、SwiftUI の <code>LocalizedStringKey</code> の作りの2つが重なって起きています。</p>
   <ol>
     <li><strong><code>型名("文字列リテラル")</code> は、関数呼び出しではなく「その型のリテラル」として扱われる。</strong>Swift 5 からの決まり（SE-0213）で、型が <code>ExpressibleByStringLiteral</code> などに従っていれば <code>LocalizedStringKey("…")</code> は <code>"…" as LocalizedStringKey</code> と同じ意味になります。<code>String</code> を受け取る初期化（<code>init(_ value: String)</code>）は使われません</li>
@@ -80,7 +80,7 @@
   <p>String Catalog に <code>battle.rank.%@</code> は無いので、翻訳は見つかりません。見つからないと SwiftUI はキーそのものを書式として使い、引数を当てはめて表示します。それで <code>battle.rank.%@</code> に <code>gold</code> が入り、<strong><code>battle.rank.gold</code> という正しいキーと同じ文字列が画面に出ます</strong>。</p>
   <p>ここが見つけにくいところでした。画面に出ている文字は String Catalog のキーと1文字も違わないので、キーは合っているのになぜ訳されないのか分からなくなります。</p>
 
-  <h2 class="rv" id="s3">書き方ごとに引かれるキー</h2>
+  <h2 class="rv" id="s3">書き方ごとに<wbr class="bx">引かれる<wbr class="bx">キー</h2>
   <p><code>rank</code> が <code>"gold"</code> のとき、それぞれの書き方でどのキーが引かれるかを並べます。</p>
   <div class="scroll rv"><table>
     <thead><tr><th>書き方</th><th>引かれるキー</th><th>訳されるか</th></tr></thead>
@@ -95,7 +95,7 @@
   <p>同じ <code>\(…)</code> でも、<strong>その文字列リテラルがどの型として読まれるか</strong>で結果が変わります。<code>String</code> として読まれれば普通の文字列、<code>LocalizedStringKey</code> として読まれれば書式つきのキーです。</p>
   <p class="note">弾幕メーカーには <code>Text(LocalizedStringKey(keys[p] ?? "pattern.\(p.rawValue)"))</code> という行もあります。これは <code>??</code> の左が <code>String?</code> なので、右のリテラルも <code>String</code> として読まれるので、キーは正しく作られます。形が似ていても型の決まり方で結果が変わります。</p>
 
-  <h2 class="rv" id="s4">直し方：キーを String として作ってから渡す</h2>
+  <h2 class="rv" id="s4">直し方：キーを String と<wbr class="bx">して<wbr class="bx">作ってから<wbr class="bx">渡す</h2>
   <p>直し方は、<strong>キーを <code>String</code> として作ってから翻訳を引く側に渡す</strong>だけです。弾幕メーカーでは2つの書き方で直しました。</p>
   <p>2回目（<code>9d66669</code>）は <code>+</code> でつなぐ形です。</p>
   <pre><code>// 直す前
@@ -118,7 +118,7 @@ Text(L("pattern.\(p.rawValue)"))</code></pre>
   <p><code>L</code> の引数は <code>String</code> なので、<code>"pattern.\(p.rawValue)"</code> は普通の文字列 <code>"pattern.twinRing"</code> になり、そのキーで翻訳を引きます。<code>Text</code> には訳し終えた <code>String</code> を渡すので、<code>Text</code> 側でもう一度キーとして扱われることもありません。</p>
   <p class="note">逆に <code>"%@ に勝った"</code> のような書式つきのキーを String Catalog に用意して値を当てはめたいなら、<code>\(…)</code> で埋め込むのが正しい使い方です。まずいのは<strong>キーの名前の一部</strong>を補間で作ることです。</p>
 
-  <h2 class="rv" id="s5">2回目を防げなかった理由と grep で探す方法</h2>
+  <h2 class="rv" id="s5">2回目を<wbr class="bx">防げなかった<wbr class="bx">理由と grep で<wbr class="bx">探す方法</h2>
   <p>1回目を直したとき、通知の設定の種類名を作る所（<code>NotificationService.swift</code>）には次の注意書きを残していました。</p>
   <pre><code>/// LocalizedStringKey("…\\(rawValue)") と書くと、キーが "settings.notify.%@" になって翻訳が引けないので、文字列をつないで作る
 var titleKey: LocalizedStringKey { LocalizedStringKey("settings.notify." + rawValue) }</code></pre>
@@ -144,7 +144,7 @@ var titleKey: LocalizedStringKey { LocalizedStringKey("settings.notify." + rawVa
   </ul>
   <p class="note">この grep を CI やコミット前の検査に入れるかは、この記事を書いた時点ではまだ決めていません。入れるなら、上の2本を走らせて1行でも出たら止めるのが簡単です。</p>
 
-  <h2 class="rv" id="s6">SwiftUI で翻訳を引くときに確認する4つのこと</h2>
+  <h2 class="rv" id="s6">SwiftUI で<wbr class="bx">翻訳を<wbr class="bx">引く<wbr class="bx">ときに<wbr class="bx">確認する<wbr class="bx">4つの<wbr class="bx">こと</h2>
   <ol>
     <li><strong>画面にキーがそのまま出たら、まずそのキーをどう作ったかを見る。</strong>翻訳ファイルにキーがあるのに訳されないなら、<code>LocalizedStringKey</code> や <code>Text</code> に <code>\(…)</code> つきのリテラルを渡していないかを疑います。画面の文字が正しいキーと同じでも、引いたキーは <code>…%@</code> かもしれません</li>
     <li><strong>キーの一部を値で変えるときは <code>String</code> として作ってから渡す。</strong><code>+</code> でつなぐか、いったん変数に入れるか、<code>String(localized:)</code> を通すヘルパーを使います</li>
@@ -181,7 +181,7 @@ var titleKey: LocalizedStringKey { LocalizedStringKey("settings.notify." + rawVa
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

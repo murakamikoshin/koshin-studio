@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=bd130e15">
+<link rel="stylesheet" href="/style.css?v=333b7664">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -42,15 +42,15 @@
 
 <main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/works/">Works</a><i aria-hidden="true">›</i><a href="/works/negaeri-shogi/">寝返り将棋</a><i aria-hidden="true">›</i><span aria-current="page">遊び方</span></nav>
-  <h1>寝返り将棋 遊び方とコツ</h1>
+  <h1>寝返り将棋 遊び方と<wbr class="bx">コツ</h1>
   <div class="rule"></div>
 <!--lang-->
   <p class="note"><a href="/en/works/negaeri-shogi/guide" hreflang="en" lang="en">English version</a></p>
-<!--/lang-->  <p class="lead">挟まれた駒は相手に寝返って、そのまま成ります。</p>
+<!--/lang-->  <p class="lead">挟まれた<wbr class="bx">駒は<wbr class="bx">相手に<wbr class="bx">寝返って、<wbr class="bx">そのまま<wbr class="bx">成ります。</p>
   <p>寝返り将棋は、将棋の駒をオセロのように挟んで裏返す 2 人用のゲームです。6×6 の小さな盤なので、1 局は数分で終わります。このページではルールを図と実際の数値で説明して、AI 同士の対局でわかった勝ちやすい打ち方をまとめました。数値はゲームのルールを書いたコード（<code>rules.ts</code>）の値そのままです。</p>
-  <p><a class="btn" href="/play/negaeri-shogi/">遊ぶ（無料・登録なし）</a></p>
+  <p><a class="btn" href="/play/negaeri-shogi/">遊ぶ<wbr class="bx">（無料・登録なし）</a></p>
 
-  <h2 class="rv" id="s1">盤と駒</h2>
+  <h2 class="rv" id="s1">盤と<wbr class="bx">駒</h2>
   <p>盤は 6×6 の 36 マスです。最初は玉のまわりに歩 3 枚と飛・角が並んでいます。下が先手、上が後手（逆さの駒）です。</p>
 <div class="scroll rv"><table style="border-collapse:collapse;margin:0 auto" aria-label="開始の盤。下が先手、上が後手（逆さの駒）"><tbody><tr><td style="width:2.2em;height:2.2em;text-align:center;border:1px solid var(--line,#ccc)"></td><td style="width:2.2em;height:2.2em;text-align:center;border:1px solid var(--line,#ccc)"></td><td style="width:2.2em;height:2.2em;text-align:center;border:1px solid var(--line,#ccc)"><span style="display:inline-block;transform:rotate(180deg)">角</span></td><td style="width:2.2em;height:2.2em;text-align:center;border:1px solid var(--line,#ccc)"><span style="display:inline-block;transform:rotate(180deg)">玉</span></td><td style="width:2.2em;height:2.2em;text-align:center;border:1px solid var(--line,#ccc)"><span style="display:inline-block;transform:rotate(180deg)">飛</span></td><td style="width:2.2em;height:2.2em;text-align:center;border:1px solid var(--line,#ccc)"></td></tr><tr><td style="width:2.2em;height:2.2em;text-align:center;border:1px solid var(--line,#ccc)"></td><td style="width:2.2em;height:2.2em;text-align:center;border:1px solid var(--line,#ccc)"></td><td style="width:2.2em;height:2.2em;text-align:center;border:1px solid var(--line,#ccc)"><span style="display:inline-block;transform:rotate(180deg)">歩</span></td><td style="width:2.2em;height:2.2em;text-align:center;border:1px solid var(--line,#ccc)"><span style="display:inline-block;transform:rotate(180deg)">歩</span></td><td style="width:2.2em;height:2.2em;text-align:center;border:1px solid var(--line,#ccc)"><span style="display:inline-block;transform:rotate(180deg)">歩</span></td><td style="width:2.2em;height:2.2em;text-align:center;border:1px solid var(--line,#ccc)"></td></tr><tr><td style="width:2.2em;height:2.2em;text-align:center;border:1px solid var(--line,#ccc)"></td><td style="width:2.2em;height:2.2em;text-align:center;border:1px solid var(--line,#ccc)"></td><td style="width:2.2em;height:2.2em;text-align:center;border:1px solid var(--line,#ccc)"></td><td style="width:2.2em;height:2.2em;text-align:center;border:1px solid var(--line,#ccc)"></td><td style="width:2.2em;height:2.2em;text-align:center;border:1px solid var(--line,#ccc)"></td><td style="width:2.2em;height:2.2em;text-align:center;border:1px solid var(--line,#ccc)"></td></tr><tr><td style="width:2.2em;height:2.2em;text-align:center;border:1px solid var(--line,#ccc)"></td><td style="width:2.2em;height:2.2em;text-align:center;border:1px solid var(--line,#ccc)"></td><td style="width:2.2em;height:2.2em;text-align:center;border:1px solid var(--line,#ccc)"></td><td style="width:2.2em;height:2.2em;text-align:center;border:1px solid var(--line,#ccc)"></td><td style="width:2.2em;height:2.2em;text-align:center;border:1px solid var(--line,#ccc)"></td><td style="width:2.2em;height:2.2em;text-align:center;border:1px solid var(--line,#ccc)"></td></tr><tr><td style="width:2.2em;height:2.2em;text-align:center;border:1px solid var(--line,#ccc)"></td><td style="width:2.2em;height:2.2em;text-align:center;border:1px solid var(--line,#ccc)">歩</td><td style="width:2.2em;height:2.2em;text-align:center;border:1px solid var(--line,#ccc)">歩</td><td style="width:2.2em;height:2.2em;text-align:center;border:1px solid var(--line,#ccc)">歩</td><td style="width:2.2em;height:2.2em;text-align:center;border:1px solid var(--line,#ccc)"></td><td style="width:2.2em;height:2.2em;text-align:center;border:1px solid var(--line,#ccc)"></td></tr><tr><td style="width:2.2em;height:2.2em;text-align:center;border:1px solid var(--line,#ccc)"></td><td style="width:2.2em;height:2.2em;text-align:center;border:1px solid var(--line,#ccc)">飛</td><td style="width:2.2em;height:2.2em;text-align:center;border:1px solid var(--line,#ccc)">玉</td><td style="width:2.2em;height:2.2em;text-align:center;border:1px solid var(--line,#ccc)">角</td><td style="width:2.2em;height:2.2em;text-align:center;border:1px solid var(--line,#ccc)"></td><td style="width:2.2em;height:2.2em;text-align:center;border:1px solid var(--line,#ccc)"></td></tr></tbody></table></div>
   <p>駒は<strong>玉・歩・飛・角の 4 種類</strong>で、動き方は本将棋と同じです。</p>
@@ -62,7 +62,7 @@
   </ul>
   <p>最初の持ち駒は<strong>先手が歩 4・飛 1・角 1、後手が歩 3・飛 1・角 1</strong>です。先手だけ歩が 1 枚多い理由は、あとの「先手と後手のバランス」で説明します。</p>
 
-  <h2 class="rv" id="s2">1 手でできること：打つか動かすか</h2>
+  <h2 class="rv" id="s2">1 手で<wbr class="bx">できる<wbr class="bx">こと：打つか<wbr class="bx">動かすか</h2>
   <p>自分の番には、次のどちらかを 1 回できます。</p>
   <ul>
     <li><strong>打つ</strong>：持ち駒を盤の空いたマスに置く。<strong>挟んで裏返せるのは打ったときだけ</strong>です。</li>
@@ -70,13 +70,13 @@
   </ul>
   <p>打つ手も動かす手もないときはパスになります。</p>
 
-  <h2 class="rv" id="s3">挟むと寝返る</h2>
+  <h2 class="rv" id="s3">挟むと<wbr class="bx">寝返る</h2>
   <p>駒を打ったら、そこから縦・横・斜めの <strong>8 方向</strong>を見ます。相手の駒が 1 枚以上続いた先に自分の駒があれば、間にある相手の駒が全部裏返って自分の駒になります。挟み方はオセロと同じで、どの駒を打っても 8 方向すべてで挟めます。</p>
   <p>寝返った駒は<strong>その場で成ります</strong>（歩→と金、飛→竜、角→馬）。打った駒そのものは成りません。</p>
   <p>ここから下は、将棋ともオセロとも違うルールです。</p>
-  <h3>盤の端でも挟める</h3>
+  <h3>盤の<wbr class="bx">端でも<wbr class="bx">挟める</h3>
   <p>相手の駒が並んだ先が<strong>盤の外</strong>でも、挟んだことになります。なので端に追い込まれた駒はまとめて寝返ります。AI 同士の対局（40 局ずつ）で比べると、このルールがあると 1 手で寝返る駒が平均 0.76 枚から 2.51 枚に増えて、3 段以上の連鎖が起きた対局も 15% から 85% に増えました。端がいちばん大事な場所になります。</p>
-  <h3>玉のとなりの駒は寝返らない</h3>
+  <h3>玉のとなりの<wbr class="bx">駒は<wbr class="bx">寝返らない</h3>
   <p>自分の玉のとなり 8 マスにいる駒は、挟まれても寝返りません（玉に忠誠を誓っているイメージです）。挟みはその駒のところで止まり、玉そのものも寝返りません。このルールがないと、玉の守りが 1 手で全部寝返ってしまい、序盤で玉を取られる対局ばかりになりました。</p>
   <h3>連鎖</h3>
   <p>寝返った駒からも、同じように 8 方向の挟みを調べます。そこでまた挟めればさらに寝返り、これを<strong>連鎖</strong>と呼んでいます。連鎖は 1 手で最大 <strong>5 段</strong>まで続きます。同じ駒が 1 手の中で 2 回裏返ることはなく、玉は連鎖の起点になりません。</p>
@@ -89,7 +89,7 @@
     <li>オンライン対戦の持ち時間は各 3 分で、1 手ごとに 5 秒足されます。時間切れになったら負けです。</li>
   </ul>
 
-  <h2 class="rv" id="s5">勝ちやすい打ち方</h2>
+  <h2 class="rv" id="s5">勝ちやすい<wbr class="bx">打ち方</h2>
   <p>AI 同士の対局とルールの仕組みから言えることです。人どうしの対局ではまだ十分に検証できていません。</p>
   <ol>
     <li><strong>相手の駒を端に追い込む。</strong>端でも挟めるので、端に並んだ駒は 1 手でまとめて取れます。逆に、自分の駒は端に並べたままにしないようにします。</li>
@@ -99,7 +99,7 @@
     <li><strong>玉を取る道と数で勝つ道を両方見ておく。</strong>玉が取れなくても、パスや同じ局面の繰り返しになれば駒の数で決まります。数で勝っているなら、無理に攻めないのもありです。</li>
   </ol>
 
-  <h2 class="rv" id="s6">先手と後手のバランス</h2>
+  <h2 class="rv" id="s6">先手と<wbr class="bx">後手の<wbr class="bx">バランス</h2>
   <p>持ち駒を同じにして AI 同士で 60 局打たせたら、先手の勝率は <strong>40%</strong> でした。先に陣形を崩したほうが狙われやすいので、後手が有利になります。そこで先手にだけ歩を 1 枚多く持たせたところ、100 局で先手の勝率は <strong>59%</strong> になりました。少し効きすぎですが、駒は 1 枚単位でしか足せないので、将棋やチェスと同じく先手がわずかに有利なほうに寄せています。</p>
   <p>この数値を決めた経緯は<a href="/notes/negaeri-balance/">寝返り将棋のルールを、AI 同士の対局で決めた記録</a>に書いています。</p>
 
@@ -110,14 +110,14 @@
     <li><strong>オンライン対戦</strong>：待っている人とマッチングします。勝敗でレーティングが上下して、順位表に載ります。</li>
   </ul>
 
-  <h2 class="rv" id="s8">よくある質問</h2>
-  <h3>将棋を知らなくても遊べますか？</h3>
+  <h2 class="rv" id="s8">よく<wbr class="bx">ある<wbr class="bx">質問</h2>
+  <h3>将棋を<wbr class="bx">知らなくても<wbr class="bx">遊べますか？</h3>
   <p>遊べます。使う駒は 4 種類と、成った 3 種類だけです。動き方はこのページの「盤と駒」に書いているので、まずは AI の「弱」から始めてみてください。</p>
-  <h3>挟んで裏返す盤ゲームとの違いは何ですか？</h3>
+  <h3>挟んで<wbr class="bx">裏返す盤ゲームとの<wbr class="bx">違いは<wbr class="bx">何ですか？</h3>
   <p>オセロとは挟み方（8 方向）が同じです。違うのは、玉を取れば勝ちなこと、駒を動かす手もあること、寝返った駒が成って連鎖すること、盤の端でも挟めること、玉のとなりの駒は寝返らないことです。</p>
-  <h3>引き分けはありますか？</h3>
+  <h3>引き分けは<wbr class="bx">ありますか？</h3>
   <p>あります。2 人とも続けてパスしたときや同じ局面が 4 回出たときに、盤の上の駒の数が同じなら引き分けです。</p>
-  <h3>先手と後手、どちらが有利ですか？</h3>
+  <h3>先手と<wbr class="bx">後手、<wbr class="bx">どちらが<wbr class="bx">有利ですか？</h3>
   <p>AI 同士の 100 局では先手の勝率が 59% でした。人どうしの対局でどうなるかは、まだ確かめられていません。</p>
 
   <p style="margin-top:var(--s-500)"><a class="btn" href="/play/negaeri-shogi/">遊ぶ</a></p>
@@ -126,7 +126,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

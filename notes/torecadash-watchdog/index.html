@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=bd130e15">
+<link rel="stylesheet" href="/style.css?v=333b7664">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -46,10 +46,10 @@
 
 <main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/notes/">Notes</a><i aria-hidden="true">›</i><span aria-current="page">iOS アプリが固まって強制終了される（0x8BADF00D）：SwiftUI の計算プロパティが毎回走っていた</span></nav>
-  <h1>iOS アプリが固まって強制終了される（0x8BADF00D）：SwiftUI の計算プロパティが毎回走っていた</h1>  <div class="rule"></div>
+  <h1>iOS アプリが<wbr class="bx">固まって<wbr class="bx">強制終了される<wbr class="bx">（0x8BADF00D）：SwiftUI の<wbr class="bx">計算プロパティが<wbr class="bx">毎回<wbr class="bx">走っていた</h1>  <div class="rule"></div>
 <!--lang-->
   <p class="note"><a href="/en/notes/torecadash-watchdog/" hreflang="en" lang="en">English version</a></p>
-<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-08</p><!--/byline--><p class="lead">トレカダッシュ 開発の記録 ／ 2026年10月</p>
+<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-08</p><!--/byline--><p class="lead">トレカダッシュ 開発の<wbr class="bx">記録 ／ 2026年10月</p>
   <!--sunset--><p class="note"><strong>トレカダッシュは、2026年11月22日にサービスを終了しました。</strong>App Store での配信も止めています。この記事は、開発の記録として残しています。</p><!--/sunset-->
 
   <p>iOS アプリ「トレカダッシュ」で、「なんかアプリ、めっちゃクラッシュする」という報告がありました。実機のログを読むと、<strong>アプリが固まって OS に強制終了されていた</strong>ことが分かりました。原因は、画面を描き直すたびに951件の記事を毎回数え直していたことです。コミットの記録をもとに書きます。</p>
@@ -57,10 +57,10 @@
 <!--toc-->
   <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">ログに残っていたもの</a></li><li><a href="#s2">本当の原因</a></li><li><a href="#s3">直し方</a></li><li><a href="#s4">確かめられていないこと</a></li><li><a href="#s5">分かったこと</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">ログに残っていたもの</h2>
+  <h2 class="rv" id="s1">ログに<wbr class="bx">残っていた<wbr class="bx">もの</h2>
   <p>実機のハングのログには、<code>0x8BADF00D</code> という終了コードと、<code>Failed to terminate gracefully after 5.0s</code> という一行がありました。<strong>5秒以内に応答しないアプリを OS（watchdog）が強制終了した</strong>という意味です。メインスレッドは <code>NSKeyedArchiver</code> を経由する処理で止まっていました。端末も発熱していて（Thermal State: serious）、普段なら一瞬で終わる処理に5秒以上かかっていました。</p>
 
-  <h2 class="rv" id="s2">本当の原因</h2>
+  <h2 class="rv" id="s2">本当の<wbr class="bx">原因</h2>
   <p>固まっていたのは「フォロー中」タブの商品の記事一覧で、記事が951件あるケースでした。</p>
   <p>記事の一覧（<code>articles</code>）が<strong>ただの計算プロパティ</strong>になっていました。SwiftUI は記事のデータが変わっていないときでも、画面（<code>body</code>）を何度も評価し直します。そのたびに<strong>951件に対して絞り込み4回・変換・並べ替えをメインスレッドでやり直していました</strong>。</p>
   <p>普段は一瞬で終わるので気づきません。発熱で端末が遅くなったときだけ5秒を超えて、強制終了されます。</p>
@@ -75,10 +75,10 @@ var articles: [Article] { fetched.filter…filter…map…sorted }
 @State var displayArticles: [Article] = []
 // fetchedArticles / receiveMode / sortOption が変わったときに再計算</code></pre>
 
-  <h2 class="rv" id="s4">確かめられていないこと</h2>
+  <h2 class="rv" id="s4">確かめられていない<wbr class="bx">こと</h2>
   <p>コミットに書かれている確認は、<code>xcodebuild</code> でビルドが成功した（BUILD SUCCEEDED）ことだけです。<strong>実機で固まらなくなったことは記録にありません</strong>。発熱した状態は再現しにくいので、確認するのも簡単ではありません。なのでこの記事では「直した」とは書かず、「原因を特定して、直す方式に変えた」と書いておきます。</p>
 
-  <h2 class="rv" id="s5">分かったこと</h2>
+  <h2 class="rv" id="s5">分かった<wbr class="bx">こと</h2>
   <blockquote>普段は一瞬で終わる処理でも、端末が遅い日にはアプリを止めることがあります。</blockquote>
   <p>計算プロパティは書くのが楽です。ただ、画面が描き直されるたびに実行される場所に置くと、データが多いほど遅くなります。951件は少なくない数です。何回呼ばれるかを考えて置き場所を決めるという当たり前のことを、実機のログで思い知りました。</p>
   <p class="note">この記事はコミット（2026年10月5日）の記録から書きました。</p>
@@ -120,7 +120,7 @@ var articles: [Article] { fetched.filter…filter…map…sorted }
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

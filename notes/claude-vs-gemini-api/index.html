@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=bd130e15">
+<link rel="stylesheet" href="/style.css?v=333b7664">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -46,17 +46,17 @@
 
 <main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/picks/">Picks</a><i aria-hidden="true">›</i><span aria-current="page">Claude API と Gemini API を、公式の数字で比べる：小さいモデルの値段・Web検索・上限・廃止予定</span></nav>
-  <h1>Claude API と Gemini API を、公式の数字で比べる：小さいモデルの値段・Web検索・上限・廃止予定</h1>  <div class="rule"></div>
+  <h1>Claude API と Gemini API を、<wbr class="bx">公式の<wbr class="bx">数字で<wbr class="bx">比べる：小さい<wbr class="bx">モデルの<wbr class="bx">値段・Web検索・上限・廃止予定</h1>  <div class="rule"></div>
 <!--lang-->
   <p class="note"><a href="/en/notes/claude-vs-gemini-api/" hreflang="en" lang="en">English version</a></p>
-<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-08</p><!--/byline--><p class="lead">比べたもの ／ 2026年10月</p>
+<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-08</p><!--/byline--><p class="lead">比べた<wbr class="bx">もの ／ 2026年10月</p>
 
   <p>トレカダッシュは Claude API から Gemini API へ移行しました（経緯は<a href="/notes/ai-cost-cutting/#s1">移行の記事</a>）。そのとき書かなかった公式の数字をここで並べます。使うのは<strong>公式のページに書いてあることだけ</strong>です。精度や速さは公式の数字が無いので比べていません。</p>
   <p class="note">数字はすべて 2026 年 10 月 8 日に公式ページで見たものです。料金や上限は変わるので、使う前に各項目の出典でもう一度確認してください。公式ページに書かれていなかったことは「確認できなかった」と書いていて、「無い」とは書いていません。</p>
 <!--toc-->
   <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">早見表：知りたいことから探す</a></li><li><a href="#s2">小さいモデルの値段</a></li><li><a href="#s3">Web 検索のしくみと値段</a></li><li><a href="#s4">上限と止まり方</a></li><li><a href="#s5">廃止の知らせ方</a></li><li><a href="#s6">構造化出力・ツール呼び出し・日本語</a></li><li><a href="#s7">分かったこと</a></li><li><a href="#s8">確認できなかったこと</a></li><li><a href="#s9">出典（すべて 2026 年 10 月 8 日に確認）</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">早見表：知りたいことから探す</h2>
+  <h2 class="rv" id="s1">早見表：知りたい<wbr class="bx">ことから<wbr class="bx">探す</h2>
   <p>まず答えだけ並べます。くわしい数字と出典は後の節にあります。</p>
   <div class="scroll rv"><table>
     <tr><th>知りたいこと</th><th>公式から言えること</th></tr>
@@ -69,7 +69,7 @@
   </table></div>
   <p class="note">表の中の数字は 2026 年 10 月 8 日に公式ページで確認したものです。どれを選ぶべきかの結論ではなく、公式に書いてあることを整理しただけです。</p>
 
-<h2 class="rv" id="s2">小さいモデルの値段</h2>
+<h2 class="rv" id="s2">小さい<wbr class="bx">モデルの<wbr class="bx">値段</h2>
   <p>100 万トークンあたりの米ドルです。移行前に使っていたのは Claude Haiku 4.5 でした。</p>
   <div class="scroll rv"><table>
     <tr><th>モデル</th><th>入力</th><th>出力</th></tr>
@@ -86,7 +86,7 @@
     <li>公式に「Claude 4.7 以降は新しい分割方式で、同じ文章でもトークンが約 30% 増える」という記載があります。Haiku 5.5 に当てはまるかは確認できませんでした。</li>
   </ul>
 
-  <h2 class="rv" id="s3">Web 検索のしくみと値段</h2>
+  <h2 class="rv" id="s3">Web 検索の<wbr class="bx">しくみと<wbr class="bx">値段</h2>
   <div class="scroll rv"><table>
     <tr><th></th><th>Claude</th><th>Gemini</th></tr>
     <tr><td>料金</td><td>$10 / 1,000 検索（それに加えて、結果ぶんの通常のトークン代）</td><td>有料枠：月 5,000 リクエストまで無料、超えると $14 / 1,000 リクエスト。無料枠（Free tier）では 3.1 Flash-Lite の検索は使えない</td></tr>
@@ -97,7 +97,7 @@
 
   <p>移行の記事に書いた「Web 検索に回数の上限が無い問題」は、公式ページの記述を見ても同じ読み取りになります。Claude の <code>max_uses</code> に当たるものは、Gemini の検索のページには書かれていませんでした。ただ、自分が見つけられなかっただけの可能性は残ります。</p>
 
-  <h2 class="rv" id="s4">上限と止まり方</h2>
+  <h2 class="rv" id="s4">上限と<wbr class="bx">止まり<wbr class="bx">方</h2>
   <p>移行の理由にいちばん近いのがこの部分です。</p>
   <div class="scroll rv"><table>
     <tr><th></th><th>Claude</th><th>Gemini</th></tr>
@@ -110,7 +110,7 @@
 
   <p>移行の記事では、理由を「Anthropic の利用上限に達して、予定外の課金が出た」と書いています。でも<strong>Claude の公式は「上限に届いたら止まる」と書いていて、予定外の課金が出るしくみは公式からは説明できませんでした</strong>。記事の経緯は手元の記録によるもので、公式の文書で裏づけられたものではありません。</p>
 
-  <h2 class="rv" id="s5">廃止の知らせ方</h2>
+  <h2 class="rv" id="s5">廃止の<wbr class="bx">知らせ方</h2>
   <div class="scroll rv"><table>
     <tr><th></th><th>Claude</th><th>Gemini</th></tr>
     <tr><td>通知の約束</td><td>公開済みのモデルは、退役の<strong>少なくとも 60 日前</strong>に通知する（メールとドキュメント）</td><td>「正確な廃止日は事前に通知する」とあるが、日数の約束は確認できなかった。表の日付は「最短の廃止日」</td></tr>
@@ -120,14 +120,14 @@
 
   <p>選んだ <code>gemini-3.1-flash-lite</code> の廃止日は公式の表でも 2027 年 5 月 7 日で、移行の記事と一致しています。一方で<strong>移行の記事の「2.5 Flash-Lite は 10 月 16 日に廃止予定」</strong>は、いまの公式の表（「廃止日の告知なし」）と食い違っていたので、記事に訂正を書き足しました。</p>
 
-  <h2 class="rv" id="s6">構造化出力・ツール呼び出し・日本語</h2>
+  <h2 class="rv" id="s6">構造化出力・ツール呼び出し・<wbr class="bx">日本語</h2>
   <ul>
     <li><strong>JSON の形を指定した出力：</strong>どちらも対応しています。Claude は「スキーマに沿うことを保証する」と書いています。Gemini は「一部の JSON スキーマの機能のみ対応」で、「値の意味は検証が必要」とあります。</li>
     <li><strong>ツール呼び出し：</strong>どちらも対応しています。<strong>構造化出力と検索などのツールを同時に使える</strong>のは Gemini では 3 系だけで、「プレビュー機能」と書かれています。</li>
     <li><strong>日本語：</strong>Claude の多言語のページには、英語を 100% としたときの日本語の相対スコアがあります（Haiku 4.5 は 93.5%）。Gemini 3.1 Flash-Lite のページでは、対応言語についての公式な記述が見つかりませんでした。Gemini の日本語が弱いと言いたいわけではなく、<strong>公式の数字で比べられなかった</strong>だけです。</li>
   </ul>
 
-  <h2 class="rv" id="s7">分かったこと</h2>
+  <h2 class="rv" id="s7">分かった<wbr class="bx">こと</h2>
   <blockquote>値段の表だけでは選べない。</blockquote>
   <ul>
     <li><strong>値段は時期によって逆転する。</strong>移行した時点では安かった側が、いまは高くなっていることもあります。</li>
@@ -135,7 +135,7 @@
     <li><strong>廃止の知らせ方は、約束があるかどうかが違う。</strong>日数を約束している側と最短の日付だけを出す側とでは、乗り換えの計画の立て方が変わります。</li>
   </ul>
 
-  <h2 class="rv" id="s8">確認できなかったこと</h2>
+  <h2 class="rv" id="s8">確認できなかった<wbr class="bx">こと</h2>
   <ul>
     <li>Gemini の無料枠と各ティアの、毎分・毎日の上限の具体的な数字（文書に数字が無い）</li>
     <li>Gemini のバッチの割引率</li>
@@ -146,7 +146,7 @@
     <li>精度・速さの比較（公式の一次情報では取れないので、していません）</li>
   </ul>
 
-  <h2 class="rv" id="s9">出典（すべて 2026 年 10 月 8 日に確認）</h2>
+  <h2 class="rv" id="s9">出典<wbr class="bx">（すべて 2026 年 10 月 8 日に<wbr class="bx">確認）</h2>
   <ul class="plain">
     <li><a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="noopener" target="_blank">Claude：料金</a></li>
     <li><a href="https://platform.claude.com/docs/en/api/rate-limits" rel="noopener" target="_blank">Claude：レート制限と支出の上限</a></li>
@@ -194,7 +194,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

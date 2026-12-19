@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=bd130e15">
+<link rel="stylesheet" href="/style.css?v=333b7664">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -46,31 +46,31 @@
 
 <main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/notes/">Notes</a><i aria-hidden="true">›</i><span aria-current="page">店名の照合で起きた4つの取り違え：表記ゆれ・あいまいな地図検索・「同じ応募ページ＝同じ店」・1ページ複数案件</span></nav>
-  <h1>店名の照合で起きた4つの取り違え：表記ゆれ・あいまいな地図検索・「同じ応募ページ＝同じ店」・1ページ複数案件</h1>
+  <h1>店名の<wbr class="bx">照合で<wbr class="bx">起きた<wbr class="bx">4つの<wbr class="bx">取り違え：表記ゆれ・<wbr class="bx">あいまいな<wbr class="bx">地図検索・<wbr class="bx">「同じ<wbr class="bx">応募ページ＝同じ<wbr class="bx">店」・1ページ複数案件</h1>
   <div class="rule"></div>
 <!--lang-->
   <p class="note"><a href="/en/notes/tcg-store-matching/" hreflang="en" lang="en">English version</a></p>
-<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-17</p><!--/byline--><p class="lead">トレカダッシュ 開発の記録 ／ 4 件のまとめ</p>
+<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-17</p><!--/byline--><p class="lead">トレカダッシュ 開発の<wbr class="bx">記録 ／ 4 件の<wbr class="bx">まとめ</p>
   <!--sunset--><p class="note"><strong>トレカダッシュは、2026年11月22日にサービスを終了しました。</strong>App Store での配信も止めています。この記事は、開発の記録として残しています。</p><!--/sunset-->
   <p>トレカダッシュは、店の告知や X の投稿から「どの店のどの抽選か」を読み取って並べます。その中でいちばん間違えやすかったのが<strong>店の名前</strong>です。同じ店が別の名前で書かれていたり、別の店が同じリンクを使っていたりしますし、あいまいな名前で地図を引くと遠くの場所が返ってきます。ここでは、店の照合で実際に起きた4つの取り違えと直し方を、起きた順にまとめました。</p>
   <p class="note">それぞれの節は、もとは別々に公開していた記録です（2026年10月から）。数字と出典はその時の作業の記録のままで、テーマごとに読めるように1つの記事にまとめ直しました（2026年11月7日）。</p>
 <!--toc-->
   <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">「ヤマダ電機」と「ヤマダデンキ」：表記ゆれと重複の原因は 3 つ重なっていた（包含だけの比較・59 秒の差・手動専用のジョブ）</a></li><li><a href="#s2">あいまいな店名で地図を引くと、日本の真ん中の静岡が返る：チェーン名を並べず、Google 自身の答えで判定した</a></li><li><a href="#s3">「同じ応募ページ」なら「同じ店」と決めつけていた：店名が別の店になった記事 52 件</a></li><li><a href="#s4">「1 ページ ＝ 1 案件」ではなかった：1 つのフォームで 6 商品を受け付ける店の記事が、リンクが同じというだけで消されていた</a></li><li><a href="#s5">それぞれの要点</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">「ヤマダ電機」と「ヤマダデンキ」：表記ゆれと重複の原因は 3 つ重なっていた（包含だけの比較・59 秒の差・手動専用のジョブ）</h2>
+  <h2 class="rv" id="s1">「ヤマダ電機」と<wbr class="bx">「ヤマダデンキ」：表記ゆれと<wbr class="bx">重複の<wbr class="bx">原因は 3 つ重なっていた<wbr class="bx">（包含だけの<wbr class="bx">比較・59 秒の<wbr class="bx">差・<wbr class="bx">手動専用の<wbr class="bx">ジョブ）</h2>
   <p class="note">2026年10月17日の記録。</p>
 <p>iOS アプリ「<a href="/works/torecadash/">トレカダッシュ</a>」の記事では、「ヤマダ電機」と「ヤマダデンキ」のように同じ店の名前の書き方がバラバラでした。来た報告は「表記揺れしている」「同じ理由で、記事が重複している」の2つで、指示は「他の店でも同じことが起きないように、徹底的に」でした。</p>
   <p>ここでは、原因が3つ重なっていたことと、言い換えの表を作らずに一般的なルールで直した流れを書きます。</p>
   <p class="note">この節は2026年8月25日の作業の記録から書いています。</p>
 
-  <h3 class="rv" id="c1-s1">原因は3つ重なっていた</h3>
+  <h3 class="rv" id="c1-s1">原因は<wbr class="bx">3つ重なっていた</h3>
   <ol>
     <li><strong>店名の比較が「含んでいるか」だけでした。</strong>「ヤマダ電機」と「ヤマダデンキ」はどちらももう一方を含まないので、別の店として扱われます。</li>
     <li><strong>締切をミリ秒まで一致するかで比べていました。</strong>同じ「8/26 まで」でも、まとめサイト由来は 23:59:00、X 由来は 23:59:59 なので、<strong>59秒の差</strong>のせいで重複と判定されませんでした。実データでは4商品がこれに当たりました。</li>
     <li><strong>重複を整理するジョブが手動専用で、一度も自動で動いていませんでした。</strong>一度きりの修復のつもりで作っても、記事は毎日入るので重複も毎日生まれます。</li>
   </ol>
 
-  <h3 class="rv" id="c1-s2">直し方：言い換えの表は作らない</h3>
+  <h3 class="rv" id="c1-s2">直し方：言い換えの<wbr class="bx">表は<wbr class="bx">作らない</h3>
   <p>店名を比べるためのキー（<code>storeNameComparisonKey</code>）を作りました。法人格・記号・空白・全角と半角の違いを落として、カタカナをひらがなにし、「電機、電器、でんき」を1つにまとめます。</p>
   <p><strong>店名の言い換えの表は作っていません。</strong>表だと新しい店が増えるたびに同じことが起きるので、読みが同じになる書き分けをまとめる一般的なルールにしました。</p>
   <ul>
@@ -81,7 +81,7 @@
     <li>表記そのものも<strong>実データの多数派に合わせます</strong>。正しい表記の一覧は持ちません。同数のときはカタカナ表記、次に文字列の順で決めて、実行のたびに答えが変わって書き換え合戦になるのを防ぎます。</li>
   </ul>
 
-  <h3 class="rv" id="c1-s3">テストで見つけた2つの危ないところ</h3>
+  <h3 class="rv" id="c1-s3">テストで<wbr class="bx">見つけた<wbr class="bx">2つの<wbr class="bx">危ない<wbr class="bx">ところ</h3>
   <p>どちらも直したあとのテストで見つけました。</p>
   <ul>
     <li><strong>「＠」の前だけをキーにすると、店名に＠を含む店のキーがすごく短くなります。</strong>「カードショップ＠ほ～む。鹿児島店」が「かーどしょっぷ」というキーになって、別の店と同じ扱いになってしまいます。なので比較のキーでは＠で切りません。（宣伝文が付いた名前は包含の判定で拾えます。）</li>
@@ -99,7 +99,7 @@
   </table></div>
   <p>「○○＠スタッフ募集中」のような宣伝文の付いた店名23件も一緒にそろいました。重複したときに残すのは、値段と当落発表日を持っているほうです。</p>
 
-  <h3 class="rv" id="c1-s5">分かったこと</h3>
+  <h3 class="rv" id="c1-s5">分かった<wbr class="bx">こと</h3>
   <blockquote>一覧を作るより一般的なルールで直して、直す処理は自動で動かすようにしました。</blockquote>
   <ul>
     <li><strong>「含んでいるか」だけで比べないようにします。</strong>書き分けた名前はお互いを含みません。</li>
@@ -108,13 +108,13 @@
     <li><strong>言い換えの表だと、新しい店でまた起きます。</strong>読みが同じになる書き分けをまとめるルールにします。</li>
     <li><strong>まとめるのは注記のときだけです。</strong>支店名を消してはいけません。</li>
   </ul>
-  <h2 class="rv" id="s2">あいまいな店名で地図を引くと、日本の真ん中の静岡が返る：チェーン名を並べず、Google 自身の答えで判定した</h2>
+  <h2 class="rv" id="s2">あいまいな<wbr class="bx">店名で<wbr class="bx">地図を<wbr class="bx">引くと、<wbr class="bx">日本の<wbr class="bx">真ん中の<wbr class="bx">静岡が<wbr class="bx">返る：チェーン名を<wbr class="bx">並べず、<wbr class="bx">Google 自身の<wbr class="bx">答えで<wbr class="bx">判定した</h2>
   <p class="note">2026年10月17日の記録。</p>
 <p>iOS アプリ「<a href="/works/torecadash/">トレカダッシュ</a>」には、店の位置を地図に出して近い順に並べる機能があります。そこに「位置情報が、静岡になる」という報告が来ました。店の位置は、店の名前を Google の地図検索（Places API）に渡して座標を取っています。</p>
   <p>原因は、<strong>あいまいな店名で問い合わせると Google が日本全体の真ん中（静岡と愛知）を返す</strong>ことでした。ここでは、その実測と、チェーン名の一覧を作らずに直した方法を書きます。</p>
   <p class="note">この節は2026年8月25日の作業の記録から書いています。</p>
 
-  <h3 class="rv" id="c2-s1">実測：あいまいな名前の答えは静岡と愛知</h3>
+  <h3 class="rv" id="c2-s1">実測：あいまいな<wbr class="bx">名前の<wbr class="bx">答えは<wbr class="bx">静岡と<wbr class="bx">愛知</h3>
   <p>検索には「日本全体の矩形」を位置の手がかり（<code>locationbias</code>）として渡しています。名前があいまいで決め手が無いと、Google はその矩形の真ん中、つまり静岡と愛知を返します。API で実測した結果がこちらです。</p>
   <div class="scroll rv"><table>
     <thead><tr><th>問い合わせた名前</th><th>Google の答え</th></tr></thead>
@@ -129,7 +129,7 @@
   </table></div>
   <p>「サンエー」は小売チェーンのつもりでしたが、返ってきたのは同じ名前の別の会社の工場でした。</p>
 
-  <h3 class="rv" id="c2-s2">直し方：チェーン名を並べず、Google の答えそのもので判定する</h3>
+  <h3 class="rv" id="c2-s2">直し方：チェーン名を<wbr class="bx">並べず、<wbr class="bx">Google の<wbr class="bx">答え<wbr class="bx">その<wbr class="bx">もので<wbr class="bx">判定する</h3>
   <p>あいまいなチェーン名の一覧を作るやり方は選びませんでした。新しいチェーンが増えるたびに同じことが起きるからです。代わりに、<strong>Google が返した答えそのもの</strong>を見て信用できるかを判定する関数（<code>geocodeMatchIsTrustworthy</code>）を作りました。</p>
   <ol>
     <li>問い合わせた名前が返ってきた店名の<strong>先頭部分でしかなく</strong>、残りが支店名なら<strong>不採用</strong>です。（ヤマダデンキ → …テックランド浜松本店）「店」が付いただけなら同じ店とみなします。</li>
@@ -140,10 +140,10 @@
   <p>実データの25パターンで確認すると、<strong>誤り9件は全部不採用、正しい16件は全部採用</strong>になりました。取りこぼしはローマ字表記の1件だけでした。</p>
   <p>間違った位置がすでに保存されていた記事30件と、店の位置のキャッシュ22件は消して、解決し直しました。キャッシュを消すと、1店につき1回だけ API を呼び直します。</p>
 
-  <h3 class="rv" id="c2-s3">同じ日に見つけた似た不具合：通知の店名が「ライヴポケット」</h3>
+  <h3 class="rv" id="c2-s3">同じ<wbr class="bx">日に<wbr class="bx">見つけた<wbr class="bx">似た<wbr class="bx">不具合：通知の<wbr class="bx">店名が<wbr class="bx">「ライヴポケット」</h3>
   <p>「通知の店名が、ライヴポケットになる」という報告もありました。店名が取れなかったときの最後の手段として、カテゴリ（「ライヴポケット」）が通知に出ていました。でもライヴポケットは<strong>応募を受け付けるサービスで、店ではありません</strong>。そこで<strong>分からないときは null を返す</strong>ようにしました。呼び出し側は、店名が無ければ記事のタイトルを使います。ライヴポケットのタイトルは「キデイランド ららぽーと富士見店 …」のように店名から始まるので、そのほうが正しく伝わります。</p>
 
-  <h3 class="rv" id="c2-s4">分かったこと</h3>
+  <h3 class="rv" id="c2-s4">分かった<wbr class="bx">こと</h3>
   <blockquote>外部サービスの答えは、その答えを見て信用できるかを確認するようにしました。</blockquote>
   <ul>
     <li><strong>決め手が無いと、外部サービスはそれっぽい答えを返してきます。</strong>今回は日本の真ん中の静岡と愛知でした。</li>
@@ -152,16 +152,16 @@
     <li><strong>保存済みの間違った値は、キャッシュごと消して解決し直します。</strong></li>
     <li><strong>分からないときは null にします。</strong>間違った名前を出すより、名前なしのほうがましです。</li>
   </ul>
-  <h2 class="rv" id="s3">「同じ応募ページ」なら「同じ店」と決めつけていた：店名が別の店になった記事 52 件</h2>
+  <h2 class="rv" id="s3">「同じ<wbr class="bx">応募ページ」なら<wbr class="bx">「同じ<wbr class="bx">店」と<wbr class="bx">決めつけていた：店名が<wbr class="bx">別の<wbr class="bx">店に<wbr class="bx">なった<wbr class="bx">記事 52 件</h2>
   <p class="note">2026年10月17日の記録。</p>
 <p>iOS アプリ「<a href="/works/torecadash/">トレカダッシュ</a>」で、利用者からは違う店の抽選に見えてしまう不具合が見つかりました。仙台駅前店の記事が「新宿南口店」、八王子本店の記事が「能代店」と表示されていて、全部で52件ありました。</p>
   <p>原因は、同じ応募ページなら同じ店だという<strong>前提が間違っていた</strong>ことです。</p>
   <p class="note">数字は2026年9月7日の作業の記録から書いています。</p>
 
-  <h3 class="rv" id="c3-s1">症状：店名が別の店の名前になっていた</h3>
+  <h3 class="rv" id="c3-s1">症状：店名が<wbr class="bx">別の<wbr class="bx">店の<wbr class="bx">名前に<wbr class="bx">なっていた</h3>
   <p>記事に、同じチェーンの別の支店の名前が書かれていました。利用者からすると、仙台の店の抽選だと思って開いたら新宿の店と書いてある状態です。これが52件ありました。</p>
 
-  <h3 class="rv" id="c3-s2">本当の原因：応募ページが同じでも店が同じとは限らない</h3>
+  <h3 class="rv" id="c3-s2">本当の<wbr class="bx">原因：応募ページが<wbr class="bx">同じでも<wbr class="bx">店が<wbr class="bx">同じとは<wbr class="bx">限らない</h3>
   <p>同じ応募ページを持つ記事の店名と締切をそろえる処理がありました。同じ抽選なら締切も同じで、同じ店なら名前も同じだろうと考えて、グループの中で<strong>いちばん質の高い記事の店名をほかの記事全部に書き写して</strong>いました。</p>
   <p>でもこの前提は成り立っていませんでした。実データで数えるとこうなります。</p>
   <div class="scroll rv"><table>
@@ -175,11 +175,11 @@
   <p>チェーン全体で1つの応募ページを使う店は普通にあって、ページが同じでも店はそれぞれ違います。</p>
   <p>同じような事故は<strong>記事を隠す処理のほうで一度起きていて、そちらにはチェックを入れてありました</strong>（あるチェーンの51支店の件）。ところが<strong>店名を書き写す処理には入れ忘れていました</strong>。同じ判定を使う別の入口に、同じ修正を入れていなかったことになります。</p>
 
-  <h3 class="rv" id="c3-s3">「座標が食い違うか」のチェックだけでは足りなかった</h3>
+  <h3 class="rv" id="c3-s3">「座標が<wbr class="bx">食い<wbr class="bx">違うか」の<wbr class="bx">チェックだけでは<wbr class="bx">足りなかった</h3>
   <p>最初は、座標（店の位置）が食い違うなら別の店とみなすチェックで防ごうとしました。ところが<strong>片方の記事しか座標を持っていない</strong>組だと「確実に別の場所」の判定が false になって、素通りしてしまいます。実際、書き込まずに結果だけを見る下見（ドライラン）で、別々の3つのチェーンの店が全部「晴れる屋 2 秋葉原タワー店」に書き換わるところでした。</p>
   <p>最終的には判定の向きを逆にしました。<strong>別の店だと確認できたときにそろえないのをやめて、同じ場所だと確認できたときだけそろえるようにしています。</strong>両方に座標があって一致しているときだけそろえます。座標が無いか食い違う組は同じ店かどうか分からないので、それぞれの記事が名乗っている名前をそのまま使います。締切は同じ応募ページの同じ抽選なので、今までどおりそろえます。</p>
 
-  <h3 class="rv" id="c3-s4">すでに書き換わっていた52件を戻した</h3>
+  <h3 class="rv" id="c3-s4">すでに<wbr class="bx">書き換わっていた<wbr class="bx">52件を<wbr class="bx">戻した</h3>
   <p>書き換えられる前の店名は保存していませんでした。手がかりになったのは、<strong>この処理が一度も触らない項目</strong>（<code>category</code>）です。記事が作られたときに、その記事の出どころ（店の X アカウントやまとめの行）から値が入ります。52件をすべて目で確認すると、category のほうが出どころと一致していました。</p>
   <p>座標は根拠に使えませんでした。座標は店名から引き直す仕組みなので、店名が書き換えられたあとは<strong>間違った名前の座標</strong>になっています（category は札幌駅前店なのに座標は新宿など）。なので戻すときに座標も捨てて、引き直しの対象に戻しました。</p>
   <ul>
@@ -188,7 +188,7 @@
     <li>表示中の記事で店名と category が食い違うのは2件だけで、どちらも同じ店の書き方の違いでした。</li>
   </ul>
 
-  <h3 class="rv" id="c3-s5">ついでに見つかった「列に並べない」バグ</h3>
+  <h3 class="rv" id="c3-s5">ついでに<wbr class="bx">見つかった<wbr class="bx">「列に<wbr class="bx">並べない」<wbr class="bx">バグ</h3>
   <p>座標を引き直そうとしたら、4件とも順番が回ってきませんでした。位置情報を直す処理には列が2つあります。</p>
   <div class="scroll rv"><table>
     <thead><tr><th>列</th><th>中身</th></tr></thead>
@@ -200,7 +200,7 @@
   <p>再挑戦の列に<strong>解決できた記事まで入れていました</strong>（成功したときに印を「false」に書いていたので、列に残っていた）。もう用のない記事624件が窓を埋めていて、本当に必要な34件に順番が回っていませんでした。</p>
   <p>解決できたら印そのものを<strong>消す</strong>ように直しました。これでどちらの列にも並びません。</p>
 
-  <h3 class="rv" id="c3-s6">分かったこと</h3>
+  <h3 class="rv" id="c3-s6">分かった<wbr class="bx">こと</h3>
   <blockquote>同じだと決めつける前に、本当に同じかを確認するべきでした。</blockquote>
   <ul>
     <li><strong>リンクが同じでも店が同じとは限りません。</strong>共有のページは普通にあります。</li>
@@ -209,13 +209,13 @@
     <li><strong>元の値を保存していないときは、触っていない項目から戻します。</strong>ただし、その項目が正しいかは1件ずつ目で確認します。</li>
     <li><strong>印を「false」にするのと消すのは違います。</strong>false だと列に残り続けます。</li>
   </ul>
-  <h2 class="rv" id="s4">「1 ページ ＝ 1 案件」ではなかった：1 つのフォームで 6 商品を受け付ける店の記事が、リンクが同じというだけで消されていた</h2>
+  <h2 class="rv" id="s4">「1 ページ ＝ 1 案件」ではなかった：1 つの<wbr class="bx">フォームで 6 商品を<wbr class="bx">受け付ける<wbr class="bx">店の<wbr class="bx">記事が、<wbr class="bx">リンクが<wbr class="bx">同じと<wbr class="bx">いうだけで<wbr class="bx">消されていた</h2>
   <p class="note">2026年10月17日の記録。</p>
 <p>iOS アプリ「<a href="/works/torecadash/">トレカダッシュ</a>」で、「<strong>複数の商品を受け付けている抽選なのに、1件しか記事が無い</strong>」という報告が2回来ました。1回目で直したつもりだったのに、2回目が来てしまいました。</p>
   <p>ここでは、その本当の原因と、同じ時期に見つけた<strong>サーバーで作った項目をアプリが一度も読んでいなかった</strong>件を書きます。</p>
   <p class="note">この節は2026年8月25日の作業の記録から書いています。</p>
 
-  <h3 class="rv" id="c4-s1">本当の原因：リンクだけで重複と決めていた</h3>
+  <h3 class="rv" id="c4-s1">本当の<wbr class="bx">原因：リンクだけで<wbr class="bx">重複と<wbr class="bx">決めていた</h3>
   <p>1回目の報告では、リンクが同じだと重複扱いされるところまでは直しました。でも<strong>すでにある記事は隠れたまま</strong>だったので、同じ指摘をまた受けました。</p>
   <p>原因は <code>runHideDuplicateLinkArticles</code> という、<strong>リンクだけで重複と判断する</strong>ジョブでした。</p>
   <p>実データを見ると、ある通販店は<strong>1つの Google フォームで6つの商品</strong>の抽選を受け付けていて、6件の記事は全部同じ URL でした。このジョブがそのうち5件を重複として消していたので、利用者には1商品ぶんしか見えていませんでした。</p>
@@ -223,16 +223,16 @@
   <p>「1 ページ ＝ 1 案件」という前提は、トレカの抽選では成り立ちません。1つの申込みフォームや1つの告知ページで複数の商品を受け付ける店は普通にあります。</p>
   <p>すでに隠されていた記事は、同じリンクで表示中の記事と<strong>商品かタイトルが違うものだけ</strong>表示に戻しました（7件）。ある通販店の5件（これで6商品すべてが表示される）、大手のゲーム店1件、別のチェーン1件です。</p>
 
-  <h3 class="rv" id="c4-s2">サーバーが作った「応募枠」をアプリが一度も読んでいなかった</h3>
+  <h3 class="rv" id="c4-s2">サーバーが<wbr class="bx">作った<wbr class="bx">「応募枠」を<wbr class="bx">アプリが<wbr class="bx">一度も<wbr class="bx">読んでいなかった</h3>
   <p>8月23日から、サーバーは応募の条件を AI で読んで「<strong>応募枠</strong>」（<code>entryTiers</code>）を取り出していました。「プレイヤーズクラブ：本人認証済みの枠と、未認証の枠」「A グループと B グループ」「ビックカメラの Suica カード会員限定」といったものです。実データにもちゃんと入っていました。</p>
   <p>ところが<strong>iOS アプリはこの項目を一度も読んでいませんでした</strong>。AI の費用だけ払って、利用者には見えていなかったことになります。アプリに項目を足して、詳細画面に「応募枠」として表示するようにしました。</p>
   <p>サーバーとアプリの項目のずれはコマンドで見つけられます。アプリが読む項目をソースから機械的に抜き出して（<code>grep</code>）、Firestore の実データと比べます。</p>
 
-  <h3 class="rv" id="c4-s3">商品の一覧に告知文が混ざっていた</h3>
+  <h3 class="rv" id="c4-s3">商品の<wbr class="bx">一覧に<wbr class="bx">告知文が<wbr class="bx">混ざっていた</h3>
   <p>「ONE PIECE カードゲームコーナー【事前入店申込・抽選】8 月 31 日（月）JUMP SHOP 東京駅店」のような<strong>イベントの告知</strong>が、商品として登録されていました。</p>
   <p>言い回しを一覧にしていくやり方では追いつかないので、<strong>具体的な日付が入っているか</strong>という一般的なルールで弾きました。トレカの商品名に「8月31日」のような日付は入りません。「Vol.3」「第 2 弾」「2025 年 19 号」は日付ではないので影響しません。10個のパターンで試して食い違いは0件でした。すでに登録されていた6件は削除しました。</p>
 
-  <h3 class="rv" id="c4-s4">分かったこと</h3>
+  <h3 class="rv" id="c4-s4">分かった<wbr class="bx">こと</h3>
   <blockquote>前提を疑うことと、作ったものが本当に使われているかを確認することが大事でした。</blockquote>
   <ul>
     <li><strong>「1 ページ ＝ 1 案件」を前提にしないようにします。</strong>1つのフォームで複数の商品を受け付ける店は普通にあります。</li>
@@ -241,7 +241,7 @@
     <li><strong>言い回しの一覧より一般的なルールを使います。</strong>具体的な日付が入っていれば商品名ではない、というようなルールです。</li>
   </ul>
 
-  <h2 class="rv" id="s5">それぞれの要点</h2>
+  <h2 class="rv" id="s5">それぞれの<wbr class="bx">要点</h2>
   <ul>
     <li><a href="#s1">「ヤマダ電機」と「ヤマダデンキ」</a>：店名を「含んでいるか」だけで比べていて、締切は59秒の差で別扱いになり、重複の整理も手動専用でした。言い換えの表は作らずに一般的なルールで直して、1時間おきに定期実行するようにしました。表記ゆれ2件と重複7組が0になりました。</li>
     <li><a href="#s2">あいまいな店名で地図を引くと、日本の真ん中の静岡が返る</a>：あいまいな店名を Google の地図検索に渡すと、日本全体の矩形の真ん中（静岡・愛知）が返ってきて、ヤマダデンキが浜松に、サンエーが掛川の工場になっていました。チェーン名の一覧は作らず、返ってきた答えが信用できるかを4つのルールで判定しています。</li>
@@ -276,7 +276,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

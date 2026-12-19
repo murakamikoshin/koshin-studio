@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=bd130e15">
+<link rel="stylesheet" href="/style.css?v=333b7664">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -46,32 +46,32 @@
 
 <main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/notes/">Notes</a><i aria-hidden="true">›</i><span aria-current="page">CrazyGames に落ちた：理由は書かれていなかったので、撮って探した</span></nav>
-  <h1>CrazyGames に落ちた：理由は書かれていなかったので、撮って探した</h1>  <div class="rule"></div>
+  <h1>CrazyGames に<wbr class="bx">落ちた：理由は<wbr class="bx">書かれていなかったので、<wbr class="bx">撮って<wbr class="bx">探した</h1>  <div class="rule"></div>
 <!--lang-->
   <p class="note"><a href="/en/notes/crazygames/" hreflang="en" lang="en">English version</a></p>
-<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-08</p><!--/byline--><p class="lead">すし積む 開発の記録 ／ 2026年10月</p>
+<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-08</p><!--/byline--><p class="lead">すし積む 開発の<wbr class="bx">記録 ／ 2026年10月</p>
 
   <p><a href="/works/sushitsumu/">すし積む</a>をブラウザゲームのポータル CrazyGames に出したら、審査に落ちました。理由は「全体の品質が期待に達していない」としか書かれていません。そこで自分で画面を撮って原因を探したら、四つ見つかりました。コミットに残っている記録をもとに書きます。</p>
 <!--toc-->
   <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">理由が書かれていないとき</a></li><li><a href="#s2">見つかった四つ</a></li><li><a href="#s3">直し方：測ってから選ぶ</a></li><li><a href="#s4">分かったこと</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">理由が書かれていないとき</h2>
+  <h2 class="rv" id="s1">理由が<wbr class="bx">書かれていない<wbr class="bx">とき</h2>
   <p>「品質」と言われても、どこが悪いのか分かりません。コミットには「実際に撮ってみると、心当たりがあった」とあります。審査する人は数分だけ触って、画面を見て判断します。なので、その人の目に映った画面を自分でも撮って見てみました。</p>
 
-  <h2 class="rv" id="s2">見つかった四つ</h2>
-  <h3>1. 画面を横切る黒い直線</h3>
+  <h2 class="rv" id="s2">見つかった<wbr class="bx">四つ</h2>
+  <h3>1. 画面を<wbr class="bx">横切る<wbr class="bx">黒い<wbr class="bx">直線</h3>
   <p>背景を暗くする処理が壁から床に変わる線をそのまま残していて、<strong>画面を横切る黒い直線</strong>と桶の縁の<strong>縦の継ぎ目</strong>が出ていました。これだと壊れて見えます。境目をなじませて、端の消し方を直線から曲線に変えました。</p>
 
-  <h3>2. 広い画面で遊ぶ場所が30%しかない</h3>
+  <h3>2. 広い<wbr class="bx">画面で<wbr class="bx">遊ぶ<wbr class="bx">場所が<wbr class="bx">30%しかない</h3>
   <p>広い画面だと、遊ぶ場所が画面の30%しかなく、残りは暗いだけでした。そこで左側に<strong>段の並び</strong>（何が何に育つか）を置きました。合体するゲームでは最初にこれが探されるのに、図鑑の中にしまい込んでいました。</p>
 
-  <h3>3. まだ出していない段の影が見えない</h3>
+  <h3>3. まだ<wbr class="bx">出していない<wbr class="bx">段の<wbr class="bx">影が<wbr class="bx">見えない</h3>
   <p>まだ出していない段は影で置いてあります。ところが暗い所に焦茶の影を描いていたので、見えていませんでした。明るい影を指定できるようにしました。</p>
 
-  <h3>4. 緊張が一度も起きない</h3>
+  <h3>4. 緊張が<wbr class="bx">一度も<wbr class="bx">起きない</h3>
   <p>四つ目は見た目より重い問題でした。自動プレイで測ると、一戦は<strong>中央値 594 手、7分半</strong>。コミットには「人が遊べば30分」とあります。桶がいつまでも埋まらないので、<strong>危ない場面が最後まで来ません</strong>。審査で数分触られる間に、緊張する場面が一度もありませんでした。</p>
 
-  <h2 class="rv" id="s3">直し方：測ってから選ぶ</h2>
+  <h2 class="rv" id="s3">直し方：測ってから<wbr class="bx">選ぶ</h2>
   <p>段の寸法と面積比は触らないと決めて、合体して大きくなる感じを損なわずに直せる所を自動プレイで測って選びました。バランスを測る道具にも、寸法と出るネタの割り振りを外から差し替えられる口を足して、候補をまとめて回して比べています。</p>
   <div class="scroll rv"><table>
     <tr><th>変えたもの</th><th class="n">前</th><th class="n">後</th></tr>
@@ -84,7 +84,7 @@
   </table></div>
   <p>金の桶が二つ並べるようになったので、<strong>W 金の桶</strong>（金の桶同士の合体）が実戦で起きるようになりました。この処理は前からあったのに、300戦で一度も出ていませんでした。一戦が半分の長さになったぶん、点も2割ほど下がりました（自動プレイの中央値 59,305 から 46,529）。番付のしきい値は取り直しています。</p>
 
-  <h2 class="rv" id="s4">分かったこと</h2>
+  <h2 class="rv" id="s4">分かった<wbr class="bx">こと</h2>
   <blockquote>「品質が低い」の中身は、四つの別々の問題だった。</blockquote>
   <p>二つは見た目、一つは情報の置き場所、最後の一つは遊びの中身の問題でした。理由が書かれていないときは、まず<strong>相手が見た画面を自分でも見る</strong>のがいいと思います。数分しか触らない人には、30分かけて高まる緊張は無いのと同じでした。</p>
   <p class="note">この記事はコミット（2026年9月10日）の記録から書きました。再審査の結果はここには書いていません。</p>
@@ -127,7 +127,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

@@ -10,6 +10,9 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 
 const here = import.meta.dirname;
+import { strip as bxStrip, apply as bxApply } from './tools/phrase.mjs';
+/* 文節の切れ目（<wbr class="bx">）は、いったん全部はがしてから組み立てる。最後に入れ直す（このファイルの末尾） */
+for (const f of walk(here)) { const s0 = readFileSync(f, 'utf8'); const s1 = bxStrip(s0); if (s1 !== s0) writeFileSync(f, s1); }
 const ICONS = JSON.parse(readFileSync(here + '/data/icons.json', 'utf8'));
 
 /* 公開先。独自ドメインを繋いだら data/site.json の url を書き換える。
@@ -1317,8 +1320,8 @@ for (const file of pages) {
     '<footer class="site"><div class="wrap">\n  <span>© 2026 Koshin Studio</span>\n  <nav><a href="/en/" hreflang="en" lang="en">English</a><a href="/en/works/" hreflang="en" lang="en">Works</a><a href="/en/about/" hreflang="en" lang="en">About</a><a href="/en/about/#contact" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a><a href="/" hreflang="ja" lang="ja">日本語</a></nav>\n</div></footer>');
   html = html.replace(/(<footer class="site"><div class="wrap">[\s\S]*?)<nav>[\s\S]*?<\/nav>(\s*<\/div><\/footer>)/,
     '$1' + (I18N[rel.split('/')[1]]
-      ? '<nav><a href="/en/works/" hreflang="en" lang="en">Works</a><a href="/en/services/" hreflang="en" lang="en">Services</a><a href="/en/notes/" hreflang="en" lang="en">Notes</a><a href="/en/calc/" hreflang="en" lang="en">Calculators</a><a href="/en/about/" hreflang="en" lang="en">About</a><a href="/en/contact/" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a><a href="/" hreflang="ja" lang="ja">日本語</a></nav>'
-      : '<nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>') + '$2');
+      ? '<nav><a href="/en/works/" hreflang="en" lang="en">Works</a><a href="/en/services/" hreflang="en" lang="en">Services</a><a href="/en/notes/" hreflang="en" lang="en">Notes</a><a href="/en/about/" hreflang="en" lang="en">About</a><a href="/en/contact/" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a><a href="/" hreflang="ja" lang="ja">日本語</a></nav>'
+      : '<nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>') + '$2');
   html = html.replace(/<div class="sns-row">[\s\S]*?<\/div>/g, `<div class="sns-row">${socialHtml}</div>`);
   if (!/class="sns-row"/.test(html)) {
     html = html.replace('<footer class="site"><div class="wrap">\n  <span>© 2026 Koshin Studio</span>',
@@ -1347,6 +1350,7 @@ for (const file of pages) {
   const TRAIL = {
     '/works/index.html': [['Works', '/works/']],
     '/services/index.html': [['Services', '/services/']],
+    '/services/prepare/index.html': [['Services', '/services/'], ['ご用意いただくもの', '/services/prepare/']],
     '/contact/index.html': [['Contact', '/contact/']],
     '/notes/index.html': [['Notes', '/notes/']],
     '/about/index.html': [['About', '/about/']],
@@ -1838,3 +1842,15 @@ console.log(`site: llms.txt（${llms.split('\n').length} 行）と llms-full.txt
 console.log(`site: ${pages.length} ページに canonical と構造化データ、sitemap.xml を書きました`);
 
 console.log(`site: works ${works.length} / notes ${notes.length} / 分野 ${kindKeys.length} を書き出しました`);
+
+/* 日本語の見出し・リード・ボタンを、文節の切れ目でだけ折り返すようにする（tools/phrase.mjs）。
+   ゲームのお試し（try/）と、style.css を使わないページは触らない */
+let bxCount = 0;
+for (const f of [...pages, here + '/404.html']) {
+  if (/\/try\//.test(f) || !existsSync(f)) continue;
+  const s0 = readFileSync(f, 'utf8');
+  if (!s0.includes('/style.css')) continue;
+  const s1 = bxApply(s0);
+  if (s1 !== s0) { writeFileSync(f, s1); bxCount++; }
+}
+console.log(`site: ${bxCount} ページの見出しに、文節の切れ目を入れました`);

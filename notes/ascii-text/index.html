@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=bd130e15">
+<link rel="stylesheet" href="/style.css?v=333b7664">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -46,20 +46,20 @@
 
 <main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/notes/">Notes</a><i aria-hidden="true">›</i><span aria-current="page">CrazyGames のプレビューで日本語が文字化け：ファイルは正しかった。原因は特定できず、ASCII 表記に逃がした</span></nav>
-  <h1>CrazyGames のプレビューで日本語が文字化け：ファイルは正しかった。原因は特定できず、ASCII 表記に逃がした</h1>  <div class="rule"></div>
+  <h1>CrazyGames の<wbr class="bx">プレビューで<wbr class="bx">日本語が<wbr class="bx">文字化け：ファイルは<wbr class="bx">正しかった。<wbr class="bx">原因は<wbr class="bx">特定できず、<wbr class="bx">ASCII 表記に<wbr class="bx">逃が<wbr class="bx">した</h1>  <div class="rule"></div>
 <!--lang-->
   <p class="note"><a href="/en/notes/ascii-text/" hreflang="en" lang="en">English version</a></p>
-<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-08</p><!--/byline--><p class="lead">すし積む 開発の記録 ／ 2026年10月</p>
+<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-08</p><!--/byline--><p class="lead">すし積む 開発の<wbr class="bx">記録 ／ 2026年10月</p>
 
   <p><a href="/works/sushitsumu/">すし積む</a>をゲームポータルのプレビューで開くと、「大連鎖！」の「連」の字だけが壊れて出るという報告がありました。ファイルを調べると<strong>文字はちゃんと正しく入っていました</strong>。原因が分からないまま「壊れても困らない形」にして先に進んだので、その経緯をコミットの記録をもとに書きます。</p>
 <!--toc-->
   <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">「連」だけが壊れる</a></li><li><a href="#s2">原因が分からないときの直し方</a></li><li><a href="#s3">同じ点検で見つかったほかの二つ</a></li><li><a href="#s4">翌日：十四の言語で枠に収まるか</a></li><li><a href="#s5">分かったこと</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">「連」だけが壊れる</h2>
+  <h2 class="rv" id="s1">「連」だけが<wbr class="bx">壊れる</h2>
   <p>報告は CrazyGames のプレビューからでした。ゲームの中で連鎖が起きると、画面に「大連鎖！」と出ます。その「連」だけが壊れて表示されていて、ほかの字は普通に出ていました。</p>
   <p>まずゲームのファイルそのものを調べましたが、<strong>バイト列は正しい</strong>ものでした。手元のファイルは壊れていないので、壊れているのは配信先に届くまでの<strong>受け渡しの途中</strong>か、配信先での読み取りのどこかです。ただ、どこで壊れたのかはコミットに書かれていません。<strong>原因は特定できていません</strong>。</p>
 
-  <h2 class="rv" id="s2">原因が分からないときの直し方</h2>
+  <h2 class="rv" id="s2">原因が<wbr class="bx">分からない<wbr class="bx">ときの<wbr class="bx">直し方</h2>
   <p>原因が自分の手の届かない所にあるなら、<strong>どこで壊れても影響が出ない形</strong>にしようと決めました。</p>
   <ul>
     <li><strong>表示に使う文字を ASCII だけの表記に置き換える。</strong>日本語の文字をそのままファイルに書かずに、スクリプトの文字列は <code>\uXXXX</code>、HTML の本文と属性は <code>&amp;#xXXXX;</code> の形にします。多バイトの文字は途中で壊れることがありますが、ASCII だけなら壊れようがありません。</li>
@@ -67,17 +67,17 @@
     <li><strong>書体の指定の後ろに、漢字を持つ書体を足す。</strong>書体にその字が無くて表示されないというケースも、これで防ぎました。</li>
   </ul>
 
-  <h2 class="rv" id="s3">同じ点検で見つかったほかの二つ</h2>
+  <h2 class="rv" id="s3">同じ<wbr class="bx">点検で<wbr class="bx">見つかった<wbr class="bx">ほかの<wbr class="bx">二つ</h2>
   <ul>
     <li><strong>絵文字が端末によって出ない。</strong>地球と携帯電話の絵文字は、端末によっては表示されません。図形（SVG）で描き直しました。</li>
     <li><strong>連鎖中に浮かぶ文字が重なって読めない。</strong>近い位置に出る文字は上にずらすようにしました。</li>
   </ul>
 
-  <h2 class="rv" id="s4">翌日：十四の言語で枠に収まるか</h2>
+  <h2 class="rv" id="s4">翌日：十四の<wbr class="bx">言語で<wbr class="bx">枠に<wbr class="bx">収まるか</h2>
   <p>このゲームは14の言語に対応しています。訳文は日本語より長くなることが多いので、PC の横の列（幅 192px）や札の中で溢れやすくなります。そこで言語を順に切り替えながら、<strong>親の枠からはみ出した所と横に流れた所を数える</strong>道具を足しました。</p>
   <p>結果は<strong>14言語 × 2画面ではみ出しなし</strong>でした。文字化けと同じで、「溢れていない」ことも目で見るより数えたほうが確実です。</p>
 
-  <h2 class="rv" id="s5">分かったこと</h2>
+  <h2 class="rv" id="s5">分かった<wbr class="bx">こと</h2>
   <blockquote>原因が分からないときは、原因の場所に頼らない形にする。</blockquote>
   <ul>
     <li><strong>ファイルが正しくても、画面が正しいとは限らない。</strong>途中の受け渡しや配信先の読み取りは自分では直せません。</li>
@@ -124,7 +124,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

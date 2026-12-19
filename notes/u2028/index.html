@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=bd130e15">
+<link rel="stylesheet" href="/style.css?v=333b7664">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -46,16 +46,16 @@
 
 <main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/notes/">Notes</a><i aria-hidden="true">›</i><span aria-current="page">Python の splitlines() で JSONL が壊れる：犯人は U+2028（見えない改行文字）</span></nav>
-  <h1>Python の splitlines() で JSONL が壊れる：犯人は U+2028（見えない改行文字）</h1>  <div class="rule"></div>
+  <h1>Python の splitlines() で JSONL が<wbr class="bx">壊れる：犯人は U+2028<wbr class="bx">（見えない<wbr class="bx">改行文字）</h1>  <div class="rule"></div>
 <!--lang-->
   <p class="note"><a href="/en/notes/u2028/" hreflang="en" lang="en">English version</a></p>
-<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-07</p><!--/byline--><p class="lead">ガチアニメ診断 開発の記録 ／ 2026年10月</p>
+<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-07</p><!--/byline--><p class="lead">ガチアニメ診断 開発の<wbr class="bx">記録 ／ 2026年10月</p>
 
   <p><a href="/works/shindananime/">ガチアニメ診断</a>の作品データを作っている途中で、<strong>JSON が壊れる</strong>不具合を直しました。原因は <code>splitlines()</code> というごく普通の関数でした。</p>
 <!--toc-->
   <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">何が壊れたのか</a></li><li><a href="#s2">U+2028 とは</a></li><li><a href="#s3">実際のデータでの数字</a></li><li><a href="#s4">直し方</a></li><li><a href="#s5">気づきにくい理由</a></li><li><a href="#s6">もうひとつ、同じ日に直したもの</a></li><li><a href="#s7">分かったこと</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">何が壊れたのか</h2>
+  <h2 class="rv" id="s1">何が<wbr class="bx">壊れたのか</h2>
   <p>診断の元になる作品データは、Filmarks から取ったものを <code>data/filmarks_works.jsonl</code> に貯めています。JSONL は<strong>1行に1作品の JSON</strong> を書く形式で、読むときは行ごとに割って <code>json.loads</code> に渡します。読み込みは Python で、最初はこう書いていました。</p>
   <pre><code>for line in path.read_text(encoding='utf-8').splitlines():
     r = json.loads(line)</code></pre>
@@ -69,7 +69,7 @@ len(s.splitlines())   # 2 （1行のはずが2つに割れる）
 len(s.split('\n'))    # 1</code></pre>
   <p>割れた片方ずつを <code>json.loads</code> に渡すと <code>Unterminated string</code>（文字列が閉じていない）というエラーになります。上の短い例でも同じように再現しました。</p>
 
-  <h2 class="rv" id="s3">実際のデータでの数字</h2>
+  <h2 class="rv" id="s3">実際の<wbr class="bx">データでの<wbr class="bx">数字</h2>
   <p>今のデータファイルで、両方の割り方の行数を数え直しました。</p>
   <div class="scroll rv"><table>
     <tr><th>割り方</th><th class="n">行の数</th></tr>
@@ -91,11 +91,11 @@ len(s.split('\n'))    # 1</code></pre>
     <li><strong>書く側は正しい。</strong>JSON として間違ったものはどこにも書かれていません。原因は、読む側で「行」の意味を思い込んでいたことでした。</li>
   </ul>
 
-  <h2 class="rv" id="s6">もうひとつ、同じ日に直したもの</h2>
+  <h2 class="rv" id="s6">もう<wbr class="bx">ひとつ、<wbr class="bx">同じ<wbr class="bx">日に<wbr class="bx">直した<wbr class="bx">もの</h2>
   <p>同じコミットで、<strong>見た目は似ているのに別の文字</strong>が原因の不具合も直しています。作品名の突き合わせで、Annict の <code>＜物語＞</code>（全角の不等号）と Filmarks の <code>〈物語〉</code>（日本語の山括弧）が、同じ作品なのに一致しませんでした。正規化（NFKC）で全角の <code>＜＞</code> は半角になりますが <code>〈〉</code> はそのまま残るので、比較用の文字列からは両方とも取り除くことにしました。</p>
   <p>どちらも、文字が見た目どおりとは限らないせいで起きた不具合でした。</p>
 
-  <h2 class="rv" id="s7">分かったこと</h2>
+  <h2 class="rv" id="s7">分かった<wbr class="bx">こと</h2>
   <blockquote>改行で割るつもりで使った関数が、自分の思っていたより多くの文字を改行として扱っていました。</blockquote>
   <p>JSONL を読むときは <code>splitlines()</code> を使わず、書いた側が区切りに使った文字（<code>\n</code>）で割るか、ファイルを1行ずつ読む <code>for line in f:</code> を使います（こちらも <code>\n</code> でしか割りません）。次にデータが増えたときのためのメモです。</p>
   <p class="note">この記事の数字は、2026年10月7日にデータファイルを実際に数え直したものです。</p>
@@ -138,7 +138,7 @@ len(s.split('\n'))    # 1</code></pre>
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

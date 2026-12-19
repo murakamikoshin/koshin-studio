@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=bd130e15">
+<link rel="stylesheet" href="/style.css?v=333b7664">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -46,16 +46,16 @@
 
 <main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/notes/">Notes</a><i aria-hidden="true">›</i><span aria-current="page">配信ボタンは、見られない作品にも出ていた：診断の結果画面を「本当」に寄せる</span></nav>
-  <h1>配信ボタンは、見られない作品にも出ていた：診断の結果画面を「本当」に寄せる</h1>  <div class="rule"></div>
+  <h1>配信ボタンは、<wbr class="bx">見られない<wbr class="bx">作品にも<wbr class="bx">出ていた：診断の<wbr class="bx">結果<wbr class="bx">画面を<wbr class="bx">「本当」に<wbr class="bx">寄せる</h1>  <div class="rule"></div>
 <!--lang-->
   <p class="note"><a href="/en/notes/result-screen/" hreflang="en" lang="en">English version</a></p>
-<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-08</p><!--/byline--><p class="lead">ガチアニメ診断 開発の記録 ／ 2026年10月</p>
+<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-08</p><!--/byline--><p class="lead">ガチアニメ診断 開発の<wbr class="bx">記録 ／ 2026年10月</p>
 
   <p><a href="/works/shindananime/">ガチアニメ診断</a>の結果画面には、運命の1作の画像と「見られるところ」のボタンが並びます。作ったばかりのころは、このボタンも画像も<strong>実際とは違うものを出していました</strong>。どれくらい違っていたのか、手元のデータで数え直してみました。</p>
 <!--toc-->
   <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">配信ボタンが全作品で同じ二つだった</a></li><li><a href="#s2">直し方：実際の配信状況で絞る</a></li><li><a href="#s3">画像でも同じことが起きていた</a></li><li><a href="#s4">分かったこと</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">配信ボタンが全作品で同じ二つだった</h2>
+  <h2 class="rv" id="s1">配信ボタンが<wbr class="bx">全作品で<wbr class="bx">同じ<wbr class="bx">二つだった</h2>
   <p>最初の版では、結果画面の配信ボタンは<strong>DMM TV と U-NEXT の二つだけ</strong>で、どの作品にも同じ二つを出していました。押すとそのサービスの検索ページに飛びますが、その作品がそこで見られるとは限りません。</p>
   <p>診断のデータには、作品ごとにどのサービスで配信されているか（Filmarks の配信状況）が入っています。6,091作のうち、これが分かっているのは<strong>4,489作（73.7%）</strong>です。この4,489作について、当時の二つのボタンが本当に見られる所を指していたかを数えると、次のようになりました。</p>
   <div class="scroll rv"><table>
@@ -66,7 +66,7 @@
   </table></div>
   <p>3〜4作に1作は、ボタンを押してもその作品が見つからない状態でした。</p>
 
-  <h2 class="rv" id="s2">直し方：実際の配信状況で絞る</h2>
+  <h2 class="rv" id="s2">直し方：実際の<wbr class="bx">配信状況で<wbr class="bx">絞る</h2>
   <ul>
     <li>配信サービスを2つから<strong>12に増やしました</strong>（Netflix、Prime Video、Disney+、U-NEXT、Hulu、DMM TV、ABEMA、dアニメストア、FOD、TELASA、Lemino、バンダイチャンネル）。検索の URL は実際にブラウザで開いて確認しています。</li>
     <li>その作品の配信状況に<strong>入っているサービスだけ</strong>をボタンにしました。</li>
@@ -76,7 +76,7 @@
   <p>作業の途中で、DMM TV の検索 URL が404になっていることにも気づきました（<code>/vod/search/</code> から <code>/vod/list/</code> に直しています）。</p>
   <p class="note">配信状況はデータを取った時点のものです。配信は入れ替わるので、押した先でいまも見られるとは限りません。</p>
 
-  <h2 class="rv" id="s3">画像でも同じことが起きていた</h2>
+  <h2 class="rv" id="s3">画像でも<wbr class="bx">同じことが<wbr class="bx">起きていた</h2>
   <p>作品の画像にも、実際とは違うものや出ないものがありました。</p>
   <ul>
     <li><strong>http の画像が出ない。</strong>診断は https で配信しているので、画像の URL が <code>http://</code> だとブラウザが混在コンテンツとしてブロックします（「アルプスの少女ハイジ」の公式サイトは証明書も無い状態でした）。http の画像は無いものとして扱い、あとから来る https の画像で埋めるようにしました。</li>
@@ -86,7 +86,7 @@
   </ul>
   <p>最終的に、診断に使う6,091作のうち画像があるのは<strong>92.5%</strong>です。</p>
 
-  <h2 class="rv" id="s4">分かったこと</h2>
+  <h2 class="rv" id="s4">分かった<wbr class="bx">こと</h2>
   <blockquote>結果画面の信用は、見た目より押したときにちゃんと動くかで決まると思います。</blockquote>
   <ul>
     <li><strong>全員に同じものを出すのは楽ですが、3割近く外れます。</strong>実際の配信状況を見て絞るようにしました。</li>
@@ -133,7 +133,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

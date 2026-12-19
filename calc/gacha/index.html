@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=bd130e15">
+<link rel="stylesheet" href="/style.css?v=333b7664">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -45,9 +45,9 @@
 
 <main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/works/">Works</a><i aria-hidden="true">›</i><a href="/calc/">計算機</a><i aria-hidden="true">›</i><span aria-current="page">ガチャのコンプリート計算機</span></nav>
-  <h1>ガチャのコンプリート計算機</h1>
+  <h1>ガチャの<wbr class="bx">コンプリート計算機</h1>
   <div class="rule"></div>
-  <p class="lead">全種類そろえるのに、何回・何円かかる？</p>
+  <p class="lead">全種類そろえるのに、<wbr class="bx">何回・<wbr class="bx">何円かかる？</p>
 
   <p>ガチャで全種類を揃えるには何回かかるかを計算します。種類数とすでに持っている数を入れると、<strong>平均の回数</strong>と<strong>9 割の人が揃う回数</strong>、それが金額でいくらになるかが出ます。コンプリートセットが売られているなら、買ったほうが得かどうかもわかります。</p>
 
@@ -62,14 +62,14 @@
   <div class="calc-out" id="out" aria-live="polite"></div>
   <noscript><p class="note">この計算機は JavaScript で動きます。</p></noscript>
 
-  <h2 class="rv">例：1 回 300 円のガチャで 5 種類ぜんぶ集める</h2>
+  <h2 class="rv">例：1 回 300 円の<wbr class="bx">ガチャで 5 種類ぜんぶ<wbr class="bx">集める</h2>
   <ul>
     <li>平均は<strong>約 11.4 回</strong>（約 3,425 円）です。そのうち約 6.4 回は、持っている種類がまた出る「ダブり」です。</li>
     <li>半分の人は <strong>10 回</strong>、9 割の人は <strong>18 回</strong>、99% の人は <strong>28 回</strong>で揃います。</li>
     <li>ダブりなしのちょうど 5 回で揃う確率は <strong>3.84%</strong>（5 の階乗 ÷ 5 の 5 乗）です。</li>
   </ul>
 
-  <h2 class="rv">早見表：種類の数ごとの回数</h2>
+  <h2 class="rv">早見表：種類の<wbr class="bx">数ごとの<wbr class="bx">回数</h2>
   <p>まだ何も持っていない状態から全種類を揃えるまでの回数です（この計算機で出した値です。1 回 300 円なら右端の金額になります）。</p>
   <div class="scroll rv"><table>
     <thead><tr><th>種類</th><th>平均</th><th>半分が揃う</th><th>9 割が揃う</th><th>99% が揃う</th><th>平均の金額（300 円）</th></tr></thead>
@@ -87,7 +87,7 @@
   </table></div>
   <p>種類が 2 倍になると、回数は 2 倍より少し多く増えます（5 種類で 11.4 回、10 種類で 29.3 回、20 種類で 72.0 回）。</p>
 
-  <h2 class="rv">最後の 1 種類がいちばん出にくい</h2>
+  <h2 class="rv">最後の 1 種類が<wbr class="bx">いちばん出にくい</h2>
   <p>あと 1 種類だけ足りない状態から、それを引くまでの回数です。その 1 種類が出る確率は毎回 <em>1 / n</em> なので、平均はちょうど <em>n</em> 回です。</p>
   <div class="scroll rv"><table>
     <thead><tr><th>種類</th><th>平均</th><th>半分が出る</th><th>9 割が出る</th><th>99% が出る</th></tr></thead>
@@ -99,16 +99,16 @@
   </table></div>
   <p>10 種類のうち 9 種類を持っているなら、残り 1 種類には平均で 10 回かかります。9 割の人で見ると 22 回、運が悪いと 44 回です。あと 1 つでもすぐ出るとは限りません。</p>
 
-  <h2 class="rv">コンプリートセットを買ったほうが得なとき</h2>
+  <h2 class="rv">コンプリートセットを<wbr class="bx">買った<wbr class="bx">ほうが<wbr class="bx">得な<wbr class="bx">とき</h2>
   <p>セットの値段が「平均の金額」より安ければ、平均的にはセットのほうが得です。ただ、運が悪くて 9 割の人が揃う回数まで回すことになると、平均よりかなり多く払うことになります。たとえば 10 種類を 1 回 300 円で集める場合、平均は約 8,787 円ですが、9 割の人が揃うまでは 44 回（13,200 円）かかります。</p>
   <p>すでに半分持っているなら計算が変わります。10 種類のうち 5 種類を持っていれば、残りは平均 22.8 回（約 6,840 円）です。セットの値段は最初から全部そろえる前提なので、いま足りない分の金額と比べてください。「もう持っている種類の数」に入れれば、その金額が出ます。</p>
 
-  <h2 class="rv">しくみ</h2>
+  <h2 class="rv">しく<wbr class="bx">み</h2>
   <p>いま <em>c</em> 種類持っているとき、1 回で新しい種類が出る確率は <em>(n − c) / n</em> です。持っている種類が増えるほど新しいものは出にくくなり、最後の 1 種類には平均で <em>n</em> 回かかります。</p>
   <p>平均の回数は、<em>n × (1 + 1/2 + 1/3 + … + 1/残りの種類数)</em>。「9 割の人が揃う回数」は、1 回ずつ確率を計算していって、揃った確率の合計が 90% を超えた回数です。式で足し引きせずに 1 回ずつ進めているので、種類数が多くても桁があふれません。</p>
   <p>計算が合っているかは別の方法でも確認しました。5 種類でコンピューターに 20 万人ぶん引かせたところ（平均 11.41 回、半分が 10 回、9 割が 18 回、99% が 28 回）、この計算機の答えと一致しました。</p>
 
-  <h2 class="rv">この計算が当てはまらないとき</h2>
+  <h2 class="rv">この<wbr class="bx">計算が<wbr class="bx">当てはまらない<wbr class="bx">とき</h2>
   <ul>
     <li><strong>毎回、全種類が同じ確率で出る</strong>前提です。実際には出にくい「シークレット」があるなど、出やすさに差がある機械もあります。その場合、ぜんぶ揃えるにはここで出る回数より<strong>多くかかります</strong>。</li>
     <li>種類ごとに入っているカプセルの数が決まっている機械だと、ダブりが減ることがあります。そういう機械にはこの計算機は対応していません。</li>
@@ -129,7 +129,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

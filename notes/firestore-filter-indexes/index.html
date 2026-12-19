@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=bd130e15">
+<link rel="stylesheet" href="/style.css?v=333b7664">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -43,7 +43,7 @@
 
 <main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/notes/">Notes</a><i aria-hidden="true">›</i><span aria-current="page">絞り込みを足したら「読み込めませんでした」：Firestore の複合インデックスは、並べる向きが違うと使えない（12 通りを数えたら 3 通り足りなかった）</span></nav>
-  <h1>絞り込みを足したら「読み込めませんでした」：Firestore の複合インデックスは、並べる向きが違うと使えない（12 通りを数えたら 3 通り足りなかった）</h1>  <div class="rule"></div><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-11-30</p><!--/byline--><p class="lead">弾幕メーカー 開発の記録 ／ 2026年11月</p>
+  <h1>絞り込みを<wbr class="bx">足したら<wbr class="bx">「読み込めませんでした」：Firestore の<wbr class="bx">複合インデックスは、<wbr class="bx">並べる<wbr class="bx">向きが<wbr class="bx">違うと<wbr class="bx">使えない<wbr class="bx">（12 通りを<wbr class="bx">数えたら 3 通り<wbr class="bx">足りなかった）</h1>  <div class="rule"></div><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-11-30</p><!--/byline--><p class="lead">弾幕メーカー 開発の<wbr class="bx">記録 ／ 2026年11月</p>
 
   <p>iOS アプリ<a href="/works/danmaku-maker/">「弾幕メーカー」</a>には、みんなが投稿したステージを並べる「世界のステージ」という一覧があります。並び順（人気・新着・むずかしい・急上昇）のほかに、クリア条件・難しさ・作者で絞り込めます。データは Cloud Firestore にあり、アプリから直接クエリを投げて20件ずつ読んでいます。</p>
   <p>この一覧で<strong>ある組み合わせを選んだときだけ「読み込めませんでした。電波の良い場所でもう一度お試しください。」と出る</strong>不具合が2つありました。</p>
@@ -56,7 +56,7 @@
 <!--toc-->
   <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">起きたこと：2つの組み合わせだけが読めなかった</a></li><li><a href="#s2">「既存のインデックスで足りる」が外れた理由：向きが逆だった</a></li><li><a href="#s3">もう1つの不足：絞り込みを重ねると別のインデックスが要る</a></li><li><a href="#s4">クエリの形を全部書き出して、インデックスと突き合わせる</a></li><li><a href="#s5">効かない絞り込みを画面から消した</a></li><li><a href="#s6">Firestore で絞り込みを足すときに確認する4つのこと</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">起きたこと：2つの組み合わせだけが読めなかった</h2>
+  <h2 class="rv" id="s1">起きた<wbr class="bx">こと：2つの<wbr class="bx">組み合わせだけが<wbr class="bx">読めなかった</h2>
   <div class="scroll rv"><table>
     <thead><tr><th></th><th>難しさの絞り込み</th><th>作者＋クリア条件</th></tr></thead>
     <tbody>
@@ -68,7 +68,7 @@
   </table></div>
   <p>コードを見る限り、どちらも機能を足した日から11月24日まで合うインデックスがありませんでした（本番に出ていた期間は、この記事では確かめていません）。</p>
 
-  <h2 class="rv" id="s2">「既存のインデックスで足りる」が外れた理由：向きが逆だった</h2>
+  <h2 class="rv" id="s2">「既存の<wbr class="bx">インデックスで<wbr class="bx">足りる」が<wbr class="bx">外れた<wbr class="bx">理由：向きが<wbr class="bx">逆だった</h2>
   <p>難しさの絞り込みでは、サーバーが持っている <code>hardRate</code>（クリア数 ÷ 挑戦数。挑戦10回以上のステージだけに値が入る）を範囲で絞ります。アプリのクエリは次のとおりです。</p>
   <pre><code>var q: Query = Firestore.firestore().collection("stages")
     .whereField("status", isEqualTo: "published")
@@ -111,7 +111,7 @@ q.order(by: "hardRate", descending: false)
   ] }</code></pre>
   <p class="note">クエリの並びを昇順に変えれば、新しいインデックスを足さずに済みました。でも難しさで絞った一覧は、その難しさの中でやさしい方から並べたかったので、並びはそのままにしてインデックスを足しています。</p>
 
-  <h2 class="rv" id="s3">もう1つの不足：絞り込みを重ねると別のインデックスが要る</h2>
+  <h2 class="rv" id="s3">もう<wbr class="bx">1つの<wbr class="bx">不足：絞り込みを<wbr class="bx">重ねると<wbr class="bx">別の<wbr class="bx">インデックスが<wbr class="bx">要る</h2>
   <p>作者で絞り込むと、その作者の公開ステージをいいねの多い順に並べます。この機能を足したとき（<code>ac9daca</code>）に、クリア条件でも絞れるよう引数を用意していました。</p>
   <pre><code>func fetchByAuthor(uid: String, mode: Mode? = nil, after cursor: DocumentSnapshot?) async throws -> StagePage {
     var q: Query = Firestore.firestore().collection("stages")
@@ -124,7 +124,7 @@ q.order(by: "hardRate", descending: false)
   <p>ところが、そのとき足したインデックスは <code>status</code>＋<code>authorUid</code>＋<code>likes</code>↓ の1つだけでした。<code>if let mode</code> の1行で等号の絞り込みが1つ増えます。<strong>等号で絞る項目が増えると、それを含む別の複合インデックスが要ります</strong>。足りなかったのは <code>status</code>＋<code>authorUid</code>＋<code>mode</code>＋<code>likes</code>↓ で、<code>3f2a165</code> で足しました。</p>
   <p><code>if</code> で条件を足すたびに、クエリの形は倍に増えます。コードでは1つの関数でも、Firestore から見れば別々のクエリです。</p>
 
-  <h2 class="rv" id="s4">クエリの形を全部書き出して、インデックスと突き合わせる</h2>
+  <h2 class="rv" id="s4">クエリの<wbr class="bx">形を<wbr class="bx">全部<wbr class="bx">書き出して、<wbr class="bx">インデックスと<wbr class="bx">突き合わせる</h2>
   <p>足りるはずと頭で判断して2回外したので、<strong>アプリが投げうるクエリの形を全部書き出して <code>firestore.indexes.json</code> と機械で突き合わせる</strong>ことにしました。世界のステージの一覧で投げる形は次の12通りです。</p>
   <ul>
     <li>並び順4種（人気・新着・むずかしい・急上昇）× クリア条件あり／なし ＝ 8通り</li>
@@ -185,7 +185,7 @@ process.exit(miss ? 1 : 0);</code></pre>
   </ul>
   <p class="note">見つけにくかった理由はもう1つあります。アプリは読み込みの失敗を <code>catch</code> で受けて <code>failed = true</code> にするだけで、エラーの中身を残していませんでした。Firestore はインデックスが無いとき、作るためのリンクをエラーに付けて返してくれます。開発用のビルドだけでもエラーを書き出していれば、電波のせいではないとすぐ分かったはずです。</p>
 
-  <h2 class="rv" id="s5">効かない絞り込みを画面から消した</h2>
+  <h2 class="rv" id="s5">効かない<wbr class="bx">絞り込みを<wbr class="bx">画面から<wbr class="bx">消した</h2>
   <p>インデックスを足して読めるようになったあとも、問題がもう1つ残っていました。<strong>選べるのに効いていないチップがあった</strong>ことです。クエリを見ると、組み合わせによっては並び順が使われていません。</p>
   <div class="scroll rv"><table>
     <thead><tr><th>今かけている条件</th><th>実際の並び</th><th>効かないもの</th></tr></thead>
@@ -214,7 +214,7 @@ if world.author == nil &amp;&amp; world.difficulty == nil {
 }</code></pre>
   <p>組み合わせを全部インデックスで支えることもできます。でもそうすると「難しさ × 並び順4種 × クリア条件」のように形が掛け算で増えて、インデックスもその数だけ要ります。なので弾幕メーカーでは<strong>実際に効く組み合わせだけを画面に出す</strong>ことにしました。</p>
 
-  <h2 class="rv" id="s6">Firestore で絞り込みを足すときに確認する4つのこと</h2>
+  <h2 class="rv" id="s6">Firestore で<wbr class="bx">絞り込みを<wbr class="bx">足す<wbr class="bx">ときに<wbr class="bx">確認する<wbr class="bx">4つの<wbr class="bx">こと</h2>
   <ol>
     <li><strong>インデックスは項目の組と向きの両方を見る。</strong>同じ項目の組でも、昇順のインデックスは降順で並べるクエリに使われません。既存ので足りると思ったら <code>order</code> の向きまで並べて比べます</li>
     <li><strong><code>if</code> で条件を足すたびにクエリの形は倍になる。</strong>引数を省略できる関数は、省略したときとしないときで別のクエリになります。形を全部書き出して数えます</li>
@@ -251,7 +251,7 @@ if world.author == nil &amp;&amp; world.difficulty == nil {
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

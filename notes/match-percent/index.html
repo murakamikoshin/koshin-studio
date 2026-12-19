@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=bd130e15">
+<link rel="stylesheet" href="/style.css?v=333b7664">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -46,23 +46,23 @@
 
 <main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/notes/">Notes</a><i aria-hidden="true">›</i><span aria-current="page">「82%より80%が選ばれる」：診断の適合度%が、並び順と食い違っていた</span></nav>
-  <h1>「82%より80%が選ばれる」：診断の適合度%が、並び順と食い違っていた</h1>  <div class="rule"></div>
+  <h1>「82%より<wbr class="bx">80%が<wbr class="bx">選ばれる」：診断の<wbr class="bx">適合度%が、<wbr class="bx">並び順と<wbr class="bx">食い<wbr class="bx">違っていた</h1>  <div class="rule"></div>
 <!--lang-->
   <p class="note"><a href="/en/notes/match-percent/" hreflang="en" lang="en">English version</a></p>
-<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-08</p><!--/byline--><p class="lead">ガチアニメ診断 開発の記録 ／ 2026年10月</p>
+<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-08</p><!--/byline--><p class="lead">ガチアニメ診断 開発の<wbr class="bx">記録 ／ 2026年10月</p>
 
   <p><a href="/works/shindananime/">ガチアニメ診断</a>は、最後に「運命の1作」と次点の2作を出し、それぞれに「適合度 82%」のような数字を付けます。この数字が<strong>順位と食い違っていた</strong>ことがあり、82% の作品より 80% の作品のほうが選ばれる状態になっていました。どれくらい食い違っていたのかを今回あらためて測ったので、書き残しておきます。</p>
 <!--toc-->
   <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">数字と順位で物差しが違っていた</a></li><li><a href="#s2">直し方</a></li><li><a href="#s3">どれだけ食い違っていたのかを測る</a></li><li><a href="#s4">直したら別の問題が出た</a></li><li><a href="#s5">この測り方の弱いところ</a></li><li><a href="#s6">分かったこと</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">数字と順位で物差しが違っていた</h2>
+  <h2 class="rv" id="s1">数字と<wbr class="bx">順位で<wbr class="bx">物差しが<wbr class="bx">違っていた</h2>
   <p>診断ではアニメの好みを 6 本の軸で測り、作品ごとの「近さ」（コサイン類似度）を出しています。ただ最終的な並び順は近さだけでは決まりません。<strong>近さ × 0.82 に作品の評価（★）、人気、年代、好みの要素を足した合計（<code>total</code>）</strong>で並べています。</p>
   <p>ところが画面に出す適合度の%は、<strong>近さだけ</strong>から作っていました。並び順は合計で決めて、表示は近さから出していたので、物差しが二つあったことになります。合計では 1 位でも近さでは 2 位より低いことがあり、そのときは画面に「1 位 80%、2 位 82%」と出てしまいます。</p>
 
   <h2 class="rv" id="s2">直し方</h2>
   <p>適合度を、並び順と同じ <code>total</code> から出すように直しました（2026年9月25日）。同じ日にもう一つ表示の矛盾を直しています。軸のバーの値がちょうど 0 のときでも「○○ 寄り 50%」と出ていて、寄っていないのに寄っていると表示していたので、最低でも 51% を出すことにしました。</p>
 
-  <h2 class="rv" id="s3">どれだけ食い違っていたのかを測る</h2>
+  <h2 class="rv" id="s3">どれだけ<wbr class="bx">食い<wbr class="bx">違っていたのかを<wbr class="bx">測る</h2>
   <p>当時のコミットには割合の数字が残っていません。そこで<a href="/notes/shindan12/">12問の記事</a>と同じく、<strong>作り物の回答者 1,000 人</strong>（50 問すべてに答える）で測りました。上位 3 作の画面の表示がどうなるかを、次の 3 通りで比べています。</p>
   <ul>
     <li><strong>旧：</strong>近さから出した整数の%。</li>
@@ -84,18 +84,18 @@
   </table></div>
   <p><strong>旧の表示では、回答者の 35〜40% で上位 3 作の表示が逆転していました。</strong>およそ 5 人に 2 人が、1 位に選ばれた作品より次点のほうが高い%を見ていた計算です。</p>
 
-  <h2 class="rv" id="s4">直したら別の問題が出た</h2>
+  <h2 class="rv" id="s4">直したら<wbr class="bx">別の<wbr class="bx">問題が<wbr class="bx">出た</h2>
   <p>合計から出すようにして逆転は 0% になりました。ところが整数の%のままだと、<strong>1 位と 2 位が同じ%に見える</strong>ケースが 3 割前後に増えました。上位には合計の近い作品が並ぶので、整数に丸めると差が消えて同じ数字に集まってしまいます。</p>
   <p>そこで表示を<strong>小数第一位まで</strong>にしました（99.6% のように）。同率は約 4% まで下がっています。合計の差が本当に 0.1% に満たない場合もあるので、0% にはなりません。</p>
 
-  <h2 class="rv" id="s5">この測り方の弱いところ</h2>
+  <h2 class="rv" id="s5">この<wbr class="bx">測り方の<wbr class="bx">弱い<wbr class="bx">ところ</h2>
   <ul>
     <li><strong>回答者は作り物です。</strong>本物の人の答え方とは違います。</li>
     <li><strong>「旧」は、いまのコードの並び順に昔の表示のやり方を当てて再現したものです。</strong>当時のコードそのものを動かしたわけではありません。当時は評価や好みの上乗せに上限が無かったので、結果が違った可能性があります。</li>
     <li>測ったのは表示が順位と一致するかどうかだけで、その順位がその人にとって正しいかは見ていません。</li>
   </ul>
 
-  <h2 class="rv" id="s6">分かったこと</h2>
+  <h2 class="rv" id="s6">分かった<wbr class="bx">こと</h2>
   <blockquote>画面に出す数字は、並べるのに使った物差しと同じものから作る。</blockquote>
   <p>当たり前に聞こえますが、計算を足していくうちに並び順だけが変わり、表示の数字が置いていかれていました。それと、<strong>丸めると順位の差が消える</strong>ことがあります。差が小さいところでは、桁を一つ増やすだけで見える順位が戻ります。</p>
   <p class="note">この記事の数字は、作り物の回答者 1,000 人（乱数は固定）で 2026年10月8日に測ったものです。当時のコミットの日付は 2026年9月25日です。</p>
@@ -138,7 +138,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

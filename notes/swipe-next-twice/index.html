@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=bd130e15">
+<link rel="stylesheet" href="/style.css?v=333b7664">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -43,7 +43,7 @@
 
 <main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/notes/">Notes</a><i aria-hidden="true">›</i><span aria-current="page">アプリとサーバーの点数がずれた：原因は計算ではなく、「次へ」が 2 回呼ばれてステージが入れ替わっていたこと</span></nav>
-  <h1>アプリとサーバーの点数がずれた：原因は計算ではなく、「次へ」が 2 回呼ばれてステージが入れ替わっていたこと</h1>  <div class="rule"></div><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-11-09</p><!--/byline--><p class="lead">弾幕メーカー 開発の記録 ／ 2026年11月</p>
+  <h1>アプリと<wbr class="bx">サーバーの<wbr class="bx">点数が<wbr class="bx">ずれた：原因は<wbr class="bx">計算ではなく、<wbr class="bx">「次へ」が 2 回呼ばれて<wbr class="bx">ステージが<wbr class="bx">入れ替わっていた<wbr class="bx">こと</h1>  <div class="rule"></div><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-11-09</p><!--/byline--><p class="lead">弾幕メーカー 開発の<wbr class="bx">記録 ／ 2026年11月</p>
 
   <p>弾幕ゲーム<a href="/works/danmaku-maker/">「弾幕メーカー」</a>に、いま「スワイプ弾幕」というモードを作っています。短いステージ（クリップ）が次々に流れてくるのを指でなぞって避け続けて、点数を競うモードです。点数はランキングに載るので、<strong>アプリが送った操作の記録をサーバーが同じ計算で遊び直して、点数を数え直して</strong>います。</p>
   <p>ここで<strong>アプリとサーバーの計算が合わない</strong>提出が出ました。最初は計算の食い違い（浮動小数の誤差など）を疑いましたが、実際の原因は<strong>結果画面の「次へ」が2回呼ばれて、遊んだクリップがサーバーの選ぶものと入れ替わっていた</strong>ことでした。ずれた提出をサーバーに残して、最初にずれた場所を出すようにして原因を絞った手順と、直し方を書きます。</p>
@@ -51,7 +51,7 @@
 <!--toc-->
   <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">サーバーはプレイをまるごと計算し直している</a></li><li><a href="#s2">手順 1：ずれた提出をそのまま保存する</a></li><li><a href="#s3">手順 2：アプリにも途中経過を送らせて、最初にずれた所を出す</a></li><li><a href="#s4">原因：タップと自動の「次へ」が両方とも効いていた</a></li><li><a href="#s5">直し方：画面と状態の両方で1回に絞る</a></li><li><a href="#s6">サーバーで検算するゲームを作る人向けのチェック 5 つ</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">サーバーはプレイをまるごと計算し直している</h2>
+  <h2 class="rv" id="s1">サーバーは<wbr class="bx">プレイを<wbr class="bx">まる<wbr class="bx">ごと<wbr class="bx">計算し直している</h2>
   <p>スワイプ弾幕の1回のプレイは次の流れです。</p>
   <ol>
     <li>プレイを始めると、サーバーが<strong>種（乱数の元）</strong>を決めてアプリに渡す</li>
@@ -63,7 +63,7 @@
   <p>アプリ（Swift）とサーバー（TypeScript）は同じ計算を別の言語で持っています。両者が一致することは、Swift の計算から作った正解データを TypeScript のテストで比べて確認しています。<strong>計算そのものは一致するはず</strong>なのに、実際の提出ではサーバーが途中のクリップで被弾して終わったと判断して、アプリが送ったクリップの数より少なく終わる（<code>clipsPlayed &lt; clips.length</code>）ことがありました。</p>
   <p>ログにずれたことしか出ないと、手元では再現できません。なのでまず<strong>ずれた提出をそのまま残す</strong>ところから始めました。</p>
 
-  <h2 class="rv" id="s2">手順 1：ずれた提出をそのまま保存する</h2>
+  <h2 class="rv" id="s2">手順 1：ずれた<wbr class="bx">提出を<wbr class="bx">そのまま<wbr class="bx">保存する</h2>
   <p>サーバーの数え直しがアプリの申告と合わなかったときだけ、送られてきた操作の列とサーバー側の途中結果を Firestore の <code>swipeMismatches</code> に1件1文書で保存するようにしました（<code>07a7ecd</code>）。</p>
   <pre><code>if (result.invalid || result.clipsPlayed &lt; clips.length) {
   logger.warn("swipe-submit-mismatch", summary);
@@ -90,7 +90,7 @@
     <li><strong>調査用の保存が失敗してもプレイの提出は止めない。</strong>セキュリティルールでは、このコレクションをアプリから読み書きできないようにしました（<code>allow read, write: if false</code>）</li>
   </ul>
 
-  <h2 class="rv" id="s3">手順 2：アプリにも途中経過を送らせて、最初にずれた所を出す</h2>
+  <h2 class="rv" id="s3">手順 2：アプリにも<wbr class="bx">途中経過を<wbr class="bx">送らせて、<wbr class="bx">最初に<wbr class="bx">ずれた<wbr class="bx">所を<wbr class="bx">出す</h2>
   <p>保存した記録を遊び直せばサーバー側の計算は追えますが、<strong>アプリの中で何が起きていたか</strong>は分かりません。なので、アプリがクリップごとに途中経過を数えて操作の列と一緒に送るようにしました（<code>8e68064</code>）。サーバーは同じものを自分でも数えて、<strong>上から順に比べて最初に食い違った1か所</strong>を返します。</p>
   <div class="scroll rv"><table>
     <thead><tr><th>比べる順</th><th>名前</th><th>中身</th></tr></thead>
@@ -123,7 +123,7 @@
   </ul>
   <p>あわせて、保存した記録を Swift 側の同じ計算で遊び直す調査用のテスト（<code>SwipeMismatchReplayTests</code>）も足しました。環境変数で記録のファイルを渡したときだけ動いて、アプリの選び方で出るクリップの順とサーバーが記録したクリップの順を並べて出します。浮動小数の誤差も疑っていたので、かすりや被弾の判定が境目ぎりぎりだった弾の数も数えるようにしました。</p>
 
-  <h2 class="rv" id="s4">原因：タップと自動の「次へ」が両方とも効いていた</h2>
+  <h2 class="rv" id="s4">原因：タップと<wbr class="bx">自動の<wbr class="bx">「次へ」が<wbr class="bx">両方とも<wbr class="bx">効いていた</h2>
   <p>保存と途中経過を入れてから約40分後のコミット（<code>f19e1cc</code>）で原因を直しました。計算は合っていて、<strong>アプリが遊んだクリップとサーバーが選んだクリップが別物になっていました</strong>。</p>
   <p>クリップをクリアすると結果が出て、約1〜1.6秒で自動的に次のクリップへ進みます。その前にタップ（または上スワイプ）すればすぐ次へ進めます。直す前のコードは次のとおりです。</p>
   <pre><code>// SwipeScene（画面）
@@ -156,7 +156,7 @@ func advanceAfterResult() async {
   <p>プレイヤーは B を遊んで B の操作の列を送ります。サーバーは同じ種と同じ「何本目か」から A を選び、<strong>B のための指の動きで A を遊び直す</strong>ので、まったく別の弾幕の中で被弾します。その結果、アプリでは避けきった記録がサーバーではそのクリップで終わっていました。</p>
   <p class="note">2回呼ばれても、タイミングによっては害がありません。2回目が「切り替え中」（<code>.transition</code>）に届けば何もせずに終わります。入れ替わりが起きるのは、先読みが済んでいて1回目がすぐ「GO」まで進んだときだけです。毎回は起きないので見つけにくい不具合でした。</p>
 
-  <h2 class="rv" id="s5">直し方：画面と状態の両方で1回に絞る</h2>
+  <h2 class="rv" id="s5">直し方：画面と<wbr class="bx">状態の<wbr class="bx">両方で<wbr class="bx">1回に<wbr class="bx">絞る</h2>
   <p>直したのは2か所で、合わせて6行の追加と3行の削除です。</p>
   <pre><code>// 画面：一度進んだら、次の結果画面でタイマーが入れ直されるまで、何度呼ばれても無視する
 private func advance() { guard resultTimer &lt; 90 else { return }; resultTimer = 99; onAdvance?() }
@@ -178,7 +178,7 @@ func advanceAfterResult() async {
   <p>画面の側だけ直しても、ほかの入口（別のボタンや将来足す操作）から2回呼ばれれば同じことが起きます。なので<strong>記録と結びついている「クリップを選ぶ」処理の側で、呼ばれてよい状態を限った</strong>のがメインの修正です。画面の側の修正は、余計な呼び出しを入口で減らすためのものです。</p>
   <p class="note">この記事を書いた時点では、直した版の提出でずれが無くなったかを数えた結果はまだありません。<code>swipeMismatches</code> は残してあるので、次に数えるときに使えます。</p>
 
-  <h2 class="rv" id="s6">サーバーで検算するゲームを作る人向けのチェック 5 つ</h2>
+  <h2 class="rv" id="s6">サーバーで<wbr class="bx">検算する<wbr class="bx">ゲームを<wbr class="bx">作る<wbr class="bx">人向けの<wbr class="bx">チェック 5 つ</h2>
   <p>アプリが操作を送ってサーバーが遊び直す作りのゲームで使えそうなことを、この件からまとめておきます。</p>
   <ol>
     <li><strong>ずれた提出だけ元の入力ごと残す。</strong>種・データの版・操作の列があれば手元で何度でも再現できます。保存先の大きさの上限と、保存の失敗で本処理を止めないことに注意</li>
@@ -217,7 +217,7 @@ func advanceAfterResult() async {
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

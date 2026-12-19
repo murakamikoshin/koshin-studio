@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=bd130e15">
+<link rel="stylesheet" href="/style.css?v=333b7664">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -46,17 +46,17 @@
 
 <main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/picks/">Picks</a><i aria-hidden="true">›</i><span aria-current="page">iOS アプリの広告 SDK と Firebase を、公式の情報で比べる：AdMob・AppLovin MAX・LevelPlay・Supabase</span></nav>
-  <h1>iOS アプリの広告 SDK と Firebase を、公式の情報で比べる：AdMob・AppLovin MAX・LevelPlay・Supabase</h1>  <div class="rule"></div>
+  <h1>iOS アプリの<wbr class="bx">広告 SDK と Firebase を、<wbr class="bx">公式の<wbr class="bx">情報で<wbr class="bx">比べる：AdMob・AppLovin MAX・LevelPlay・Supabase</h1>  <div class="rule"></div>
 <!--lang-->
   <p class="note"><a href="/en/notes/ios-sdk-compare/" hreflang="en" lang="en">English version</a></p>
-<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-08</p><!--/byline--><p class="lead">比べたもの ／ 2026年10月</p>
+<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-08</p><!--/byline--><p class="lead">比べた<wbr class="bx">もの ／ 2026年10月</p>
 
   <p>トレカダッシュでは古い Mac の Xcode 15.2 に合わせて、Firebase 11.4.0 と AdMob 11.5.0 に版を固定しました（<a href="/notes/xcode152-sdk/">その記事</a>）。審査では ITMS-91064 で却下もされています（<a href="/notes/itms-91064/">その記事</a>）。そのとき調べきれなかったほかの選択肢を、<strong>公式のページだけ</strong>を見て並べました。実際に使ったのは AdMob と Firebase だけで、ほかは使っていません。</p>
   <p class="note">2026年10月8日に確認した内容です。SDK の版や要件はすぐ変わるので、使う前に出典で確認してください。</p>
 <!--toc-->
   <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">早見表：知りたいことから探す</a></li><li><a href="#s2">広告 SDK：しくみと支払い</a></li><li><a href="#s3">iOS のプライバシー要件</a></li><li><a href="#s4">最低限必要な Xcode と iOS、入れ方</a></li><li><a href="#s5">解析・バックエンド：Firebase と Supabase の無料枠</a></li><li><a href="#s6">調べて分かったこと</a></li><li><a href="#s7">確認できなかったこと</a></li><li><a href="#s8">出典（すべて2026年10月8日に確認）</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">早見表：知りたいことから探す</h2>
+  <h2 class="rv" id="s1">早見表：知りたい<wbr class="bx">ことから<wbr class="bx">探す</h2>
   <p>先に答えだけを並べます。くわしい数字と出典はあとの節にあります。</p>
   <div class="scroll rv"><table>
     <tr><th>知りたいこと</th><th>公式から言えること</th></tr>
@@ -68,7 +68,7 @@
   </table></div>
   <p class="note">表の内容は2026年10月8日に公式ページで確認したものです。SDK の要件はページによって食い違うことがあるので、手元のビルドでも確認してください。</p>
 
-<h2 class="rv" id="s2">広告 SDK：しくみと支払い</h2>
+<h2 class="rv" id="s2">広告 SDK：しくみと<wbr class="bx">支払い</h2>
   <div class="scroll rv"><table>
     <tr><th>SDK</th><th>しくみ</th><th>最低の支払い額</th></tr>
     <tr><td>Google AdMob</td><td>メディエーション（複数の広告ネットワークから配信する機能）あり。iOS の統合ガイドに AppLovin・ironSource・Meta Audience Network・Unity Ads など24社</td><td>USD の支払いは<strong>最低 $100</strong>（公式の表）。通貨ごとに値が違う</td></tr>
@@ -79,7 +79,7 @@
 
   <p><strong>Meta Audience Network については、公式の終了の告知も継続の明言も確認できませんでした。</strong>いま新しく入れられるのかは、公式の一次情報からは分かりません。</p>
 
-  <h2 class="rv" id="s3">iOS のプライバシー要件</h2>
+  <h2 class="rv" id="s3">iOS の<wbr class="bx">プライバシー要件</h2>
   <ul>
     <li><strong>Apple の決まり（共通）：</strong><code>NSPrivacyTracking</code> が true なら <code>NSPrivacyTrackingDomains</code> にドメインの一覧が要ります。Apple の文書によると、ユーザーが ATT（追跡の許可）を許可していないとそのドメインへの通信は<strong>失敗し、アプリがエラーを受け取ります</strong>。ITMS-91064 の記事で起きたこととも合っています。</li>
     <li><strong>AdMob：</strong>広告を読み込む前に ATT を求めます（SDK 7.64.0 以上）。プライバシーマニフェストへの対応は 11.2.0（2024-03-14）から。<strong>トラッキングのドメインの公式な一覧は AdMob のページでは見つけられませんでした</strong>（無いとは言い切れません）。</li>
@@ -88,7 +88,7 @@
     <li><strong>LevelPlay：</strong>調べた統合ページでは、ATT とプライバシーマニフェストの記述を確認できませんでした。</li>
   </ul>
 
-  <h2 class="rv" id="s4">最低限必要な Xcode と iOS、入れ方</h2>
+  <h2 class="rv" id="s4">最低限必要な Xcode と iOS、<wbr class="bx">入れ方</h2>
   <div class="scroll rv"><table>
     <tr><th>SDK</th><th>最低の要件</th><th>入れ方</th></tr>
     <tr><td>AdMob</td><td>最新は 13.11.0（2026-09-29）。リリースノートでは最低 Xcode 26.2（13.4.0 から）。<strong>ただクイックスタートには「Xcode 16.0 以上」「iOS 13.0 以上」とあり、ページによって食い違っている</strong></td><td>SPM（推奨）・CocoaPods・手動</td></tr>
@@ -99,7 +99,7 @@
 
   <p>トレカダッシュが版を固定した理由もこの表で確認できます。AdMob の 11.6.0 は MarketplaceKit に依存していて Xcode 15.3 以上が必要なこと、Firebase の 11.12.0 以降は Xcode 16.2 が必要なことは、公式のリリースノートにも書かれていて記事の内容と合っていました。</p>
 
-  <h2 class="rv" id="s5">解析・バックエンド：Firebase と Supabase の無料枠</h2>
+  <h2 class="rv" id="s5">解析・バックエンド：Firebase と Supabase の<wbr class="bx">無料枠</h2>
   <div class="scroll rv"><table>
     <tr><th>サービス</th><th>公式に書かれていたこと</th></tr>
     <tr><td>Firebase（Spark）</td><td>Firestore：保存1GiB、読み取り5万回/日、書き込み2万回/日、削除2万回/日。Authentication：月間アクティブ5万人（電話認証は使えない）。Cloud Functions：Spark では使えない（有料の Blaze のみ）。Analytics と Cloud Messaging：上限の数字なし（無料）</td></tr>
@@ -107,7 +107,7 @@
   </table></div>
 
 
-  <h2 class="rv" id="s6">調べて分かったこと</h2>
+  <h2 class="rv" id="s6">調べて<wbr class="bx">分かった<wbr class="bx">こと</h2>
   <blockquote>最新版に上げられない環境だと、最低要件の表がいちばん役に立ちました。</blockquote>
   <ul>
     <li><strong>SDK の要件はページによって食い違うことがある。</strong>AdMob も LevelPlay も、リリースノートと導入の案内で数字が違いました。両方を見たうえで、手元でビルドして確認するしかありません。</li>
@@ -115,7 +115,7 @@
     <li><strong>無料枠の止まり方を先に見る。</strong>Supabase は操作が無いと一時停止しますし、Firebase の Spark では Functions が使えません。</li>
   </ul>
 
-  <h2 class="rv" id="s7">確認できなかったこと</h2>
+  <h2 class="rv" id="s7">確認できなかった<wbr class="bx">こと</h2>
   <ul>
     <li>LevelPlay と Meta Audience Network の最低支払い額</li>
     <li>Meta Audience Network の提供状況（終了・継続）、最低限必要な Xcode / iOS、SPM への対応、現行の版</li>
@@ -126,7 +126,7 @@
     <li>精度や収益の比較（公式に数字が無いのでしていません）</li>
   </ul>
 
-  <h2 class="rv" id="s8">出典（すべて2026年10月8日に確認）</h2>
+  <h2 class="rv" id="s8">出典<wbr class="bx">（すべて<wbr class="bx">2026年10月8日に<wbr class="bx">確認）</h2>
   <ul class="plain">
     <li><a href="https://developers.google.com/admob/ios/rel-notes" rel="noopener" target="_blank">AdMob：iOS のリリースノート</a></li>
     <li><a href="https://developers.google.com/admob/ios/quick-start" rel="noopener" target="_blank">AdMob：iOS のクイックスタート</a></li>
@@ -173,7 +173,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

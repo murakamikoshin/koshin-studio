@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=bd130e15">
+<link rel="stylesheet" href="/style.css?v=333b7664">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -46,10 +46,10 @@
 
 <main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/notes/">Notes</a><i aria-hidden="true">›</i><span aria-current="page">Firebase Auth：アプリを完全に終了すると、匿名アカウントが量産された（currentUser の復元待ち）</span></nav>
-  <h1>Firebase Auth：アプリを完全に終了すると、匿名アカウントが量産された（currentUser の復元待ち）</h1>  <div class="rule"></div>
+  <h1>Firebase Auth：アプリを<wbr class="bx">完全に<wbr class="bx">終了すると、<wbr class="bx">匿名アカウントが<wbr class="bx">量産された<wbr class="bx">（currentUser の<wbr class="bx">復元待ち）</h1>  <div class="rule"></div>
 <!--lang-->
   <p class="note"><a href="/en/notes/apple-signin/" hreflang="en" lang="en">English version</a></p>
-<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-08</p><!--/byline--><p class="lead">トレカダッシュ 開発の記録 ／ 2026年10月</p>
+<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-08</p><!--/byline--><p class="lead">トレカダッシュ 開発の<wbr class="bx">記録 ／ 2026年10月</p>
   <!--sunset--><p class="note"><strong>トレカダッシュは2026年11月22日にサービスを終了しました。</strong>App Store での配信も止めています。この記事は開発の記録として残しています。</p><!--/sunset-->
 
   <p>iOS アプリ「トレカダッシュ」で、「アプリを一度落とすと、また Apple のサインインを求められる」という報告がありました。調べてみると、<strong>19 人のうち 17 人は作られてすぐ使われなくなった匿名アカウント</strong>でした。原因は、起動した直後に 1 行でやっていた確認のしかたです。HANDOFF とコミット（2026年8月14日）の記録をもとに書きます。</p>
@@ -57,10 +57,10 @@
 <!--toc-->
   <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">報告された症状</a></li><li><a href="#s2">実データを見る</a></li><li><a href="#s3">原因：まだ復元されていない状態をその場で見ていた</a></li><li><a href="#s4">直し方</a></li><li><a href="#s5">調べている途中で見つかったこと</a></li><li><a href="#s6">確認できていないこと</a></li><li><a href="#s7">分かったこと</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">報告された症状</h2>
+  <h2 class="rv" id="s1">報告された<wbr class="bx">症状</h2>
   <p>報告は「1 回アプリを落とすと、なぜか、また Apple のサインインが求められる」というものでした。詳しく聞くと、起きるのは<strong>スワイプで完全に終了して起動し直したとき</strong>だけで、ホームボタンで離れて戻るだけなら起きません。</p>
 
-  <h2 class="rv" id="s2">実データを見る</h2>
+  <h2 class="rv" id="s2">実データを<wbr class="bx">見る</h2>
   <p>Firebase の管理画面で、認証（Authentication）のユーザー一覧を開いてみました。</p>
   <div class="scroll rv"><table>
     <tr><th>ユーザー</th><th class="n">人数</th></tr>
@@ -70,7 +70,7 @@
   </table></div>
   <p>17 件のうち<strong>8 月 13 日だけで 10 件</strong>あります。アプリを起動し直すたびに、新しい匿名アカウントが作られていました。</p>
 
-  <h2 class="rv" id="s3">原因：まだ復元されていない状態をその場で見ていた</h2>
+  <h2 class="rv" id="s3">原因：まだ<wbr class="bx">復元されていない<wbr class="bx">状態を<wbr class="bx">その<wbr class="bx">場で<wbr class="bx">見ていた</h2>
   <p>アプリは起動した直後に、いまサインインしている人がいるか（<code>Auth.auth().currentUser</code>）を<strong>その場で</strong>確認して、いなければ匿名アカウントを新しく作っていました。</p>
   <p>でも Firebase の公式の説明にもあるとおり、起動直後の <code>currentUser</code> は、保存場所（Keychain）からの復元が<strong>終わっているとは限りません</strong>。復元が間に合わないと、誰もサインインしていないように見えます。そのせいで、Apple のサインインが済んだ状態がもうすぐ復元されるところなのに、<strong>その直前に新しい匿名アカウントを作っていました</strong>。いわゆるレースコンディションです。</p>
   <p>これが起きるのは、完全に終了してからの起動（冷起動）だけです。バックグラウンドから戻るときは Firebase の初期化が走り直さないので起きません。報告された条件とぴったり合います。</p>
@@ -81,17 +81,17 @@
     <li><strong>念のための確認を足す。</strong>アカウントを管理する側（<code>AccountStore</code>）でも、起動時にサーバー側の実際の状態と突き合わせて（<code>reload()</code>）、手元の記録とずれていれば直して、調査用のログを残すようにしました。</li>
   </ul>
 
-  <h2 class="rv" id="s5">調べている途中で見つかったこと</h2>
+  <h2 class="rv" id="s5">調べている<wbr class="bx">途中で<wbr class="bx">見つかった<wbr class="bx">こと</h2>
   <p>調べている途中で、もう一つ分かったことがあります。Apple のサインインは、実装した 8 月 7 日からこのときまで、<strong>実機で一度も成功していませんでした</strong>。</p>
   <ul>
     <li>最初のエラーは「サインインの方式の設定が見つからない」でした。Firebase の管理画面で、Apple の方式が一度も有効にされていなかったんです。</li>
     <li>有効にしてもう一度試すと、今度は「すでに連携されている」というエラーが出ました。有効にする前の試行が途中までうまくいっていて、この端末の匿名アカウントに Apple ID がもうリンクされていました。アプリはこれをエラーと表示していましたが、実際はサインイン済みなので、<strong>成功として扱う</strong>ように直しました。</li>
   </ul>
 
-  <h2 class="rv" id="s6">確認できていないこと</h2>
+  <h2 class="rv" id="s6">確認できていない<wbr class="bx">こと</h2>
   <p>iOS 側の変更なので、TestFlight に届くまでは実機で効果を確かめられません。記録には「実機で、完全に終了して起動し直すことをくり返しても、Apple の連携が保たれるかを、最優先で確認する」と書いてありますが、その結果はこの記事を書いた時点では記録にありません。</p>
 
-  <h2 class="rv" id="s7">分かったこと</h2>
+  <h2 class="rv" id="s7">分かった<wbr class="bx">こと</h2>
   <blockquote>起動した直後の状態は、まだ確定していないことがある。</blockquote>
   <ul>
     <li><strong>まだ復元されていないのと、本当に無いのは違う。</strong>復元を待たずに「無い」と決めると、新しいものを作ってしまいます。</li>
@@ -137,7 +137,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=bd130e15">
+<link rel="stylesheet" href="/style.css?v=333b7664">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -46,10 +46,10 @@
 
 <main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/notes/">Notes</a><i aria-hidden="true">›</i><span aria-current="page">広告が出ないと、実機チェックの 25 項目が止まった：開発者モードだけテスト広告を使い、賞品名を直書きしない</span></nav>
-  <h1>広告が出ないと、実機チェックの 25 項目が止まった：開発者モードだけテスト広告を使い、賞品名を直書きしない</h1>  <div class="rule"></div>
+  <h1>広告が<wbr class="bx">出ないと、<wbr class="bx">実機チェックの 25 項目が<wbr class="bx">止まった：開発者モードだけテスト広告を<wbr class="bx">使い、<wbr class="bx">賞品名を<wbr class="bx">直書きしない</h1>  <div class="rule"></div>
 <!--lang-->
   <p class="note"><a href="/en/notes/test-ads/" hreflang="en" lang="en">English version</a></p>
-<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-17</p><!--/byline--><p class="lead">トレカダッシュ 開発の記録 ／ 2026年9月</p>
+<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-17</p><!--/byline--><p class="lead">トレカダッシュ 開発の<wbr class="bx">記録 ／ 2026年9月</p>
   <!--sunset--><p class="note"><strong>トレカダッシュは、2026年11月22日にサービスを終了しました。</strong>App Store での配信も止めています。この記事は、開発の記録として残しています。</p><!--/sunset-->
 
   <p>iOS アプリ「<a href="/works/torecadash/">トレカダッシュ</a>」には、毎日1回おみくじ（抽選）を引ける機能があります。「動画を見て挑戦する」を押すと、動画広告のあとに抽選の演出が始まります。</p>
@@ -58,10 +58,10 @@
 <!--toc-->
   <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">広告が出ないと、その先を確認できない</a></li><li><a href="#s2">開発者モードのときだけテスト用の広告を使う</a></li><li><a href="#s3">賞品の名前をどこにも直書きしない</a></li><li><a href="#s4">分かったこと</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">広告が出ないと、その先を確認できない</h2>
+  <h2 class="rv" id="s1">広告が<wbr class="bx">出ないと、<wbr class="bx">その<wbr class="bx">先を<wbr class="bx">確認できない</h2>
   <p>審査前で配信も始まっていないうちは、自分の広告枠にまだ在庫がありません。なので、おみくじの「動画を見て挑戦する」が<strong>「広告を準備中です…」のまま押せません</strong>。その先の抽選や演出、賞の反映、配送先の入力まで、まとめて確認できない状態でした。実機テストのチェックリスト163項目のうち<strong>25項目（15%）</strong>がここで止まっていました。</p>
 
-  <h2 class="rv" id="s2">開発者モードのときだけテスト用の広告を使う</h2>
+  <h2 class="rv" id="s2">開発者モードの<wbr class="bx">ときだけテスト用の<wbr class="bx">広告を<wbr class="bx">使う</h2>
   <p>Google が公開している<strong>テスト用の広告枠</strong>を使うことにしました。テスト広告には必ず在庫があるので、開発者モードのときだけこれに切り替えれば、本番と同じ流れで最後まで確認できます。</p>
   <div class="scroll rv"><table>
     <thead><tr><th></th><th>本番</th><th>開発者モード</th></tr></thead>
@@ -74,7 +74,7 @@
   </table></div>
   <p>開発者モードは<strong>「バージョンを7回タップ」かつ「同じ端末の ID のときだけ」</strong>有効になるので、利用者の画面に出ることはありません。広告の規約でもテスト広告は自分の端末だけで使うことになっていて、この条件を満たしています。</p>
 
-  <h2 class="rv" id="s3">賞品の名前をどこにも直書きしない</h2>
+  <h2 class="rv" id="s3">賞品の<wbr class="bx">名前を<wbr class="bx">どこにも<wbr class="bx">直書きしない</h2>
   <p>似たことがもう1つありました。おみくじの賞品を変えたあと、「テキストが、前のままになっているところもある」という指摘を受けました。賞品はこれからも何度も変えます。</p>
   <p>調べてみると、表示側は正しく動いていました。</p>
   <ul>
@@ -90,7 +90,7 @@
   <p>チェックリストは<strong>賞品の名前を書かない言い方</strong>（「いま管理画面で設定している賞品名がそのまま出ている」）に直し、予備の文は「賞品は準備中です」にしました。さらに「賞品を変えた直後に、賞品一覧・応募規約・結果カードの3か所が全部新しい賞品になっている」という項目も足しています（164項目）。賞品は毎回変えるので、そのたびに見る場所を1項目にまとめました。</p>
   <p>ただ、サーバー側の「設定が1つも無いときの既定値」には昔の文言をあえて残しています。そこは<strong>文言と効果がセットになっている</strong>（広告非表示の文言と、広告非表示の解放）からです。片方だけ中立にすると、解放は付くのに説明が無いというちぐはぐな状態になってしまいます。</p>
 
-  <h2 class="rv" id="s4">分かったこと</h2>
+  <h2 class="rv" id="s4">分かった<wbr class="bx">こと</h2>
   <blockquote>確認できないところには確認する手段を用意して、変わる文言は直書きしないようにしました。</blockquote>
   <ul>
     <li><strong>広告のように外から来るものには、テスト用の経路を用意しておきます。</strong>本番の在庫に頼っていると、その先が確認できません。</li>
@@ -139,7 +139,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

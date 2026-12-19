@@ -91,6 +91,7 @@ English: a studio making browser games and an iPhone app, with development logs 
 
 ## English (en)
 - [Services](https://koshinstudio.com/en/services/): What Koshin Studio builds: iPhone apps, browser games and web apps, websites and automation, with starting prices.
+- [What to prepare](https://koshinstudio.com/en/services/prepare/): The accounts and information needed when you hire Koshin Studio. Accounts stay in your name, and you are never asked for a password.
 - [Contact](https://koshinstudio.com/en/contact/): Contact Koshin Studio by email about app, game and website work, corrections to an article, or questions.
 - [The same report for the third time: a SwiftUI button responded only on its text, and my two earlier “fixes” did nothing](https://koshinstudio.com/en/notes/swiftui-hit-area/): The “Won” and “Lost” buttons responded only on the text. Two earlier fixes (modifier order) did not work; I built the look inside a ButtonStyle and replaced six places. A mail-order article with coordinates had the same kind of root.
 - [A function named “load from iCloud if newer” compared nothing: a 20-record history could become 1](https://koshinstudio.com/en/notes/icloud-overwrite/): The iCloud sync function never checked whether data was newer and replaced everything. A fresh device with an empty state could overwrite another device’s 20 records with 1. I added update-time comparison and never overwrite with empty.

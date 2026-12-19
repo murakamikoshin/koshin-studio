@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=bd130e15">
+<link rel="stylesheet" href="/style.css?v=333b7664">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -46,10 +46,10 @@
 
 <main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/notes/">Notes</a><i aria-hidden="true">›</i><span aria-current="page">オンライン対戦は、端末の言うことを何も信用しない：手・持ち時間・勝敗を、サーバーが決める設計</span></nav>
-  <h1>オンライン対戦は、端末の言うことを何も信用しない：手・持ち時間・勝敗を、サーバーが決める設計</h1>  <div class="rule"></div>
+  <h1>オンライン対戦は、<wbr class="bx">端末の<wbr class="bx">言う<wbr class="bx">ことを<wbr class="bx">何も<wbr class="bx">信用しない：手・<wbr class="bx">持ち時間・勝敗を、<wbr class="bx">サーバーが<wbr class="bx">決める<wbr class="bx">設計</h1>  <div class="rule"></div>
 <!--lang-->
   <p class="note"><a href="/en/notes/negaeri-online/" hreflang="en" lang="en">English version</a></p>
-<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-17</p><!--/byline--><p class="lead">寝返り将棋 制作の記録 ／ 2026年9月</p>
+<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-17</p><!--/byline--><p class="lead">寝返り将棋 制作の<wbr class="bx">記録 ／ 2026年9月</p>
 
   <p><a href="/works/negaeri-shogi/">寝返り将棋</a>には、知らない人と対戦するオンライン対戦があります。登録もログインも無く、ボタンを押すと同じように待っている人と組まれます。</p>
   <p>ネットで対戦するゲームを作るときに、最初に<strong>端末（クライアント）の言うことは何も信用しない</strong>と決めました。端末は持ち主が好きなように書き換えられるので、「今の盤はこうです」「私の残り時間は 2 分です」「私が勝ちました」と嘘を送ることもできます。そう言われても困らないように、サーバーをどう作ったかを書きます。数字と仕組みは、サーバーのコードに書かれている実際の値です。</p>
@@ -57,7 +57,7 @@
 <!--toc-->
   <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">原則：決めるのはサーバーで、端末は指したい手を送るだけ</a></li><li><a href="#s2">1 対局につき 1 つの小さなサーバー</a></li><li><a href="#s3">手を受け取ったときにサーバーがすること</a></li><li><a href="#s4">持ち時間はサーバーだけが持つ</a></li><li><a href="#s5">切断されたら 30 秒待つ</a></li><li><a href="#s6">登録なしで本人を見分ける</a></li><li><a href="#s7">マッチングは近いレートから探して、待つほど広げる</a></li><li><a href="#s8">レーティングは Elo を対局前の数字で</a></li><li><a href="#s9">どう確認しているか</a></li><li><a href="#s10">分かったこと</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">原則：決めるのはサーバーで、端末は指したい手を送るだけ</h2>
+  <h2 class="rv" id="s1">原則：決めるのは<wbr class="bx">サーバーで、<wbr class="bx">端末は<wbr class="bx">指したい<wbr class="bx">手を<wbr class="bx">送るだけ</h2>
   <p>端末がサーバーに送れるのは、次の 3 種類のメッセージだけです。</p>
   <ul>
     <li><code>join</code>：この対局に参加します（署名つきの身分証を添えて）。</li>
@@ -66,11 +66,11 @@
   </ul>
   <p>盤の状態も残り時間も勝敗も、端末からは送れません。送られてきた手は、サーバーが持っている盤にルールエンジンで当てはめて確認します。このルールエンジンは画面（端末側）と同じファイルです。<strong>ルールの判定が 1 か所にしか書かれていない</strong>ので、画面では指せる手がサーバーでは反則になるような食い違いは起きません。</p>
 
-  <h2 class="rv" id="s2">1 対局につき 1 つの小さなサーバー</h2>
+  <h2 class="rv" id="s2">1 対局に<wbr class="bx">つき 1 つの<wbr class="bx">小さな<wbr class="bx">サーバー</h2>
   <p>サーバーは Cloudflare Workers で動いていて、1 つの対局を Durable Object（状態を持てる小さなサーバー）1 個が受け持ちます。2 人はそこに WebSocket でつながります。対局の途中経過（手の記録と残り時間）は、手が確定するたびにその場で保存します。</p>
   <p>Durable Object は使われていないと眠ります。起き直したときは、保存してある<strong>手の記録を最初から指し直して盤を復元</strong>します。盤そのものを保存するより、手の記録だけを保存するほうが食い違いが起きません。</p>
 
-  <h2 class="rv" id="s3">手を受け取ったときにサーバーがすること</h2>
+  <h2 class="rv" id="s3">手を<wbr class="bx">受け取った<wbr class="bx">ときに<wbr class="bx">サーバーが<wbr class="bx">する<wbr class="bx">こと</h2>
   <p>手が届くと、次の順で確認します。</p>
   <ol>
     <li><strong>先に時間切れを見る。</strong>手番の側が持ち時間を使い切っていたら、その手は通さずに時間切れ負けにします。</li>
@@ -81,7 +81,7 @@
   </ol>
   <p>反則の手は黙って捨てずに負けにしています。</p>
 
-  <h2 class="rv" id="s4">持ち時間はサーバーだけが持つ</h2>
+  <h2 class="rv" id="s4">持ち時間は<wbr class="bx">サーバーだけが<wbr class="bx">持つ</h2>
   <p>持ち時間は<strong>各 3 分、1 手ごとに 5 秒を足す</strong>方式です（フィッシャー方式）。時計はサーバーにだけあり、端末に出ている残り時間はサーバーが送った数字を表示しているだけです。</p>
   <pre><code>// 着手が確定したとき
 const used = now - clock.turnStartedAt;
@@ -94,31 +94,31 @@ clock.turnStartedAt = now;</code></pre>
   <p>スマートフォンの通信はよく切れます。電波が一瞬途切れただけで負けになるのはひどいので、切断されても<strong>30 秒は待ちます</strong>。その間、相手には切断したことと待つ時間が伝わります。30 秒以内に戻ってくれば続きから再開です。戻ってくるとサーバーが手の記録と時計の状態を全部送り直す（同期する）ので、画面は途切れた時点に追いつきます。戻らなければ時間切れ負けです。</p>
   <p>同じ人が別の画面で同じ対局を開き直した場合は、<strong>古いほうの接続を閉じます</strong>。2 つの画面から別々の手が届いて盤が食い違うのを防いでいます。</p>
 
-  <h2 class="rv" id="s6">登録なしで本人を見分ける</h2>
+  <h2 class="rv" id="s6">登録なしで<wbr class="bx">本人を<wbr class="bx">見分ける</h2>
   <p>ログインが無いので、サーバーが「あなたはあの ID の人です」と証明する仕組みが必要です。サーバーが ID を発行し、その ID に<strong>秘密鍵で署名したもの（HMAC-SHA256）</strong>を付けて、「ID.署名」という形の札（トークン）を渡します。端末はこれを自分の中に保存します。</p>
   <p>他人の ID を名乗るにはその ID の正しい署名が必要で、署名は秘密鍵が無いと作れないので名乗れません。署名の照合には、<strong>一致しているかを最後の文字まで見る比較</strong>を使っています。普通の比較は最初に違った文字で打ち切るので、その時間の差から署名を推測される恐れがあります。</p>
   <p>この札は端末に残っている間だけ有効で、端末のデータを消すと別の人として扱われます。登録が無いぶん、ここは割り切っています。</p>
 
-  <h2 class="rv" id="s7">マッチングは近いレートから探して、待つほど広げる</h2>
+  <h2 class="rv" id="s7">マッチングは<wbr class="bx">近い<wbr class="bx">レートから<wbr class="bx">探して、<wbr class="bx">待つほど<wbr class="bx">広げる</h2>
   <p>待っている人の中からレート（実力の数字）が近い相手と組みます。探し始めは<strong>±100</strong>で、待ち時間が <strong>10 秒</strong>たつごとに許す差を<strong>100</strong> ずつ広げます。待たせすぎないことと、実力が近い人と当たることの間を取りました。</p>
   <p>どちらか一方でも自分の許す差に収まっていれば、2 人を組みます。長く待っている側の条件が優先されるので、待ち続けても誰とも組めないことが起きにくくなります。待っている人が複数いるときは、長く待っている人から順に見て、いちばんレートの近い相手を選びます。</p>
   <p>先手はレートの低い側にしています。先手は少し有利なので、弱い側が有利な先手を持つ形になって差が部分的に埋まります。</p>
 
-  <h2 class="rv" id="s8">レーティングは Elo を対局前の数字で</h2>
+  <h2 class="rv" id="s8">レーティングは Elo を<wbr class="bx">対局前の<wbr class="bx">数字で</h2>
   <p>レーティングは Elo 方式で、最初は 1500 です。自分の期待勝率は次の式で出します。</p>
   <pre><code>1 / (1 + 10 ** ((相手のレート - 自分のレート) / 400))</code></pre>
   <p>動く幅（K 値）は、早く実力に近づくように対局数が少ないうちは大きくしています。30 局までは 40、100 局までは 20、それ以降は 10 です。</p>
   <p>気をつけたのは、<strong>2 人のレートを順に更新しない</strong>ことです。先に片方を更新してからもう片方を計算すると、更新後の相手のレートを使ってしまって不公平になります。なので両方とも<strong>対局前のレート</strong>で計算しています。</p>
   <p>順位表に載るのは<strong>10 局以上</strong>遊んだ人だけです。1 局だけ遊んで運よく高いレートのまま止める、という操作を避けるためです。</p>
 
-  <h2 class="rv" id="s9">どう確認しているか</h2>
+  <h2 class="rv" id="s9">どう<wbr class="bx">確認しているか</h2>
   <ul>
     <li><strong>単体テスト：</strong>ルール、AI、サーバー側の持ち時間・レーティング・マッチング・署名を 126 件のテストで確認しています。</li>
     <li><strong>通しのテスト：</strong>ブラウザを 2 つ立ち上げて実際にオンライン対局を成立させ、サーバーに直接つないだ動作も確かめるテストがあります。</li>
   </ul>
   <p>まだ確かめていないこともあります。知らない人どうしが実際に大勢で遊んだときの挙動と、先手と後手の勝率の差（<a href="/notes/negaeri-balance/">AI 同士の対局では 61%</a>）が人間でも同じかどうかです。</p>
 
-  <h2 class="rv" id="s10">分かったこと</h2>
+  <h2 class="rv" id="s10">分かった<wbr class="bx">こと</h2>
   <blockquote>端末から届くものはすべてお願いとして扱い、決めるのはサーバーにする。</blockquote>
   <ul>
     <li><strong>時間も盤も勝敗もサーバーが持つ。</strong>端末に持たせると書き換えられます。</li>
@@ -165,7 +165,7 @@ clock.turnStartedAt = now;</code></pre>
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>

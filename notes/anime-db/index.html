@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=bd130e15">
+<link rel="stylesheet" href="/style.css?v=333b7664">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -46,16 +46,16 @@
 
 <main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/notes/">Notes</a><i aria-hidden="true">›</i><span aria-current="page">16,177作から6,091作へ：診断のデータベースは、6割以上を落として作った</span></nav>
-  <h1>16,177作から6,091作へ：診断のデータベースは、6割以上を落として作った</h1>  <div class="rule"></div>
+  <h1>16,177作から<wbr class="bx">6,091作へ：診断の<wbr class="bx">データベースは、<wbr class="bx">6割以上を<wbr class="bx">落と<wbr class="bx">して<wbr class="bx">作った</h1>  <div class="rule"></div>
 <!--lang-->
   <p class="note"><a href="/en/notes/anime-db/" hreflang="en" lang="en">English version</a></p>
-<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-08</p><!--/byline--><p class="lead">ガチアニメ診断 開発の記録 ／ 2026年10月</p>
+<!--/lang--><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-10-08</p><!--/byline--><p class="lead">ガチアニメ診断 開発の<wbr class="bx">記録 ／ 2026年10月</p>
 
   <p><a href="/works/shindananime/">ガチアニメ診断</a>は、<strong>6,000 作を超えるデータベース</strong>から「運命の1作」を選びます。この 6,000 作をどこから集めて、どう絞ったのかを、リポジトリのコミットといまのデータの数字をもとに書きます。</p>
 <!--toc-->
   <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">材料は三つ</a></li><li><a href="#s2">残すかどうかは「軸を決める手がかり」で決める</a></li><li><a href="#s3">残った 6,091 作の中身</a></li><li><a href="#s4">この作り方の弱いところ</a></li><li><a href="#s5">分かったこと</a></li></ol></nav>
 <!--/toc-->
-  <h2 class="rv" id="s1">材料は三つ</h2>
+  <h2 class="rv" id="s1">材料は<wbr class="bx">三つ</h2>
   <ul>
     <li><strong>Annict</strong>（アニメの記録サービス）の作品一覧：15,971 件。</li>
     <li><strong>Filmarks</strong>（映画・アニメのレビューサービス）のアニメ：7,247 件。</li>
@@ -63,7 +63,7 @@
   </ul>
   <p>同じ作品は一つにまとめて、まとめたあとは <strong>16,177 件</strong>になりました。ここから診断に使えるものだけを残します。</p>
 
-  <h2 class="rv" id="s2">残すかどうかは「軸を決める手がかり」で決める</h2>
+  <h2 class="rv" id="s2">残すか<wbr class="bx">どうかは<wbr class="bx">「軸を<wbr class="bx">決める<wbr class="bx">手が<wbr class="bx">かり」で<wbr class="bx">決める</h2>
   <p>診断は作品を 6 つの軸（世界観、後味、構成、サブテイスト、視覚、視聴スタイル）で表して、答えとの近さで選びます。なので作品ごとに、軸を決める手がかりが十分に必要です。</p>
   <p>手がかりはレビューに出てくる言葉の数から見積もっています（レビューの本文は保存せず、言葉の数だけ数えます）。「作画崩壊」「泣けなかった」のようなけなす言い方や打ち消しは数えませんし、「神作画」を二重に数えることもしません。この手がかりの多さを 0〜1 で出して、<strong>0.25 未満の作品は落とします</strong>。</p>
   <p>ほかに、TV シリーズの続きや番外の劇場版（ドラえもんやコナンの映画など）も最初から外しています。単発のオリジナル映画は残しています。</p>
@@ -75,7 +75,7 @@
   </table></div>
   <p><strong>6 割以上の作品は手がかりが足りずに落ちました。</strong>さらに、どの軸の値も真ん中に近い（絶対値が 0.15 以下）作品も診断では使いません。これで 17 作が外れるので、実際に使うのは <strong>6,074 作</strong>です。</p>
 
-  <h2 class="rv" id="s3">残った 6,091 作の中身</h2>
+  <h2 class="rv" id="s3">残った 6,091 作の<wbr class="bx">中身</h2>
   <p>2026年9月25日に作ったデータを、10月8日に数え直しました。</p>
   <div class="scroll rv"><table>
     <tr><th>出どころ</th><th class="n">作品数</th></tr>
@@ -104,14 +104,14 @@
   </table></div>
   <p>2000 年以降の作品が <strong>90.5%</strong> を占めています。古い作品はレビューの言葉が少なめで、基準に届きにくいのだと思います（これは推測で、確かめてはいません）。画像がある作品は 5,632 作（92.5%）です。</p>
 
-  <h2 class="rv" id="s4">この作り方の弱いところ</h2>
+  <h2 class="rv" id="s4">この<wbr class="bx">作り方の<wbr class="bx">弱い<wbr class="bx">ところ</h2>
   <ul>
     <li><strong>新しい作品とよく語られる作品に偏ります。</strong>レビューの言葉が多い作品ほど残るので、古い作品やあまり語られない作品は落ちやすいはずです。診断には古い作品をどれだけ下げるかを決める年代の質問がありますが、そもそも母数が新しい作品に寄っています。</li>
     <li><strong>手がかりの数が表しているのは、どれだけ語られたかです。</strong>好みそのものではないので、言葉の数から 6 軸を見積もるのはかなり大ざっぱなやり方です。</li>
     <li><strong>データは作った時点のものです。</strong>新しい作品は毎期足していかないといけません。</li>
   </ul>
 
-  <h2 class="rv" id="s5">分かったこと</h2>
+  <h2 class="rv" id="s5">分かった<wbr class="bx">こと</h2>
   <blockquote>「6,000 作」は、16,000 作から手がかりのあるものだけを残した数だった。</blockquote>
   <p>「全アニメに対応」と言いたくなりますが、実際は 6 割以上を手がかり不足で落としています。落とした数と残した基準を数字で書いておくのが、診断として誠実なやり方だと思っています。</p>
   <p class="note">この記事の数字は診断のデータ（2026年9月25日作成、10月8日に再集計）から取りました。作品名やレビューの内容、評価の点数は載せていません。</p>
@@ -154,7 +154,7 @@
 <footer class="site"><div class="wrap">
   <span>© 2026 Koshin Studio</span>
   <div class="sns-row"></div>
-  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/calc/">計算機</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
 </div></footer>
 <script src="/motion.js?v=b21600a7" defer></script>
 </body>
