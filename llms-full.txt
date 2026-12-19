@@ -10610,31 +10610,70 @@ URL: https://koshinstudio.com/en/services/
 
 # Services
 
-      I build iPhone apps, browser games, websites and automation. Prices are starting points in Japanese yen. I send an estimate after hearing the details.
+      I build iPhone apps, browser games, tools, websites and automation.
+
+## Starting prices
+Prices are starting points in Japanese yen. I send an estimate after hearing the details. Estimates are free.
 
 -
 
-### iPhone app development
+### iPhone app, simple
+Apps with only a few screens
+from¥100,000
+
+-
+
+### iPhone app with more features
+Purchases in the app, leaderboards, online play, user posts
+from¥300,000
+
+-
+
+### Browser game or web app
+2D and 3D games, online matches, quizzes
+from¥100,000
+
+-
+
+### Small tool
+Calculators, simulators
+from¥10,000
+
+-
+
+### Website
+Sites for a company, a shop or a product (price per page)
+from¥50,000
+
+-
+
+### Automation and data collection
+Crawling, alerts, scheduled jobs
+from¥30,000
+
+## What is included
+
+### iPhone apps
 From the idea to App Store review and updates after launch.
 
 - SwiftUI and SpriteKit
 - Purchases and ads inside the app
 - Leaderboards, online play, user posts
 - Localization and App Store listingsExamples: Danmaku Maker (https://koshinstudio.com/en/works/danmaku-maker/), Nazotte Run (https://koshinstudio.com/en/works/nazotterun/), 1+1=4: Make the Rule (https://koshinstudio.com/en/works/zentei/)
-Simple apps¥50,000and upWith purchases, leaderboards or online play¥300,000and up
-
--
 
 ### Browser games and web apps
-Games, quizzes and tools that run without an install, on phones too.
+Games and web apps that run without an install, on phones too.
 
 - 2D and 3D games (Canvas, three.js)
 - Online matches and multiplayer
-- Leaderboards checked on the server
-- Quizzes, calculators and other toolsExamples: Draft Party (https://koshinstudio.com/en/works/draft-party/), Negaeri Shogi (https://koshinstudio.com/en/works/negaeri-shogi/), calculators (https://koshinstudio.com/en/calc/)
-Small tools such as calculators¥5,000and upGames and web apps¥100,000and up
+- Leaderboards checked on the serverExamples: Draft Party (https://koshinstudio.com/en/works/draft-party/), Negaeri Shogi (https://koshinstudio.com/en/works/negaeri-shogi/), Anime Type Quiz (https://koshinstudio.com/en/works/shindananime/)
 
--
+### Small tools
+Tools that do one job, like a calculator. They run in the browser, so you can put them on a site or share a link.
+
+- Calculators and simulators
+- Built so the numbers you enter are not sent anywhere
+- Easy to use on a phoneExamples: gacha and lottery calculators (https://koshinstudio.com/en/calc/)
 
 ### Websites
 Sites for a company, a shop or a product, including the setup that helps search engines find them.
@@ -10643,9 +10682,6 @@ Sites for a company, a shop or a product, including the setup that helps search 
 - Structured data, sitemaps, multiple languages
 - Fast pages that read well on phones
 - Updates after launchExample: this site, in Japanese and English, over 160 pages
-From¥50,000 per pageand up
-
--
 
 ### Automation and data collection
 Turning repeated lookups, reports and alerts into something that runs by itself.
@@ -10654,7 +10690,6 @@ Turning repeated lookups, reports and alerts into something that runs by itself.
 - Alerts when a condition is met
 - Scheduled jobs and error monitoring
 - Automated builds and releases (GitHub Actions)Examples: data collection and alerts for Toreca Dash (https://koshinstudio.com/en/works/torecadash/)
-From¥50,000and up
 
 ## How it works
 

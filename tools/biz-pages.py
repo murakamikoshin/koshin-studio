@@ -42,27 +42,44 @@ def write(path,html):
 PRICE={'app':'30万円','web':'10万円','site':'5万円','auto':'5万円'}
 
 # ---------- 共通の部品（日本語） ----------
+# できること。分け方は「頼む人が何を作りたいか」。料金の表（price_list）と、くわしい内容（svc_rows）の両方がここから出る。
+# rows は料金の表の 1 行：(名前, たとえば, 金額)。金額を変えるときはここだけ直す
 SVC_JA=[
- dict(icon='device-mobile',h='iPhone アプリの開発',p='企画から設計、開発、App Store の審査対応、公開後の更新まで対応します。',
+ dict(icon='device-mobile',h='iPhone アプリ',p='企画から設計、開発、App Store の審査対応、公開後の更新まで対応します。',
   li=['SwiftUI / SpriteKit での開発','アプリ内課金（買い切り・サブスク）と広告','ランキング、オンライン対戦、投稿機能','多言語対応と App Store の掲載情報づくり'],
-  eg='実例：<a href="/works/danmaku-maker/">弾幕メーカー</a>、<a href="/works/nazotterun/">なぞってラン</a>、<a href="/works/zentei/">1+1=4 前提パズル</a>',prices=[('シンプルなアプリ','5万円','から'),('課金・ランキング・オンライン機能つき','30万円','から')]),
- dict(icon='game-controller',h='ブラウザゲーム・Web アプリの制作',p='インストールなしで動くゲームや診断、ツールを制作します。スマホでもそのまま遊べます。',
-  li=['2D・3D のゲーム（Canvas / three.js）','オンライン対戦とマルチプレイ','不正を防ぐランキング（サーバー側で検算）','診断や計算機などのツール'],
-  eg='実例：<a href="/works/draft-party/">ドラフト会議ごっこ</a>、<a href="/works/negaeri-shogi/">寝返り将棋</a>、<a href="/works/shindananime/">ガチアニメ診断</a>、<a href="/calc/">計算機</a>',prices=[('計算機などの小さなツール','5,000円','から'),('ゲーム・Web アプリ','10万円','から')]),
- dict(icon='browser',h='Web サイトの制作',p='会社やお店、サービスの紹介サイトを制作します。検索で見つけてもらうための設定まで行います。',
+  eg='実例：<a href="/works/danmaku-maker/">弾幕メーカー</a>、<a href="/works/nazotterun/">なぞってラン</a>、<a href="/works/zentei/">1+1=4 前提パズル</a>',
+  rows=[('iPhone アプリ<wbr>（シンプル）','画面の数が少ないアプリ','10万円'),('iPhone アプリ<wbr>（機能つき）','アプリ内課金、ランキング、オンライン対戦、投稿機能など','30万円')]),
+ dict(icon='game-controller',h='ブラウザゲーム・<wbr>Web アプリ',p='インストールなしで動くゲームや Web アプリを制作します。スマホでもそのまま遊べます。',
+  li=['2D・3D のゲーム（Canvas / three.js）','オンライン対戦とマルチプレイ','不正を防ぐランキング（サーバー側で検算）'],
+  eg='実例：<a href="/works/draft-party/">ドラフト会議ごっこ</a>、<a href="/works/negaeri-shogi/">寝返り将棋</a>、<a href="/works/shindananime/">ガチアニメ診断</a>',
+  rows=[('ブラウザゲーム・<wbr>Web アプリ','2D・3D のゲーム、オンライン対戦、診断など','10万円')]),
+ dict(icon='wrench',h='小さなツール',p='計算機のように目的がひとつのツールを制作します。ブラウザで動くので、サイトに置いたりリンクで配ったりできます。',
+  li=['計算機、シミュレーター','入力した数字をどこにも送らない作り','スマホでの使いやすさ'],
+  eg='実例：<a href="/calc/">ガチャや抽選の計算機</a>',
+  rows=[('小さなツール','計算機、シミュレーターなど','1万円')]),
+ dict(icon='browser',h='Web サイト',p='会社やお店、サービスの紹介サイトを制作します。検索で見つけてもらうための設定まで行います。',
   li=['デザインからコーディングまで','検索向けの設定（構造化データ、サイトマップ、多言語）','表示の速さと、スマホでの見やすさ','公開後の更新'],
-  eg='実例：このサイト（日本語と英語、160 ページ以上）',prices=[('料金の目安','1ページ 5万円','から')]),
- dict(icon='arrows-clockwise',h='自動化・データ収集の仕組みづくり',p='手作業で繰り返されている調べものや集計、通知を、自動で動く仕組みにします。',
+  eg='実例：このサイト（日本語と英語、160 ページ以上）',
+  rows=[('Web サイト','会社やお店、サービスの紹介サイトなど（1ページあたり）','5万円')]),
+ dict(icon='arrows-clockwise',h='自動化・データ収集',p='手作業で繰り返されている調べものや集計、通知を、自動で動く仕組みにします。',
   li=['Web の情報の巡回と整理','条件に合ったときの通知','定期実行とエラーの監視','ビルドや公開作業の自動化（GitHub Actions）'],
-  eg='実例：<a href="/works/torecadash/">トレカダッシュ</a>の情報収集と通知、<a href="/notes/asc-api-review-submit/">App Store への提出の自動化</a>',prices=[('料金の目安','5万円','から')]),
+  eg='実例：<a href="/works/torecadash/">トレカダッシュ</a>の情報収集と通知、<a href="/notes/asc-api-review-submit/">App Store への提出の自動化</a>',
+  rows=[('自動化・<wbr>データ収集','情報の巡回と整理、通知、定期実行など','3万円')]),
 ]
-def svc_cards(items,full=True):
+def price_list(items,en=False):
+    """料金の目安の表。1 行に 1 つ、右端に金額をそろえる"""
     out=[]
     for x in items:
-        body=f'<p>{x["p"]}</p>'
-        if full: body+='<ul>'+''.join(f'<li>{l}</li>' for l in x['li'])+f'</ul><p class="eg">{x["eg"]}</p>'
-        out.append(f'      <li class="svc">{ico(x["icon"])}<h3>{x["h"]}</h3>{body}<div class="prices">'+''.join(f'<div class="price"><span>{a}</span><b>{b}</b><i>{c}</i></div>' for a,b,c in x["prices"])+'</div></li>')
-    return '<ul class="svc-grid">\n'+'\n'.join(out)+'\n    </ul>'
+        for name,eg,amt in x['rows']:
+            price=f'<i>from</i><b>{amt}</b>' if en else f'<b>{amt}</b><i>から</i>'
+            out.append(f'      <li><div><h3>{name}</h3><p>{eg}</p></div><p class="amt">{price}</p></li>')
+    return '<ul class="price-list">\n'+'\n'.join(out)+'\n    </ul>'
+def svc_rows(items):
+    """くわしい内容。左に名前、右に説明・できること・実例"""
+    out=[]
+    for x in items:
+        out.append(f'      <section class="svc-row"><h3>{ico(x["icon"])}{x["h"]}</h3><div><p>{x["p"]}</p><ul>'+''.join(f'<li>{l}</li>' for l in x['li'])+f'</ul><p class="eg">{x["eg"]}</p></div></section>')
+    return '<div class="svc-rows">\n'+'\n'.join(out)+'\n    </div>'
 FLOW_JA=[('ご相談','作りたいものとご希望の時期、ご予算をメールでお知らせください。決まっていないことがあっても問題ありません。'),
  ('お見積もり','内容をうかがったうえで、制作の範囲と金額、進め方をご提案します。'),
  ('制作','途中で動くものをご確認いただきながら進めます。気になる点はその都度修正します。'),
@@ -131,8 +148,8 @@ home_main=f'''
   </div></section>
 
   <section class="block" id="services"><div class="wide">
-    <div class="sec-head"><div><h2>できること</h2><p>料金は目安です。内容をうかがったうえでお見積もりします。</p></div><a class="more-link" href="/services/">くわしく見る</a></div>
-    {svc_cards(SVC_JA,full=False)}
+    <div class="sec-head"><div><h2>できることと料金の目安</h2><p>金額は目安です。内容をうかがったうえでお見積もりします。ご相談とお見積もりは無料です。</p></div><a class="more-link" href="/services/">くわしく見る</a></div>
+    {price_list(SVC_JA)}
   </div></section>
 
   <section class="block tint" id="works-teaser"><div class="wide">
@@ -195,17 +212,25 @@ svc_main=f'''  <div class="wide">
     <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><span aria-current="page">Services</span></nav>
     <header class="page-head">
       <h1>できること</h1>
-      <p class="lead">iPhone アプリ、ブラウザゲーム、Web サイト、自動化の仕組みを制作します。料金は目安で、内容をうかがったうえでお見積もりします。</p>
+      <p class="lead">iPhone アプリ、ブラウザゲーム、ツール、Web サイト、自動化の仕組みを制作します。</p>
     </header>
-    {svc_cards(SVC_JA)}
+    <section id="price">
+      <div class="sec-head"><div><h2>料金の目安</h2><p>金額は目安です。内容をうかがったうえでお見積もりします。ご相談とお見積もりは無料です。</p></div></div>
+      {price_list(SVC_JA)}
+    </section>
   </div>
 
-  <section class="block" id="flow"><div class="wide">
+  <section class="block" id="detail"><div class="wide">
+    <div class="sec-head"><div><h2>くわしい内容</h2></div></div>
+    {svc_rows(SVC_JA)}
+  </div></section>
+
+  <section class="block tint" id="flow"><div class="wide">
     <div class="sec-head"><div><h2>進め方</h2></div></div>
     {flow(FLOW_JA)}
   </div></section>
 
-  <section class="block tint" id="featured"><div class="wide">
+  <section class="block" id="featured"><div class="wide">
     <div class="sec-head"><div><h2>代表作</h2><p>企画から公開、公開後の運用まで担当したアプリです。</p></div><a class="more-link" href="/works/">作ったものをすべて見る</a></div>
     {CASES_JA}
   </div></section>
@@ -218,7 +243,7 @@ svc_main=f'''  <div class="wide">
   <div class="wide">
     {cta_band('作りたいものをお聞かせください','まだ形になっていない段階でも問題ありません。メールでご相談を受け付けています。','相談する','/contact/')}
   </div>'''
-write('/services/index.html',shell('/about/index.html','Services：アプリ・ゲーム・Web サイトの制作と料金の目安 — Koshin Studio','Koshin Studio ができること。iPhone アプリの開発（5万円から）、ブラウザゲーム・Web アプリの制作（10万円から。計算機などの小さなツールは5,000円から）、Web サイトの制作（1ページ5万円から）、自動化・データ収集の仕組みづくり（5万円から）。進め方とよくある質問。','biz',svc_main))
+write('/services/index.html',shell('/about/index.html','Services：アプリ・ゲーム・Web サイトの制作と料金の目安 — Koshin Studio','Koshin Studio ができること。料金の目安：iPhone アプリ 10万円から、ブラウザゲーム・Web アプリ 10万円から、計算機などの小さなツール 1万円から、Web サイト 1ページ5万円から、自動化・データ収集 3万円から。ご相談とお見積もりは無料です。進め方とよくある質問。','biz',svc_main))
 
 # ---------- Contact ----------
 contact_main=f'''  <div class="wide">
@@ -248,18 +273,26 @@ write('/contact/index.html',shell('/about/index.html','お問い合わせ — Ko
 
 # ---------- 英語 ----------
 SVC_EN=[
- dict(icon='device-mobile',h='iPhone app development',p='From the idea to App Store review and updates after launch.',
+ dict(icon='device-mobile',h='iPhone apps',p='From the idea to App Store review and updates after launch.',
   li=['SwiftUI and SpriteKit','Purchases and ads inside the app','Leaderboards, online play, user posts','Localization and App Store listings'],
-  eg='Examples: <a href="/en/works/danmaku-maker/">Danmaku Maker</a>, <a href="/en/works/nazotterun/">Nazotte Run</a>, <a href="/en/works/zentei/">1+1=4: Make the Rule</a>',prices=[('Simple apps','¥50,000','and up'),('With purchases, leaderboards or online play','¥300,000','and up')]),
- dict(icon='game-controller',h='Browser games and web apps',p='Games, quizzes and tools that run without an install, on phones too.',
-  li=['2D and 3D games (Canvas, three.js)','Online matches and multiplayer','Leaderboards checked on the server','Quizzes, calculators and other tools'],
-  eg='Examples: <a href="/en/works/draft-party/">Draft Party</a>, <a href="/en/works/negaeri-shogi/">Negaeri Shogi</a>, <a href="/en/calc/">calculators</a>',prices=[('Small tools such as calculators','¥5,000','and up'),('Games and web apps','¥100,000','and up')]),
+  eg='Examples: <a href="/en/works/danmaku-maker/">Danmaku Maker</a>, <a href="/en/works/nazotterun/">Nazotte Run</a>, <a href="/en/works/zentei/">1+1=4: Make the Rule</a>',
+  rows=[('iPhone app, simple','Apps with only a few screens','¥100,000'),('iPhone app with more features','Purchases in the app, leaderboards, online play, user posts','¥300,000')]),
+ dict(icon='game-controller',h='Browser games and web apps',p='Games and web apps that run without an install, on phones too.',
+  li=['2D and 3D games (Canvas, three.js)','Online matches and multiplayer','Leaderboards checked on the server'],
+  eg='Examples: <a href="/en/works/draft-party/">Draft Party</a>, <a href="/en/works/negaeri-shogi/">Negaeri Shogi</a>, <a href="/en/works/shindananime/">Anime Type Quiz</a>',
+  rows=[('Browser game or web app','2D and 3D games, online matches, quizzes','¥100,000')]),
+ dict(icon='wrench',h='Small tools',p='Tools that do one job, like a calculator. They run in the browser, so you can put them on a site or share a link.',
+  li=['Calculators and simulators','Built so the numbers you enter are not sent anywhere','Easy to use on a phone'],
+  eg='Examples: <a href="/en/calc/">gacha and lottery calculators</a>',
+  rows=[('Small tool','Calculators, simulators','¥10,000')]),
  dict(icon='browser',h='Websites',p='Sites for a company, a shop or a product, including the setup that helps search engines find them.',
   li=['Design through code','Structured data, sitemaps, multiple languages','Fast pages that read well on phones','Updates after launch'],
-  eg='Example: this site, in Japanese and English, over 160 pages',prices=[('From','¥50,000 per page','and up')]),
+  eg='Example: this site, in Japanese and English, over 160 pages',
+  rows=[('Website','Sites for a company, a shop or a product (price per page)','¥50,000')]),
  dict(icon='arrows-clockwise',h='Automation and data collection',p='Turning repeated lookups, reports and alerts into something that runs by itself.',
   li=['Crawling and organizing web data','Alerts when a condition is met','Scheduled jobs and error monitoring','Automated builds and releases (GitHub Actions)'],
-  eg='Examples: data collection and alerts for <a href="/en/works/torecadash/">Toreca Dash</a>',prices=[('From','¥50,000','and up')]),
+  eg='Examples: data collection and alerts for <a href="/en/works/torecadash/">Toreca Dash</a>',
+  rows=[('Automation and data collection','Crawling, alerts, scheduled jobs','¥30,000')]),
 ]
 FLOW_EN=[('Tell me what you need','Email what you want to build, when you need it and your budget. It is fine if some of it is undecided.'),
  ('Estimate','After hearing the details I send the scope, the price and how the work will go.'),
@@ -287,17 +320,25 @@ en_svc=f'''  <div class="wide">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Koshin Studio</a><i aria-hidden="true">›</i><span aria-current="page">Services</span></nav>
     <header class="page-head">
       <h1>Services</h1>
-      <p class="lead">I build iPhone apps, browser games, websites and automation. Prices are starting points in Japanese yen. I send an estimate after hearing the details.</p>
+      <p class="lead">I build iPhone apps, browser games, tools, websites and automation.</p>
     </header>
-    {svc_cards(SVC_EN)}
+    <section id="price">
+      <div class="sec-head"><div><h2>Starting prices</h2><p>Prices are starting points in Japanese yen. I send an estimate after hearing the details. Estimates are free.</p></div></div>
+      {price_list(SVC_EN,en=True)}
+    </section>
   </div>
 
-  <section class="block" id="flow"><div class="wide">
+  <section class="block" id="detail"><div class="wide">
+    <div class="sec-head"><div><h2>What is included</h2></div></div>
+    {svc_rows(SVC_EN)}
+  </div></section>
+
+  <section class="block tint" id="flow"><div class="wide">
     <div class="sec-head"><div><h2>How it works</h2></div></div>
     {flow(FLOW_EN)}
   </div></section>
 
-  <section class="block tint" id="featured"><div class="wide">
+  <section class="block" id="featured"><div class="wide">
     <div class="sec-head"><div><h2>Selected work</h2><p>Apps taken from the idea through launch and the updates after it.</p></div><a class="more-link" href="/en/works/">See all works</a></div>
     {CASES_EN}
   </div></section>
@@ -310,7 +351,7 @@ en_svc=f'''  <div class="wide">
   <div class="wide">
     {cta_band('Tell me what you want to build','It is fine if the idea is still rough. I take inquiries by email.','Get in touch','/en/contact/')}
   </div>'''
-write('/en/services/index.html',shell('/en/about/index.html','Services: apps, games and websites, with prices | Koshin Studio','What Koshin Studio builds: iPhone apps (from ¥50,000), browser games and web apps (from ¥100,000, small tools from ¥5,000), websites (from ¥50,000 per page) and automation (from ¥50,000). How the work goes, selected work and FAQ.','biz',en_svc,en=True))
+write('/en/services/index.html',shell('/en/about/index.html','Services: apps, games and websites, with prices | Koshin Studio','What Koshin Studio builds: iPhone apps (from ¥100,000), browser games and web apps (from ¥100,000), small tools (from ¥10,000), websites (from ¥50,000 per page) and automation (from ¥30,000). Estimates are free. How the work goes, selected work and FAQ.','biz',en_svc,en=True))
 en_contact=f'''  <div class="wide">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Koshin Studio</a><i aria-hidden="true">›</i><span aria-current="page">Contact</span></nav>
     <header class="page-head">
