@@ -523,3 +523,25 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   update();
 })();
+
+/* 表紙のプレイ映像：読み込みが終わってから、画面に入っている間だけ動かす。
+   動きを減らす設定・通信の節約・再生を断られたとき（省電力など）は、止め絵のまま */
+(function () {
+  var vids = [].slice.call(document.querySelectorAll('.hero-reel video'));
+  if (!vids.length || !('IntersectionObserver' in window)) return;
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var save = navigator.connection && navigator.connection.saveData;
+  if (calm || save) return;
+  function start() {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        else v.pause();
+      });
+    }, { threshold: 0.15 });
+    vids.forEach(function (v) { io.observe(v); });
+  }
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+})();
+

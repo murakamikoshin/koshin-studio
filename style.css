@@ -1048,3 +1048,34 @@ body.biz .faq{max-width:none}
 :lang(ja) .home-hero h1{word-break:normal;overflow-wrap:normal}
 /* 何かがはみ出しても、ページ全体が横に広がらない（スマホで縮小できてしまうのを防ぐ） */
 html,body{overflow-x:clip}
+
+/* 表紙の最初の画面：プレイ映像を 3 本、同じ大きさで段違いに並べる（1 作品だけのサイトに見えないように） */
+.hero-reel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-300);align-items:start;padding-bottom:var(--s-700)}
+.hero-reel figure{margin:0}
+.hero-reel figure:nth-child(2){transform:translateY(var(--s-400))}
+.hero-reel figure:nth-child(3){transform:translateY(var(--s-700))}
+.hero-reel figure>a{display:block;border-radius:var(--r-2xl);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-2);background:var(--surface-3);
+  transition:transform var(--t-move) var(--ease)}
+.hero-reel figure>a:hover{transform:translateY(calc(var(--s-50) * -1))}
+.hero-reel video{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover}
+.hero-reel figcaption{margin-top:var(--s-100)}
+.hero-reel figcaption a,.hero-reel figcaption span{display:block}
+.hero-reel figcaption span{margin-top:var(--s-25)}
+.hero-reel figcaption a{font-size:14px;line-height:20px;font-weight:600;color:var(--text);text-decoration:none}
+.hero-reel figcaption a:hover{color:var(--blue)}
+.hero-reel figcaption span{font-size:12px;line-height:16px;font-weight:500;color:var(--dim)}
+@media(max-width:900px){
+  /* スマホ：見出し → 映像 → 押す所 → 説明 の順。押す所を最初の画面に残す */
+  .home-hero .hero-text{display:contents}
+  .home-hero h1{order:0}.home-hero .hero-reel{order:1}.home-hero .lp-cta{order:2;margin:0}.home-hero .lp-proof{order:3;margin:0}.home-hero .lead{order:4;margin:0}
+  .home-hero{gap:var(--s-300)}
+  .hero-reel{gap:var(--s-100);padding-bottom:var(--s-300)}
+  .hero-reel figure:nth-child(2){transform:translateY(var(--s-100))}
+  .hero-reel figure:nth-child(3){transform:translateY(var(--s-300))}
+  .hero-reel figure>a{border-radius:var(--r-xl)}
+  .hero-reel figcaption a{font-size:12px;line-height:16px}
+  .hero-reel figcaption span{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.hero-reel figure>a{transition:none}.hero-reel figure>a:hover{transform:none}}
+.hero-reel figcaption wbr{display:none}
+@media(max-width:359px){.home-hero h1{font-size:30px}}

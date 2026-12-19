@@ -14,6 +14,11 @@ N_GAMES=sum(1 for w in _w if w.get('kind')=='game' and w.get('play'))
 def pic(src,w,h,alt,eager=False):
     return f'<picture><source srcset="{src}.webp" type="image/webp"><img src="{src}.jpg" alt="{alt}" width="{w}" height="{h}"'+(' fetchpriority="high"' if eager else ' loading="lazy"')+' decoding="async"></picture>'
 def ico(n): return f'<svg class="ico" data-ico="{n}"></svg>'
+def reel(key,href,name,kind,alt):
+    """表紙の最初の画面に並べる、プレイ映像 1 本。動かすのは motion.js（動きを減らす設定や通信の節約では止め絵のまま）"""
+    return (f'<figure><a href="{href}" tabindex="-1" aria-hidden="true"><video muted loop playsinline preload="none" width="360" height="540" poster="/assets/hero/hero-{key}.jpg" aria-label="{alt}">'
+            f'<source src="/assets/hero/hero-{key}.mp4" type="video/mp4"></video></a>'
+            f'<figcaption><a href="{href}">{name}</a><span>{kind}</span></figcaption></figure>')
 def shell(donor,title,desc,body_cls,main,en=False):
     s=open(R+donor).read()
     head=s[:s.index('<body')]
@@ -132,13 +137,11 @@ home_main=f'''
         <div class="lp-cta"><a class="btn" href="/contact/">相談する</a><a class="btn ghost" href="/works/">作ったものを見る</a></div>
         <p class="lp-proof">{ico('seal-check')}アプリ {N_APPS} 本、ブラウザゲーム {N_GAMES} 本を公開中</p>
       </div>
-      <figure class="hero-fig">
-        <div class="hero-shots">
-          <div class="wide-shot">{pic('/assets/nazotterun-wide',1200,675,'鉛筆で描いた線の上を棒人間が走る、なぞってランのキービジュアル',True)}</div>
-          <div class="phone-shot">{pic('/assets/shots/danmaku-ja-play_hell',560,1214,'弾幕メーカーのプレイ画面')}</div>
-        </div>
-        <figcaption>制作したアプリ：<a href="/works/nazotterun/">なぞってラン</a>（左）、<a href="/works/danmaku-maker/">弾幕メーカー</a>（右）</figcaption>
-      </figure>
+      <div class="hero-reel" aria-label="制作したゲームのプレイ映像">
+        {reel('ld','/works/nazotterun/','なぞってラン','iPhone アプリ','描いた線の上を棒人間が自転車で走る、なぞってランのプレイ映像')}
+        {reel('dm','/works/danmaku-maker/','弾幕メーカー','iPhone アプリ','色とりどりの弾の間を自機がすり抜ける、弾幕メーカーのプレイ映像')}
+        {reel('su','/works/sushitsumu/','すし積む','ブラウザゲーム','落とした寿司が重なって合体する、すし積むのプレイ映像')}
+      </div>
     </section>
   </div>
 
@@ -188,7 +191,6 @@ head=re.sub(r'<meta name="description" content="[^"]*">',f'<meta name="descripti
 head=re.sub(r'<meta property="og:title" content="[^"]*">',f'<meta property="og:title" content="{T}">',head)
 head=re.sub(r'<meta property="og:description" content="[^"]*">',f'<meta property="og:description" content="{D}">',head)
 head=re.sub(r'<link rel="preload" as="image"[^>]*>\n?','',head)
-head=head.replace('</head>','<link rel="preload" as="image" href="/assets/nazotterun-wide.webp" type="image/webp">\n</head>')
 write('/index.html',head+f'''<body class="home biz">
 <header class="site"><div class="wrap">
   <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg" alt="" width="28" height="28">Koshin Studio</a>
