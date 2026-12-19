@@ -1303,7 +1303,7 @@ URL: https://koshinstudio.com/notes/danmaku-patterns/
 
 ## 弾幕は「発射台」と、4 つの数でできている
 
-  弾幕メーカーでは、弾を撃つ場所を発射台と呼び、1 ステージに最大 8 個まで置けます。発射台ごとに決めるのは、ほぼ次の 4 つです。
+  弾幕メーカーでは、弾を撃つ場所を発射台と呼び、1 ステージに最大 16 個まで置けます。発射台ごとに決めるのは、ほぼ次の 4 つです。
 
     記号 | 意味 | 単位
 
@@ -10101,6 +10101,8 @@ URL: https://koshinstudio.com/works/draft-party/
 
     ドラフトの出来は「ドラフトスコア」（CPU球団の平均が50点）になり、世界ランキング (https://koshinstudio.com/draft/ranking)（今日・今週・歴代）に載ります。12球団・6巡の標準設定の部屋が対象で、人間が2人以上の「みんなで」と、ひとり遊びの「ひとり」は別の表です。結果は画像つきのカードで、Xに共有できます。
 
+    スカウトモードで育てて入団した選手は、能力の合計と特殊能力、将来性からサーバーが計算する「育てた選手」のランキングにも載ります。
+
 ## 友達と、知らない人と
 
 - 友達部屋：6文字の合言葉かURLで入ります。球団数・巡目数・制限時間・入団拒否・モードはホストが自由に決め、「開始」を押すまで始まりません。公開すると、募集中の部屋の一覧に載って、知らない人も入ってきます。ホストは、困った人を退室させることもできます。
@@ -10453,13 +10455,19 @@ URL: https://koshinstudio.com/about/
         Web Audio実務
         音も合成して鳴らす
 
+        three.js実務
+        3D のゲーム。Tube Drift のトンネル
+
+        SwiftUI / SpriteKit実務
+        iOS のゲーム。弾幕メーカーの画面とプレイ画面
+
 ## サイト
 
-        GSAP / ScrollTrigger主力
-        立ち上がりとスクロール連動
+        CSS の変数（デザイントークン）主力
+        文字・余白・角丸・動きを、決めた値からだけ取る
 
-        Lenis実務
-        滑らかなスクロール
+        GSAP / ScrollTrigger実務
+        数字を数え上げる動き（使う頁だけに配る）
 
         SVG主力
         ロゴの字も自分で起こす
@@ -14369,6 +14377,8 @@ The negotiation results reveal who signs and who refuses. Share the result as an
 
     Your draft becomes a Draft Score (the CPU teams’ average is 50) and enters the world ranking (https://koshinstudio.com/draft/ranking) (today, this week, all time). Rooms with the standard settings (12 teams, 6 rounds) count; “multiplayer” (two or more humans) and “solo” are separate boards. You can share the result on X as an image card.
 
+    Players you raised in scout mode and who signed also appear on the “raised players” board, scored on the server from their total ability, special skills and potential.
+
 ## With friends, or with strangers
 
 - Friends room: enter with a 6-character room code or a link. The host freely chooses the number of teams, rounds, time limit, refusals and mode, and nothing starts until the host presses Start. A public room is listed so strangers can join. The host can also remove anyone who causes trouble.
@@ -15340,7 +15350,7 @@ Development log of Danmaku Maker / November 2026
 
 ## A pattern is an emitter and four numbers
 
-  In Danmaku Maker the thing that fires is an emitter; a stage can have up to 8. Each emitter mainly sets four numbers:
+  In Danmaku Maker the thing that fires is an emitter; a stage can have up to 16. Each emitter mainly sets four numbers:
 
     Symbol | Meaning | Unit
 

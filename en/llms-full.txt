@@ -755,6 +755,8 @@ The negotiation results reveal who signs and who refuses. Share the result as an
 
     Your draft becomes a Draft Score (the CPU teams’ average is 50) and enters the world ranking (https://koshinstudio.com/draft/ranking) (today, this week, all time). Rooms with the standard settings (12 teams, 6 rounds) count; “multiplayer” (two or more humans) and “solo” are separate boards. You can share the result on X as an image card.
 
+    Players you raised in scout mode and who signed also appear on the “raised players” board, scored on the server from their total ability, special skills and potential.
+
 ## With friends, or with strangers
 
 - Friends room: enter with a 6-character room code or a link. The host freely chooses the number of teams, rounds, time limit, refusals and mode, and nothing starts until the host presses Start. A public room is listed so strangers can join. The host can also remove anyone who causes trouble.
@@ -1785,7 +1787,7 @@ Development log of Danmaku Maker / November 2026
 
 ## A pattern is an emitter and four numbers
 
-  In Danmaku Maker the thing that fires is an emitter; a stage can have up to 8. Each emitter mainly sets four numbers:
+  In Danmaku Maker the thing that fires is an emitter; a stage can have up to 16. Each emitter mainly sets four numbers:
 
     Symbol | Meaning | Unit
 

@@ -46,7 +46,8 @@
     "html": [
      "<p>ドラフトが終わると、指名された選手が<strong>どんな人生を歩んだか</strong>を読めます。1年目から活躍、二軍からの這い上がり、移籍、戦力外からの復活、海外挑戦、そして引退まで。各球団の目玉選手から順に見られて、全員分も開けます。見つけた出来事と結末は「人生図鑑」に溜まっていきます。</p>",
      "<p>メジャー志望の選手は入団を断ることがあり、交渉の発表の前に<strong>「前兆」</strong>が出ることがあります。前兆が出ても入団することもあります。</p>",
-     "<p>ドラフトの出来は「<strong>ドラフトスコア</strong>」（CPU球団の平均が50点）になり、<a href=\"/draft/ranking\">世界ランキング</a>（今日・今週・歴代）に載ります。12球団・6巡の標準設定の部屋が対象で、人間が2人以上の「みんなで」と、ひとり遊びの「ひとり」は別の表です。結果は画像つきのカードで、Xに共有できます。</p>"
+     "<p>ドラフトの出来は「<strong>ドラフトスコア</strong>」（CPU球団の平均が50点）になり、<a href=\"/draft/ranking\">世界ランキング</a>（今日・今週・歴代）に載ります。12球団・6巡の標準設定の部屋が対象で、人間が2人以上の「みんなで」と、ひとり遊びの「ひとり」は別の表です。結果は画像つきのカードで、Xに共有できます。</p>",
+     "<p>スカウトモードで育てて入団した選手は、能力の合計と特殊能力、将来性からサーバーが計算する「育てた選手」のランキングにも載ります。</p>"
     ]
    },
    {
@@ -195,7 +196,8 @@
     "html": [
      "<p>When the draft ends you can read <strong>how each drafted player’s life turned out</strong>: a breakout rookie year, a climb up from the minors, a trade, a comeback after being released, a move overseas, and finally retirement. You see each team’s headline pick first, and can open everyone’s. The events and endings you find collect in a “career log”.</p>",
      "<p>Players eyeing the majors may refuse to sign, and an <strong>“omen”</strong> can appear before the result is announced：though sometimes they sign anyway.</p>",
-     "<p>Your draft becomes a <strong>Draft Score</strong> (the CPU teams’ average is 50) and enters the <a href=\"/draft/ranking\">world ranking</a> (today, this week, all time). Rooms with the standard settings (12 teams, 6 rounds) count; “multiplayer” (two or more humans) and “solo” are separate boards. You can share the result on X as an image card.</p>"
+     "<p>Your draft becomes a <strong>Draft Score</strong> (the CPU teams’ average is 50) and enters the <a href=\"/draft/ranking\">world ranking</a> (today, this week, all time). Rooms with the standard settings (12 teams, 6 rounds) count; “multiplayer” (two or more humans) and “solo” are separate boards. You can share the result on X as an image card.</p>",
+     "<p>Players you raised in scout mode and who signed also appear on the “raised players” board, scored on the server from their total ability, special skills and potential.</p>"
     ]
    },
    {

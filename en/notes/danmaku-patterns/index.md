@@ -18,7 +18,7 @@ Development log of Danmaku Maker / November 2026
 
 ## A pattern is an emitter and four numbers
 
-  In Danmaku Maker the thing that fires is an emitter; a stage can have up to 8. Each emitter mainly sets four numbers:
+  In Danmaku Maker the thing that fires is an emitter; a stage can have up to 16. Each emitter mainly sets four numbers:
 
     Symbol | Meaning | Unit
 
