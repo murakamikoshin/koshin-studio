@@ -113,7 +113,7 @@ home_main=f'''
       <div class="hero-text">
         <p class="lead">Koshin Studio は iPhone アプリ、ブラウザゲーム、Web サイトを制作しています。このサイトで公開しているアプリやゲームが、そのまま制作実績です。</p>
         <div class="lp-cta"><a class="btn" href="/contact/">相談する</a><a class="btn ghost" href="/works/">作ったものを見る</a></div>
-        <p class="lp-proof">{ico('seal-check')}iPhone アプリ {N_APPS} 本、ブラウザゲーム {N_GAMES} 本を公開中</p>
+        <p class="lp-proof">{ico('seal-check')}アプリ {N_APPS} 本、ブラウザゲーム {N_GAMES} 本を公開中</p>
       </div>
       <div class="hero-shots">
         <div class="wide-shot">{pic('/assets/nazotterun-wide',1200,675,'鉛筆で描いた線の上を棒人間が走る、なぞってランのキービジュアル',True)}</div>
