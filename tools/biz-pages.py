@@ -303,7 +303,7 @@ en_svc=f'''  <div class="wide">
   <div class="wide">
     {cta_band('Tell me what you want to build','It is fine if the idea is still rough. I take inquiries by email.','Get in touch','/en/contact/')}
   </div>'''
-write('/en/services/index.html',shell('/en/about/index.html','Services: apps, browser games and websites, with starting prices | Koshin Studio','What Koshin Studio builds: iPhone apps (from ¥300,000), browser games and web apps (from ¥100,000), websites (from ¥50,000 per page) and automation (from ¥50,000). How the work goes, selected work and FAQ.','biz',en_svc,en=True))
+write('/en/services/index.html',shell('/en/about/index.html','Services: apps, games and websites, with prices | Koshin Studio','What Koshin Studio builds: iPhone apps (from ¥300,000), browser games and web apps (from ¥100,000), websites (from ¥50,000 per page) and automation (from ¥50,000). How the work goes, selected work and FAQ.','biz',en_svc,en=True))
 en_contact=f'''  <div class="wide">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Koshin Studio</a><i aria-hidden="true">›</i><span aria-current="page">Contact</span></nav>
     <header class="page-head">
