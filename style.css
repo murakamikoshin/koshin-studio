@@ -972,3 +972,8 @@ body.biz .faq{max-width:none}
 .link-row .btn{margin:0}
 
 .home-hero h1 span{white-space:nowrap}
+
+.hero-fig{margin:0}
+.hero-fig figcaption{margin-top:var(--s-200);font-size:12px;line-height:16px;font-weight:500;color:var(--dim)}
+.hero-fig figcaption a{color:var(--muted)}
+.hero-fig figcaption a:hover{color:var(--blue)}

@@ -115,10 +115,13 @@ home_main=f'''
         <div class="lp-cta"><a class="btn" href="/contact/">相談する</a><a class="btn ghost" href="/works/">作ったものを見る</a></div>
         <p class="lp-proof">{ico('seal-check')}アプリ {N_APPS} 本、ブラウザゲーム {N_GAMES} 本を公開中</p>
       </div>
-      <div class="hero-shots">
-        <div class="wide-shot">{pic('/assets/nazotterun-wide',1200,675,'鉛筆で描いた線の上を棒人間が走る、なぞってランのキービジュアル',True)}</div>
-        <div class="phone-shot">{pic('/assets/shots/danmaku-ja-play_hell',560,1214,'弾幕メーカーのプレイ画面')}</div>
-      </div>
+      <figure class="hero-fig">
+        <div class="hero-shots">
+          <div class="wide-shot">{pic('/assets/nazotterun-wide',1200,675,'鉛筆で描いた線の上を棒人間が走る、なぞってランのキービジュアル',True)}</div>
+          <div class="phone-shot">{pic('/assets/shots/danmaku-ja-play_hell',560,1214,'弾幕メーカーのプレイ画面')}</div>
+        </div>
+        <figcaption>制作したアプリ：<a href="/works/nazotterun/">なぞってラン</a>（左）、<a href="/works/danmaku-maker/">弾幕メーカー</a>（右）</figcaption>
+      </figure>
     </section>
   </div>
 
