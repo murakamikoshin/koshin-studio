@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日本語の見出しを文節で折り返す：BudouX のモデルでビルド時に wbr を入れたら、span で区切った見出しだけ折り返せなくなった — Koshin Studio</title>
+<meta name="description" content="日本語の見出しが「お／聞かせください」のように変な所で改行されないよう、BudouX の日本語モデルで文節の切れ目を判定し、ビルドのときに wbr を入れて word-break:keep-all で折り返すようにした。仕組みのコードと、span で句を区切ったトップの見出しだけが切れ目を失ってはみ出した原因・直し方、作品名を割らない工夫を、測った数字つきで書きます。">
+<meta property="og:title" content="日本語の見出しを文節で折り返す：BudouX のモデルでビルド時に wbr を入れたら、span で区切った見出しだけ折り返せなくなった">
+<meta property="og:description" content="BudouX の日本語モデルで文節を判定し、ビルドのときに wbr を入れて keep-all で折り返す。span の境目に切れ目が入らずにはみ出した不具合の原因と直し方。">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="/style.css?v=36a572ea">
+<meta name="google-adsense-account" content="ca-pub-3863314847163872">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
+<link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://koshinstudio.com/notes/budoux-wbr-headings/">
+<meta property="og:url" content="https://koshinstudio.com/notes/budoux-wbr-headings/">
+<meta property="og:site_name" content="Koshin Studio">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Koshin Studio — Notes" href="https://koshinstudio.com/feed.xml">
+<link rel="alternate" type="text/markdown" href="https://koshinstudio.com/notes/budoux-wbr-headings/index.md">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"日本語の見出しを文節で折り返す：BudouX のモデルでビルド時に wbr を入れたら、span で区切った見出しだけ折り返せなくなった","url":"https://koshinstudio.com/notes/budoux-wbr-headings/","description":"BudouX の日本語モデル（1,619 項目の JSON）で文節の切れ目を判定し、ビルドのときに wbr を入れて keep-all で折り返す。94 ページ・3,922 個。文字の固まりごとに判定していたため span の境目に切れ目が入らず、トップの見出しが 343px の幅で 551px まで伸びた原因と、印を開始タグの手前に出す直し方、作品名を割らない後始末のコード。","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"ja","image":"https://koshinstudio.com/assets/og/og_notes_budoux-wbr-headings.jpg","author":{"@id":"https://koshinstudio.com#koshin"},"publisher":{"@id":"https://koshinstudio.com#studio"},"mainEntityOfPage":"https://koshinstudio.com/notes/budoux-wbr-headings/"},{"@type":"Person","@id":"https://koshinstudio.com#koshin","name":"Koshin","jobTitle":"Webエンジニア・アプリエンジニア","url":"https://koshinstudio.com/about/","worksFor":{"@id":"https://koshinstudio.com#studio"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Koshin Studio","item":"https://koshinstudio.com/"},{"@type":"ListItem","position":2,"name":"Notes","item":"https://koshinstudio.com/notes/"},{"@type":"ListItem","position":3,"name":"日本語の見出しを文節で折り返す：BudouX のモデルでビルド時に wbr を入れたら、span で区切った見出しだけ折り返せなくなった","item":"https://koshinstudio.com/notes/budoux-wbr-headings/"}]}]}</script>
+<meta property="og:image" content="https://koshinstudio.com/assets/og/og_notes_budoux-wbr-headings.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+</head>
+<body class="article">
+<canvas id="motes"></canvas>
+
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site"><div class="wrap">
+  <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
+  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/services/" style="--i:1">Services</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/about/" style="--i:3">About</a><a href="/contact/" class="nav-cta" style="--i:4">Contact</a></nav>
+</div></header>
+
+<main id="main"><div class="wrap">
+  <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/notes/">Notes</a><i aria-hidden="true">›</i><span aria-current="page">日本語の見出しを文節で折り返す：BudouX のモデルでビルド時に wbr を入れたら、span で区切った見出しだけ折り返せなくなった</span></nav>
+  <h1>日本語の<wbr class="bx">見出しを<wbr class="bx">文節で<wbr class="bx">折り返す：BudouX の<wbr class="bx">モデルで<wbr class="bx">ビルド時に wbr を<wbr class="bx">入れたら、<wbr class="bx">span で<wbr class="bx">区切った<wbr class="bx">見出しだけスマホでは<wbr class="bx">み出した</h1>  <div class="rule"></div><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-12-21</p><!--/byline--><p class="lead">Koshin Studio 開発の<wbr class="bx">記録 ／ 2026年12月</p>
+
+  <p>ブラウザは日本語をどの文字の間でも改行するので、見出しが「作りたいものをお」で切れて次の行が「聞かせください」になる、ということが画面の幅しだいで起きます。このサイトでは 2026 年 12 月に、見出し・リード文・ボタンの文字を<strong>文節の切れ目でだけ</strong>折り返すようにしました。</p>
+  <p>やり方は、Google の BudouX の日本語モデル（JSON）で切れ目を判定し、ビルドのときに HTML へ <code>&lt;wbr&gt;</code> を入れて、CSS は <code>word-break: keep-all</code> にするというものです。ところが入れた直後に、<strong>トップの見出しだけがスマホで 1 行のまま横にはみ出しました</strong>。句ごとに <code>&lt;span&gt;</code> で区切っていた見出しで、その境目に切れ目が 1 つも入っていなかったのが原因です。仕組みと、この不具合の原因と直し方を書きます。</p>
+  <p class="note">この記事は、このサイトのリポジトリの 2026 年 12 月 19 日のコミット <code>9e75ca8</code>（文節での折り返しを入れた）と <code>952b532</code>（はみ出しを直した）のコードから書いています。件数は 2026 年 12 月 21 日に <code>node build.mjs</code> を回した結果を数えたもので、表示の確認は Chromium 158（ヘッドレス）で行いました。iPhone の Safari での動き方は、直したときのコミットとコードの説明に書いてあるものをそのまま載せていて、この記事を書くときに実機では確かめていません。</p>
+<!--toc-->
+  <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">仕組み：切れ目に wbr を入れ、CSS は keep-all にする</a></li><li><a href="#s2">切れ目の判定：BudouX のモデルを読んで点数を足す</a></li><li><a href="#s3">ビルドでの入れ方：全部はがしてから入れ直す</a></li><li><a href="#s4">はみ出した見出し：span の境目に切れ目が入っていなかった</a></li><li><a href="#s5">作品名を割らない・1 文字だけの行を作らない</a></li><li><a href="#s6">同じことをするときに確かめたい 4 つ</a></li></ol></nav>
+<!--/toc-->
+  <h2 class="rv" id="s1">仕組み：切れ目に wbr を<wbr class="bx">入れ、<wbr class="bx">CSS は keep-all に<wbr class="bx">する</h2>
+  <p><code>word-break: keep-all</code> を付けると、日本語の文字と文字の間では改行しなくなります。そのままだと見出しが改行できずにはみ出すので、改行してよい所にだけ <code>&lt;wbr&gt;</code>（ここで改行してもよい、という印）を入れます。ビルド後の見出しはこうなっています。</p>
+  <pre><code>&lt;h2&gt;ほかの&lt;wbr class="bx"&gt;アプリで&lt;wbr class="bx"&gt;使う&lt;wbr class="bx"&gt;ときに&lt;wbr class="bx"&gt;確認したい&lt;wbr class="bx"&gt;5つ&lt;/h2&gt;</code></pre>
+  <pre><code>/* style.css（抜粋） */
+:lang(ja) :is(h1,h2,h3,h4,summary,figcaption,.lead,.btn,.lp-proof,.more-link,.case-kind,.sec-head p,.cta-band p){
+  word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
+:is(h1,h2,h3,.cta-band h2){text-wrap:balance}</code></pre>
+  <p><code>overflow-wrap: anywhere</code> は、1 つの文節だけで幅を超える長い語（英語の長い単語や URL）を受け止めるためのものです。<code>class="bx"</code> を付けているのは、自分で入れた印とビルドが入れた印を見分けるためで、理由は後で書きます。</p>
+  <p>このサイトは静的な HTML を配っているだけなので、切れ目の判定もビルドのときに済ませています。見る人のブラウザでは JavaScript を一切動かさず、<code>&lt;wbr&gt;</code> が入った HTML がそのまま届きます。</p>
+
+  <h2 class="rv" id="s2">切れ目の<wbr class="bx">判定：BudouX の<wbr class="bx">モデルを<wbr class="bx">読んで<wbr class="bx">点数を<wbr class="bx">足す</h2>
+  <p>BudouX（Google、Apache-2.0）は、文字の並びから「ここで切るか」を点数で決める仕組みです。日本語のモデルは 1 つの JSON で、このリポジトリでは <code>data/budoux-ja.json</code> として置いています。大きさは 19,738 バイト、中身は 13 の表（前後 1 文字・2 文字・3 文字の並びごとの点数）で、項目は合わせて 1,619 個でした。</p>
+  <p>判定はこれだけです。文字 <code>i</code> の手前で切るかを、前後 3 文字ずつの並びの点数を足して決めます。足した結果が 0 より大きければ切れ目です。</p>
+  <pre><code>const model = JSON.parse(readFileSync(root + '/data/budoux-ja.json', 'utf8'));
+const total = Object.values(model).flatMap((g) =&gt; Object.values(g)).reduce((a, b) =&gt; a + b, 0);
+const g = (k, key) =&gt; (model[k] &amp;&amp; model[k][key]) || 0;
+
+let s = -total;
+if (i &gt; 2) s += 2 * (g('UW1', c[i - 3]) + g('TW1', c[i - 3] + c[i - 2] + c[i - 1]));
+if (i &gt; 1) s += 2 * (g('UW2', c[i - 2]) + g('BW1', c[i - 2] + c[i - 1]) + g('TW2', c[i - 2] + c[i - 1] + c[i]));
+s += 2 * (g('UW3', c[i - 1]) + g('UW4', c[i]) + g('BW2', c[i - 1] + c[i]));
+if (i + 1 &lt; c.length) s += 2 * (g('UW5', c[i + 1]) + g('BW3', c[i] + c[i + 1]) + g('TW3', c[i - 1] + c[i] + c[i + 1]));
+if (i + 2 &lt; c.length) s += 2 * (g('UW6', c[i + 2]) + g('TW4', c[i] + c[i + 1] + c[i + 2]));</code></pre>
+  <p>BudouX には npm のライブラリもありますが、ここでは同じ計算を 30 行足らずの関数で書いて、モデルの JSON だけを読んでいます。そのうえで、点数が 0 を超えても切らない所を 3 つ足しています。</p>
+  <ul>
+    <li>英数字どうしの間（<code>Web</code> や <code>API</code> の途中）</li>
+    <li>「、」「。」「）」「！」「ー」「…」などの前と、「（」「「」などの後</li>
+    <li>空白の前後（空白はもともと改行できる所なので、重ねて入れない）</li>
+  </ul>
+  <p>実際の見出しで分けると、たとえば「作りたい｜ものを｜お聞かせ｜ください」「弾幕メーカーの｜新しい｜ボス」のようになります。</p>
+
+  <h2 class="rv" id="s3">ビルドでの<wbr class="bx">入れ方：全部はが<wbr class="bx">してから<wbr class="bx">入れ直す</h2>
+  <p>ビルドは同じ HTML を何度も書き換えるので、印を足すだけだと回すたびに増えてしまいます。そこで、ビルドの最初に <code>&lt;wbr class="bx"&gt;</code> を全部はがし、最後に入れ直しています。<code>class="bx"</code> が付いていない、自分で手書きした <code>&lt;wbr&gt;</code> ははがしません。</p>
+  <pre><code>// build.mjs の最初
+for (const f of walk(here)) { const s0 = readFileSync(f, 'utf8'); const s1 = bxStrip(s0); if (s1 !== s0) writeFileSync(f, s1); }
+
+// build.mjs の最後
+for (const f of [...pages, here + '/404.html']) {
+  if (/\/try\//.test(f) || !existsSync(f)) continue;     // ゲームのお試しは触らない
+  const s0 = readFileSync(f, 'utf8');
+  if (!s0.includes(&#39;/style.css&#39;)) continue;             // keep-all を当てていないページは触らない
+  const s1 = bxApply(s0);
+  if (s1 !== s0) { writeFileSync(f, s1); bxCount++; }
+}</code></pre>
+  <p>入れる場所は <code>h1</code>〜<code>h4</code>・<code>summary</code>・<code>figcaption</code> と、リード文やボタンなど決まった class の要素の中だけです。<code>script</code>・<code>style</code>・<code>pre</code>・<code>code</code>・<code>svg</code> の中は、いったん別に取っておいて触りません。何度回しても同じ HTML になるので、ビルドしたあとの差分にも余計な変化が出ません。</p>
+  <p>この記事を足す前の 12 月 21 日のビルドでは、<strong>94 ページ</strong>に切れ目が入りました（404 ページを入れると 95 ファイル）。入った <code>&lt;wbr class="bx"&gt;</code> は合わせて <strong>3,922 個</strong>、日本語を含む見出し（<code>h1</code>〜<code>h4</code>）は、重なりを除いて 979 種類でした。</p>
+
+  <h2 class="rv" id="s4">はみ出した<wbr class="bx">見出し：span の<wbr class="bx">境目に<wbr class="bx">切れ目が<wbr class="bx">入っていなかった</h2>
+  <p>トップの見出しは、句ごとに <code>&lt;span&gt;</code> で区切り、span の中では改行しない（<code>white-space: nowrap</code>）ようにしていました。</p>
+  <pre><code>&lt;h1&gt;&lt;span&gt;アプリも&lt;/span&gt;&lt;span&gt;ゲームも&lt;/span&gt;&lt;span&gt;Web サイトも、&lt;/span&gt;&lt;br class="pc"&gt;&lt;span&gt;企画から&lt;/span&gt;&lt;span&gt;公開まで&lt;/span&gt;&lt;span&gt;作ります。&lt;/span&gt;&lt;/h1&gt;</code></pre>
+  <p>最初の版の処理は、タグで区切った<strong>文字の固まりごと</strong>に文節を判定していました。「アプリも」「ゲームも」はそれぞれ 1 つの文節なので、固まりの中に切れ目はありません。固まりと固まりの境目（span と span の間）は判定の対象にならないので、この見出しには <code>&lt;wbr&gt;</code> が 1 つも入りませんでした。そこへ <code>keep-all</code> が当たると、文字の間でも改行できなくなります。</p>
+  <p>同じ見出しで、改行できる所があるかどうかを比べました。条件は、幅 375px の画面で見出しの幅 343px、文字は 36px（このサイトのスマホでのトップの見出しの大きさ）、太さ 600、span は <code>nowrap</code> です。</p>
+  <div class="scroll rv"><table>
+    <thead><tr><th>書き方</th><th>行数</th><th>いちばん右の span の右端</th><th>結果</th></tr></thead>
+    <tbody>
+      <tr><td>A. keep-all、span だけ（最初の版の出力）</td><td>2</td><td>551px</td><td>はみ出す（改行できたのは「、」の後の 1 か所だけで、1 行目は 551px、2 行目も 464px まで伸びる）</td></tr>
+      <tr><td>B. keep-all、span の間に wbr</td><td>4</td><td>288px</td><td>収まる</td></tr>
+      <tr><td>C. word-break を normal に戻し、span の間に wbr</td><td>4</td><td>288px</td><td>収まる</td></tr>
+      <tr><td>D. keep-all、span の中の最後に wbr</td><td>4</td><td>288px</td><td>収まる（Chromium では。Safari は下を参照）</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">表は Chromium 158 で測ったものです。A がはみ出すのは Chromium でも同じでした。</p>
+  <p>直すときのコミットには、iPhone の Safari について 2 つ書いてあります。<code>keep-all</code> のときは<strong>インライン要素どうしの境目では折り返さない</strong>こと、<strong><code>nowrap</code> の中にある <code>&lt;wbr&gt;</code> は効かない</strong>ことです。表の D は Chromium では収まりますが、Safari ではこの 2 つ目に当たります。なので、印は span の中ではなく<strong>開始タグの手前（span の外）</strong>に置くことにしました。</p>
+  <p>直した処理は、見出しの中身からタグを除いた文字だけで文節を判定し、切れ目の位置を文字数で覚えておきます。そのあとタグ混じりの HTML を頭から読んで、切れ目が文字の固まりの先頭に来たら、直前に並んでいる開始タグの手前まで戻って印を入れます。</p>
+  <pre><code>function inner(html) {
+  const tok = html.split(/(&lt;[^&gt;]+&gt;|&amp;[a-zA-Z#0-9]+;|\u0000\d+\u0000)/).filter((t) =&gt; t !== '');
+  const isText = (t) =&gt; t[0] !== '&lt;' &amp;&amp; t[0] !== '\u0000';
+  const plain = tok.filter(isText).map((t) =&gt; (t[0] === '&amp;' ? '\u00a0' : t)).join('');
+  if (!JA.test(plain)) return html;
+  /* 切れ目の位置（plain の何文字目の前か。UTF-16 の位置） */
+  const cuts = new Set(); let pos = 0;
+  for (const ph of phrases(plain)) { if (pos) cuts.add(pos); pos += ph.length; }
+  const out = []; pos = 0;
+  for (const t of tok) {
+    if (!isText(t)) { out.push(t); continue; }
+    if (t[0] === '&amp;') { if (cuts.has(pos)) out.push(MARK); out.push(t); pos += 1; continue; }
+    let buf = '';
+    for (let i = 0; i &lt; t.length; i++) {
+      if (cuts.has(pos + i)) {
+        if (i === 0) {
+          /* チャンクの先頭：直前に並ぶ開始タグの手前へ */
+          let k = out.length;
+          while (k &gt; 0 &amp;&amp; /^&lt;[a-zA-Z]/.test(out[k - 1]) &amp;&amp; !/^&lt;(br|wbr|img|svg)\b/i.test(out[k - 1])) k--;
+          if (k === 0 || out[k - 1] !== MARK) out.splice(k, 0, MARK);
+        } else buf += MARK;
+      }
+      buf += t[i];
+    }
+    out.push(buf); pos += t.length;
+  }
+  return out.join('');
+}</code></pre>
+  <p><code>&amp;nbsp;</code> のような文字参照は 1 文字として数えています。<code>&lt;br&gt;</code> や <code>&lt;img&gt;</code> は閉じタグのない要素なので、戻るときにまたぎません。同じ見出しの断片を、直す前と後の処理に通すとこうなります。</p>
+  <pre><code>直す前：&lt;h1&gt;&lt;span&gt;企画から&lt;/span&gt;&lt;span&gt;公開まで&lt;/span&gt;&lt;span&gt;作ります。&lt;/span&gt;&lt;/h1&gt;
+直した後：&lt;h1&gt;&lt;span&gt;企画から&lt;/span&gt;&lt;wbr class="bx"&gt;&lt;span&gt;公開まで&lt;/span&gt;&lt;wbr class="bx"&gt;&lt;span&gt;作ります。&lt;/span&gt;&lt;/h1&gt;</code></pre>
+  <p>トップの見出しにはこれに加えて 2 つの手を打っています。1 つは、見出しを作るスクリプトの側でも span の間に <code>&lt;wbr&gt;</code> を直接書き、トップの見出しだけ <code>word-break</code> を <code>normal</code> に戻したことです（span の中は <code>nowrap</code> なので、句の途中では切れません）。もう 1 つは、何かがはみ出してもページ全体が横に広がらないよう、<code>html</code> と <code>body</code> に <code>overflow-x: clip</code> を付けたことです。コミットには、はみ出しがあるとスマホでページ全体を縮小できてしまうのを防ぐため、と書いています。</p>
+  <pre><code>/* 表紙の見出しは、句ごとの span（nowrap）と &lt;wbr&gt; で折り返しを決めている。keep-all を外して、どのブラウザでも span の間で折り返す */
+:lang(ja) .home-hero h1{word-break:normal;overflow-wrap:normal}
+/* 何かがはみ出しても、ページ全体が横に広がらない（スマホで縮小できてしまうのを防ぐ） */
+html,body{overflow-x:clip}</code></pre>
+
+  <h2 class="rv" id="s5">作品名を<wbr class="bx">割らない・1 文字だけの<wbr class="bx">行を<wbr class="bx">作らない</h2>
+  <p>同じコミットで、モデルの判定に 2 つの後始末を足しました。モデルは知らない言葉を割ることがあり、「なぞってラン」は「な｜ぞって｜ラン」になっていました。作品名が 2 行に割れるのは困るので、作品の一覧（<code>data/works.json</code>）の名前と「Koshin Studio」「App Store」などを、途中で切らない言葉として持っています。</p>
+  <pre><code>const KEEP = [...new Set([...works.map((w) =&gt; w.title), 'Koshin Studio', 'App Store', 'すうせるあ']
+  .filter((t) =&gt; t &amp;&amp; t.length &gt; 1))];
+
+/* 1 文字だけの切れ端と、作品名の途中の切れ目はつなぎ直す */
+const cut = new Set(); let pos = 0;
+for (const ph of out) { if (pos) cut.add(pos); pos += ph.length; }
+for (const k of KEEP) { let at = text.indexOf(k); while (at &gt;= 0) { for (let j = at + 1; j &lt; at + k.length; j++) cut.delete(j); at = text.indexOf(k, at + 1); } }
+const pts = [...cut].sort((x, y) =&gt; x - y); const res = []; let last = 0;
+for (const c2 of pts) { if (c2 - last &lt; 2) continue; res.push(text.slice(last, c2)); last = c2; }
+res.push(text.slice(last));</code></pre>
+  <p>もう 1 つは、1 文字だけの文節を次の文節とつなぐことです（「間｜違い」→「間違い」）。サイトの見出し 979 種類を直す前と後の処理に通して比べると、分け方が変わったのは 13 種類でした。</p>
+  <ul>
+    <li>「な｜ぞって｜ラン」→「なぞってラン」、「10秒ピッタリで｜止めろ！」→「10秒ピッタリで止めろ！」、「還る｜世界」→「還る世界」など、作品名をつないだもの</li>
+    <li>「もう｜1つの｜間｜違い：…」→「もう｜1つの｜間違い：…」、「…（gemini-3.1-flash-lite）｜へ｜移行した」→「…｜へ移行した」など、1 文字の切れ端をつないだもの</li>
+  </ul>
+  <p>1 文字だけの文節を含む見出しは 22 種類から 13 種類に減りました。残った 13 種類は、どれも<strong>最後の文節が 1 文字</strong>のもの（「…あえて｜入れなかった｜案」など）です。つなぐのは次の文節とだけなので、最後に来た 1 文字は残ります。行の最後に 1 文字だけ落ちることはありえるので、ここはまだ直していません。</p>
+  <p>モデルの読み違いはほかにもあります。この記事の題を最初は「…スマホではみ出した」にしていたところ、スマホで見ると「スマホでは｜み出した」と割れていました。「はみ出した」だけなら 1 つの文節と判定されますが、前に「で」が付くと「では」の後で切れました。<code>phrases()</code> に通すと「横には｜み出した」「画面からは｜み出した」も同じように割れました。この形はまだ直しておらず、題のほうを言い換えています。</p>
+
+  <h2 class="rv" id="s6">同じ<wbr class="bx">ことを<wbr class="bx">する<wbr class="bx">ときに<wbr class="bx">確かめたい 4 つ</h2>
+  <ol>
+    <li><strong>タグをまたいで判定する。</strong>文字の固まりごとに判定すると、span や strong の境目は切れ目にならない。keep-all と組み合わせると、その見出しは改行できる所が無くなる</li>
+    <li><strong>印は開始タグの手前に置く。</strong>コミットの記録では、iPhone の Safari は keep-all のときインライン要素の境目で折り返さず、nowrap の中の wbr も効かない</li>
+    <li><strong>ビルドで入れるなら、はがしてから入れ直す。</strong>自分の印には class を付けて、手書きの wbr と分けておく</li>
+    <li><strong>固有名詞は割らないように持っておく。</strong>モデルは知らない言葉を割る。作品名や製品名の一覧があるなら、それを使う</li>
+  </ol>
+  <p>このサイトで起きたほかの事故は、<a href="/notes/deploy-gotchas/">手元では動くのに、配ると壊れる</a>に書いています。</p>
+
+
+<!--related-->
+  <section class="related">
+  <p class="eyebrow">ほかの記録</p>
+  <ul class="related-list">
+    <li><a href="/notes/logo-pop/"><b>Retina で canvas が2倍の大きさになる：inset:0 では広がらない（押すと弾けるロゴの不具合）</b><span>押して弾ける動きの粒が「変なところから出る」。原因は、Retina で canvas の CSS 上の大きさが2倍になること（inset:0 では広がらない）と、GSAP が位置を書き換えること。三段階で直した記録。</span></a></li>
+    <li><a href="/notes/deploy-gotchas/"><b>手元では動くのに、配ると壊れる：このサイトで起きた四つの事故</b><span>古いキャッシュ、組むたびに増えるパンくず、環境の中を指す symlink、手元にしか無い絵。サイトを配るときに続いた四つの事故と、検査を足してはじめて見つかった経緯。</span></a></li>
+    <li><a href="/notes/asc-api-review-submit/"><b>Mac を開かずに App Store の審査に出す：App Store Connect API で、版の作成・49言語の新機能の文・ビルド待ち・提出までを GitHub Actions に任せる</b><span>1行の JSON を push すると、版を作り（編集できる版があれば使い回す）、49言語の新機能の文を言語コードの対応表で入れ、ビルドの処理を1分おきに最大60分待って選び、審査に出す。ES256 の JWT を node:crypto で作るときの dsaEncoding、20分で切れるトークンの作り直し、何度動かしても同じ結果になる書き方。108行のスクリプトの中身。</span></a></li>
+  </ul>
+  </section>
+<!--/related-->
+
+<!--comments-->
+  <section class="comments" id="comments" data-repo="murakamikoshin/koshin-studio" data-repo-id="R_kgDOURc3ew"
+    data-category="Announcements" data-category-id="DIC_kwDOURc3e84DHTVr">
+    <h2 id="comments-h">コメント</h2>
+    <p>感想や、記事の間違いの指摘は、ここへ。書くには、GitHub のアカウントが要ります。</p>
+    <p><button type="button" class="btn ghost" id="load-comments">コメントを開く</button></p>
+    <p class="note">押すと、giscus（giscus.app）と GitHub に接続します。押さなければ、接続しません。詳しくは<a href="/privacy/">プライバシーポリシー</a>に書いています。</p>
+    <div id="giscus-box"></div>
+  </section>
+<!--/comments-->
+</div>
+</main>
+
+<footer class="site"><div class="wrap">
+  <span>© 2026 Koshin Studio</span>
+  <div class="sns-row"></div>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+</div></footer>
+<script src="/motion.js?v=2e208ada" defer></script>
+</body>
+</html>

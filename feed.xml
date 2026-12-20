@@ -7,6 +7,13 @@
   <language>ja</language>
   <atom:link href="https://koshinstudio.com/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>日本語の見出しを文節で折り返す：BudouX のモデルでビルド時に wbr を入れたら、span で区切った見出しだけ折り返せなくなった</title>
+    <link>https://koshinstudio.com/notes/budoux-wbr-headings/</link>
+    <guid isPermaLink="true">https://koshinstudio.com/notes/budoux-wbr-headings/</guid>
+    <pubDate>Sun, 20 Dec 2026 15:00:00 GMT</pubDate>
+    <description>BudouX の日本語モデル（1,619 項目の JSON）で文節の切れ目を判定し、ビルドのときに wbr を入れて keep-all で折り返す。94 ページ・3,922 個。文字の固まりごとに判定していたため span の境目に切れ目が入らず、トップの見出しが 343px の幅で 551px まで伸びた原因と、印を開始タグの手前に出す直し方、作品名を割らない後始末のコード。</description>
+  </item>
+  <item>
     <title>Mac を開かずに App Store の審査に出す：App Store Connect API で、版の作成・49言語の新機能の文・ビルド待ち・提出までを GitHub Actions に任せる</title>
     <link>https://koshinstudio.com/notes/asc-api-review-submit/</link>
     <guid isPermaLink="true">https://koshinstudio.com/notes/asc-api-review-submit/</guid>
