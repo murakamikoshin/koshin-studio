@@ -105,8 +105,8 @@
   <p class="eyebrow">ほかの記録</p>
   <ul class="related-list">
     <li><a href="/notes/deploy-gotchas/"><b>手元では動くのに、配ると壊れる：このサイトで起きた四つの事故</b><span>古いキャッシュ、組むたびに増えるパンくず、環境の中を指す symlink、手元にしか無い絵。サイトを配るときに続いた四つの事故と、検査を足してはじめて見つかった経緯。</span></a></li>
+    <li><a href="/notes/budoux-wbr-headings/"><b>日本語の見出しを文節で折り返す：BudouX のモデルでビルド時に wbr を入れたら、span で区切った見出しだけ折り返せなくなった</b><span>BudouX の日本語モデル（1,619 項目の JSON）で文節の切れ目を判定し、ビルドのときに wbr を入れて keep-all で折り返す。94 ページ・3,922 個。文字の固まりごとに判定していたため span の境目に切れ目が入らず、トップの見出しが 343px の幅で 551px まで伸びた原因と、印を開始タグの手前に出す直し方、作品名を割らない後始末のコード。</span></a></li>
     <li><a href="/notes/apple-signin/"><b>Firebase Auth：アプリを完全に終了すると、匿名アカウントが量産された（currentUser の復元待ち）</b><span>「アプリを落とすと、また Apple のサインインを求められる」。管理画面を開くと、19人中17人が使い捨ての匿名アカウント。起動直後に currentUser を同期チェックしていた競争を、addStateDidChangeListener で直した記録。</span></a></li>
-    <li><a href="/notes/anime-db/"><b>16,177作から6,091作へ：診断のデータベースは、6割以上を落として作った</b><span>診断に使う作品は、Annict・Filmarks・手元の名作をまとめた16,177件のうち、手がかりが足りた6,091作だけ。落とした基準と、残った作品の出どころ・偏りを、数字で書いた記録。</span></a></li>
   </ul>
   </section>
 <!--/related-->

@@ -1,5 +1,13 @@
 [
   {
+    "slug": "budoux-wbr-headings",
+    "title": "日本語の見出しを文節で折り返す：BudouX のモデルでビルド時に wbr を入れたら、span で区切った見出しだけ折り返せなくなった",
+    "date": "2026-12-21",
+    "work": "Koshin Studio",
+    "url": "/notes/budoux-wbr-headings/",
+    "blurb": "BudouX の日本語モデル（1,619 項目の JSON）で文節の切れ目を判定し、ビルドのときに wbr を入れて keep-all で折り返す。94 ページ・3,922 個。文字の固まりごとに判定していたため span の境目に切れ目が入らず、トップの見出しが 343px の幅で 551px まで伸びた原因と、印を開始タグの手前に出す直し方、作品名を割らない後始末のコード。"
+  },
+  {
     "slug": "asc-api-review-submit",
     "title": "Mac を開かずに App Store の審査に出す：App Store Connect API で、版の作成・49言語の新機能の文・ビルド待ち・提出までを GitHub Actions に任せる",
     "date": "2026-12-14",
