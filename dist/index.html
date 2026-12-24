@@ -50,7 +50,27 @@ header>*{pointer-events:auto}
 #fire:disabled{box-shadow:none;width:auto}#fire:disabled::before{display:none}
 .ic{width:48px;height:48px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--hair);color:var(--dim)}
 .ic .ck,.ic.ok .cp{display:none}.ic.ok .ck{display:block;color:var(--ink)}
-#pc{font:200 24px/1 var(--nf);height:24px}
+#pc{font:200 24px/1 var(--nf)}
+.meta{display:flex;align-items:baseline;justify-content:center;gap:26px;height:28px}
+#rkb{font:200 24px/1 var(--nf);color:var(--ink);display:inline-flex;align-items:baseline;gap:7px;padding:10px 8px;margin:-10px -8px}
+#rkb svg{color:var(--dim);margin-right:2px}#rkb small{font:300 13px/1 var(--nf);color:var(--dim)}
+#board{position:fixed;inset:0;z-index:5;background:#060a14f5;display:grid;grid-template-rows:auto auto minmax(0,1fr);justify-items:center;padding:calc(env(safe-area-inset-top) + 10px) 0 env(safe-area-inset-bottom)}
+#board>*{width:100%;max-width:420px}
+.bh{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:0 12px;height:44px;text-align:center}
+.bh button{width:44px;height:44px;color:var(--dim)}
+.bh div{display:flex;justify-content:center;align-items:baseline;gap:14px;font:200 22px/1 var(--nf)}
+#bt{font:300 13px/1 var(--nf);color:var(--dim);display:flex;align-items:center;gap:5px}
+.nmf{display:flex;gap:10px;align-items:center;padding:10px 22px 16px}
+#nm{flex:1;height:44px;border:0;border-bottom:1px solid var(--hair);border-radius:0;background:none;color:var(--ink);font:400 16px/1 system-ui,-apple-system,"Hiragino Sans",sans-serif;outline:0;padding:0 2px}
+#nm:focus{border-color:var(--ink)}#nm::placeholder{color:#e8f1ff59;font-family:var(--nf);letter-spacing:.2em}
+#bl{list-style:none;margin:0;padding:0 22px 24px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#bl li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;height:46px;border-bottom:1px solid #e8f1ff14;font:400 15px/1.2 system-ui,-apple-system,"Hiragino Sans",sans-serif}
+#bl i{font:300 15px/1 var(--nf);font-style:normal;color:var(--dim)}
+#bl b{font:300 19px/1 var(--nf)}
+#bl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:12px}
+#bl li:nth-child(1) i{color:#e8c77a}#bl li:nth-child(2) i{color:#cfd6e4}#bl li:nth-child(3) i{color:#c9916a}
+#bl .me{color:#8fe9ff}#bl .me i{color:#8fe9ff}
+#bl .gap{height:22px;border:0;color:var(--dim);grid-template-columns:1fr;text-align:center}
 #hist{width:100%;height:38px;display:block;margin-top:-6px}
 .row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:100%;justify-items:center}
 #next{width:64px;height:64px;border-radius:50%;background:var(--ink);color:var(--bg);box-shadow:0 0 26px #9fdcff59;transition:transform .12s}
@@ -61,7 +81,7 @@ header>*{pointer-events:auto}
 <h1 class="sr">INFINITY REFLECTION</h1>
 <canvas id="c" aria-label="発射点と狙いを決める円形の盤面"></canvas>
 <header>
-<div class="seg"><button id="mD" aria-label="今日の盤面"><span id="dn"></span></button><button id="mP" aria-label="練習"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M12 12c-2-2.700-3.500-4-5.500-4a4 4 0 0 0 0 8c2 0 3.500-1.300 5.500-4s3.500-4 5.500-4a4 4 0 0 1 0 8c-2 0-3.500-1.300-5.500-4z"/></svg></button></div>
+<div class="seg"><button id="mD" aria-label="今日の盤面"><span id="dn"></span></button><button id="mP" aria-label="練習"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M12 12c-2-2.700-3.500-4-5.500-4a4 4 0 0 0 0 8c2 0 3.500-1.300 5.500-4s3.500-4 5.500-4a4 4 0 0 1 0 8c-2 0-3.500-1.300-5.500-4z"/></svg></button><button id="lb" aria-label="今日のランキング"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-8h5v8M9.500 20V5h5v15M15 20v-11h5v11"/></svg></button></div>
 <button id="snd" aria-label="音を消す"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="wav" d="M16.5 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/><path id="mut" d="M17 9.500l5 5m0-5l-5 5" style="display:none"/></svg></button></header>
 <section class="dock" id="aim"><div>
 <div id="slots"></div>
@@ -72,8 +92,13 @@ header>*{pointer-events:auto}
 </div>
 <button class="ic" id="copy2" aria-label="今日の結果をコピー" hidden><svg class="cp" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ck" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></button></div></section>
 <section class="dock off" id="over"><div>
-<span id="pc"></span><canvas id="hist" aria-label="自動で撃った2万発の分布と、この1発の位置"></canvas>
+<div class="meta"><span id="pc"></span><button id="rkb" aria-label="今日のランキングを開く" hidden></button></div><canvas id="hist" aria-label="自動で撃った2万発の分布と、この1発の位置"></canvas>
 <div class="row"><button class="ic" id="copy" aria-label="結果をコピー"><svg class="cp" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ck" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></button><button id="next" aria-label="次へ"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><i></i></div></div></section>
+<section id="board" aria-label="今日のランキング" hidden>
+<div class="bh"><button id="bx" aria-label="閉じる"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div><b id="bd" style="font-weight:200"></b><span id="bt"></span></div><i></i></div>
+<form class="nmf" id="nf"><input id="nm" maxlength="12" autocomplete="nickname" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="NAME" aria-label="ニックネーム（12文字まで）"><button class="ic" id="ns" aria-label="ニックネームを保存"><svg class="cp" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><svg class="ck" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></button></form>
+<ol id="bl"></ol>
+</section>
 <script>{
 /* ==== 計算：同じ盤面と同じ2つの数字なら、どの端末でも同じ結果になる（四則演算だけ） ==== */
 const RINGS=500;
@@ -110,6 +135,24 @@ const jst=(o=0)=>new Date(Date.now()+324e5+o).toISOString().slice(0,10);
 let sv={};try{sv=JSON.parse(localStorage.getItem('hansha3')||'{}')||{}}catch(e){}
 const save=()=>{try{localStorage.setItem('hansha3',JSON.stringify(sv))}catch(e){}};
 const shots=()=>mode==='day'?sv.shots:prac;
+/* ==== ランキング：送るのは日付・端末の番号・名前・発射点・狙いだけ。スコアはサーバーが計算し直す ==== */
+const API=TEST&&self.__API||'https://koshinstudio.com/play/infinity-reflection/api';
+if(!/^[a-z0-9]{12,32}$/.test(sv.id||'')){try{sv.id=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>(b%36).toString(36)).join('')}catch(e){sv.id=(Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)+'000000000000').slice(0,16)}save()}
+const cleanName=v=>[...String(v||'').normalize('NFKC').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2066-\u2069<>&"'`\\]/g,'').replace(/\s+/g,' ').trim()].slice(0,12).join('').trim();
+if(!sv.name){sv.name='PLAYER-'+sv.id.slice(0,4).toUpperCase();save()}
+let rk=null;
+async function call(path,body){try{const c=new AbortController(),t=setTimeout(()=>c.abort(),8000),q=await fetch(API+path,body?{method:'POST',body:JSON.stringify(body),signal:c.signal}:{signal:c.signal});clearTimeout(t);if(!q.ok)return null;const j=await q.json();return j&&Array.isArray(j.top)?j:null}catch(e){return null}}
+const POD='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-8h5v8M9.500 20V5h5v15M15 20v-11h5v11"/></svg>',PPL='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.500-7 8-7s8 3 8 7"/></svg>';
+function setRk(j){if(!j)return;rk=j;showRk();if(!$('board').hidden)drawBoard()}
+function showRk(){const b=$('rkb'),on=!!(rk&&rk.me&&mode==='day'&&G&&!G.rp);b.hidden=!on;if(!on)return;const m=document.createElement('small');m.textContent='/ '+rk.total;b.innerHTML=POD;b.append(''+rk.me.rank,m)}
+function refresh(){if(sv.day)call('/board?day='+sv.day+'&id='+sv.id).then(setRk)}
+function drawBoard(){$('bd').textContent=+sv.day.slice(5,7)+'/'+ +sv.day.slice(8);const t=$('bt');t.innerHTML=PPL;t.append(''+(rk?rk.total:0));
+  const row=(rank,e,me)=>{const li=document.createElement('li'),a=document.createElement('i'),n=document.createElement('span'),b=document.createElement('b');a.textContent=rank;n.textContent=e.n;b.textContent=e.s;if(me)li.className='me';li.append(a,n,b);return li};
+  const L=rk?rk.top.map((e,i)=>row(i+1,e,e.me)):[];
+  if(rk&&rk.me&&rk.me.rank>rk.top.length){const g=document.createElement('li');g.className='gap';g.textContent='·  ·  ·';L.push(g,row(rk.me.rank,{n:rk.me.n,s:rk.me.s},1))}
+  $('bl').replaceChildren(...L)}
+function openBoard(){if(G&&!G.shown)return;$('nm').value=sv.name;$('ns').classList.remove('ok');$('board').hidden=false;drawBoard();refresh()}
+
 const pt=f=>[Math.cos(f*R)*C*.915,Math.sin(f*R)*C*.915];
 const at=n=>B.find(b=>n<b.e)||B[B.length-1];
 const spd=h=>1000/(song.sd*(1+Math.exp(-h/9))),legT=()=>1;
@@ -182,13 +225,13 @@ function slow(b){if(!G||G.sl===b)return;G.sl=b;if(!ac)return;const t=ac.currentT
 /* ==== 盤面の読み込みと狙いの画面 ==== */
 function load(m){mode=m;const t=jst();if(sv.day!==t){sv.day=t;sv.shots=[]}
   const seed=m==='day'?+t.replace(/-/g,''):Math.random()*4294967296|0;if(m!=='day')prac=[];
-  B=board(seed);setSong(song0=pickSong());const r=rng(seed^0x5bd1e995);ref=Array.from({length:20000},()=>shoot(B,Math.floor(r()*3600),600+Math.floor(r()*2401))).sort((a,b)=>b-a);tiers=[['銅',ref[4000]],['銀',ref[1000]],['金',ref[200]],['虹',ref[40]]];
+  B=board(seed);setSong(song0=pickSong());if(m==='day'){rk=null;refresh()}const r=rng(seed^0x5bd1e995);ref=Array.from({length:20000},()=>shoot(B,Math.floor(r()*3600),600+Math.floor(r()*2401))).sort((a,b)=>b-a);tiers=[['銅',ref[4000]],['銀',ref[1000]],['金',ref[200]],['虹',ref[40]]];
   $('dn').textContent=+sv.day.slice(8);$('mD').setAttribute('aria-pressed',m==='day');$('mP').setAttribute('aria-pressed',m!=='day');aimUI()}
 function dock(n){for(const id of['aim','over']){const e=$(id),on=id===n;e.classList.toggle('off',!on);e.inert=!on}}
 // 1発の軌跡を、当たった層の色で描く
 function art(c,ev,from,rr,lw,al,upto=1e9){c.lineWidth=lw;c.lineCap='round';let a=from*R;for(let i=0;i<ev.length&&i<upto;i++){const b=ev[i].phi*R;c.globalAlpha=al;c.strokeStyle=COL[B[ev[i].b0].c];c.beginPath();c.moveTo(Math.cos(a)*rr,Math.sin(a)*rr);c.lineTo(Math.cos(b)*rr,Math.sin(b)*rr);c.stroke();a=b}c.globalAlpha=1}
 function shareTxt(){const S=shots(),top=Math.max(...S.map(q=>q.s)),t=rankOf(top)?tierOf(top)+'ランク':'CPU超え',day=mode==='day';
-  return `INFINITY REFLECTION ${day?+sv.day.slice(5,7)+'/'+ +sv.day.slice(8):'練習'}\n${S.map(q=>q.s).join(' → ')}\n最高${top}反射${t==='ランク'?'':' '+t}（上位${pcStr(top)}%相当）\nhttps://koshinstudio.com/play/infinity-reflection/`}
+  return `INFINITY REFLECTION ${day?+sv.day.slice(5,7)+'/'+ +sv.day.slice(8):'練習'}\n${S.map(q=>q.s).join(' → ')}\n最高${top}反射${t==='ランク'?'':' '+t}（上位${pcStr(top)}%相当）${day&&rk&&rk.me?`\n世界${rk.me.rank}位 / ${rk.total}人`:''}\nhttps://koshinstudio.com/play/infinity-reflection/`}
 const copy=b=>navigator.clipboard.writeText(shareTxt()).then(()=>b.classList.add('ok'),()=>{});
 function aimUI(){G=null;fx=[];co=[];waves=[];padOff();preN=-1;
   const s=shots(),day=mode==='day',left=LIM-s.length,top=Math.max(0,...s.map(q=>q.s)),list=day?s:s.slice(-(LIM-1)),fin=day&&left<=0,tr=tierOf(top);
@@ -217,6 +260,7 @@ function say(){}
 
 /* ==== 1発の進行 ==== */
 function fire(rp){demo=false;setSong(song0);if(G||(!rp&&$('fire').disabled))return;wake();const S=shots(),old=rp?0:Math.max(0,...S.map(q=>q.s)),r=shoot(B,p,d,true);
+  if(!rp&&mode==='day')call('/score',{day:sv.day,id:sv.id,name:sv.name,p,d}).then(setRk);
   if(!rp){S.push({p,d,s:r.hit});sv.n=(sv.n||0)+1;if(mode==='day'){const t=jst();if(sv.last!==t){sv.streak=sv.last===jst(-864e5)?(sv.streak||0)+1:1;sv.last=t}}save()}
   // ためる場面を決める：穴に入るか、穴のすぐ横に当たる時（序盤と最後だけ）
   let last=-9;r.ev.forEach((e,i)=>{e.near=!e.pierce&&e.gap<7;const early=(i?r.ev[i-1].hit:0)<30;e.sus=(e.done&&e.pierce>0)||((e.pierce>0||e.near)&&early&&i>0&&i-last>=2);if(e.sus)last=i});
@@ -274,7 +318,7 @@ function hist(v){const c=$('hist'),w=c.clientWidth||300,h=c.clientHeight||38,dp=
   for(let i=0;i<N;i++){const q=lo+(i+.5)/N*(hi-lo),t=tierOf(q),bh=Math.max(1,Math.sqrt(bins[i]/mx)*(h-10));g.fillStyle=!t?'#e9ecf533':TC[t]==='rb'?RB[i%5]:TC[t];g.fillRect(i*w/N+1,h-bh,Math.max(1,w/N-2.5),bh)}
   const X=Math.max(3,Math.min(w-3,(v-lo)/(hi-lo)*w));g.fillStyle=INK;g.fillRect(X-.5,6,1,h-6);g.beginPath();g.arc(X,4,3,0,7);g.fill()}
 function result(){const v=G.score,rank=rankOf(v),tier=rank?tierOf(v):'超',S=shots(),day=mode==='day',left=LIM-S.length;
-  $('pc').textContent=rank?pcStr(v)+'%':'';hist(v);$('next').setAttribute('aria-label',G.rp?'もどる':day&&left<=0?'今日の記録を見る':'もう1発');$('copy').classList.remove('ok');
+  $('pc').textContent=rank?pcStr(v)+'%':'';hist(v);showRk();$('next').setAttribute('aria-label',G.rp?'もどる':day&&left<=0?'今日の記録を見る':'もう1発');$('copy').classList.remove('ok');
   dock('over');const lv=['','銅','銀','金','虹','超'].indexOf(tier);boom(.3+lv*.08);if(lv>1)arp(4+lv*2);if(lv>3)later(chord,260);buzz(lv>2?[30,40,30,40,80]:30)}
 
 /* ==== 描画 ==== */
@@ -364,7 +408,9 @@ cv.addEventListener('pointermove',e=>{if(e.pointerId!==pid||G)return;const g=ang
 for(const t of['pointerup','pointercancel'])cv.addEventListener(t,e=>{if(e.pointerId===pid){pid=null;acc=0}});
 for(const[id,f,s]of[['p-',moveP,-1],['p+',moveP,1],['d-',moveD,-1],['d+',moveD,1]]){let h=0;const b=$(id),stop=()=>{clearInterval(h);h=0};
   b.onpointerdown=()=>{let c=0;stop();h=setInterval(()=>{if(++c>6)f(s*(c>40?10:2))},50)};b.onpointerup=b.onpointerleave=b.onpointercancel=stop;b.onclick=()=>f(s)}
-addEventListener('keydown',e=>{if(G)return;const k={ArrowLeft:[moveP,-5],ArrowRight:[moveP,5],ArrowUp:[moveD,5],ArrowDown:[moveD,-5]}[e.key];if(k){k[0](k[1]);e.preventDefault()}});
+addEventListener('keydown',e=>{if(!$('board').hidden){if(e.key==='Escape')$('board').hidden=true;return}if(G)return;const k={ArrowLeft:[moveP,-5],ArrowRight:[moveP,5],ArrowUp:[moveD,5],ArrowDown:[moveD,-5]}[e.key];if(k){k[0](k[1]);e.preventDefault()}});
+$('lb').onclick=$('rkb').onclick=openBoard;$('bx').onclick=()=>{$('board').hidden=true};
+$('nf').onsubmit=e=>{e.preventDefault();const n=cleanName($('nm').value)||sv.name;$('nm').value=n;$('nm').blur();$('ns').classList.add('ok');if(n===sv.name)return;sv.name=n;save();call('/name',{day:sv.day,id:sv.id,name:n}).then(setRk)};
 $('fire').onclick=()=>fire();$('next').onclick=aimUI;$('mD').onclick=()=>load('day');$('mP').onclick=()=>load('prac');
 $('copy').onclick=()=>copy($('copy'));$('copy2').onclick=()=>copy($('copy2'));
 $('snd').onclick=()=>{mute=!mute;wake();$('wav').style.display=mute?'none':'';$('mut').style.display=mute?'':'none';$('snd').setAttribute('aria-label',mute?'音を出す':'音を消す')};
@@ -377,5 +423,5 @@ let pv=0,fs=0,fn=0;function loop(t){const dt=Math.min(.033,(t-pv)/1000||0),raw=(
   if(!document.hidden){step(dt);draw(t/1000);if(!TEST&&raw<.2){fs+=raw;if(++fn>=50){if(fs/fn>.03&&Q>0){Q--;size()}fs=fn=0}}}requestAnimationFrame(loop)}
 size();load('day');demo=!sv.n;requestAnimationFrame(loop);
 fetch('songs.json').then(q=>q.ok?q.json():null).then(d=>{if(d&&d.length===366){ALL=d;song0=pickSong();if(!G)setSong(song0)}}).catch(()=>{});
-if(TEST)window.T={board,shoot,rng,draw,size,get G(){return G},get v(){return[p,d]},set v(q){p=q[0];d=q[1];vals()},get ref(){return ref},get tiers(){return tiers},get songs(){return SONGS},get song(){return[song.name||song.id,kb,G&&G.mi,song.sd,!!ALL]},get depth(){return depth},get preT(){return preT},get pd(){return[pd[6],pd[30],pd[150],pd[600]]},get pre(){return[preN,pre.length,preDone]},set fast(v){fast=v},rms(){if(!an)return 0;const b=new Float32Array(2048);an.getFloatTimeDomainData(b);let q=0;for(const v of b)q+=v*v;return Math.sqrt(q/2048)},get B(){return B},set Q(v){Q=v;size()},peak(){if(!an)return-1;const b=new Float32Array(2048);an.getFloatTimeDomainData(b);return Math.max(...b.map(Math.abs))}};
+if(TEST)window.T={board,shoot,rng,draw,size,get G(){return G},get v(){return[p,d]},set v(q){p=q[0];d=q[1];vals()},get ref(){return ref},get tiers(){return tiers},get rk(){return rk},get sv(){return sv},get songs(){return SONGS},get song(){return[song.name||song.id,kb,G&&G.mi,song.sd,!!ALL]},get depth(){return depth},get preT(){return preT},get pd(){return[pd[6],pd[30],pd[150],pd[600]]},get pre(){return[preN,pre.length,preDone]},set fast(v){fast=v},rms(){if(!an)return 0;const b=new Float32Array(2048);an.getFloatTimeDomainData(b);let q=0;for(const v of b)q+=v*v;return Math.sqrt(q/2048)},get B(){return B},set Q(v){Q=v;size()},peak(){if(!an)return-1;const b=new Float32Array(2048);an.getFloatTimeDomainData(b);return Math.max(...b.map(Math.abs))}};
 }</script></body></html>

@@ -25,6 +25,12 @@ jobs:
         run: npx -y wrangler@3 pages project create $PROJECT --production-branch main || echo "既にある"
       - name: 出す（--branch main を落とさない）
         run: npx -y wrangler@3 pages deploy dist --project-name $PROJECT --branch main --commit-dirty=true
+      - name: ランキング（api/ の Worker）を出す。失敗しても、ゲームは出す
+        id: api
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          cd api && npx -y wrangler@3 deploy 2>&1 | tee /tmp/api.log
       - name: 住所を聞く
         run: |
           host=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
@@ -42,10 +48,23 @@ jobs:
             done; [ $ok = 1 ] || exit 1
           done
           curl -s "https://$HOST/" | grep -q 'INFINITY REFLECTION' || { echo "別の中身が出ている"; exit 1; }
-      - name: 住所を書き残す
+      - name: ランキングが答えるか
+        id: apicheck
+        continue-on-error: true
+        run: |
+          sleep 15
+          day=$(TZ=Asia/Tokyo date +%F)
+          for i in 1 2 3 4 5 6; do
+            b=$(curl -s -m 10 "https://koshinstudio.com/play/infinity-reflection/api/board?day=$day"); echo "$b" | head -c 300; echo
+            echo "$b" | grep -q '"top"' && { touch /tmp/api.ok; break; }; sleep 10
+          done
+          [ -f /tmp/api.ok ]
+      - name: 住所と、ランキングの様子を書き残す
         run: |
           echo "$HOST" > PAGES_HOST
-          if ! git diff --quiet -- PAGES_HOST 2>/dev/null || ! git ls-files --error-unmatch PAGES_HOST >/dev/null 2>&1; then
+          { echo "deploy: ${{ steps.api.outcome }}"; echo "answer: ${{ steps.apicheck.outcome }}"; echo "---"; tail -n 25 /tmp/api.log 2>/dev/null | sed 's/\x1b\[[0-9;]*m//g'; } > API_STATUS
+          git add PAGES_HOST API_STATUS
+          if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add PAGES_HOST && git commit -m "Pages の住所を記録 [skip ci]" && git push
+            git commit -m "Pages の住所とランキングの様子を記録 [skip ci]" && git push
           fi

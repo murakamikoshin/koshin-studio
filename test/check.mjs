@@ -18,5 +18,20 @@ S.forEach((e, i) => {
 if (new Set(S.map((e) => e[0])).size !== S.length) no('題名の重複');
 if (!html.includes('INFINITY REFLECTION') || !html.includes("fetch('songs.json')")) no('index.html');
 const m = html.match(/<script>\{([\s\S]*)\}<\/script>/); try { new Function(m[1]); } catch (e) { no('script ' + e.message); }
+/* ゲーム側とランキング側（api/worker.js）で、同じ狙いが同じスコアになるか */
+{
+  const src = html.slice(html.indexOf('const RINGS=500;'), html.indexOf('/* ==== 画面 ==== */'));
+  const game = new Function(src + ';return{board,shoot}')();
+  const api = await import('../api/worker.js');
+  let r = 12345; const rnd = () => (r = (r * 1103515245 + 12345) % 2147483648) / 2147483648;
+  let diff = 0;
+  for (let i = 0; i < 4000; i++) {
+    const seed = 20260101 + Math.floor(rnd() * 1300), p = Math.floor(rnd() * 3600), d = 600 + Math.floor(rnd() * 2401);
+    if (game.shoot(game.board(seed), p, d) !== api.shoot(api.board(seed), p, d)) diff++;
+  }
+  if (diff) no('ゲームとランキングでスコアが食い違う: ' + diff);
+  if (api.cleanName('  <b>abc</b>  ') !== 'babc/b' || api.cleanName('') !== 'PLAYER') no('cleanName');
+  console.log('score parity', 4000 - diff, '/ 4000');
+}
 console.log('songs', S.length, 'bad', bad);
 process.exit(bad ? 1 : 0);

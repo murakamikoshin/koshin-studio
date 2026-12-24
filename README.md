@@ -10,6 +10,18 @@ koshinstudio.com/play/infinity-reflection/ で公開（サイト側の worker/ �
 - `node test/check.mjs` で曲データの形を検査
 - このブランチに push すると `.github/workflows/deploy.yml` が Pages（infinity-reflection）に出す
 
+## ランキング
+
+- `api/worker.js` が `koshinstudio.com/play/infinity-reflection/api/*` を受ける（Worker 名は `infinity-reflection-rank`）
+- ゲームが送るのは、日付・端末ごとの番号（ブラウザが作る乱数）・ニックネーム・発射点・狙い。スコアは Worker が同じ1発を計算し直して決める
+- 1日ぶんを、日付ごとの Durable Object（SQLite）にためる。4日たつと消える
+- 1つの番号につき1日5発まで。いちばん良い1発が残る。同じ点なら先に出した人が上
+- ほかの人の狙いは返さない（写せば同じ点が出てしまうため）
+- 名前は12文字まで。記号の一部と、決めた語を含む名前は `PLAYER` に置き換える
+- `api/worker.js` の `board` `shoot` は `dist/index.html` と同じ計算。**片方だけ変えない**（`test/check.mjs` が突き合わせる）
+- 防げないこと：狙いを総当たりで探すプログラム、番号を作り直して5発の上限を越えること
+- 出した結果は、Actions が `API_STATUS` に書き残す
+
 ## 曲について
 
 どの曲も著作権の保護期間が終わった曲、または伝承曲。
