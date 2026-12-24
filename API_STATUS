@@ -18,7 +18,7 @@ Total Upload: 7.63 KiB / gzip: 3.20 KiB
 Your worker has access to the following bindings:
 - Durable Objects:
   - DAY: Day
-Uploaded infinity-reflection-rank (1.10 sec)
-Deployed infinity-reflection-rank triggers (2.75 sec)
+Uploaded infinity-reflection-rank (1.50 sec)
+Deployed infinity-reflection-rank triggers (1.70 sec)
   koshinstudio.com/play/infinity-reflection/api/* (zone name: koshinstudio.com)
-Current Version ID: 7da810e4-f92c-4435-a2ad-6a2e6d9f573e
+Current Version ID: 27a6f063-c097-43de-8c64-1d3f5228d955
