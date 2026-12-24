@@ -26,6 +26,15 @@
   Access-Control-Allow-Origin: *
 /*.md
   Access-Control-Allow-Origin: *
+# Markdown 版は元のページの写し。検索には「正はこちら」と元のページを伝える（同じ文章が二重に載らないように）
+/notes/:slug/index.md
+  Link: <https://koshinstudio.com/notes/:slug/>; rel="canonical"
+/en/notes/:slug/index.md
+  Link: <https://koshinstudio.com/en/notes/:slug/>; rel="canonical"
+/works/:slug/index.md
+  Link: <https://koshinstudio.com/works/:slug/>; rel="canonical"
+/en/works/:slug/index.md
+  Link: <https://koshinstudio.com/en/works/:slug/>; rel="canonical"
 /.well-known/security.txt
   Access-Control-Allow-Origin: *
 

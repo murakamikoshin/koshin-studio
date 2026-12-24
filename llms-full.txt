@@ -9070,6 +9070,118 @@ URL: https://koshinstudio.com/works/nazotterun/
 
 ---
 
+URL: https://koshinstudio.com/works/infinity-reflection/
+
+# INFINITY REFLECTION
+
+      発射点と狙いを決めてガラス玉を1発撃ちます。
+500枚のリングを抜けるまでに何回反射できるかを競います。
+
+      遊ぶ（無料） (https://koshinstudio.com/play/infinity-reflection/)
+      無料・登録なし・ブラウザですぐ遊べます
+
+  500枚のリング5発（1日）366日ぶんの曲
+
+## 1発で何回反射できるかを競うゲーム
+
+    円の内側からガラス玉を1発撃ちます。玉はリングに当たるたびに跳ね返り、当たったリングは1枚割れます。リングは外に向かって500枚重なっていて、層ごとにすき間（穴）があります。穴に入るとその層をまとめて抜けてしまうので、穴を避け続けた分だけ反射が増えます。
+
+    決めるのは発射点と狙いの2つです。撃ったあとは見守るだけで、500枚を抜けきるまでの反射の回数がスコアになります。画面に言葉はなく、数字と色だけで進みます。
+
+## 特徴
+
+-
+
+### 狙いは0.1度きざみ
+発射点は3,600通り、狙いは2,401通りから選べます。中央の数字は、その狙いで穴に落ちるまでに反射できる回数です。良い狙いほど銅・銀・金・虹の色に光ります。
+
+-
+
+### 毎日ちがう盤面を5発
+盤面は毎日変わり、その日は全員が同じ盤面です。撃つたびに先読みが深くなり、5発目は5つ目の穴までの軌道が見えます。
+
+-
+
+### 反射するたびに曲が1音進む
+曲は日付ごとに決まっていて366日ぶんあります。1曲を弾ききると次の日の曲に進み、ランクが上がると音が重なります。
+
+-
+
+### 2万発と比べたランク
+結果は同じ盤面に自動で撃った2万発と比べて出ます。上位20%で銅、5%で銀、1%で金、0.2%で虹です。
+
+-
+
+### その日の世界ランキング
+今日の盤面で撃つとランキングに載ります。上位50人と自分の順位が見られます。名前は12文字まで付けられます。
+
+    反射するたびに、
+曲が1音進む。
+
+## 遊び方
+
+- 1
+
+### 発射点と狙いを決める
+円の上の2つの丸を指で動かします。光っている丸が発射点、輪になっている丸が狙いです。左右の矢印で0.1度ずつ動かせます。
+
+- 2
+
+### 撃つ
+下の白い丸を押すと発射します。撃ったあとは見守るだけです。右上のボタンで音を消せます。
+
+- 3
+
+### 結果を見る
+反射の回数と、2万発の中での位置がグラフで出ます。今日の盤面なら世界ランキングの順位も出ます。
+
+## リングと穴のしくみ
+
+    500枚のリングは20〜36枚ほどの層に分かれていて、層ごとに穴が1つあります。穴は1回反射するたびに、矢印の向きに矢印の長さだけ回ります。穴を抜けるときは、穴のどこを通ったかで玉の向きが少し変わります。
+
+    穴は時間ではなく反射の回数で回ります。盤面は日付から作り、計算は四則演算だけにしてあります。そのため同じ日の同じ狙いなら、どの端末でも何度撃っても同じ反射数になります。
+
+    左上の「∞」は練習です。何発でも撃てて、押すたびに盤面が変わります。練習の結果はランキングに載りません。
+
+## 曲について
+
+    どの曲も著作権の保護期間が終わった曲か、作者の分からない伝承曲です。1月1日は歓喜の歌、7月7日はきらきら星、12月24日はジングルベル、12月25日はきよしこの夜、12月31日は蛍の光が流れます。
+
+    この5曲をふくむ12曲は譜面から起こしました。残りの354曲は、Ryan's Mammoth Collection（1883年）、O'Neill's Music of Ireland（1903年）、Aird's Selection of Scotch, English, Irish and Foreign Airs（1778〜1801年）に載っている旋律です。
+
+## ランキングと保存するデータ
+
+    撃った弾と名前は、遊んでいる端末のブラウザに保存されます。今日の盤面で撃ったときだけ、日付・発射点・狙い・名前・端末ごとの番号（ブラウザが作る乱数）をサーバーに送ります。メールアドレスなどの登録はありません。
+
+    スコアはサーバーが同じ1発を計算し直して決めます。順位はその日に撃ったうちのいちばん良い1発で決まり、同じ反射数なら先に出した人が上です。ほかの人の狙いは表示しません。ランキングのデータは4日で消えます。
+
+    狙いを総当たりで探すプログラムと、端末の番号を作り直して5発より多く撃つことは防げていません。
+
+## よくある質問
+
+      無料ですか？登録は要りますか？無料で登録も要りません。ブラウザだけで遊べます。ランキングの名前を決めなくても、「PLAYER-」で始まる名前で載ります。
+
+      1日に何発撃てますか？今日の盤面は1日5発です。練習（左上の「∞」）は何発でも撃てて、押すたびに盤面が変わります。練習はランキングに載りません。
+
+      盤面はいつ変わりますか？日本時間の0時に変わります。その日は全員が同じ盤面で、ランキングも0時に新しくなります。
+
+      同じ狙いで撃つと同じ結果になりますか？なります。穴は時間ではなく反射の回数で回るので、同じ日の同じ狙いならどの端末でも同じ反射数です。
+
+      ランキングには何が送られますか？日付・発射点・狙い・名前・端末ごとの番号（ブラウザが作る乱数）です。スコアはサーバーが計算し直します。データは4日で消えます。
+
+      どんな曲が流れますか？著作権の保護期間が終わった曲と伝承曲が、日付ごとに366曲あります。1回反射するたびに1音進みます。右上のボタンで音を消せます。
+
+## 今日の盤面で何回反射できるか試してみてください。
+
+    登録なしで無料です。結果は反射数と順位をコピーしてポストできます。
+
+    遊ぶ（無料） (https://koshinstudio.com/play/infinity-reflection/)
+
+  English version (https://koshinstudio.com/en/works/infinity-reflection/)
+
+
+---
+
 URL: https://koshinstudio.com/works/best-answer/
 
 # ベストアンサーを当てろ！
@@ -10706,7 +10818,7 @@ URL: https://koshinstudio.com/privacy/
   English version (https://koshinstudio.com/en/privacy/)
 
   保存するデータと、保存しないデータについて。
-最終更新 2026年10月
+最終更新 2026年12月
 
 ## 保存するデータ
 
@@ -10728,6 +10840,8 @@ URL: https://koshinstudio.com/privacy/
 
   チャットや名前など参加者が入力した内容は、同じ部屋の人に表示されます。ホストが実在の人物の名前などを登録する場合、その内容はホストの責任になります。不適切な内容は自動で弾くほか、通報もできるようにしています（2人が通報すると全員の画面から非表示になります）。
 
+  「INFINITY REFLECTION」では、今日の盤面で撃つとその1発が自動でランキングに載ります。そのとき日付、発射点、狙い、名前、端末が作った番号をサーバーに送ります。名前を決めていないときは「PLAYER-」で始まる名前になります。スコアはサーバーが同じ1発を計算し直して決めます。ランキングにはほかの人の名前と反射数だけが表示され、狙いと端末の番号は表示しません。データは4日で消えます。練習とリプレイでは何も送りません。
+
   名前は自由に決められるので、本名を入れる必要はありません。
 
 ## 保存しないデータ
@@ -10738,7 +10852,7 @@ URL: https://koshinstudio.com/privacy/
 
 ## 端末の中だけに残るデータ
 
-  ハイスコア・自己ベスト・寿司図鑑・言葉の設定・音の設定、「ドラフト会議ごっこ」の球団名・アイコン・端末の番号（再入室用）・前回の選択は、その端末の中だけに残ります。番付に載せなければ、外には何も送られません。ブラウザの保存データを消せばいつでも消えます。
+  ハイスコア・自己ベスト・寿司図鑑・言葉の設定・音の設定、「ドラフト会議ごっこ」の球団名・アイコン・端末の番号（再入室用）・前回の選択、「INFINITY REFLECTION」の撃った弾と名前は、その端末の中だけに残ります。番付に載せなければ、外には何も送られません（「INFINITY REFLECTION」の今日の盤面は、上に書いたとおり撃つと自動で載ります）。ブラウザの保存データを消せばいつでも消えます。
 
 ## 記事のコメント欄
 
@@ -10748,11 +10862,11 @@ URL: https://koshinstudio.com/privacy/
 
 ## 保存されたデータを消したいとき
 
-  番付に載せた記録を消したい場合は、載せた名前を書いて About (https://koshinstudio.com/about/) にある連絡先までご連絡ください。確認してから削除します。
+  番付に載せた記録を消したい場合は、載せた名前を書いて About (https://koshinstudio.com/about/) にある連絡先までご連絡ください。確認してから削除します。「INFINITY REFLECTION」のランキングは4日で自動的に消えます。
 
 ## データの保存先
 
-  このサイトと番付のサーバーは Cloudflare 上で動いています。番付のデータは、「すし積む」は Cloudflare の D1（データベース）に、「10秒ピッタリで止めろ！」は Cloudflare の KV に保存されます。「ドラフト会議ごっこ」の部屋のデータ、世界ランキング、共有する画像は、Cloudflare の Durable Objects に、上に書いた期間だけ保存されます。
+  このサイトと番付のサーバーは Cloudflare 上で動いています。番付のデータは、「すし積む」は Cloudflare の D1（データベース）に、「10秒ピッタリで止めろ！」は Cloudflare の KV に保存されます。「ドラフト会議ごっこ」の部屋のデータ、世界ランキング、共有する画像は、Cloudflare の Durable Objects に、上に書いた期間だけ保存されます。「INFINITY REFLECTION」のランキングも Cloudflare の Durable Objects に4日間保存されます。
 
 ## 広告について
 
@@ -10764,13 +10878,15 @@ URL: https://koshinstudio.com/privacy/
 
 ## 子どもについて
 
-  年齢は聞いておらず、年齢に関わる情報も集めていません。こちらに届くのは、番付に載せた名前と、「ドラフト会議ごっこ」の部屋で入力した内容（チャットなど）、世界ランキングや共有画像として記録されるもの（上に書いたとおり）だけです。
+  年齢は聞いておらず、年齢に関わる情報も集めていません。こちらに届くのは、番付に載せた名前（「INFINITY REFLECTION」では発射点と狙いも）と、「ドラフト会議ごっこ」の部屋で入力した内容（チャットなど）、世界ランキングや共有画像として記録されるもの（上に書いたとおり）だけです。
 
 ## このページの更新とお問い合わせ
 
   2026 年 10 月 23 日に、「ドラフト会議ごっこ」（/draft/）で保存するデータについて追記しました。
 
   2026 年 10 月 26 日に、「ドラフト会議ごっこ」の世界ランキングと、Xに共有する画像について追記しました。
+
+  2026 年 12 月 24 日に、「INFINITY REFLECTION」のランキングで保存するデータについて追記しました。
 
   2026 年 10 月 17 日に、アフィリエイト（紹介リンク）についての記述を削除しました。現在、このサイトの記事に紹介リンクはありません。今後付けることがあれば、記事の冒頭とこのページに書きます。
 
@@ -11727,7 +11843,7 @@ URL: https://koshinstudio.com/en/privacy/
   日本語版 (https://koshinstudio.com/privacy/)
 
   What is stored and what is not.
-Last updated October 2026
+Last updated December 2026
 
 ## What is stored
 
@@ -11751,6 +11867,8 @@ Last updated October 2026
 
   What other participants type (chat, names and so on) is shown to the people in the same room. If a host registers real people’s names or similar, that content is the host’s responsibility. Inappropriate content is filtered automatically, and can be reported (two reports hide it for everyone).
 
+  INFINITY REFLECTION puts a shot on the ranking automatically when you fire on today’s board. At that point it sends the date, launch point, angle, name and a number generated on your device. If you have not set a name, it uses one that starts with “PLAYER-”. The server recomputes the same shot to decide the score. The ranking shows other players’ names and bounce counts only, never their aim or device number. The data is deleted after 4 days. Practice and replays send nothing.
+
   You can use any name you like. It doesn't have to be your real name.
 
 ## What is not stored
@@ -11761,7 +11879,7 @@ Last updated October 2026
 
 ## What stays only on your device
 
-  High scores, personal bests, collection data, and language and sound settings stay only on your device. For Draft Party, so do your team name, icon, device number (for rejoining) and last choices. If you do not submit to a ranking, nothing leaves your device. Clearing your browser’s storage deletes it.
+  High scores, personal bests, collection data, and language and sound settings stay only on your device. For Draft Party, so do your team name, icon, device number (for rejoining) and last choices. For INFINITY REFLECTION, so do your shots and name. If you do not submit to a ranking, nothing leaves your device (on INFINITY REFLECTION’s daily board, firing submits automatically, as described above). Clearing your browser’s storage deletes it.
 
 ## Comments on articles
 
@@ -11769,11 +11887,11 @@ Last updated October 2026
 
 ## If you want something deleted
 
-  To remove a record you submitted to a ranking, contact the address on the About page (https://koshinstudio.com/about/) (Japanese) with the name you used. We'll check and delete it.
+  To remove a record you submitted to a ranking, contact the address on the About page (https://koshinstudio.com/about/) (Japanese) with the name you used. We'll check and delete it. INFINITY REFLECTION’s ranking is deleted automatically after 4 days.
 
 ## Where it is hosted
 
-  This site and the ranking servers run on Cloudflare. Sushi Stack and Negaeri Shogi rankings are stored in Cloudflare D1 (a database), and Stop at 10 seconds in Cloudflare KV. Draft Party room data, the world ranking and shared images are kept in Cloudflare Durable Objects for the periods described above.
+  This site and the ranking servers run on Cloudflare. Sushi Stack and Negaeri Shogi rankings are stored in Cloudflare D1 (a database), and Stop at 10 seconds in Cloudflare KV. Draft Party room data, the world ranking and shared images are kept in Cloudflare Durable Objects for the periods described above. INFINITY REFLECTION’s ranking is also kept in Cloudflare Durable Objects, for 4 days.
 
 ## About advertising
 
@@ -11785,11 +11903,13 @@ Last updated October 2026
 
 ## Children
 
-  We do not ask for age and do not collect information related to age. Apart from the name you put in a ranking, what you type inside a Draft Party room (such as chat), and what is recorded for the world ranking and shared images (described above), nothing reaches us.
+  We do not ask for age and do not collect information related to age. Apart from the name you put in a ranking (and, for INFINITY REFLECTION, the launch point and angle), what you type inside a Draft Party room (such as chat), and what is recorded for the world ranking and shared images (described above), nothing reaches us.
 
   On October 23, 2026, we added how Draft Party (/draft/) is handled.
 
   On October 26, 2026, we added how Draft Party’s world ranking and images shared to X are handled.
+
+  On December 24, 2026, we added what INFINITY REFLECTION’s ranking stores.
 
   This is the English version of the Japanese privacy page (https://koshinstudio.com/privacy/). If they differ, the Japanese page is the original.
 
@@ -15271,6 +15391,118 @@ Day and night pass while the village grows. You can also walk around and look.
     Play now (free) (https://koshinstudio.com/play/kaeru-sekai/)
 
   日本語版 (https://koshinstudio.com/works/kaeru-sekai/)
+
+
+---
+
+URL: https://koshinstudio.com/en/works/infinity-reflection/
+
+# INFINITY REFLECTION
+
+      Pick a launch point and an angle, then fire one glass ball.
+Your score is how many times it bounces before it gets through 500 rings.
+
+      Play now (free) (https://koshinstudio.com/play/infinity-reflection/)
+      Free, no signup. Runs in the browser on phones and computers
+
+  500rings5shots a day366daily tunes
+
+## One shot, as many bounces as you can get
+
+    You fire one glass ball from inside a circle. Every time it hits a ring it bounces back and that ring breaks. There are 500 rings stacked outward, and each layer has a gap. If the ball enters a gap it passes through that whole layer at once, so the longer you avoid the gaps, the more bounces you get.
+
+    You choose two things: where the ball starts and where it goes. After that you only watch. The score is the number of bounces by the time the ball is through all 500 rings. There are no words on screen, only numbers and color.
+
+## What makes it different
+
+-
+
+### Aim in steps of 0.1 degrees
+There are 3,600 launch points and 2,401 angles. The number in the middle tells you how many bounces that aim gets before it falls into a gap. Better aims glow bronze, silver, gold or rainbow.
+
+-
+
+### A new board every day, five shots
+The board changes daily and is the same for everyone. Each shot shows a deeper preview: the fifth shot shows the path up to the fifth gap.
+
+-
+
+### Each bounce plays one note
+Every date has its own tune, 366 in all. Finish a tune and the next day's tune starts. As your rank goes up, more layers of sound come in.
+
+-
+
+### Ranked against 20,000 shots
+Your result is compared with 20,000 automatic shots on the same board. Top 20% is bronze, 5% silver, 1% gold and 0.2% rainbow.
+
+-
+
+### A world ranking for the day
+Shots on today's board go on the ranking. You can see the top 50 and your own place, and set a name of up to 12 characters.
+
+    Every bounce
+moves the tune one note.
+
+## How to play
+
+- 1
+
+### Set the start and the aim
+Drag the two handles on the circle. The bright one is the launch point and the hollow one is the aim. The small arrows move each by 0.1 degrees.
+
+- 2
+
+### Fire
+Press the white button at the bottom. After that you only watch. The button at the top right mutes the sound.
+
+- 3
+
+### Read the result
+You get the bounce count and a chart showing where it falls among the 20,000 shots. On today's board you also get your world rank.
+
+## How the rings and gaps work
+
+    The 500 rings are split into layers of roughly 20 to 36, and each layer has one gap. After every bounce the gap turns in the direction of its arrow, by the length of the arrow. When the ball goes through a gap, its direction shifts a little depending on where in the gap it passed.
+
+    Gaps turn per bounce, not per second. The board is generated from the date, and the math uses only basic arithmetic. So the same aim on the same day gives the same bounce count on any device, every time.
+
+    The “∞” button at the top left is practice. You can fire as often as you like and each press gives a new board. Practice results are not ranked.
+
+## About the tunes
+
+    Every tune is either out of copyright or traditional with no known author. January 1 is the Ode to Joy, July 7 is Twinkle, Twinkle, Little Star, December 24 is Jingle Bells, December 25 is Silent Night and December 31 is Auld Lang Syne.
+
+    Twelve tunes, including those five, were transcribed from sheet music. The other 354 are melodies from Ryan's Mammoth Collection (1883), O'Neill's Music of Ireland (1903) and Aird's Selection of Scotch, English, Irish and Foreign Airs (1778 to 1801).
+
+## The ranking and what is stored
+
+    Your shots and your name are saved in the browser on your device. Only when you fire on today's board, the game sends the date, launch point, angle, name and a per-device number (a random value your browser makes) to the server. There is no account and no email.
+
+    The server recomputes the same shot to decide the score. Your rank comes from your best shot of the day, and for equal counts the earlier one ranks higher. Other players' aims are never shown. Ranking data is deleted after 4 days.
+
+    Two things are not prevented: a program that searches every aim, and remaking the device number to fire more than five shots.
+
+## FAQ
+
+      Is it free? Do I need an account?It is free and needs no account. It runs in the browser. If you do not set a name, you appear on the ranking with a name that starts with “PLAYER-”.
+
+      How many shots do I get a day?Five on today's board. Practice (the “∞” button at the top left) is unlimited and gives a new board each press. Practice is not ranked.
+
+      When does the board change?At midnight Japan time (15:00 UTC). Everyone gets the same board that day, and the ranking starts over at the same time.
+
+      Does the same aim always give the same result?Yes. Gaps turn per bounce, not per second, so the same aim on the same day gives the same count on any device.
+
+      Is the game in English?The game shows no words, only numbers and color. The how-to sheet and the screen reader labels are in Japanese.
+
+      What does the ranking send?The date, launch point, angle, name and a per-device number (a random value your browser makes). The server recomputes the score. The data is deleted after 4 days.
+
+## See how many bounces you can get on today's board.
+
+    Free, no signup. You can copy your count and rank to share.
+
+    Play now (free) (https://koshinstudio.com/play/infinity-reflection/)
+
+  日本語版 (https://koshinstudio.com/works/infinity-reflection/)
 
 
 ---
@@ -19993,6 +20225,8 @@ URL: https://koshinstudio.com/en/
   Free. No install, no sign-up.
 
 ## Play
+
+- INFINITY REFLECTION (https://koshinstudio.com/play/infinity-reflection/): fire one glass ball and see how many times it bounces before it gets through 500 rings. The board changes every day, you get five shots, and each bounce plays the next note of that day's tune. No words on screen, only numbers and color. (About, English) (https://koshinstudio.com/en/works/infinity-reflection/)
 
 - Kaeru Sekai (Returning World) (https://koshinstudio.com/play/kaeru-sekai/): a 3D game where you plant seeds of light to turn a gray world green again, then let people settle and watch 100 years pass. Each world is generated from a number. The few buttons it has are in Japanese. (About, English) (https://koshinstudio.com/en/works/kaeru-sekai/)
 

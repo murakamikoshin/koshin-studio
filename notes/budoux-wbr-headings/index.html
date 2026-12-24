@@ -7,8 +7,7 @@
 <meta name="description" content="日本語の見出しが「お／聞かせください」のように変な所で改行されないよう、BudouX の日本語モデルで文節の切れ目を判定し、ビルドのときに wbr を入れて word-break:keep-all で折り返すようにした。仕組みのコードと、span で句を区切ったトップの見出しだけが切れ目を失ってはみ出した原因・直し方、作品名を割らない工夫を、測った数字つきで書きます。">
 <meta property="og:title" content="日本語の見出しを文節で折り返す：BudouX のモデルでビルド時に wbr を入れたら、span で区切った見出しだけ折り返せなくなった">
 <meta property="og:description" content="BudouX の日本語モデルで文節を判定し、ビルドのときに wbr を入れて keep-all で折り返す。span の境目に切れ目が入らずにはみ出した不具合の原因と直し方。">
-<meta property="og:type" content="article">
-<link rel="stylesheet" href="/style.css?v=36a572ea">
+<link rel="stylesheet" href="/style.css?v=596efe3f">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
@@ -23,6 +22,8 @@
 <meta property="og:image" content="https://koshinstudio.com/assets/og/og_notes_budoux-wbr-headings.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-21T00:00:00+09:00">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 </head>
 <body class="article">

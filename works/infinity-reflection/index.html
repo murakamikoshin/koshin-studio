@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INFINITY REFLECTIONの遊び方としくみ｜反射の回数を競う無料ブラウザゲーム</title>
+<meta name="description" content="発射点と狙いを決めてガラス玉を1発撃ち、500枚のリングを抜けるまでに何回反射できるかを競う無料のブラウザゲーム。盤面は毎日変わり1日5発。反射するたびに曲が1音進みます。その日の世界ランキングつき。登録なしで遊べます。">
+<meta property="og:title" content="INFINITY REFLECTIONの遊び方としくみ｜反射の回数を競う無料ブラウザゲーム">
+<meta property="og:description" content="発射点と狙いを決めてガラス玉を1発撃ち、500枚のリングを抜けるまでに何回反射できるかを競う無料のブラウザゲーム。盤面は毎日変わり1日5発。反射するたびに曲が1音進みます。その日の世界ランキングつき。登録なしで遊べます。">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="icon" href="/favicon.ico?v=1697d589" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=b9d7922f" type="image/svg+xml" sizes="any">
+<link rel="icon" href="/assets/icon/icon-192.png?v=e2566235" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
+<link rel="manifest" href="/site.webmanifest">
+<script>document.documentElement.className+=" js"</script>
+<link rel="stylesheet" href="/style.css?v=596efe3f">
+<meta name="google-adsense-account" content="ca-pub-3863314847163872">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
+<link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://koshinstudio.com/works/infinity-reflection/">
+<meta property="og:url" content="https://koshinstudio.com/works/infinity-reflection/">
+<meta property="og:site_name" content="Koshin Studio">
+<meta property="og:locale" content="ja_JP">
+<link rel="alternate" hreflang="ja" href="https://koshinstudio.com/works/infinity-reflection/">
+<link rel="alternate" hreflang="en" href="https://koshinstudio.com/en/works/infinity-reflection/">
+<link rel="alternate" hreflang="x-default" href="https://koshinstudio.com/en/works/infinity-reflection/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Koshin Studio — Notes" href="https://koshinstudio.com/feed.xml">
+<link rel="alternate" type="text/markdown" href="https://koshinstudio.com/works/infinity-reflection/index.md">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"INFINITY REFLECTION","url":"https://koshinstudio.com/works/infinity-reflection/","description":"発射点と狙いを決めてガラス玉を1発撃ち、500枚のリングを抜けるまでに何回反射できるかを競うブラウザゲーム。盤面は毎日変わり1日5発です。反射するたびに曲が1音進み、その日の世界ランキングに載ります。","inLanguage":"ja","image":"https://koshinstudio.com/assets/infinity-reflection-wide@2x.jpg","screenshot":["https://koshinstudio.com/assets/shots/infinity-reflection-aim.jpg","https://koshinstudio.com/assets/shots/infinity-reflection-fly.jpg","https://koshinstudio.com/assets/shots/infinity-reflection-done.jpg"],"applicationCategory":"GameApplication","operatingSystem":"Web","datePublished":"2026","gamePlatform":"Web browser","playMode":"SinglePlayer","genre":["カジュアル","パズル","デイリーチャレンジ"],"author":{"@id":"https://koshinstudio.com#studio"},"publisher":{"@id":"https://koshinstudio.com#studio"},"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Koshin Studio","item":"https://koshinstudio.com/"},{"@type":"ListItem","position":2,"name":"Works","item":"https://koshinstudio.com/works/"},{"@type":"ListItem","position":3,"name":"INFINITY REFLECTION","item":"https://koshinstudio.com/works/infinity-reflection/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"無料ですか？登録は要りますか？","acceptedAnswer":{"@type":"Answer","text":"無料で登録も要りません。ブラウザだけで遊べます。ランキングの名前を決めなくても、「PLAYER-」で始まる名前で載ります。"}},{"@type":"Question","name":"1日に何発撃てますか？","acceptedAnswer":{"@type":"Answer","text":"今日の盤面は1日5発です。練習（左上の「∞」）は何発でも撃てて、押すたびに盤面が変わります。練習はランキングに載りません。"}},{"@type":"Question","name":"盤面はいつ変わりますか？","acceptedAnswer":{"@type":"Answer","text":"日本時間の0時に変わります。その日は全員が同じ盤面で、ランキングも0時に新しくなります。"}},{"@type":"Question","name":"同じ狙いで撃つと同じ結果になりますか？","acceptedAnswer":{"@type":"Answer","text":"なります。穴は時間ではなく反射の回数で回るので、同じ日の同じ狙いならどの端末でも同じ反射数です。"}},{"@type":"Question","name":"ランキングには何が送られますか？","acceptedAnswer":{"@type":"Answer","text":"日付・発射点・狙い・名前・端末ごとの番号（ブラウザが作る乱数）です。スコアはサーバーが計算し直します。データは4日で消えます。"}},{"@type":"Question","name":"どんな曲が流れますか？","acceptedAnswer":{"@type":"Answer","text":"著作権の保護期間が終わった曲と伝承曲が、日付ごとに366曲あります。1回反射するたびに1音進みます。右上のボタンで音を消せます。"}}]}]}</script>
+<meta property="og:image" content="https://koshinstudio.com/assets/og/og_works_infinity-reflection.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+</head>
+<body class="article doc lp">
+<canvas id="motes"></canvas>
+
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site"><div class="wrap">
+  <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
+  <nav aria-label="メイン"><a href="/works/" aria-current="page" style="--i:0">Works</a><a href="/services/" style="--i:1">Services</a><a href="/notes/" style="--i:2">Notes</a><a href="/about/" style="--i:3">About</a><a href="/contact/" class="nav-cta" style="--i:4">Contact</a></nav>
+</div></header>
+
+<main id="main"><div class="wrap">
+  <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/works/">Works</a><i aria-hidden="true">›</i><span aria-current="page">INFINITY REFLECTION</span></nav>
+
+  <section class="lp-hero">
+    <div>
+      <h1>INFINITY REFLECTION</h1>
+      <p class="lead">発射点と<wbr class="bx">狙いを<wbr class="bx">決めて<wbr class="bx">ガラス玉を<wbr class="bx">1発撃ちます。<br><wbr class="bx">500枚の<wbr class="bx">リングを<wbr class="bx">抜けるまでに<wbr class="bx">何回反射できるかを<wbr class="bx">競います。</p>
+      <div class="lp-cta"><a class="btn" data-play="infinity-reflection" href="/play/infinity-reflection/"><svg class="ico" data-ico="play" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M232.4,114.49,88.32,26.35a16,16,0,0,0-16.2-.3A15.86,15.86,0,0,0,64,39.87V216.13A15.94,15.94,0,0,0,80,232a16.07,16.07,0,0,0,8.36-2.35L232.4,141.51a15.81,15.81,0,0,0,0-27ZM80,215.94V40l143.83,88Z"/></svg>遊ぶ<wbr class="bx">（無料）</a></div>
+      <p class="lp-proof"><svg class="ico" data-ico="browser" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V88H40V56Zm0,144H40V104H216v96Z"/></svg>無料・登録なし・ブラウザですぐ<wbr class="bx">遊べます</p>
+    </div>
+    <div class="lp-media phones"><picture><source srcset="/assets/shots/infinity-reflection-aim.webp" type="image/webp"><img src="/assets/shots/infinity-reflection-aim.jpg" alt="狙いを決める画面。円の上に発射点と狙いの丸があり、中央に78と出ている。まわりを何重ものリングが囲んでいる" width="560" height="1212" fetchpriority="high" decoding="async"></picture><picture><source srcset="/assets/shots/infinity-reflection-fly.webp" type="image/webp"><img src="/assets/shots/infinity-reflection-fly.jpg" alt="玉が飛んでいる画面。中央に反射の回数133が出ていて、円の中に軌道の線が重なっている" width="560" height="1212" loading="lazy" decoding="async"></picture><picture><source srcset="/assets/shots/infinity-reflection-done.webp" type="image/webp"><img src="/assets/shots/infinity-reflection-done.jpg" alt="結果の画面。220回の反射と、自動で撃った2万発の分布のグラフ。上位0.26%と出ている" width="560" height="1212" loading="lazy" decoding="async"></picture></div>
+  </section>
+
+  <div class="lp-stats rv"><div><b>500</b><span>枚のリング</span></div><div><b>5</b><span>発（1日）</span></div><div><b>366</b><span>日ぶんの曲</span></div></div>
+
+  <section class="lp-sec narrow">
+    <h2 class="rv">1発で<wbr class="bx">何回反射できるかを<wbr class="bx">競う<wbr class="bx">ゲーム</h2>
+    <p class="rv">円の内側からガラス玉を1発撃ちます。玉はリングに当たるたびに跳ね返り、当たったリングは1枚割れます。リングは外に向かって500枚重なっていて、層ごとにすき間（穴）があります。穴に入るとその層をまとめて抜けてしまうので、穴を避け続けた分だけ反射が増えます。</p>
+    <p class="rv">決めるのは発射点と狙いの2つです。撃ったあとは見守るだけで、500枚を抜けきるまでの反射の回数がスコアになります。画面に言葉はなく、数字と色だけで進みます。</p>
+  </section>
+
+  <section class="lp-sec">
+    <h2 class="rv">特徴</h2>
+    <ul class="feat-grid">
+      <li class="feat rv"><svg class="ico" data-ico="crosshair" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M232,120h-8.34A96.14,96.14,0,0,0,136,32.34V24a8,8,0,0,0-16,0v8.34A96.14,96.14,0,0,0,32.34,120H24a8,8,0,0,0,0,16h8.34A96.14,96.14,0,0,0,120,223.66V232a8,8,0,0,0,16,0v-8.34A96.14,96.14,0,0,0,223.66,136H232a8,8,0,0,0,0-16Zm-96,87.6V200a8,8,0,0,0-16,0v7.6A80.15,80.15,0,0,1,48.4,136H56a8,8,0,0,0,0-16H48.4A80.15,80.15,0,0,1,120,48.4V56a8,8,0,0,0,16,0V48.4A80.15,80.15,0,0,1,207.6,120H200a8,8,0,0,0,0,16h7.6A80.15,80.15,0,0,1,136,207.6ZM128,88a40,40,0,1,0,40,40A40,40,0,0,0,128,88Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,152Z"/></svg><h3>狙いは<wbr class="bx">0.1度きざみ</h3><p>発射点は3,600通り、狙いは2,401通りから選べます。中央の数字は、その狙いで穴に落ちるまでに反射できる回数です。良い狙いほど銅・銀・金・虹の色に光ります。</p></li>
+      <li class="feat rv"><svg class="ico" data-ico="calendar-check" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-38.34-85.66a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L116,164.69l42.34-42.35A8,8,0,0,1,169.66,122.34Z"/></svg><h3>毎日<wbr class="bx">ちがう<wbr class="bx">盤面を<wbr class="bx">5発</h3><p>盤面は毎日変わり、その日は全員が同じ盤面です。撃つたびに先読みが深くなり、5発目は5つ目の穴までの軌道が見えます。</p></li>
+      <li class="feat rv"><svg class="ico" data-ico="sparkle" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z"/></svg><h3>反射する<wbr class="bx">たびに<wbr class="bx">曲が<wbr class="bx">1音進む</h3><p>曲は日付ごとに決まっていて366日ぶんあります。1曲を弾ききると次の日の曲に進み、ランクが上がると音が重なります。</p></li>
+      <li class="feat rv"><svg class="ico" data-ico="chart-bar" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z"/></svg><h3>2万発と<wbr class="bx">比べた<wbr class="bx">ランク</h3><p>結果は同じ盤面に自動で撃った2万発と比べて出ます。上位20%で銅、5%で銀、1%で金、0.2%で虹です。</p></li>
+      <li class="feat rv"><svg class="ico" data-ico="ranking" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M112.41,102.53a8,8,0,0,1,5.06-10.12l12-4A8,8,0,0,1,140,96v40a8,8,0,0,1-16,0V107.1l-1.47.49A8,8,0,0,1,112.41,102.53ZM248,208a8,8,0,0,1-8,8H16a8,8,0,0,1,0-16h8V104A16,16,0,0,1,40,88H80V56A16,16,0,0,1,96,40h64a16,16,0,0,1,16,16v72h40a16,16,0,0,1,16,16v56h8A8,8,0,0,1,248,208Zm-72-64v56h40V144ZM96,200h64V56H96Zm-56,0H80V104H40Z"/></svg><h3>その<wbr class="bx">日の<wbr class="bx">世界ランキング</h3><p>今日の盤面で撃つとランキングに載ります。上位50人と自分の順位が見られます。名前は12文字まで付けられます。</p></li>
+    </ul>
+  </section>
+
+  <section class="tagline-reveal" aria-label="ひとこと"><div class="narrow">
+    <p><span class="w">反射する</span><span class="w">たびに、</span><br><span class="w">曲が</span><span class="w">1音</span><span class="w">進む。</span></p>
+  </div></section>
+
+  <section class="lp-sec">
+    <h2 class="rv">遊び方</h2>
+    <ol class="lp-steps">
+      <li class="rv"><span class="n" aria-hidden="true">1</span><h3>発射点と<wbr class="bx">狙いを<wbr class="bx">決める</h3><p>円の上の2つの丸を指で動かします。光っている丸が発射点、輪になっている丸が狙いです。左右の矢印で0.1度ずつ動かせます。</p></li>
+      <li class="rv"><span class="n" aria-hidden="true">2</span><h3>撃つ</h3><p>下の白い丸を押すと発射します。撃ったあとは見守るだけです。右上のボタンで音を消せます。</p></li>
+      <li class="rv"><span class="n" aria-hidden="true">3</span><h3>結果を<wbr class="bx">見る</h3><p>反射の回数と、2万発の中での位置がグラフで出ます。今日の盤面なら世界ランキングの順位も出ます。</p></li>
+    </ol>
+  </section>
+
+  <section class="lp-sec narrow">
+    <h2 class="rv">リングと<wbr class="bx">穴の<wbr class="bx">しく<wbr class="bx">み</h2>
+    <p>500枚のリングは20〜36枚ほどの層に分かれていて、層ごとに穴が1つあります。穴は1回反射するたびに、矢印の向きに矢印の長さだけ回ります。穴を抜けるときは、穴のどこを通ったかで玉の向きが少し変わります。</p>
+    <p>穴は時間ではなく反射の回数で回ります。盤面は日付から作り、計算は四則演算だけにしてあります。そのため同じ日の同じ狙いなら、どの端末でも何度撃っても同じ反射数になります。</p>
+    <p>左上の「∞」は練習です。何発でも撃てて、押すたびに盤面が変わります。練習の結果はランキングに載りません。</p>
+  </section>
+
+  <section class="lp-sec narrow">
+    <h2 class="rv">曲に<wbr class="bx">ついて</h2>
+    <p>どの曲も著作権の保護期間が終わった曲か、作者の分からない伝承曲です。1月1日は歓喜の歌、7月7日はきらきら星、12月24日はジングルベル、12月25日はきよしこの夜、12月31日は蛍の光が流れます。</p>
+    <p>この5曲をふくむ12曲は譜面から起こしました。残りの354曲は、Ryan's Mammoth Collection（1883年）、O'Neill's Music of Ireland（1903年）、Aird's Selection of Scotch, English, Irish and Foreign Airs（1778〜1801年）に載っている旋律です。</p>
+  </section>
+
+  <section class="lp-sec narrow" id="data">
+    <h2 class="rv">ランキングと<wbr class="bx">保存する<wbr class="bx">データ</h2>
+    <p>撃った弾と名前は、遊んでいる端末のブラウザに保存されます。今日の盤面で撃ったときだけ、日付・発射点・狙い・名前・端末ごとの番号（ブラウザが作る乱数）をサーバーに送ります。メールアドレスなどの登録はありません。</p>
+    <p>スコアはサーバーが同じ1発を計算し直して決めます。順位はその日に撃ったうちのいちばん良い1発で決まり、同じ反射数なら先に出した人が上です。ほかの人の狙いは表示しません。ランキングのデータは4日で消えます。</p>
+    <p>狙いを総当たりで探すプログラムと、端末の番号を作り直して5発より多く撃つことは防げていません。</p>
+  </section>
+
+  <section class="lp-sec">
+    <h2 class="rv">よく<wbr class="bx">ある<wbr class="bx">質問</h2>
+    <div class="faq">
+      <details class="rv"><summary>無料ですか？<wbr class="bx">登録は<wbr class="bx">要りますか？<svg class="ico" data-ico="plus" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></summary><div class="a"><p>無料で登録も要りません。ブラウザだけで遊べます。ランキングの名前を決めなくても、「PLAYER-」で始まる名前で載ります。</p></div></details>
+      <details class="rv"><summary>1日に<wbr class="bx">何発撃てますか？<svg class="ico" data-ico="plus" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></summary><div class="a"><p>今日の盤面は1日5発です。練習（左上の「∞」）は何発でも撃てて、押すたびに盤面が変わります。練習はランキングに載りません。</p></div></details>
+      <details class="rv"><summary>盤面は<wbr class="bx">いつ<wbr class="bx">変わりますか？<svg class="ico" data-ico="plus" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></summary><div class="a"><p>日本時間の0時に変わります。その日は全員が同じ盤面で、ランキングも0時に新しくなります。</p></div></details>
+      <details class="rv"><summary>同じ<wbr class="bx">狙いで<wbr class="bx">撃つと<wbr class="bx">同じ<wbr class="bx">結果に<wbr class="bx">なりますか？<svg class="ico" data-ico="plus" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></summary><div class="a"><p>なります。穴は時間ではなく反射の回数で回るので、同じ日の同じ狙いならどの端末でも同じ反射数です。</p></div></details>
+      <details class="rv"><summary>ランキングには<wbr class="bx">何が<wbr class="bx">送られますか？<svg class="ico" data-ico="plus" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></summary><div class="a"><p>日付・発射点・狙い・名前・端末ごとの番号（ブラウザが作る乱数）です。スコアはサーバーが計算し直します。データは4日で消えます。</p></div></details>
+      <details class="rv"><summary>どんな<wbr class="bx">曲が<wbr class="bx">流れますか？<svg class="ico" data-ico="plus" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></summary><div class="a"><p>著作権の保護期間が終わった曲と伝承曲が、日付ごとに366曲あります。1回反射するたびに1音進みます。右上のボタンで音を消せます。</p></div></details>
+    </div>
+  </section>
+
+  <section class="lp-final rv">
+    <h2>今日の<wbr class="bx">盤面で<wbr class="bx">何回反射できるか<wbr class="bx">試してみてください。</h2>
+    <p>登録なしで無料です。結果は反射数と順位をコピーしてポストできます。</p>
+    <div class="lp-cta"><a class="btn" data-play="infinity-reflection" href="/play/infinity-reflection/"><svg class="ico" data-ico="play" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M232.4,114.49,88.32,26.35a16,16,0,0,0-16.2-.3A15.86,15.86,0,0,0,64,39.87V216.13A15.94,15.94,0,0,0,80,232a16.07,16.07,0,0,0,8.36-2.35L232.4,141.51a15.81,15.81,0,0,0,0-27ZM80,215.94V40l143.83,88Z"/></svg>遊ぶ<wbr class="bx">（無料）</a></div>
+  </section>
+
+  <div class="lp-foot narrow"><div class="rule"></div>
+<!--lang-->
+  <p class="note"><a href="/en/works/infinity-reflection/" hreflang="en" lang="en">English version</a></p>
+<!--/lang--></div>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <span>© 2026 Koshin Studio</span>
+  <div class="sns-row"></div>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+</div></footer>
+<script src="/motion.js?v=2e208ada" defer></script>
+</body>
+</html>

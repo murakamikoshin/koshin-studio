@@ -404,6 +404,12 @@ Cloudflare の Settings → Builds & deployments で本番ブランチを `main`
 
 `build.mjs` がやっていること:
 
+- 遊ぶ画面（`/play/…` `/app/…`）も `sitemap.xml` に載せる（`data/works.json` の `play`。実物は別のリポジトリだが、検索に載せる住所は koshinstudio.com なので）
+- 中継が遊ぶ画面に足す札の表 `worker/meta.js` を書く（description・共有カードの絵・構造化データ。中継は、作品の側に**無い札だけ**足す。手で直さない）
+- 作品の紹介ページにも Markdown 版（`index.md`）を書く。`_headers` で、Markdown 版から元のページへ canonical を向けている
+- 決まりに当たらない頁にも、頁の種類（WebPage / ContactPage）とパンくずの構造化データを入れる。Services には、画面に出ている料金の目安と質問をそのまま入れる
+- og:type は頁の種類から入れ直す（記事は article と公開日）。og:title / og:description が無い頁には title と description から入れる
+
 - `data/*.json` から Works / Notes / Stack / トップの一覧を書き出す
 - 遊ぶ先（`data/works.json` の `play`）を、`data-play` の付いたリンクに入れ直す
 - 全ページに canonical・og・JSON-LD を入れ、`sitemap.xml` `robots.txt` `feed.xml` を書く

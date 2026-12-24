@@ -31,6 +31,45 @@
     ]
   },
   {
+    "slug": "infinity-reflection",
+    "title": "INFINITY REFLECTION",
+    "kind": "game",
+    "year": "2026",
+    "status": "公開中",
+    "url": "/works/infinity-reflection/",
+    "play": "/play/infinity-reflection/",
+    "cover": "/assets/infinity-reflection-square",
+    "coverW": 720,
+    "coverH": 720,
+    "image": "/assets/infinity-reflection-wide@2x.jpg",
+    "genre": [
+      "カジュアル",
+      "パズル",
+      "デイリーチャレンジ"
+    ],
+    "blurb": "発射点と狙いを決めてガラス玉を1発撃ち、500枚のリングを抜けるまでに何回反射できるかを競うブラウザゲーム。盤面は毎日変わり1日5発です。反射するたびに曲が1音進み、その日の世界ランキングに載ります。",
+    "tags": [
+      "ブラウザ",
+      "1日5発",
+      "世界ランキング"
+    ],
+    "featured": true,
+    "stats": [
+      {
+        "n": 500,
+        "label": "枚のリング"
+      },
+      {
+        "n": 5,
+        "label": "発（1日）"
+      },
+      {
+        "n": 366,
+        "label": "日ぶんの曲"
+      }
+    ]
+  },
+  {
     "slug": "best-answer",
     "title": "ベストアンサーを当てろ！",
     "kind": "game",

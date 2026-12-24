@@ -88,7 +88,7 @@ await check('/notes/tcg-store-matching/', { status: 200, asked: 'https://koshins
 {
   const { existsSync } = await import('node:fs');
   const root = new URL('..', import.meta.url).pathname;
-  for (const slug of ['sushitsumu', 'stopwatch10', 'kaeru-sekai', 'dopagaki', 'best-answer', 'infinity-reflection']) {
+  for (const slug of ['sushitsumu', 'stopwatch10', 'kaeru-sekai', 'tube-drift', 'dopagaki', 'best-answer', 'infinity-reflection']) {
     const h = aboutHtml(slug);
     if (!h) { console.error('× about.js に ' + slug + ' が無い'); bad = 1; continue; }
     const text = ABOUT[slug].html.replace(/<[^>]+>/g, '').replace(/\s+/g, '');
@@ -101,6 +101,23 @@ await check('/notes/tcg-store-matching/', { status: 200, asked: 'https://koshins
     console.log('about ' + slug.padEnd(12) + ' ' + ABOUT[slug].mode.padEnd(5) + ' ' + text.length + ' 字');
   }
   if (aboutHtml('shindananime') !== null) { console.error('× 表に無い作品に足している'); bad = 1; }
+}
+
+/* 遊ぶ画面に足す札の表（meta.js。build.mjs が書く）。中継している作品には全部あること、
+   構造化データが読める形（JSON）で、名前と説明と自分の住所が入っていることを確かめる */
+{
+  const { META } = await import('./meta.js');
+  for (const key of ['play/sushitsumu', 'play/stopwatch10', 'play/kaeru-sekai', 'play/tube-drift', 'play/dopagaki', 'play/best-answer', 'play/infinity-reflection', 'app/shindananime']) {
+    const m = META[key];
+    if (!m) { console.error('× meta.js に ' + key + ' が無い（node build.mjs で書き直す）'); bad = 1; continue; }
+    if (!m.name || !m.desc || m.desc.length < 30) { console.error('× meta.js の ' + key + ' の名前か説明が無い・短い'); bad = 1; }
+    try {
+      const g = JSON.parse(m.ld)['@graph'];
+      if (g[0].url !== 'https://koshinstudio.com/' + key + '/') { console.error('× meta.js の ' + key + ' の住所が違う: ' + g[0].url); bad = 1; }
+      if (!g.some((x) => x['@type'] === 'BreadcrumbList')) { console.error('× meta.js の ' + key + ' にパンくずが無い'); bad = 1; }
+    } catch (e) { console.error('× meta.js の ' + key + ' の構造化データが読めない'); bad = 1; }
+  }
+  console.log('meta  ' + Object.keys(META).length + ' 作品ぶん');
 }
 
 console.log(bad ? '\n合わないところがあります' : '\n判定はすべて狙いどおり。');

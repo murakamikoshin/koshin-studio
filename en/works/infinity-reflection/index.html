@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INFINITY REFLECTION: how the daily bounce-count game works</title>
+<meta name="description" content="Free browser game: fire one glass ball and count its bounces before it clears 500 rings. A new board daily, five shots and a world ranking.">
+<meta property="og:title" content="INFINITY REFLECTION: how the daily bounce-count game works">
+<meta property="og:description" content="Free browser game: fire one glass ball and count its bounces before it clears 500 rings. A new board daily, five shots and a world ranking.">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="icon" href="/favicon.ico?v=1697d589" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=b9d7922f" type="image/svg+xml" sizes="any">
+<link rel="icon" href="/assets/icon/icon-192.png?v=e2566235" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
+<link rel="manifest" href="/site.webmanifest">
+<script>document.documentElement.className+=" js"</script>
+<link rel="stylesheet" href="/style.css?v=596efe3f">
+<meta name="google-adsense-account" content="ca-pub-3863314847163872">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
+<link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://koshinstudio.com/en/works/infinity-reflection/">
+<meta property="og:url" content="https://koshinstudio.com/en/works/infinity-reflection/">
+<meta property="og:site_name" content="Koshin Studio">
+<meta property="og:locale" content="en_US">
+<link rel="alternate" hreflang="ja" href="https://koshinstudio.com/works/infinity-reflection/">
+<link rel="alternate" hreflang="en" href="https://koshinstudio.com/en/works/infinity-reflection/">
+<link rel="alternate" hreflang="x-default" href="https://koshinstudio.com/en/works/infinity-reflection/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Koshin Studio — Notes" href="https://koshinstudio.com/feed.xml">
+<link rel="alternate" type="text/markdown" href="https://koshinstudio.com/en/works/infinity-reflection/index.md">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"INFINITY REFLECTION: a free browser game about how many times one shot can bounce","url":"https://koshinstudio.com/en/works/infinity-reflection/","description":"A free browser game. Pick a launch point and an angle, fire one glass ball and count the bounces before it clears 500 rings. A new board every day, five shots, a tune that advances one note per bounce, and a world ranking.","inLanguage":"en","image":"https://koshinstudio.com/assets/infinity-reflection-wide@2x.jpg","screenshot":["https://koshinstudio.com/assets/shots/infinity-reflection-aim.jpg","https://koshinstudio.com/assets/shots/infinity-reflection-fly.jpg","https://koshinstudio.com/assets/shots/infinity-reflection-done.jpg"],"applicationCategory":"GameApplication","operatingSystem":"Web","datePublished":"2026","gamePlatform":"Web browser","playMode":"SinglePlayer","author":{"@id":"https://koshinstudio.com#studio"},"publisher":{"@id":"https://koshinstudio.com#studio"},"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Koshin Studio","item":"https://koshinstudio.com/en/"},{"@type":"ListItem","position":2,"name":"Works","item":"https://koshinstudio.com/en/works/"},{"@type":"ListItem","position":3,"name":"INFINITY REFLECTION: a free browser game about how many times one shot can bounce","item":"https://koshinstudio.com/en/works/infinity-reflection/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it free? Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"It is free and needs no account. It runs in the browser. If you do not set a name, you appear on the ranking with a name that starts with “PLAYER-”."}},{"@type":"Question","name":"How many shots do I get a day?","acceptedAnswer":{"@type":"Answer","text":"Five on today's board. Practice (the “∞” button at the top left) is unlimited and gives a new board each press. Practice is not ranked."}},{"@type":"Question","name":"When does the board change?","acceptedAnswer":{"@type":"Answer","text":"At midnight Japan time (15:00 UTC). Everyone gets the same board that day, and the ranking starts over at the same time."}},{"@type":"Question","name":"Does the same aim always give the same result?","acceptedAnswer":{"@type":"Answer","text":"Yes. Gaps turn per bounce, not per second, so the same aim on the same day gives the same count on any device."}},{"@type":"Question","name":"Is the game in English?","acceptedAnswer":{"@type":"Answer","text":"The game shows no words, only numbers and color. The how-to sheet and the screen reader labels are in Japanese."}},{"@type":"Question","name":"What does the ranking send?","acceptedAnswer":{"@type":"Answer","text":"The date, launch point, angle, name and a per-device number (a random value your browser makes). The server recomputes the score. The data is deleted after 4 days."}}]}]}</script>
+<link rel="alternate" type="application/rss+xml" title="Koshin Studio — Notes (English)" href="https://koshinstudio.com/en/feed.xml">
+<meta property="og:image" content="https://koshinstudio.com/assets/og/og_en_works_infinity-reflection.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+</head>
+<body class="article doc lp">
+<canvas id="motes"></canvas>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="logo" href="/en/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
+  <nav aria-label="Main"><a href="/en/works/" aria-current="page" style="--i:0">Works</a><a href="/en/services/" style="--i:1">Services</a><a href="/en/notes/" style="--i:2">Notes</a><a href="/en/about/" style="--i:3">About</a><a href="/" hreflang="ja" lang="ja" style="--i:4">日本語</a><a href="/en/contact/" class="nav-cta" style="--i:5">Contact</a></nav>
+</div></header>
+
+<main id="main"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/en/works/">Works</a><i aria-hidden="true">›</i><span aria-current="page">INFINITY REFLECTION</span></nav>
+
+  <section class="lp-hero">
+    <div>
+      <h1>INFINITY REFLECTION</h1>
+      <p class="lead">Pick a launch point and an angle, then fire one glass ball.<br>Your score is how many times it bounces before it gets through 500 rings.</p>
+      <div class="lp-cta"><a class="btn" data-play="infinity-reflection" href="/play/infinity-reflection/"><svg class="ico" data-ico="play" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M232.4,114.49,88.32,26.35a16,16,0,0,0-16.2-.3A15.86,15.86,0,0,0,64,39.87V216.13A15.94,15.94,0,0,0,80,232a16.07,16.07,0,0,0,8.36-2.35L232.4,141.51a15.81,15.81,0,0,0,0-27ZM80,215.94V40l143.83,88Z"/></svg>Play now (free)</a></div>
+      <p class="lp-proof"><svg class="ico" data-ico="browser" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V88H40V56Zm0,144H40V104H216v96Z"/></svg>Free, no signup. Runs in the browser on phones and computers</p>
+    </div>
+    <div class="lp-media phones"><picture><source srcset="/assets/shots/infinity-reflection-aim.webp" type="image/webp"><img src="/assets/shots/infinity-reflection-aim.jpg" alt="The aiming screen. Two handles sit on a circle, the number 78 is in the middle, and rings surround it" width="560" height="1212" fetchpriority="high" decoding="async"></picture><picture><source srcset="/assets/shots/infinity-reflection-fly.webp" type="image/webp"><img src="/assets/shots/infinity-reflection-fly.jpg" alt="The ball in flight. The bounce count reads 133 and the path lines overlap inside the circle" width="560" height="1212" loading="lazy" decoding="async"></picture><picture><source srcset="/assets/shots/infinity-reflection-done.webp" type="image/webp"><img src="/assets/shots/infinity-reflection-done.jpg" alt="The result screen: 220 bounces, with a chart of 20,000 automatic shots and the label 0.26%" width="560" height="1212" loading="lazy" decoding="async"></picture></div>
+  </section>
+
+  <div class="lp-stats rv"><div><b>500</b><span>rings</span></div><div><b>5</b><span>shots a day</span></div><div><b>366</b><span>daily tunes</span></div></div>
+
+  <section class="lp-sec narrow">
+    <h2 class="rv">One shot, as many bounces as you can get</h2>
+    <p class="rv">You fire one glass ball from inside a circle. Every time it hits a ring it bounces back and that ring breaks. There are 500 rings stacked outward, and each layer has a gap. If the ball enters a gap it passes through that whole layer at once, so the longer you avoid the gaps, the more bounces you get.</p>
+    <p class="rv">You choose two things: where the ball starts and where it goes. After that you only watch. The score is the number of bounces by the time the ball is through all 500 rings. There are no words on screen, only numbers and color.</p>
+  </section>
+
+  <section class="lp-sec">
+    <h2 class="rv">What makes it different</h2>
+    <ul class="feat-grid">
+      <li class="feat rv"><svg class="ico" data-ico="crosshair" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M232,120h-8.34A96.14,96.14,0,0,0,136,32.34V24a8,8,0,0,0-16,0v8.34A96.14,96.14,0,0,0,32.34,120H24a8,8,0,0,0,0,16h8.34A96.14,96.14,0,0,0,120,223.66V232a8,8,0,0,0,16,0v-8.34A96.14,96.14,0,0,0,223.66,136H232a8,8,0,0,0,0-16Zm-96,87.6V200a8,8,0,0,0-16,0v7.6A80.15,80.15,0,0,1,48.4,136H56a8,8,0,0,0,0-16H48.4A80.15,80.15,0,0,1,120,48.4V56a8,8,0,0,0,16,0V48.4A80.15,80.15,0,0,1,207.6,120H200a8,8,0,0,0,0,16h7.6A80.15,80.15,0,0,1,136,207.6ZM128,88a40,40,0,1,0,40,40A40,40,0,0,0,128,88Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,152Z"/></svg><h3>Aim in steps of 0.1 degrees</h3><p>There are 3,600 launch points and 2,401 angles. The number in the middle tells you how many bounces that aim gets before it falls into a gap. Better aims glow bronze, silver, gold or rainbow.</p></li>
+      <li class="feat rv"><svg class="ico" data-ico="calendar-check" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-38.34-85.66a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L116,164.69l42.34-42.35A8,8,0,0,1,169.66,122.34Z"/></svg><h3>A new board every day, five shots</h3><p>The board changes daily and is the same for everyone. Each shot shows a deeper preview: the fifth shot shows the path up to the fifth gap.</p></li>
+      <li class="feat rv"><svg class="ico" data-ico="sparkle" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z"/></svg><h3>Each bounce plays one note</h3><p>Every date has its own tune, 366 in all. Finish a tune and the next day's tune starts. As your rank goes up, more layers of sound come in.</p></li>
+      <li class="feat rv"><svg class="ico" data-ico="chart-bar" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z"/></svg><h3>Ranked against 20,000 shots</h3><p>Your result is compared with 20,000 automatic shots on the same board. Top 20% is bronze, 5% silver, 1% gold and 0.2% rainbow.</p></li>
+      <li class="feat rv"><svg class="ico" data-ico="ranking" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M112.41,102.53a8,8,0,0,1,5.06-10.12l12-4A8,8,0,0,1,140,96v40a8,8,0,0,1-16,0V107.1l-1.47.49A8,8,0,0,1,112.41,102.53ZM248,208a8,8,0,0,1-8,8H16a8,8,0,0,1,0-16h8V104A16,16,0,0,1,40,88H80V56A16,16,0,0,1,96,40h64a16,16,0,0,1,16,16v72h40a16,16,0,0,1,16,16v56h8A8,8,0,0,1,248,208Zm-72-64v56h40V144ZM96,200h64V56H96Zm-56,0H80V104H40Z"/></svg><h3>A world ranking for the day</h3><p>Shots on today's board go on the ranking. You can see the top 50 and your own place, and set a name of up to 12 characters.</p></li>
+    </ul>
+  </section>
+
+  <section class="tagline-reveal" aria-label="In one line"><div class="narrow">
+    <p><span class="w">Every</span> <span class="w">bounce</span><br><span class="w">moves</span> <span class="w">the</span> <span class="w">tune</span> <span class="w">one</span> <span class="w">note.</span></p>
+  </div></section>
+
+  <section class="lp-sec">
+    <h2 class="rv">How to play</h2>
+    <ol class="lp-steps">
+      <li class="rv"><span class="n" aria-hidden="true">1</span><h3>Set the start and the aim</h3><p>Drag the two handles on the circle. The bright one is the launch point and the hollow one is the aim. The small arrows move each by 0.1 degrees.</p></li>
+      <li class="rv"><span class="n" aria-hidden="true">2</span><h3>Fire</h3><p>Press the white button at the bottom. After that you only watch. The button at the top right mutes the sound.</p></li>
+      <li class="rv"><span class="n" aria-hidden="true">3</span><h3>Read the result</h3><p>You get the bounce count and a chart showing where it falls among the 20,000 shots. On today's board you also get your world rank.</p></li>
+    </ol>
+  </section>
+
+  <section class="lp-sec narrow">
+    <h2 class="rv">How the rings and gaps work</h2>
+    <p>The 500 rings are split into layers of roughly 20 to 36, and each layer has one gap. After every bounce the gap turns in the direction of its arrow, by the length of the arrow. When the ball goes through a gap, its direction shifts a little depending on where in the gap it passed.</p>
+    <p>Gaps turn per bounce, not per second. The board is generated from the date, and the math uses only basic arithmetic. So the same aim on the same day gives the same bounce count on any device, every time.</p>
+    <p>The “∞” button at the top left is practice. You can fire as often as you like and each press gives a new board. Practice results are not ranked.</p>
+  </section>
+
+  <section class="lp-sec narrow">
+    <h2 class="rv">About the tunes</h2>
+    <p>Every tune is either out of copyright or traditional with no known author. January 1 is the Ode to Joy, July 7 is Twinkle, Twinkle, Little Star, December 24 is Jingle Bells, December 25 is Silent Night and December 31 is Auld Lang Syne.</p>
+    <p>Twelve tunes, including those five, were transcribed from sheet music. The other 354 are melodies from Ryan's Mammoth Collection (1883), O'Neill's Music of Ireland (1903) and Aird's Selection of Scotch, English, Irish and Foreign Airs (1778 to 1801).</p>
+  </section>
+
+  <section class="lp-sec narrow" id="data">
+    <h2 class="rv">The ranking and what is stored</h2>
+    <p>Your shots and your name are saved in the browser on your device. Only when you fire on today's board, the game sends the date, launch point, angle, name and a per-device number (a random value your browser makes) to the server. There is no account and no email.</p>
+    <p>The server recomputes the same shot to decide the score. Your rank comes from your best shot of the day, and for equal counts the earlier one ranks higher. Other players' aims are never shown. Ranking data is deleted after 4 days.</p>
+    <p>Two things are not prevented: a program that searches every aim, and remaking the device number to fire more than five shots.</p>
+  </section>
+
+  <section class="lp-sec">
+    <h2 class="rv">FAQ</h2>
+    <div class="faq">
+      <details class="rv"><summary>Is it free? Do I need an account?<svg class="ico" data-ico="plus" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></summary><div class="a"><p>It is free and needs no account. It runs in the browser. If you do not set a name, you appear on the ranking with a name that starts with “PLAYER-”.</p></div></details>
+      <details class="rv"><summary>How many shots do I get a day?<svg class="ico" data-ico="plus" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></summary><div class="a"><p>Five on today's board. Practice (the “∞” button at the top left) is unlimited and gives a new board each press. Practice is not ranked.</p></div></details>
+      <details class="rv"><summary>When does the board change?<svg class="ico" data-ico="plus" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></summary><div class="a"><p>At midnight Japan time (15:00 UTC). Everyone gets the same board that day, and the ranking starts over at the same time.</p></div></details>
+      <details class="rv"><summary>Does the same aim always give the same result?<svg class="ico" data-ico="plus" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></summary><div class="a"><p>Yes. Gaps turn per bounce, not per second, so the same aim on the same day gives the same count on any device.</p></div></details>
+      <details class="rv"><summary>Is the game in English?<svg class="ico" data-ico="plus" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></summary><div class="a"><p>The game shows no words, only numbers and color. The how-to sheet and the screen reader labels are in Japanese.</p></div></details>
+      <details class="rv"><summary>What does the ranking send?<svg class="ico" data-ico="plus" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></summary><div class="a"><p>The date, launch point, angle, name and a per-device number (a random value your browser makes). The server recomputes the score. The data is deleted after 4 days.</p></div></details>
+    </div>
+  </section>
+
+  <section class="lp-final rv">
+    <h2>See how many bounces you can get on today's board.</h2>
+    <p>Free, no signup. You can copy your count and rank to share.</p>
+    <div class="lp-cta"><a class="btn" data-play="infinity-reflection" href="/play/infinity-reflection/"><svg class="ico" data-ico="play" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M232.4,114.49,88.32,26.35a16,16,0,0,0-16.2-.3A15.86,15.86,0,0,0,64,39.87V216.13A15.94,15.94,0,0,0,80,232a16.07,16.07,0,0,0,8.36-2.35L232.4,141.51a15.81,15.81,0,0,0,0-27ZM80,215.94V40l143.83,88Z"/></svg>Play now (free)</a></div>
+  </section>
+
+  <div class="lp-foot narrow"><div class="rule"></div>
+<!--lang-->
+  <p class="note"><a href="/works/infinity-reflection/" hreflang="ja" lang="ja">日本語版</a></p>
+<!--/lang--></div>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <span>© 2026 Koshin Studio</span>
+  <div class="sns-row"></div>
+  <nav><a href="/en/works/" hreflang="en" lang="en">Works</a><a href="/en/services/" hreflang="en" lang="en">Services</a><a href="/en/notes/" hreflang="en" lang="en">Notes</a><a href="/en/about/" hreflang="en" lang="en">About</a><a href="/en/contact/" hreflang="en" lang="en">Contact</a><a href="/en/privacy/" hreflang="en" lang="en">Privacy</a><a href="/" hreflang="ja" lang="ja">日本語</a></nav>
+</div></footer>
+<script src="/motion.js?v=2e208ada" defer></script>
+</body>
+</html>

@@ -49,6 +49,35 @@ const MOVED = {
 
 import { MOVED_NOTES } from './moved-notes.js';
 import { aboutHtml } from './about.js';
+import { META } from './meta.js';
+
+/* 遊ぶ画面の入口に、検索と共有のための札を「無いものだけ」足す（meta.js。build.mjs が data/works.json から書く）。
+   作品の側が自分で書いた札（title・description・og:image など）は、上書きしない。
+   足すもの：description、og:title / og:description / og:image / og:type / og:url / og:site_name、
+   twitter:card、robots（大きい画像と長い抜粋を出してよい）、構造化データ（VideoGame など）。
+   なぜここでやるか：作品はそれぞれ別のリポジトリにあり、札の有り無しがばらばらだった
+   （共有カードの絵が無い作品があり、どの作品にも構造化データが無かった）。 */
+const escAttr = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function metaFill(meta, self, seen) {
+  if (!meta) return '';
+  const out = [];
+  if (!seen.description && meta.desc) out.push(`<meta name="description" content="${escAttr(meta.desc)}">`);
+  if (!seen.robots) out.push('<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">');
+  if (!seen['og:title'] && meta.name) out.push(`<meta property="og:title" content="${escAttr(meta.name)}">`);
+  if (!seen['og:description'] && meta.desc) out.push(`<meta property="og:description" content="${escAttr(meta.desc)}">`);
+  if (!seen['og:type']) out.push('<meta property="og:type" content="website">');
+  if (!seen['og:url']) out.push(`<meta property="og:url" content="${escAttr(self)}">`);
+  if (!seen['og:site_name']) out.push('<meta property="og:site_name" content="Koshin Studio">');
+  if (!seen['og:image'] && meta.image) {
+    out.push(`<meta property="og:image" content="${escAttr(meta.image)}">`);
+    if (meta.imageW && meta.imageH) out.push(`<meta property="og:image:width" content="${meta.imageW}">`, `<meta property="og:image:height" content="${meta.imageH}">`);
+    /* 絵をこちらで足したときだけ、大きいカードにする（作品の側が小さいカードと決めているなら、そのまま） */
+    if (!seen['twitter:card']) out.push('<meta name="twitter:card" content="summary_large_image">');
+  }
+  /* </script> を閉じさせない（JSON の中の < を逃がす） */
+  if (!seen.ld && meta.ld) out.push(`<script type="application/ld+json">${meta.ld.replace(/</g, '\\u003c')}</script>`);
+  return out.join('\n');
+}
 
 export default {
   async fetch(request) {
@@ -97,13 +126,29 @@ export default {
     if (typeof HTMLRewriter !== 'undefined' && (res.headers.get('Content-Type') || '').includes('text/html')) {
       const self = url.origin + '/' + kind + '/' + slug + rest.replace(/index\.html$/, '');
       let hasCanonical = false;
+      /* 入口（/ か /index.html）で、札の表にある作品だけ */
+      const entry = /^\/(index\.html)?$/.test(rest) && res.status === 200;
+      const meta = entry ? META[kind + '/' + slug] : null;
+      const seen = {};
       /* 遊ぶ画面の入口にだけ、「遊び方・このゲームについて」を足す（about.js）。
          文章の無いページにしないため。中のファイルや、表に無い作品には足さない */
       const about = kind === 'play' && /^\/(index\.html)?$/.test(rest) && res.status === 200 ? aboutHtml(slug) : null;
       res = new HTMLRewriter()
-        .on('meta[name="robots" i]', { element(e) { if (/noindex/i.test(e.getAttribute('content') || '')) e.remove(); } })
+        .on('meta', { element(e) {
+          const name = (e.getAttribute('name') || e.getAttribute('property') || '').toLowerCase();
+          if (name === 'robots') {
+            if (/noindex/i.test(e.getAttribute('content') || '')) e.remove(); else seen.robots = true;
+          } else if (name && (e.getAttribute('content') || '').trim()) seen[name] = true;
+        } })
+        .on('script[type="application/ld+json" i]', { element() { seen.ld = true; } })
         .on('link[rel="canonical" i]', { element(e) { hasCanonical = true; e.setAttribute('href', self); } })
-        .on('head', { element(e) { e.onEndTag((end) => { if (!hasCanonical) end.before(`<link rel="canonical" href="${self}">`, { html: true }); }); } })
+        .on('head', { element(e) { e.onEndTag((end) => {
+          if (!hasCanonical) end.before(`<link rel="canonical" href="${self}">`, { html: true });
+          let fill = '';
+          /* 札を足すのに失敗しても、ゲームは返す */
+          try { fill = metaFill(meta, self, seen); } catch (_) { fill = ''; }
+          if (fill) end.before(fill + '\n', { html: true });
+        }); } })
         .on('body', { element(e) { if (about) e.append(about, { html: true }); } })
         .transform(res);
     }

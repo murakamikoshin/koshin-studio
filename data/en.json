@@ -331,6 +331,13 @@
     "blurb": "A free 3D browser game. Plant seeds of light to bring a withered gray world back to green, then settle people and watch 100 years pass. Valleys, islands, deserts and volcanoes, generated from a number. No install."
   },
   {
+    "ja": "/works/infinity-reflection/",
+    "en": "/en/works/infinity-reflection/",
+    "title": "INFINITY REFLECTION: a free browser game about how many times one shot can bounce",
+    "date": "2026-12-24",
+    "blurb": "A free browser game. Pick a launch point and an angle, fire one glass ball and count the bounces before it clears 500 rings. A new board every day, five shots, a tune that advances one note per bounce, and a world ranking."
+  },
+  {
     "ja": "/notes/",
     "en": "/en/notes/",
     "title": "Notes — development logs with measured numbers",

@@ -5,7 +5,7 @@
    ============================================================ */
 /* font-face:start */
 /* ここは site/tools/fonts.py が書きます。手で直さないこと */
-@font-face{font-family:"Koshin Sans";font-style:normal;font-weight:400;font-display:swap;src:url("/vendor/fonts/ks-ja-400.woff2?v=e9259ebf") format("woff2");}
+@font-face{font-family:"Koshin Sans";font-style:normal;font-weight:400;font-display:swap;src:url("/vendor/fonts/ks-ja-400.woff2?v=c33ed877") format("woff2");}
 @font-face{font-family:"Koshin Sans";font-style:normal;font-weight:400;font-display:swap;src:url("/vendor/fonts/ks-la-400.woff2?v=0fc74b0c") format("woff2");unicode-range:U+0000-00FF,U+2000-206F;}
 @font-face{font-family:"Koshin Sans";font-style:normal;font-weight:400;font-display:swap;src:url("/vendor/fonts/ks-ex0-400.woff2?v=748c5b77") format("woff2");unicode-range:U+25A0;}
 @font-face{font-family:"Koshin Sans";font-style:normal;font-weight:400;font-display:swap;src:url("/vendor/fonts/ks-ex1-400.woff2?v=f3d732f5") format("woff2");unicode-range:U+2192;}
@@ -28,7 +28,7 @@
 @font-face{font-family:"Koshin Sans";font-style:normal;font-weight:400;font-display:swap;src:url("/vendor/fonts/ks-ex18-400.woff2?v=4014427f") format("woff2");unicode-range:U+21D2;}
 @font-face{font-family:"Koshin Sans";font-style:normal;font-weight:400;font-display:swap;src:url("/vendor/fonts/ks-ex19-400.woff2?v=2d2c2831") format("woff2");unicode-range:U+2190;}
 @font-face{font-family:"Koshin Sans";font-style:normal;font-weight:400;font-display:swap;src:url("/vendor/fonts/ks-ex20-400.woff2?v=5f3607ce") format("woff2");unicode-range:U+25CB;}
-@font-face{font-family:"Koshin Sans";font-style:normal;font-weight:500;font-display:swap;src:url("/vendor/fonts/ks-ja-500.woff2?v=bda99b40") format("woff2");}
+@font-face{font-family:"Koshin Sans";font-style:normal;font-weight:500;font-display:swap;src:url("/vendor/fonts/ks-ja-500.woff2?v=c65ceb5f") format("woff2");}
 @font-face{font-family:"Koshin Sans";font-style:normal;font-weight:500;font-display:swap;src:url("/vendor/fonts/ks-la-500.woff2?v=286694cc") format("woff2");unicode-range:U+0000-00FF,U+2000-206F;}
 @font-face{font-family:"Koshin Sans";font-style:normal;font-weight:500;font-display:swap;src:url("/vendor/fonts/ks-ex0-500.woff2?v=e1731361") format("woff2");unicode-range:U+25A0;}
 @font-face{font-family:"Koshin Sans";font-style:normal;font-weight:500;font-display:swap;src:url("/vendor/fonts/ks-ex1-500.woff2?v=9837e746") format("woff2");unicode-range:U+2192;}
@@ -51,7 +51,7 @@
 @font-face{font-family:"Koshin Sans";font-style:normal;font-weight:500;font-display:swap;src:url("/vendor/fonts/ks-ex18-500.woff2?v=5bfabb19") format("woff2");unicode-range:U+21D2;}
 @font-face{font-family:"Koshin Sans";font-style:normal;font-weight:500;font-display:swap;src:url("/vendor/fonts/ks-ex19-500.woff2?v=e1d72118") format("woff2");unicode-range:U+2190;}
 @font-face{font-family:"Koshin Sans";font-style:normal;font-weight:500;font-display:swap;src:url("/vendor/fonts/ks-ex20-500.woff2?v=88d2c436") format("woff2");unicode-range:U+25CB;}
-@font-face{font-family:"Koshin Sans";font-style:normal;font-weight:600;font-display:swap;src:url("/vendor/fonts/ks-ja-600.woff2?v=7c7271c6") format("woff2");}
+@font-face{font-family:"Koshin Sans";font-style:normal;font-weight:600;font-display:swap;src:url("/vendor/fonts/ks-ja-600.woff2?v=f41a7062") format("woff2");}
 @font-face{font-family:"Koshin Sans";font-style:normal;font-weight:600;font-display:swap;src:url("/vendor/fonts/ks-la-600.woff2?v=b136c7c2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F;}
 @font-face{font-family:"Koshin Sans";font-style:normal;font-weight:600;font-display:swap;src:url("/vendor/fonts/ks-ex0-600.woff2?v=3e1f9762") format("woff2");unicode-range:U+25A0;}
 @font-face{font-family:"Koshin Sans";font-style:normal;font-weight:600;font-display:swap;src:url("/vendor/fonts/ks-ex1-600.woff2?v=054a752f") format("woff2");unicode-range:U+2192;}

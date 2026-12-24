@@ -69,20 +69,21 @@ English: a studio making browser games and an iPhone app, with development logs 
 - [トレカの BOX・パックの単価換算計算機](https://koshinstudio.com/calc/box-price/): BOX やセットの値段を 1 パックあたりに直して定価と比べます。ジャンルごとの 1 BOX のパック数（179 件の出品から数えた実測）つき。
 - [抽選の当選確率計算機](https://koshinstudio.com/calc/lottery/): 倍率と応募の回数から、ひとつ以上当たる確率を出します。応募先ごとに確率が違っても使えます。
 
-## Works（作ったもの）
-- [なぞってラン](https://koshinstudio.com/works/nazotterun/): 止まらない棒人間の足元に指で道を描き続ける iPhone・iPad のランゲーム。全80ステージのほか、毎日変わるエンドレスと世界ランキング、最大4人で走れる「みんなで遊ぶ」があります。App Store で配信中。
-- [ベストアンサーを当てろ！](https://koshinstudio.com/works/best-answer/): 相談サイト風の質問と4つの回答から、質問者が選んだベストアンサーを当てるブラウザゲーム。正しい回答が選ばれるとは限りません。ランダム5問のチャレンジと、連続正解を狙うエンドレスがあります。
-- [1+1=4 前提パズル](https://koshinstudio.com/works/zentei/): 「1+1=4」を正しくする前提（ルール）をカードで作る、数字と論理のひらめきパズル。全300ステージと日替わりの1問があります。iPhone 用に App Store で配信中で、ブラウザでも試せます。
-- [Tube Drift](https://koshinstudio.com/works/tube-drift/): 左右スワイプでネオンのトンネルを回して、壁ギリギリをすり抜ける3Dランゲーム。1回30秒で、登録なしでスマホのブラウザからすぐ遊べる無料ゲームです。
-- [ドパガキ脱出！！](https://koshinstudio.com/works/dopagaki/): 脱出ゲームなのに謎は解きません。殴る・投げる・叫ぶで扉ごと壊して出る3Dブラウザゲームです。眠っている見張りを起こさない壊し方を考えます。全200ステージ・1000コース。
-- [弾幕メーカー](https://koshinstudio.com/works/danmaku-maker/): 弾幕ステージを自分で作って投稿できて、世界中のプレイヤーが作ったステージも遊べる iPhone・iPad の弾幕ゲーム。発射台は最大16個、遊び方は4つあります。10言語対応で App Store で配信中。
-- [還る世界](https://koshinstudio.com/works/kaeru-sekai/): 灰色に枯れた世界に光の種をまいて緑をよみがえらせる3Dの景色ゲーム。谷・島・砂漠・火山など番号ごとに違う世界ができます。人を住まわせて100年を見届けられます。
-- [すし積む](https://koshinstudio.com/works/sushitsumu/): シャリから始めて同じネタ同士をぶつけて育てる落ち物パズル。金のすし桶を目指します。ブラウザだけで遊べます。
-- [10秒ピッタリで止めろ！](https://koshinstudio.com/works/stopwatch10/): 頭の中で10秒を数えて止めるゲーム。3回勝負で、1回あたりの誤差の小ささを競います。インストールも登録も要らず、開いたらすぐ始まります。
-- [ガチアニメ診断](https://koshinstudio.com/works/shindananime/): 12問から答えられるアニメ診断。好みを6つの軸で測ってアニメタイプを出し、6千作を超えるデータベースからいまの自分に合う運命の1作を選びます。回答は端末の中だけで計算します。
+## Works（作ったもの。紹介ページの Markdown 版は、URL の末尾を index.md にした所）
+- [なぞってラン](https://koshinstudio.com/works/nazotterun/): 止まらない棒人間の足元に指で道を描き続ける iPhone・iPad のランゲーム。全80ステージのほか、毎日変わるエンドレスと世界ランキング、最大4人で走れる「みんなで遊ぶ」があります。App Store で配信中。 App Store：https://apps.apple.com/jp/app/id6840343445
+- [INFINITY REFLECTION](https://koshinstudio.com/works/infinity-reflection/): 発射点と狙いを決めてガラス玉を1発撃ち、500枚のリングを抜けるまでに何回反射できるかを競うブラウザゲーム。盤面は毎日変わり1日5発です。反射するたびに曲が1音進み、その日の世界ランキングに載ります。 遊ぶ・使う：https://koshinstudio.com/play/infinity-reflection/
+- [ベストアンサーを当てろ！](https://koshinstudio.com/works/best-answer/): 相談サイト風の質問と4つの回答から、質問者が選んだベストアンサーを当てるブラウザゲーム。正しい回答が選ばれるとは限りません。ランダム5問のチャレンジと、連続正解を狙うエンドレスがあります。 遊ぶ・使う：https://koshinstudio.com/play/best-answer/
+- [1+1=4 前提パズル](https://koshinstudio.com/works/zentei/): 「1+1=4」を正しくする前提（ルール）をカードで作る、数字と論理のひらめきパズル。全300ステージと日替わりの1問があります。iPhone 用に App Store で配信中で、ブラウザでも試せます。 App Store：https://apps.apple.com/jp/app/id6840276053
+- [Tube Drift](https://koshinstudio.com/works/tube-drift/): 左右スワイプでネオンのトンネルを回して、壁ギリギリをすり抜ける3Dランゲーム。1回30秒で、登録なしでスマホのブラウザからすぐ遊べる無料ゲームです。 遊ぶ・使う：https://koshinstudio.com/play/tube-drift/
+- [ドパガキ脱出！！](https://koshinstudio.com/works/dopagaki/): 脱出ゲームなのに謎は解きません。殴る・投げる・叫ぶで扉ごと壊して出る3Dブラウザゲームです。眠っている見張りを起こさない壊し方を考えます。全200ステージ・1000コース。 遊ぶ・使う：https://koshinstudio.com/play/dopagaki/
+- [弾幕メーカー](https://koshinstudio.com/works/danmaku-maker/): 弾幕ステージを自分で作って投稿できて、世界中のプレイヤーが作ったステージも遊べる iPhone・iPad の弾幕ゲーム。発射台は最大16個、遊び方は4つあります。10言語対応で App Store で配信中。 App Store：https://apps.apple.com/jp/app/id6824245206
+- [還る世界](https://koshinstudio.com/works/kaeru-sekai/): 灰色に枯れた世界に光の種をまいて緑をよみがえらせる3Dの景色ゲーム。谷・島・砂漠・火山など番号ごとに違う世界ができます。人を住まわせて100年を見届けられます。 遊ぶ・使う：https://koshinstudio.com/play/kaeru-sekai/
+- [すし積む](https://koshinstudio.com/works/sushitsumu/): シャリから始めて同じネタ同士をぶつけて育てる落ち物パズル。金のすし桶を目指します。ブラウザだけで遊べます。 遊ぶ・使う：https://koshinstudio.com/play/sushitsumu/
+- [10秒ピッタリで止めろ！](https://koshinstudio.com/works/stopwatch10/): 頭の中で10秒を数えて止めるゲーム。3回勝負で、1回あたりの誤差の小ささを競います。インストールも登録も要らず、開いたらすぐ始まります。 遊ぶ・使う：https://koshinstudio.com/play/stopwatch10/
+- [ガチアニメ診断](https://koshinstudio.com/works/shindananime/): 12問から答えられるアニメ診断。好みを6つの軸で測ってアニメタイプを出し、6千作を超えるデータベースからいまの自分に合う運命の1作を選びます。回答は端末の中だけで計算します。 遊ぶ・使う：https://koshinstudio.com/app/shindananime/
 - [トレカダッシュ](https://koshinstudio.com/works/torecadash/): トレカの抽選・予約・先着販売の情報を店舗やジャンルごとにまとめて通知する iPhone アプリ。締切カレンダーと応募の記録がついています。2026年11月22日にサービスを終了しました。
-- [寝返り将棋](https://koshinstudio.com/works/negaeri-shogi/): 挟まれた駒は敵に寝返って出世します。6×6の盤で持ち駒を打って挟み、連鎖で一気に裏返します。AI 対戦と、レーティングつきのオンライン対戦があります。
-- [ドラフト会議ごっこ](https://koshinstudio.com/works/draft-party/): 選手の能力を見て指名して、被ったらくじ引きをします。数年後の成績や選手の人生まで見られる、みんなで遊ぶ無料のドラフトゲーム（ドラフトシミュレーター）です。
+- [寝返り将棋](https://koshinstudio.com/works/negaeri-shogi/): 挟まれた駒は敵に寝返って出世します。6×6の盤で持ち駒を打って挟み、連鎖で一気に裏返します。AI 対戦と、レーティングつきのオンライン対戦があります。 遊ぶ・使う：https://koshinstudio.com/play/negaeri-shogi/
+- [ドラフト会議ごっこ](https://koshinstudio.com/works/draft-party/): 選手の能力を見て指名して、被ったらくじ引きをします。数年後の成績や選手の人生まで見られる、みんなで遊ぶ無料のドラフトゲーム（ドラフトシミュレーター）です。 遊ぶ・使う：https://koshinstudio.com/draft/
 
 ## ガチアニメ診断のガイド
 - [ガイド](https://koshinstudio.com/anime/): 診断の仕組みと 64 タイプ
@@ -138,6 +139,7 @@ English: a studio making browser games and an iPhone app, with development logs 
 - [Sushi Stack scores stopped reaching the leaderboard: I changed the game’s numbers and forgot the server’s re-check (twice)](https://koshinstudio.com/en/notes/rank-verify-mismatch/): Honest runs of a browser game stopped reaching the online leaderboard: two game values changed without updating the server that re-checks scores. The fix, and a test that compares both sides with the same seeds.
 - [Japanese Pokémon card & TCG lottery apps compared: Toreca Dash, Toreget, NowPokeca, Pokeka Tracker and Toreca no Chizu](https://koshinstudio.com/en/notes/tcg-lottery-app-compare/): Five apps and sites that track Pokémon card and TCG lotteries, pre-orders and restocks at stores in Japan, compared on games, alerts, maps and price — by the developer of one of them, weak points included.
 - [Kaeru Sekai (Returning World) — a free 3D game: bring a gray world back to green](https://koshinstudio.com/en/works/kaeru-sekai/): A free 3D browser game. Plant seeds of light to bring a withered gray world back to green, then settle people and watch 100 years pass. Valleys, islands, deserts and volcanoes, generated from a number. No install.
+- [INFINITY REFLECTION: a free browser game about how many times one shot can bounce](https://koshinstudio.com/en/works/infinity-reflection/): A free browser game. Pick a launch point and an angle, fire one glass ball and count the bounces before it clears 500 rings. A new board every day, five shots, a tune that advances one note per bounce, and a world ranking.
 - [Notes — development logs with measured numbers](https://koshinstudio.com/en/notes/): Development logs from building browser games and an iOS app, in English: App Store review, ads, duplicates, crawling, cost cuts and API migrations, each with measured numbers.
 - [Tools — free gacha, lottery and TCG box calculators](https://koshinstudio.com/en/calc/): Free in-browser calculators: gacha completion, gacha drop rate and pity, lottery win chance, and TCG booster box price per pack.
 - [Nazotte Run — draw-the-road stickman runner (iPhone game)](https://koshinstudio.com/en/works/nazotterun/): A free iPhone and iPad runner: the stick figure never stops, and you keep drawing the road under its feet. 80 stages, a daily Endless course with world rankings, and races with up to 4 players.

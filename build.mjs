@@ -46,9 +46,11 @@ const records = notes.filter((n) => !isPick(n));
 const picks = notes.filter(isPick);
 /* 記事の Markdown 版（AI が本文だけを取りやすいように）を置く頁 */
 const mdPaths = new Set(notes.map((n) => n.url));
+/* 作品の紹介ページにも Markdown 版を置く（仕組み・遊び方・保存するデータを、本文だけで取れるように） */
+for (const w of works) if (existsSync(here + w.url + 'index.html')) mdPaths.add(w.url);
 /* 英語の記事にも Markdown 版を置く（海外の AI の検索・回答が、本文を取りやすいように） */
 for (const p of (existsSync(here + '/data/en.json') ? read('/data/en.json') : []))
-  if (/^\/en\/notes\/[^/]+\/$/.test(p.en)) mdPaths.add(p.en);
+  if (/^\/en\/(notes|works)\/[^/]+\/$/.test(p.en)) mdPaths.add(p.en);
 const pickById = Object.fromEntries((read('/data/picks.json').items || []).map((x) => [x.id, x]));
 /* 楽天の商品API（tools/rakuten-picks.mjs）で選んだ「画像つきの1点」。無ければ文字のリンクだけ */
 const pickRk = existsSync(here + '/data/picks-rakuten.json') ? read('/data/picks-rakuten.json') : {};
@@ -986,6 +988,15 @@ const ogForPair = (relEn, relJa) => {
   return /\/og_en_|\/og_[a-z]{2}_/.test(own) ? own : ogFor(relJa);
 };
 
+/* 作品ページ（LP）の最初に出している画面写真。data/lp/<作品>.json の media から取る（配っている jpg があるものだけ） */
+const lpShotsMemo = {};
+const lpShots = (slug) => {
+  if (lpShotsMemo[slug]) return lpShotsMemo[slug];
+  const f = '/data/lp/' + slug + '.json';
+  const lp = existsSync(here + f) ? (read(f).ja || {}) : {};
+  return (lpShotsMemo[slug] = ((lp.media || {}).imgs || []).map((x) => x.src + '.jpg').filter((u) => existsSync(here + u)).map((u) => SITE + u));
+};
+
 /* 作品ページ（LP）の「よくある質問」：画面の <details> から FAQPage を作る（目に見える文と同じ） */
 function faqFromDetails(file) {
   const src = readFileSync(file, 'utf8');
@@ -1060,6 +1071,8 @@ function ldFor(file, url) {
     return [
       { '@type': type, name: w.title, url: SITE + w.url, description: w.blurb,
         inLanguage: 'ja', image: wImage,
+        /* 画面写真（紹介ページの最初に出している絵と同じもの） */
+        ...(lpShots(w.slug).length ? { screenshot: lpShots(w.slug) } : {}),
         /* category は作品ごとに違うことがある（診断アプリを「実用」に
            入れるのは実態と合わない）ので、works.json の category が
            あればそちらを使う。無ければ今まで通りの決め打ち */
@@ -1160,6 +1173,7 @@ function ldFor(file, url) {
       return [
         { '@type': w.kind === 'game' ? 'VideoGame' : 'SoftwareApplication', name: ep.title, url: url, description: ep.blurb,
           inLanguage: 'en', image: wImage,
+          ...(lpShots(w.slug).length ? { screenshot: lpShots(w.slug) } : {}),
           applicationCategory: w.category || (w.kind === 'game' ? 'GameApplication' : 'UtilitiesApplication'),
           operatingSystem: w.os || 'Web', ...(w.status === '公開中' ? { datePublished: w.year } : {}),
           ...(w.appStoreUrl ? { downloadUrl: w.appStoreUrl, installUrl: w.appStoreUrl } : {}),
@@ -1449,7 +1463,76 @@ for (const file of pages) {
              .replace(/\n?\s*<link rel="alternate" type="application\/rss\+xml"[^>]*>/g, '')
              .replace(/\n?\s*<link rel="alternate" type="text\/markdown"[^>]*>/g, '')
              .replace(/\n?\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
-  const ld = ldFor(file, url);
+  let ld = ldFor(file, url);
+  /* お試し（/works/<作品>/try/）：ブラウザで遊べるゲームとして書く（弾幕メーカーは上で専用に書いている） */
+  const tryG = rel.match(/^\/works\/([^/]+)\/try\/index\.html$/);
+  if (!ld && tryG && workBySlug[tryG[1]]) {
+    const w = workBySlug[tryG[1]];
+    const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [, ''])[1];
+    ld = [
+      { '@type': 'VideoGame', name: w.title + ' ブラウザ版', url: url, description: desc || w.blurb, inLanguage: 'ja',
+        ...(w.cover ? { image: SITE + w.cover + '@2x.jpg' } : {}),
+        applicationCategory: 'GameApplication', operatingSystem: 'Web', gamePlatform: 'Web browser', playMode: w.playMode || 'SinglePlayer',
+        ...(w.genre && w.genre.length ? { genre: w.genre } : {}), isAccessibleForFree: true,
+        author: { '@id': SITE + '#studio' }, publisher: { '@id': SITE + '#studio' },
+        isPartOf: { '@type': 'VideoGame', name: w.title, url: SITE + w.url },
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' } },
+      { '@type': 'BreadcrumbList', itemListElement: [['Koshin Studio', '/'], ['Works', '/works/'], [w.title, w.url], ['ブラウザ版', w.url + 'try/']]
+        .map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t[0], item: SITE + t[1] })) },
+    ];
+  }
+  /* どの決まりにも当たらなかった頁（お問い合わせ・Services・アプリごとの規約など）にも、
+     頁の種類とパンくずだけは書く。中身は、その頁の目に見える文（h1・パンくず・description）から取る */
+  if (!ld) {
+    const plainT = (t) => t.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+    const h1 = plainT((html.match(/<h1(?! class="logo-xl")[^>]*>([\s\S]*?)<\/h1>/) || [, ''])[1]) || plainT((html.match(/<title>([\s\S]*?)<\/title>/) || [, ''])[1]);
+    const desc = plainT((html.match(/<meta name="description" content="([^"]*)"/) || [, ''])[1]);
+    const relU = url.slice(SITE.length);
+    const enP = /^\/en\//.test(relU);
+    const nav = html.match(/<nav class="crumbs"[^>]*>([\s\S]*?)<\/nav>/);
+    let trailLd = nav ? [...nav[1].matchAll(/<a href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => [plainT(m[2]), m[1]]) : [];
+    if (!trailLd.length) {
+      trailLd = [['Koshin Studio', enP ? '/en/' : '/']];
+      /* アプリごとの規約・連絡先（/nazotterun/… /zentei/…）は、その作品の下に置く */
+      const own = relU.match(/^\/([^/]+)\/(?:privacy|terms|contact)\/$/);
+      if (own && workBySlug[own[1]]) trailLd.push(['Works', '/works/'], [workBySlug[own[1]].title, workBySlug[own[1]].url]);
+      const grp = relU.match(/^\/anime\/types\/[^/]+\/$/);
+      if (grp) trailLd.push(['Works', '/works/'], ['ガチアニメ診断', '/works/shindananime/'], ['ガイド', '/anime/'], ['64タイプ', '/anime/types/']);
+      const sv = relU.match(/^(\/en)?\/services\/[^/]+\/$/);
+      if (sv) trailLd.push(['Services', (sv[1] || '') + '/services/']);
+    }
+    trailLd.push([h1, relU]);
+    const type = /\/contact\/$/.test(relU) ? 'ContactPage' : 'WebPage';
+    ld = [
+      { '@type': type, name: h1, url: url, ...(desc ? { description: desc } : {}), inLanguage: 'ja',
+        isPartOf: { '@id': SITE + '#studio' }, primaryImageOfPage: ogFor(rel) },
+      { '@type': 'BreadcrumbList', itemListElement: trailLd.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t[0], item: SITE + t[1] })) },
+    ];
+  }
+  /* Services（日英）：料金の目安の表と「よくある質問」を、画面に出ている文からそのまま書く。
+     金額は「〜から」の目安なので、下限（minPrice）として出す。読み取れない行は金額を書かない */
+  if (/^\/(en\/)?services\/index\.html$/.test(rel)) {
+    const plainT = (t) => t.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+    const yen = (t) => {
+      const x = plainT(t).replace(/[,，\s¥￥]/g, '');
+      let m;
+      if ((m = x.match(/^([\d.]+)万円$/))) return Math.round(parseFloat(m[1]) * 10000);
+      if ((m = x.match(/^(\d+)円?$/))) return parseInt(m[1], 10);
+      return null;
+    };
+    const list = html.match(/<ul class="price-list">([\s\S]*?)<\/ul>/);
+    const offers = list ? [...list[1].matchAll(/<li><div><h3>([\s\S]*?)<\/h3><p>([\s\S]*?)<\/p><\/div><p class="amt">([\s\S]*?)<\/p><\/li>/g)].map((m) => {
+      const price = yen((m[3].match(/<b>([\s\S]*?)<\/b>/) || [, ''])[1]);
+      return { '@type': 'Offer', itemOffered: { '@type': 'Service', name: plainT(m[1]), description: plainT(m[2]) },
+        ...(price ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: price, priceCurrency: 'JPY' } } : {}) };
+    }) : [];
+    const en = rel.startsWith('/en/');
+    if (offers.length) ld.push({ '@type': 'Service', name: en ? 'App, game and website development' : 'アプリ・ゲーム・Webサイトの制作',
+      url: url, provider: { '@id': SITE + '#studio' }, areaServed: { '@type': 'Country', name: 'JP' },
+      serviceType: offers.map((o) => o.itemOffered.name),
+      hasOfferCatalog: { '@type': 'OfferCatalog', name: en ? 'Starting prices' : '料金の目安', itemListElement: offers } });
+    if (!ld.some((x) => x['@type'] === 'FAQPage')) ld.push(...faqFromDetails(file));
+  }
   /* 作品の遊び方の頁（works の下の guide.html）：目に見える「よくある質問 / FAQ」を FAQPage にも出す */
   if (ld && /^\/(en\/)?works\/[^/]+\/guide\.html$/.test(rel) && !ld.some((x) => x['@type'] === 'FAQPage')) {
     const fm = html.match(/<h2[^>]*>(?:よくある質問|FAQ)<\/h2>([\s\S]*?)(?=<h2|<p class="note">|<p style="margin-top|<\/main>)/);
@@ -1670,6 +1753,33 @@ for (const file of pages) {
     html = html.replace(/<\/div>\s*<\/main>/, (m) => box + m);
   }
 
+  /* og:type は頁の種類から決める（記事は article、ほかは website）。記事には公開日・更新日も添える。
+     og:title / og:description が無い頁には、title と description から入れる。
+     こちらで入れた分には印（data-auto）を付け、組むたびに作り直す（title を直したら、付いてくる） */
+  html = html.replace(/\n?[ \t]*<meta property="og:(?:title|description)" content="[^"]*" data-auto>/g, '')
+             .replace(/\n?[ \t]*<meta property="og:type"[^>]*>/g, '')
+             .replace(/\n?[ \t]*<meta property="article:(?:published_time|modified_time)"[^>]*>/g, '');
+  {
+    const tt = (html.match(/<title>([\s\S]*?)<\/title>/) || [, ''])[1].replace(/\s+/g, ' ').trim().replace(/"/g, '&quot;');
+    const dd = (html.match(/<meta name="description" content="([^"]*)"/) || [, ''])[1];
+    const nt = rel.match(/^\/(?:([a-z]{2})\/)?notes\/([^/]+)\/index\.html$/);
+    const add = [];
+    if (tt && !/<meta property="og:title"/.test(html)) add.push(`<meta property="og:title" content="${tt}" data-auto>`);
+    if (dd && !/<meta property="og:description"/.test(html)) add.push(`<meta property="og:description" content="${dd}" data-auto>`);
+    add.push(`<meta property="og:type" content="${nt ? 'article' : 'website'}">`);
+    if (nt) {
+      const relU = url.slice(SITE.length);
+      const src = !nt[1] ? noteBySlug[nt[2]]
+        : (enByPath[relU] || enPairs.find((q) => q.alt && Object.values(q.alt).some((x) => x.path === relU)));
+      const day = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(v || '') ? v + 'T00:00:00+09:00' : '');
+      if (src && day(src.date)) {
+        add.push(`<meta property="article:published_time" content="${day(src.date)}">`);
+        if (day(src.updated) && src.updated !== src.date) add.push(`<meta property="article:modified_time" content="${day(src.updated)}">`);
+      }
+    }
+    html = html.replace('</head>', add.join('\n') + '\n</head>');
+  }
+
   /* 検索結果・Discover で、大きい画像と、長い抜粋を出してよい、という意思表示。
      noindex のページ（タイプ別など）には付けない。組み直しても増えないよう、消してから入れる */
   html = html.replace(/\n?<meta name="robots" content="index,follow[^"]*">/g, '');
@@ -1713,7 +1823,11 @@ writeFileSync(here + '/sitemap.xml',
     /* 名前空間の違う xhtml:link は、規格上 loc・lastmod・priority の後ろに置く */
     return `  <url><loc>${urlOf(f)}</loc>${m ? `<lastmod>${m}</lastmod>` : ''}`
       + `<priority>${pri}</priority>${alts}</url>`;
-  }).join('\n') + '\n</urlset>\n');
+  }).join('\n') + '\n'
+  /* 遊ぶ画面（/play/… /app/…）。実物は別のリポジトリが配り、中継（worker/）が koshinstudio.com の住所で出している。
+     検索に載せる頁（canonical もこの住所）なのに、sitemap に無かった。直した日はここからは分からないので書かない */
+  + works.filter((w) => /^\/(play|app)\/[^/]+\/$/.test(w.play || '') && w.status === '公開中')
+      .map((w) => `  <url><loc>${SITE + w.play}</loc><priority>0.9</priority></url>`).join('\n') + '\n</urlset>\n');
 
 /* robots.txt（2026-11-20 見直し）
    ・/submit と /top の Disallow は外した。すし積むの通信先の名前を、検索ロボットが URL と
@@ -1782,7 +1896,8 @@ const llms = [
   '## Notes（制作の記録。各記事の Markdown 版は、URL の末尾を index.md にした所）', ...records.map((n) => line(n.title, n.url, n.blurb)), '',
   '## Picks（比べたもの・買ったもの）', ...picks.map((n) => line(n.title, n.url, n.blurb)), '',
   '## Tools（計算機）', ...toolRows.map((t) => line(t.title, t.url, t.blurb)), '',
-  '## Works（作ったもの）', ...works.map((w) => line(w.title, w.url, w.blurb)), '',
+  '## Works（作ったもの。紹介ページの Markdown 版は、URL の末尾を index.md にした所）',
+  ...works.map((w) => line(w.title, w.url, w.blurb + (w.play ? ` 遊ぶ・使う：${abs(w.play)}` : '') + (w.appStoreUrl ? ` App Store：${w.appStoreUrl}` : ''))), '',
   '## ガチアニメ診断のガイド',
   line('ガイド', '/anime/', '診断の仕組みと 64 タイプ'), line('6 つの軸', '/anime/axes/', ''), line('選び方', '/anime/guide/', 'アニメ診断の選び方'), line('64 タイプ一覧', '/anime/types/', ''), '',
   '## English (en)',
@@ -1798,7 +1913,9 @@ const enLlms = [
   '# Koshin Studio (English)', '',
   '> Koshin Studio is run by Koshin, a web and app engineer in Japan. I build free browser games and an iPhone app, and write development logs that report the numbers I measured, cite official sources with the date checked, and say plainly what I could not confirm. Every English article is a hand-checked translation of a Japanese original, linked from the article.', '',
   `Site (English): ${abs('/en/')}`, `Full text of the English pages: ${abs('/en/llms-full.txt')}`, `Japanese index: ${abs('/llms.txt')}`, '',
-  '## Works (free browser games and apps)', ...enWorkPairs.map((p) => line(p.title, p.en, p.blurb)), '',
+  '## Works (free browser games and apps; each page has a Markdown version at the page URL + index.md)',
+  ...enWorkPairs.map((p) => { const w = workBySlug[(p.ja.match(/^\/works\/([^/]+)\/$/) || [])[1]] || {};
+    return line(p.title, p.en, (p.blurb || '') + (w.play ? ` Play: ${abs(w.play)}` : '') + (w.appStoreUrl ? ` App Store: ${w.appStoreUrl}` : '')); }), '',
   '## Tools (calculators)', ...enTools.map((t) => line(t.title, t.url, t.blurb)), '',
   '## Anime Type Quiz guide', line('Anime Type Quiz guide', '/en/anime/', 'The six axes and 64 types of the Anime Type Quiz'),
   line('How to choose an anime quiz', '/en/anime/guide/', 'What to check in an anime quiz, how to answer, how to read the result'),
@@ -1828,6 +1945,22 @@ for (const n of notes) {
   writeFileSync(here + n.url + 'index.md',
     `# ${n.title}\n\n> ${n.blurb}\n\n- URL: ${abs(n.url)}\n- 公開: ${n.date}\n- 書いた人: Koshin（${abs('/about/')}）\n- サイト: Koshin Studio\n\n${body}\n`);
 }
+/* 作品の紹介ページの Markdown 版（日本語と英語）。遊ぶ先も頭に書く */
+for (const w of works) {
+  const f = here + w.url + 'index.html';
+  if (!existsSync(f)) continue;
+  const body = mainAsText(f).replace(/^# .*\n+/, '');
+  writeFileSync(here + w.url + 'index.md',
+    `# ${w.title}\n\n> ${w.blurb}\n\n- URL: ${abs(w.url)}\n${w.play ? `- 遊ぶ・使う: ${abs(w.play)}\n` : ''}${w.appStoreUrl ? `- App Store: ${w.appStoreUrl}\n` : ''}- 作った人: Koshin Studio（${abs('/about/')}）\n\n${body}\n`);
+}
+for (const p of enWorkPairs) {
+  const f = here + p.en + 'index.html';
+  if (!existsSync(f)) continue;
+  const w = workBySlug[(p.ja.match(/^\/works\/([^/]+)\/$/) || [])[1]] || {};
+  const body = mainAsText(f).replace(/^# .*\n+/, '');
+  writeFileSync(here + p.en + 'index.md',
+    `# ${p.title}\n\n> ${p.blurb || ''}\n\n- URL: ${abs(p.en)}\n- Japanese page: ${abs(p.ja)}\n${w.play ? `- Play / use: ${abs(w.play)}\n` : ''}${w.appStoreUrl ? `- App Store: ${w.appStoreUrl}\n` : ''}- Made by: Koshin Studio (${abs('/en/about/')})\n\n${body}\n`);
+}
 const fullPages = [].concat(
   records.map((n) => n.url), picks.map((n) => n.url), toolRows.map((t) => t.url),
   works.map((w) => w.url), ['/anime/', '/anime/axes/', '/anime/guide/', '/about/', '/privacy/'], enPairs.map((p) => p.en), ['/en/']);
@@ -1838,6 +1971,61 @@ const full = ['# Koshin Studio — 全文', '', `> ${SITE}/ の主な頁の本�
   })).join('\n');
 writeFileSync(here + '/llms-full.txt', full);
 console.log(`site: llms.txt（${llms.split('\n').length} 行）と llms-full.txt（${Math.round(full.length / 1024)} KB）を書きました`);
+
+
+/* ---- 中継（worker/）が遊ぶ画面に足す札の表：worker/meta.js ----
+   遊ぶ画面（/play/<作品>/ /app/<道具>/）は別のリポジトリが配っていて、description や絵、
+   構造化データの有り無しがばらばらだった。中継が「無いものだけ」足せるように、
+   data/works.json と data/lp/ から、作品ごとの札をここで書き出す（中継の側の決まりは worker/index.js）。
+   書くのは紹介ページと同じ事実だけ。組み直しても、同じ中身なら同じファイルになる */
+{
+  /* JPEG の大きさ（SOF の印から読む）。読めなければ書かない */
+  const jpegSize = (file) => {
+    try {
+      const b = readFileSync(file);
+      let i = 2;
+      while (i < b.length) {
+        if (b[i] !== 0xff) { i++; continue; }
+        const m = b[i + 1];
+        if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+        i += 2 + b.readUInt16BE(i + 2);
+      }
+    } catch (e) { /* 無ければ書かない */ }
+    return null;
+  };
+  const table = {};
+  for (const w of works) {
+    const m = (w.play || '').match(/^\/(play|app)\/([^/]+)\/$/);
+    if (!m) continue;
+    const self = SITE + w.play;
+    const img = w.image || (w.cover ? w.cover + '@2x.jpg' : '');
+    const size = img ? jpegSize(here + img) : null;
+    const shots = lpShots(w.slug);
+    const game = w.kind === 'game';
+    const ld = { '@context': 'https://schema.org', '@graph': [
+      { '@type': game ? 'VideoGame' : 'WebApplication', name: w.title, url: self, description: w.blurb, inLanguage: 'ja',
+        ...(img ? { image: SITE + img } : {}),
+        ...(shots.length ? { screenshot: shots } : {}),
+        applicationCategory: w.category || (game ? 'GameApplication' : 'EntertainmentApplication'), operatingSystem: 'Web',
+        ...(game ? { gamePlatform: 'Web browser', playMode: w.playMode || 'SinglePlayer', ...(w.genre && w.genre.length ? { genre: w.genre } : {}) } : {}),
+        isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' },
+        author: { '@type': 'Organization', '@id': SITE + '#studio', name: 'Koshin Studio', url: SITE + '/' },
+        publisher: { '@type': 'Organization', '@id': SITE + '#studio', name: 'Koshin Studio', url: SITE + '/' },
+        /* 仕組みや保存するデータを書いた紹介ページ */
+        subjectOf: { '@type': 'WebPage', url: SITE + w.url, name: w.title + ' の紹介' } },
+      { '@type': 'BreadcrumbList', itemListElement: [['Koshin Studio', '/'], ['Works', '/works/'], [w.title, w.url], [game ? '遊ぶ' : '使う', w.play]]
+        .map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t[0], item: SITE + t[1] })) },
+    ] };
+    table[m[1] + '/' + m[2]] = { name: w.title, desc: w.blurb, ...(img ? { image: SITE + img } : {}),
+      ...(size ? { imageW: size[0], imageH: size[1] } : {}), ld: JSON.stringify(ld) };
+  }
+  const out = '/* build.mjs が data/works.json と data/lp/ から書きます。手で直さないこと。\n'
+    + '   遊ぶ画面の入口に、中継（index.js）が「無い札だけ」足すための表 */\n'
+    + 'export const META = ' + JSON.stringify(table, null, 1) + ';\n';
+  const f = here + '/worker/meta.js';
+  if (!existsSync(f) || readFileSync(f, 'utf8') !== out) writeFileSync(f, out);
+  console.log(`site: 中継が足す札の表（worker/meta.js）を ${Object.keys(table).length} 作品ぶん書きました`);
+}
 
 console.log(`site: ${pages.length} ページに canonical と構造化データ、sitemap.xml を書きました`);
 
