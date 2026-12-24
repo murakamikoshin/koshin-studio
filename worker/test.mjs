@@ -45,6 +45,8 @@ await check('/play/dopagaki/', { status: 200, asked: 'https://dopagaki-36i.pages
 await check('/play/dopagaki/game.js', { status: 200, asked: 'https://dopagaki-36i.pages.dev/game.js' });
 await check('/play/best-answer/', { status: 200, asked: 'https://best-answer-ateru.pages.dev/' });
 await check('/play/best-answer/q1.js', { status: 200, asked: 'https://best-answer-ateru.pages.dev/q1.js' });
+await check('/play/infinity-reflection/', { status: 200, asked: 'https://infinity-reflection.pages.dev/' });
+await check('/play/infinity-reflection/songs.json', { status: 200, asked: 'https://infinity-reflection.pages.dev/songs.json' });
 await check('/play/kaeru-dani/', { status: 301, loc: 'https://koshinstudio.com/play/kaeru-sekai/' });
 await check('/play/sushitsumu/?lang=en', { status: 200, asked: 'https://sushitsumu.pages.dev/?lang=en' });
 await check('/play/sushitsumu', { status: 301, loc: 'https://koshinstudio.com/play/sushitsumu/' });
@@ -86,7 +88,7 @@ await check('/notes/tcg-store-matching/', { status: 200, asked: 'https://koshins
 {
   const { existsSync } = await import('node:fs');
   const root = new URL('..', import.meta.url).pathname;
-  for (const slug of ['sushitsumu', 'stopwatch10', 'kaeru-sekai', 'dopagaki', 'best-answer']) {
+  for (const slug of ['sushitsumu', 'stopwatch10', 'kaeru-sekai', 'dopagaki', 'best-answer', 'infinity-reflection']) {
     const h = aboutHtml(slug);
     if (!h) { console.error('× about.js に ' + slug + ' が無い'); bad = 1; continue; }
     const text = ABOUT[slug].html.replace(/<[^>]+>/g, '').replace(/\s+/g, '');

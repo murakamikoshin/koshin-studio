@@ -380,6 +380,7 @@ Cloudflare の Settings → Builds & deployments で本番ブランチを `main`
 | 作品 | Pages | 道 |
 |---|---|---|
 | 還る世界 | `kaeru-sekai` | `/play/kaeru-sekai/`（旧 `/play/kaeru-dani/` は中継が 301 で送り直す） |
+| INFINITY REFLECTION | `infinity-reflection` | `/play/infinity-reflection/`（本体は `game-infinity-reflection` ブランチ。push すると Actions が Pages に出す） |
 
 ---
 

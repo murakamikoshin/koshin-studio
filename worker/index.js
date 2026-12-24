@@ -24,6 +24,8 @@ const ROUTES = {
     dopagaki: 'https://dopagaki-36i.pages.dev',
     /* 本体はこのリポジトリの game-best-answer ブランチ（住所はそこの PAGES_HOST） */
     'best-answer': 'https://best-answer-ateru.pages.dev',
+    /* 本体はこのリポジトリの game-infinity-reflection ブランチ（住所はそこの PAGES_HOST） */
+    'infinity-reflection': 'https://infinity-reflection.pages.dev',
   },
   app: {
     shindananime: 'https://shindananime.pages.dev',
