@@ -1,0 +1,24 @@
+deploy: success
+answer: success
+---
+
+Cloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md
+
+ ⛅️ wrangler 3.114.17 (update available 4.177.0)
+------------------------------------------------
+
+▲ [WARNING] The version of Wrangler you are using is now out-of-date.
+
+  Please update to the latest version to prevent critical errors.
+  Run `npm install --save-dev wrangler@4` to update to the latest version.
+  After installation, run Wrangler with `npx wrangler`.
+
+
+Total Upload: 7.63 KiB / gzip: 3.20 KiB
+Your worker has access to the following bindings:
+- Durable Objects:
+  - DAY: Day
+Uploaded infinity-reflection-rank (1.10 sec)
+Deployed infinity-reflection-rank triggers (2.75 sec)
+  koshinstudio.com/play/infinity-reflection/api/* (zone name: koshinstudio.com)
+Current Version ID: 7da810e4-f92c-4435-a2ad-6a2e6d9f573e
