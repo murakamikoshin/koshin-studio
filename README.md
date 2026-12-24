@@ -8,6 +8,7 @@ koshinstudio.com/play/infinity-reflection/ で公開（サイト側の worker/ �
 - 曲は日付で決まる（1月1日が0番、うるう年の並びで366曲）。**並びを変えると日替わりの曲がずれる**ので、差し替えるときは同じ位置に入れる
 - 盤面は日付から作る。計算は四則演算だけなので、同じ日・同じ狙いならどの端末でも同じ結果になる
 - `node test/check.mjs` で曲データの形を検査
+- `store/` は表紙の元の絵（サイトの `assets/infinity-reflection-*` はここから作った）
 - このブランチに push すると `.github/workflows/deploy.yml` が Pages（infinity-reflection）に出す
 
 ## ランキング
@@ -18,6 +19,7 @@ koshinstudio.com/play/infinity-reflection/ で公開（サイト側の worker/ �
 - 1つの番号につき1日5発まで。いちばん良い1発が残る。同じ点なら先に出した人が上
 - ほかの人の狙いは返さない（写せば同じ点が出てしまうため）
 - 名前は12文字まで。記号の一部と、決めた語を含む名前は `PLAYER` に置き換える
+- **変な名前を消すとき**は `api/ng.js` に1行足して push する。書いた文字を含む名前は、すでに載っているものも `PLAYER` と表示される（1分ほどで反映。GitHub の画面からでも直せる）
 - `api/worker.js` の `board` `shoot` は `dist/index.html` と同じ計算。**片方だけ変えない**（`test/check.mjs` が突き合わせる）
 - 防げないこと：狙いを総当たりで探すプログラム、番号を作り直して5発の上限を越えること
 - 出した結果は、Actions が `API_STATUS` に書き残す

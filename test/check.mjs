@@ -31,6 +31,10 @@ const m = html.match(/<script>\{([\s\S]*)\}<\/script>/); try { new Function(m[1]
   }
   if (diff) no('ゲームとランキングでスコアが食い違う: ' + diff);
   if (api.cleanName('  <b>abc</b>  ') !== 'babc/b' || api.cleanName('') !== 'PLAYER') no('cleanName');
+  /* あとから足す分（api/ng.js）：区切りや大文字小文字を変えても当たる。足していない名前には当たらない */
+  if (api.cleanName('Bad.Word_9', ['badword']) !== 'PLAYER' || api.cleanName('ＢＡＤ ｗｏｒｄ', ['badword']) !== 'PLAYER' || api.cleanName('goodname', ['badword']) !== 'goodname') no('ng');
+  const { NG } = await import('../api/ng.js');
+  if (!Array.isArray(NG) || NG.some((w) => typeof w !== 'string')) no('api/ng.js は文字の並びにする');
   console.log('score parity', 4000 - diff, '/ 4000');
 }
 console.log('songs', S.length, 'bad', bad);

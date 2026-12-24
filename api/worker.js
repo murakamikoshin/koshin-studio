@@ -6,6 +6,8 @@
    POST /api/score {day,id,name,p,d}     1発ぶんを記録（1日5発まで。いちばん良い1発が残る）
    POST /api/name  {day,id,name}         名前を変える */
 
+import { NG } from './ng.js';
+
 /* ==== 計算：dist/index.html と同じ。変えるときは両方（test/check.mjs が突き合わせる） ==== */
 const RINGS = 500;
 const rng = (s) => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -32,11 +34,15 @@ export function shoot(B, p, d) {
 /* ==== 名前 ==== */
 const BAD = ['fuck', 'shit', 'bitch', 'cunt', 'nigg', 'fag', 'rape', 'nazi', 'hitler', 'penis', 'vagina', 'porn', 'sex',
   '死ね', 'しね', '殺す', 'ころす', 'ちんこ', 'ちんぽ', 'まんこ', 'うんこ', 'きちがい', 'ガイジ', 'がいじ', 'レイプ', 'セックス', 'エロ', '障害者', 'チョン'];
-export function cleanName(v) {
+/* 比べるときの形：大文字小文字・全角半角・空白と区切りの違いをならす */
+const key = (v) => String(v).normalize('NFKC').toLowerCase().replace(/[\s._\-・ー]/g, '');
+/* あとから足した分（api/ng.js）。空の行や、短すぎて何にでも当たる1文字は見ない */
+const MORE = NG.map(key).filter((w) => [...w].length >= 2);
+export function cleanName(v, more = MORE) {
   let s = String(v == null ? '' : v).normalize('NFKC').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2066-\u2069<>&"'`\\]/g, '').replace(/\s+/g, ' ').trim();
   s = [...s].slice(0, 12).join('').trim();
-  const k = s.toLowerCase().replace(/[\s._\-・ー]/g, '');
-  if (!s || BAD.some((w) => k.includes(w))) return 'PLAYER';
+  const k = key(s);
+  if (!s || BAD.some((w) => k.includes(w)) || more.some((w) => k.includes(w))) return 'PLAYER';
   return s;
 }
 
@@ -85,11 +91,11 @@ export class Day {
   /* 上位50と自分の順位。ほかの人の狙い（p,d）は返さない（写せば同じ点が出てしまうため） */
   view(id) {
     const total = this.sql.exec('SELECT COUNT(*) AS c FROM s').one().c;
-    const top = this.sql.exec('SELECT id,n,s FROM s ORDER BY s DESC,t ASC LIMIT 50').toArray().map((r) => ({ n: r.n, s: r.s, me: r.id === id ? 1 : 0 }));
+    const top = this.sql.exec('SELECT id,n,s FROM s ORDER BY s DESC,t ASC LIMIT 50').toArray().map((r) => ({ n: cleanName(r.n), s: r.s, me: r.id === id ? 1 : 0 }));
     let me = null;
     if (id) {
       const m = this.sql.exec('SELECT n,s,c,t FROM s WHERE id=?', id).toArray()[0];
-      if (m) me = { rank: this.sql.exec('SELECT COUNT(*) AS c FROM s WHERE s>? OR (s=? AND t<?)', m.s, m.s, m.t).one().c + 1, s: m.s, c: m.c, n: m.n };
+      if (m) me = { rank: this.sql.exec('SELECT COUNT(*) AS c FROM s WHERE s>? OR (s=? AND t<?)', m.s, m.s, m.t).one().c + 1, s: m.s, c: m.c, n: cleanName(m.n) };
     }
     return { total, top, me };
   }
