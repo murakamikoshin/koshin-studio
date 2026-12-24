@@ -232,7 +232,8 @@ export const ABOUT = {
   },
   'infinity-reflection': {
     mode: 'sheet',
-    pos: 'left:50%;transform:translateX(-50%);top:max(14px,env(safe-area-inset-top))',
+    /* 上の列にはボタンが4つ並ぶ（日付・練習・ランキング・音）。狭い画面では重なるので、一段下に置く */
+    pos: 'left:50%;transform:translateX(-50%);top:calc(max(10px,env(safe-area-inset-top)) + 54px)',
     html: `
 <h2>INFINITY REFLECTIONの遊び方</h2>
 <p>「INFINITY REFLECTION」は、ガラス玉を1発だけ撃って、500枚のリングを抜けるまでに何回反射できるかを競うゲームです。ブラウザだけで、登録なし・無料で遊べます。画面に言葉はなく、数字と色だけで進みます。</p>
