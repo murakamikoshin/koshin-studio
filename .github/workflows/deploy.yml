@@ -1,0 +1,51 @@
+# INFINITY REFLECTION：このブランチに push されたら Pages（infinity-reflection）に出す。
+# koshinstudio.com/play/infinity-reflection/ は、サイト側の worker/ がここへ中継する。
+name: deploy-infinity-reflection
+on:
+  push:
+    branches: [game-infinity-reflection]
+  workflow_dispatch:
+concurrency: { group: deploy-infinity-reflection, cancel-in-progress: false }
+env:
+  CLOUDFLARE_ACCOUNT_ID: 819c918e8d9f77952de1623c1b0f1a5c
+  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+  PROJECT: infinity-reflection
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: 曲データの検査
+        run: node test/check.mjs
+      - name: Pages プロジェクトを用意（初回だけ作られる。本番ブランチは main）
+        run: npx -y wrangler@3 pages project create $PROJECT --production-branch main || echo "既にある"
+      - name: 出す（--branch main を落とさない）
+        run: npx -y wrangler@3 pages deploy dist --project-name $PROJECT --branch main --commit-dirty=true
+      - name: 住所を聞く
+        run: |
+          host=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PROJECT" \
+            | python3 -c "import json,sys; print(json.load(sys.stdin)['result']['subdomain'])")
+          echo "住所: $host"; echo "HOST=$host" >> "$GITHUB_ENV"
+      - name: 出たか確かめる
+        run: |
+          sleep 20
+          # 出したばかりの Pages は、数十秒 522 を返すことがあるので、少し待って聞き直す
+          for u in / /songs.json; do
+            ok=0; for i in 1 2 3 4 5 6; do
+              c=$(curl -s -o /dev/null -w "%{http_code}" "https://$HOST$u"); echo "$c $u"
+              [ "$c" = 200 ] && { ok=1; break; }; sleep 10
+            done; [ $ok = 1 ] || exit 1
+          done
+          curl -s "https://$HOST/" | grep -q 'INFINITY REFLECTION' || { echo "別の中身が出ている"; exit 1; }
+      - name: 住所を書き残す
+        run: |
+          echo "$HOST" > PAGES_HOST
+          if ! git diff --quiet -- PAGES_HOST 2>/dev/null || ! git ls-files --error-unmatch PAGES_HOST >/dev/null 2>&1; then
+            git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add PAGES_HOST && git commit -m "Pages の住所を記録 [skip ci]" && git push
+          fi
