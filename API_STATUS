@@ -14,11 +14,11 @@ Cloudflare collects anonymous telemetry about your usage of Wrangler. Learn more
   After installation, run Wrangler with `npx wrangler`.
 
 
-Total Upload: 7.63 KiB / gzip: 3.20 KiB
+Total Upload: 7.85 KiB / gzip: 3.28 KiB
 Your worker has access to the following bindings:
 - Durable Objects:
   - DAY: Day
-Uploaded infinity-reflection-rank (1.50 sec)
-Deployed infinity-reflection-rank triggers (1.70 sec)
+Uploaded infinity-reflection-rank (2.06 sec)
+Deployed infinity-reflection-rank triggers (1.42 sec)
   koshinstudio.com/play/infinity-reflection/api/* (zone name: koshinstudio.com)
-Current Version ID: 27a6f063-c097-43de-8c64-1d3f5228d955
+Current Version ID: 7db7872f-cf43-44ea-a4e2-5ea6801252e4
