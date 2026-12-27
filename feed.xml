@@ -7,6 +7,13 @@
   <language>ja</language>
   <atom:link href="https://koshinstudio.com/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>別のリポジトリのゲームを自分のドメインで中継するとき、無い meta タグだけ足す：Cloudflare Workers の HTMLRewriter で説明文・共有カード・構造化データを補う</title>
+    <link>https://koshinstudio.com/notes/worker-meta-fill/</link>
+    <guid isPermaLink="true">https://koshinstudio.com/notes/worker-meta-fill/</guid>
+    <pubDate>Sun, 27 Dec 2026 15:00:00 GMT</pubDate>
+    <description>別リポジトリから別の Pages に出したゲームを Worker で自分のドメインに中継し、作品の側に無い description・OGP・twitter:card・構造化データだけを HTMLRewriter で足す。meta を覚えて head の onEndTag で足すコード、組になる札は組で足す決まり、Miniflare で 2 種類の HTML に当てた結果（12 行足した／6 行だけ足した）、JPEG の SOF から幅と高さを読む関数、HEAD~1 ではなく github.event.before で worker/ の変更を見る判定。</description>
+  </item>
+  <item>
     <title>日本語の見出しを文節で折り返す：BudouX のモデルでビルド時に wbr を入れたら、span で区切った見出しだけ折り返せなくなった</title>
     <link>https://koshinstudio.com/notes/budoux-wbr-headings/</link>
     <guid isPermaLink="true">https://koshinstudio.com/notes/budoux-wbr-headings/</guid>
