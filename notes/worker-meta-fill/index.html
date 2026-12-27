@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>別のリポジトリのゲームを自分のドメインで中継するとき、無い meta タグだけ足す：Cloudflare Workers の HTMLRewriter で説明文・共有カード・構造化データを補う — Koshin Studio</title>
+<meta name="description" content="別々の Cloudflare Pages に出したゲームを Worker で自分のドメインに中継し、作品の側に無い description・OGP・twitter:card・構造化データだけを HTMLRewriter で足す。meta を覚えて head の閉じタグで足す書き方、上書きしない決まり、Miniflare で確かめた結果、JPEG の大きさの読み方、まとめて push したときに Worker を出し忘れる判定の直し方。">
+<meta property="og:title" content="別のリポジトリのゲームを自分のドメインで中継するとき、無い meta タグだけ足す：Cloudflare Workers の HTMLRewriter で説明文・共有カード・構造化データを補う">
+<meta property="og:description" content="Worker の HTMLRewriter で、作品の側に無い meta タグと構造化データだけを足す。上書きしない決まりと Miniflare で確かめた結果、push 全体で見るデプロイ判定。">
+<link rel="stylesheet" href="/style.css?v=596efe3f">
+<meta name="google-adsense-account" content="ca-pub-3863314847163872">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3863314847163872" crossorigin="anonymous"></script>
+<link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://koshinstudio.com/notes/worker-meta-fill/">
+<meta property="og:url" content="https://koshinstudio.com/notes/worker-meta-fill/">
+<meta property="og:site_name" content="Koshin Studio">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Koshin Studio — Notes" href="https://koshinstudio.com/feed.xml">
+<link rel="alternate" type="text/markdown" href="https://koshinstudio.com/notes/worker-meta-fill/index.md">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"別のリポジトリのゲームを自分のドメインで中継するとき、無い meta タグだけ足す：Cloudflare Workers の HTMLRewriter で説明文・共有カード・構造化データを補う","url":"https://koshinstudio.com/notes/worker-meta-fill/","description":"別リポジトリから別の Pages に出したゲームを Worker で自分のドメインに中継し、作品の側に無い description・OGP・twitter:card・構造化データだけを HTMLRewriter で足す。meta を覚えて head の onEndTag で足すコード、組になる札は組で足す決まり、Miniflare で 2 種類の HTML に当てた結果（12 行足した／6 行だけ足した）、JPEG の SOF から幅と高さを読む関数、HEAD~1 ではなく github.event.before で worker/ の変更を見る判定。","datePublished":"2026-12-28","dateModified":"2026-12-28","inLanguage":"ja","image":"https://koshinstudio.com/assets/og/og_notes_worker-meta-fill.jpg","author":{"@id":"https://koshinstudio.com#koshin"},"publisher":{"@id":"https://koshinstudio.com#studio"},"mainEntityOfPage":"https://koshinstudio.com/notes/worker-meta-fill/"},{"@type":"Person","@id":"https://koshinstudio.com#koshin","name":"Koshin","jobTitle":"Webエンジニア・アプリエンジニア","url":"https://koshinstudio.com/about/","worksFor":{"@id":"https://koshinstudio.com#studio"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Koshin Studio","item":"https://koshinstudio.com/"},{"@type":"ListItem","position":2,"name":"Notes","item":"https://koshinstudio.com/notes/"},{"@type":"ListItem","position":3,"name":"別のリポジトリのゲームを自分のドメインで中継するとき、無い meta タグだけ足す：Cloudflare Workers の HTMLRewriter で説明文・共有カード・構造化データを補う","item":"https://koshinstudio.com/notes/worker-meta-fill/"}]}]}</script>
+<meta property="og:image" content="https://koshinstudio.com/assets/og/og_notes_worker-meta-fill.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-28T00:00:00+09:00">
+</head>
+<body class="article">
+<canvas id="motes"></canvas>
+
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site"><div class="wrap">
+  <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg?v=b9d7922f" alt="" width="28" height="28">Koshin Studio</a>
+  <nav aria-label="メイン"><a href="/works/" style="--i:0">Works</a><a href="/services/" style="--i:1">Services</a><a href="/notes/" aria-current="page" style="--i:2">Notes</a><a href="/about/" style="--i:3">About</a><a href="/contact/" class="nav-cta" style="--i:4">Contact</a></nav>
+</div></header>
+
+<main id="main"><div class="wrap">
+  <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><a href="/notes/">Notes</a><i aria-hidden="true">›</i><span aria-current="page">別のリポジトリのゲームを自分のドメインで中継するとき、無い meta タグだけ足す：Cloudflare Workers の HTMLRewriter で説明文・共有カード・構造化データを補う</span></nav>
+  <h1>別の<wbr class="bx">リポジトリの<wbr class="bx">ゲームを<wbr class="bx">自分の<wbr class="bx">ドメインで<wbr class="bx">中継する<wbr class="bx">とき、<wbr class="bx">無い meta タグだけ足す：Cloudflare Workers の HTMLRewriter で<wbr class="bx">説明文・共有カード・構造化データを<wbr class="bx">補う</h1>  <div class="rule"></div><!--byline--><p class="note byline">書いた人：<a href="/about/#operator">Koshin</a>（Web エンジニア・アプリエンジニア）　公開：2026-12-28</p><!--/byline--><p class="lead">Koshin Studio 開発の<wbr class="bx">記録 ／ 2026年12月</p>
+
+  <p>このサイトのゲームは、それぞれ別のリポジトリから別の Cloudflare Pages（<code>*.pages.dev</code>）に出しています。<code>koshinstudio.com/play/&lt;作品&gt;/</code> で遊べるのは、前に立てた Worker が中身を中継しているからです。住所が揃うので、ハイスコアや設定（localStorage）もサイトと同じ場所に残ります。</p>
+  <p>困っていたのは、遊ぶ画面の <code>&lt;head&gt;</code> の中身が作品ごとにばらばらだったことです。中継のコードのコメントには「共有カードの絵が無い作品があり、どの作品にも構造化データが無かった」と書いてあります。2026 年 12 月 25 日に、中継が<strong>作品の側に無い札（meta タグや構造化データ）だけを足す</strong>ようにしました。作品の側が自分で書いた説明文や画像は上書きしません。HTMLRewriter での書き方と、手元で動かして確かめた結果、表をビルドで書き出すところ、出し方で直したことを書きます。</p>
+  <p class="note">この記事は、このサイトのリポジトリの 2026 年 12 月 25 日のコミット <code>cab14e9</code> のコード（<code>worker/index.js</code>・<code>worker/meta.js</code>・<code>build.mjs</code>・<code>.github/workflows/deploy.yml</code>）から書いています。「試した結果」の出力は、2026 年 12 月 28 日に Miniflare 3.20250718.3 で Worker を手元で動かし、作品の側の HTML を<strong>試しに作った 2 種類</strong>に差し替えて取ったものです。本番の遊ぶ画面の出力ではありません。</p>
+<!--toc-->
+  <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#s1">なぜ中継で足すのか</a></li><li><a href="#s2">仕組み：meta を読みながら覚え、head の閉じタグの手前で足す</a></li><li><a href="#s3">足さない所を決めておく</a></li><li><a href="#s4">試した結果：何も無いページと、一部を自分で書いたページ</a></li><li><a href="#s5">表はビルドで書き出す：作品一覧から作り、JPEG の大きさも読む</a></li><li><a href="#s6">出し方で直したこと：まとめて push すると worker/ の変更を見落とす</a></li><li><a href="#s7">同じことをするときに確かめたい 5 つ</a></li></ol></nav>
+<!--/toc-->
+  <h2 class="rv" id="s1">なぜ<wbr class="bx">中継で<wbr class="bx">足すのか</h2>
+  <p>作品の側で 1 つずつ直す手もありますが、作品は別々のリポジトリにあり、増えるたびに同じことを書くことになります。中継はすべての遊ぶ画面の手前に立っているので、ここで一度書けば全部に効きます。</p>
+  <p>もう 1 つ、検索に載せる場所の問題があります。作品の側（<code>*.pages.dev</code>）は <code>noindex</code> のままにしていて、同じものが 2 か所で検索に載らないようにしています。中継は前から、<code>koshinstudio.com</code> を通ったときだけ <code>noindex</code> を外し、<code>canonical</code> を自分の住所に向け直していました。今回の変更はその続きで、同じ HTMLRewriter の中に「無ければ足す」を加えたものです。</p>
+  <p>足すものは次のとおりです。</p>
+  <ul>
+    <li><code>description</code></li>
+    <li><code>og:title</code>・<code>og:description</code>・<code>og:image</code>（幅と高さも）・<code>og:type</code>・<code>og:url</code>・<code>og:site_name</code></li>
+    <li><code>twitter:card</code>（画像をこちらで足したときだけ）</li>
+    <li><code>robots</code>（大きい画像と長い抜粋を出してよい、という指定）</li>
+    <li>構造化データ（<code>VideoGame</code> か <code>WebApplication</code> と、パンくず）</li>
+  </ul>
+
+  <h2 class="rv" id="s2">仕組み：meta を<wbr class="bx">読みながら<wbr class="bx">覚え、<wbr class="bx">head の<wbr class="bx">閉じタグの<wbr class="bx">手前で<wbr class="bx">足す</h2>
+  <p>HTMLRewriter は HTML を頭から流しながら書き換えます。全体を読み込んでから DOM を組むわけではないので、「あるかどうか」を先に調べることはできません。そこで、<code>&lt;meta&gt;</code> を通るたびに名前を覚えておき、<code>&lt;/head&gt;</code> が来たところで、覚えていない札だけを差し込みます。<code>&lt;head&gt;</code> の中の <code>&lt;meta&gt;</code> は、どれも閉じタグより前に流れてくるので、閉じタグの時点で覚えた一覧は揃っています。</p>
+  <pre><code>const seen = {};
+res = new HTMLRewriter()
+  .on('meta', { element(e) {
+    const name = (e.getAttribute('name') || e.getAttribute('property') || '').toLowerCase();
+    if (name === 'robots') {
+      if (/noindex/i.test(e.getAttribute('content') || '')) e.remove(); else seen.robots = true;
+    } else if (name &amp;&amp; (e.getAttribute('content') || '').trim()) seen[name] = true;
+  } })
+  .on('script[type="application/ld+json" i]', { element() { seen.ld = true; } })
+  .on('link[rel="canonical" i]', { element(e) { hasCanonical = true; e.setAttribute('href', self); } })
+  .on('head', { element(e) { e.onEndTag((end) =&gt; {
+    if (!hasCanonical) end.before(`&lt;link rel="canonical" href="${self}"&gt;`, { html: true });
+    let fill = '';
+    /* 札を足すのに失敗しても、ゲームは返す */
+    try { fill = metaFill(meta, self, seen); } catch (_) { fill = ''; }
+    if (fill) end.before(fill + '\n', { html: true });
+  }); } })
+  .transform(res);</code></pre>
+  <p>ポイントは 3 つあります。<code>name</code> と <code>property</code> を同じ表で覚えるので、<code>og:image</code> も <code>description</code> も同じ書き方で済みます。<code>content</code> が空の札は「無い」と数えるので、空の <code>description</code> が置いてあるだけの作品にも説明文が入ります（空の札は消さないので、その場合は 2 つ並びます）。<code>noindex</code> の <code>robots</code> は消すだけで「見た」ことにはしないので、閉じタグの所で <code>index</code> の <code>robots</code> が代わりに入ります。</p>
+  <p>足す札を作る関数はこうです。作品ごとの名前・説明・画像は、別のファイル（<code>meta.js</code>）の表から引きます。</p>
+  <pre><code>const escAttr = (v) =&gt; String(v).replace(/&amp;/g, '&amp;amp;').replace(/"/g, '&amp;quot;').replace(/&lt;/g, '&amp;lt;').replace(/&gt;/g, '&amp;gt;');
+function metaFill(meta, self, seen) {
+  if (!meta) return '';
+  const out = [];
+  if (!seen.description &amp;&amp; meta.desc) out.push(`&lt;meta name="description" content="${escAttr(meta.desc)}"&gt;`);
+  if (!seen.robots) out.push('&lt;meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"&gt;');
+  if (!seen['og:title'] &amp;&amp; meta.name) out.push(`&lt;meta property="og:title" content="${escAttr(meta.name)}"&gt;`);
+  if (!seen['og:description'] &amp;&amp; meta.desc) out.push(`&lt;meta property="og:description" content="${escAttr(meta.desc)}"&gt;`);
+  if (!seen['og:type']) out.push('&lt;meta property="og:type" content="website"&gt;');
+  if (!seen['og:url']) out.push(`&lt;meta property="og:url" content="${escAttr(self)}"&gt;`);
+  if (!seen['og:site_name']) out.push('&lt;meta property="og:site_name" content="Koshin Studio"&gt;');
+  if (!seen['og:image'] &amp;&amp; meta.image) {
+    out.push(`&lt;meta property="og:image" content="${escAttr(meta.image)}"&gt;`);
+    if (meta.imageW &amp;&amp; meta.imageH) out.push(`&lt;meta property="og:image:width" content="${meta.imageW}"&gt;`, `&lt;meta property="og:image:height" content="${meta.imageH}"&gt;`);
+    /* 絵をこちらで足したときだけ、大きいカードにする */
+    if (!seen['twitter:card']) out.push('&lt;meta name="twitter:card" content="summary_large_image"&gt;');
+  }
+  /* &lt;/script&gt; を閉じさせない（JSON の中の &lt; を逃がす） */
+  if (!seen.ld &amp;&amp; meta.ld) out.push(`&lt;script type="application/ld+json"&gt;${meta.ld.replace(/&lt;/g, '\\u003c')}&lt;/script&gt;`);
+  return out.join('\n');
+}</code></pre>
+
+  <h2 class="rv" id="s3">足さない<wbr class="bx">所を<wbr class="bx">決めて<wbr class="bx">おく</h2>
+  <p>「無ければ足す」は、足す範囲を狭くしておかないと、作品の側の意図を壊します。中継のコードで決めているのは次の 5 つです。</p>
+  <ol>
+    <li><strong>入口のページだけ。</strong>パスが <code>/</code> か <code>/index.html</code> で、応答が 200 のときだけ表を引きます。ゲームの中の別の HTML や、エラーのページには足しません</li>
+    <li><strong>表に無い作品には何もしない。</strong><code>metaFill</code> は表が無ければ空の文字列を返します</li>
+    <li><strong>twitter:card は画像とセット。</strong>作品の側が画像を持っていて、小さいカード（<code>summary</code>）を選んでいるなら、そのままにします。大きいカードにするのは、画像をこちらで足したときだけです</li>
+    <li><strong>属性と JSON は逃がす。</strong>説明文に <code>"</code> や <code>&lt;</code> が入っても属性が壊れないように <code>escAttr</code> を通し、構造化データの中の <code>&lt;</code> は <code>\u003c</code> にして、文中の <code>&lt;/script&gt;</code> で script が閉じないようにします</li>
+    <li><strong>失敗してもゲームは返す。</strong>札を作る所は <code>try</code> で囲んであり、例外が出たら何も足さずに元の HTML を流します</li>
+  </ol>
+  <p>応答の頭（ヘッダー）でも同じ考え方をしています。<code>X-Robots-Tag</code> は消し、HSTS はいつも付けます。<code>X-Content-Type-Options</code>・<code>Referrer-Policy</code>・<code>X-Permitted-Cross-Domain-Policies</code> は、作品の側に無いときだけ足します。埋め込みの可否や CSP は作品ごとに事情が違うので、中継では足していません。</p>
+
+  <h2 class="rv" id="s4">試した<wbr class="bx">結果：何も<wbr class="bx">無い<wbr class="bx">ページと、<wbr class="bx">一部を<wbr class="bx">自分で<wbr class="bx">書いた<wbr class="bx">ページ</h2>
+  <p>本番に出す前に動きを見たいときは、Miniflare（Workers の実行環境を手元で動かすもの）で Worker を起動し、外へ出る <code>fetch</code> を差し替えると、作品の側の HTML を好きな形にできます。今回はこの 2 つを用意しました。</p>
+  <ul>
+    <li><strong>A</strong>（<code>/play/infinity-reflection/</code> に当てる）：<code>charset</code> と <code>title</code> と <code>&lt;meta name="robots" content="noindex"&gt;</code> だけ</li>
+    <li><strong>B</strong>（<code>/play/sushitsumu/</code> に当てる）：自分で書いた <code>description</code>、<code>og:image</code>、<code>twitter:card</code> が <code>summary</code>、<code>canonical</code> が <code>*.pages.dev</code> を向いている</li>
+  </ul>
+  <pre><code>// npm i miniflare@3 してから node run.mjs（worker/ の写しを w/ に置いた）
+import { Miniflare } from 'miniflare';
+const pages = {
+  'infinity-reflection.pages.dev': `&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;title&gt;INFINITY REFLECTION&lt;/title&gt;&lt;meta name="robots" content="noindex"&gt;&lt;/head&gt;&lt;body&gt;&lt;/body&gt;&lt;/html&gt;`,
+  'sushitsumu.pages.dev': `&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;title&gt;すし積む&lt;/title&gt;&lt;meta name="description" content="作品側が書いた説明"&gt;&lt;meta property="og:image" content="https://sushitsumu.pages.dev/og.png"&gt;&lt;meta name="twitter:card" content="summary"&gt;&lt;link rel="canonical" href="https://sushitsumu.pages.dev/"&gt;&lt;/head&gt;&lt;body&gt;&lt;/body&gt;&lt;/html&gt;`,
+};
+const mf = new Miniflare({
+  modules: true, scriptPath: 'w/index.js', modulesRoot: 'w',
+  modulesRules: [{ type: 'ESModule', include: ['**/*.js'] }],
+  compatibilityDate: '2024-01-01',
+  /* Worker の中の fetch は、全部ここに来る */
+  outboundService: (req) =&gt; new Response(pages[new URL(req.url).host] ?? 'x', {
+    headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex' } }),
+});
+for (const p of ['/play/infinity-reflection/', '/play/sushitsumu/']) {
+  const r = await mf.dispatchFetch('https://koshinstudio.com' + p);
+  console.log(p, r.status, r.headers.get('x-robots-tag'), (await r.text()).split('&lt;/head&gt;')[0]);
+}
+await mf.dispose();</code></pre>
+  <p class="note"><code>scriptPath</code> にリポジトリの外のフォルダを直接渡したところ、<code>can't use ".." to break out of starting directory</code> で起動しませんでした。<code>worker/</code> を実行する場所の下に写し、<code>modulesRoot</code> をそこにしたら動きました。</p>
+  <p>結果はこうでした。どちらも応答は 200 で、<code>X-Robots-Tag</code> は消えていました。</p>
+  <div class="scroll rv"><table>
+    <thead><tr><th>札</th><th>A（何も無い）</th><th>B（一部を自分で書いた）</th></tr></thead>
+    <tbody>
+      <tr><td>canonical</td><td>足した</td><td>住所を koshinstudio.com に書き換えた</td></tr>
+      <tr><td>robots</td><td>noindex を消し、index を足した</td><td>足した</td></tr>
+      <tr><td>description</td><td>足した</td><td>作品側のまま</td></tr>
+      <tr><td>og:title・og:description・og:type・og:url・og:site_name</td><td>足した</td><td>足した</td></tr>
+      <tr><td>og:image（幅・高さ）</td><td>足した（1600×900）</td><td>作品側のまま（幅・高さも足さない）</td></tr>
+      <tr><td>twitter:card</td><td>summary_large_image を足した</td><td>作品側の summary のまま</td></tr>
+      <tr><td>構造化データ</td><td>足した</td><td>足した</td></tr>
+      <tr><td>足した行の数</td><td>canonical 1 行、meta 12 行、script 1 つ</td><td>meta 6 行、script 1 つ</td></tr>
+    </tbody>
+  </table></div>
+  <p>B の og:image は作品側の画像のまま残り、幅と高さも足されていません。表の幅と高さは表の画像のものなので、作品側の画像に付けると数字が食い違います。足すときは画像と組で足し、足さないときは組ごと足さない形になっています。</p>
+
+  <h2 class="rv" id="s5">表は<wbr class="bx">ビルドで<wbr class="bx">書き出す：作品一覧から<wbr class="bx">作り、<wbr class="bx">JPEG の<wbr class="bx">大きさも<wbr class="bx">読む</h2>
+  <p>中継が引く表（<code>worker/meta.js</code>）は手で書いていません。サイトのビルド（<code>build.mjs</code>）が、作品の一覧（<code>data/works.json</code>）から、遊ぶ画面が <code>/play/</code> か <code>/app/</code> にある作品を拾って書き出します。いまは 9 作品ぶんです。説明文は紹介ページと同じ文を使うので、紹介ページと遊ぶ画面で書いてあることが食い違いません。</p>
+  <p><code>og:image:width</code> と <code>og:image:height</code> は、画像ファイルを開いて JPEG の SOF（フレームの始まり）の印から読んでいます。ライブラリは使っていません。</p>
+  <pre><code>const jpegSize = (file) =&gt; {
+  try {
+    const b = readFileSync(file);
+    let i = 2;
+    while (i &lt; b.length) {
+      if (b[i] !== 0xff) { i++; continue; }
+      const m = b[i + 1];
+      if (m &gt;= 0xc0 &amp;&amp; m &lt;= 0xcf &amp;&amp; m !== 0xc4 &amp;&amp; m !== 0xc8 &amp;&amp; m !== 0xcc) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+      i += 2 + b.readUInt16BE(i + 2);
+    }
+  } catch (e) { /* 無ければ書かない */ }
+  return null;
+};</code></pre>
+  <p><code>0xC4</code>（ハフマン表）、<code>0xC8</code>（予約）、<code>0xCC</code>（算術符号の表）は同じ範囲にありますが SOF ではないので除きます。SOF の中は、印の 2 バイト・長さ 2 バイト・精度 1 バイトのあとに、高さ・幅の順で 2 バイトずつ並んでいます。だから <code>i + 5</code> が高さ、<code>i + 7</code> が幅です。読めなかったときは幅と高さを書かないだけで、ビルドは止めません。</p>
+  <p>書き出しは、中身が前と同じならファイルに触らないようにしています。ビルドを回しただけで <code>worker/meta.js</code> が変わったことにならないので、次に書く「worker/ が変わったときだけ出す」判定とぶつかりません。</p>
+  <pre><code>const f = here + '/worker/meta.js';
+if (!existsSync(f) || readFileSync(f, 'utf8') !== out) writeFileSync(f, out);</code></pre>
+  <p>中継のテスト（<code>node worker/test.mjs</code>）では、中継している作品が全部表にあること、説明文が 30 文字以上あること、構造化データが JSON として読めて、住所が <code>https://koshinstudio.com/&lt;play か app&gt;/&lt;作品&gt;/</code> になっていて、パンくずが入っていることを確かめています。デプロイのワークフローでは、このテストが通ってから中継を出します。</p>
+
+  <h2 class="rv" id="s6">出し方で<wbr class="bx">直した<wbr class="bx">こと：まとめて push すると worker/ の<wbr class="bx">変更を<wbr class="bx">見落とす</h2>
+  <p>中継は <code>worker/</code> が変わったときだけ出すようにしています。同じコミットで、その判定も直しました。前は直前の 1 コミットとだけ比べていました。</p>
+  <pre><code># 前
+if git diff --name-only HEAD~1 HEAD 2&gt;/dev/null | grep -q '^worker/' || ...; then</code></pre>
+  <p>何本かのコミットをまとめて push すると、<code>HEAD~1</code> との差は最後の 1 本の分だけです。<code>worker/</code> を変えたのが途中のコミットなら、判定は「変わっていない」になって中継が出ません。push の前の位置（<code>github.event.before</code>）から比べるように直しました。</p>
+  <pre><code># 後
+base="${{ github.event.before }}"
+git cat-file -e "${base}^{commit}" 2&gt;/dev/null || base=HEAD~1
+if git diff --name-only "$base" HEAD 2&gt;/dev/null | grep -q '^worker/' || [ "${{ github.event_name }}" = workflow_dispatch ]; then
+  cd worker &amp;&amp; npx -y wrangler@3 deploy
+else echo "worker/ は変わっていないので飛ばす"; fi</code></pre>
+  <p><code>git cat-file -e</code> は、その位置のコミットが手元にあるかを確かめています。新しいブランチを作ったときの <code>before</code> は 0 が並んだ値になり、手動で動かしたとき（<code>workflow_dispatch</code>）は空になるので、そのときは前と同じ <code>HEAD~1</code> に戻します。このワークフローは sitemap の更新日のために <code>actions/checkout</code> を <code>fetch-depth: 0</code>（履歴を全部取る）にしているので、<code>before</code> のコミットは手元にあります。既定の浅い clone（depth 1）のままだと手元に無いので、<code>HEAD~1</code> に戻ってしまい、直した意味が無くなります。</p>
+
+  <h2 class="rv" id="s7">同じ<wbr class="bx">ことを<wbr class="bx">する<wbr class="bx">ときに<wbr class="bx">確かめたい 5 つ</h2>
+  <ol>
+    <li><strong>閉じタグの所で足す。</strong>HTMLRewriter は先を見られないので、meta を通るたびに覚え、<code>head</code> の <code>onEndTag</code> で足す</li>
+    <li><strong>name と property を同じ表で覚え、空の content は無いと数える。</strong>noindex の robots は消すだけにして、代わりを閉じタグで入れる</li>
+    <li><strong>組になる札は組で足す。</strong>og:image と幅・高さ、画像と twitter:card の大きさ</li>
+    <li><strong>失敗しても元の HTML は返す。</strong>中継が足すのは検索と共有のための札で、ゲームが開かなくなるほうがずっと困る</li>
+    <li><strong>中継を出す判定は push 全体で見る。</strong><code>github.event.before</code> から比べ、そのコミットが手元にあるだけの履歴を取っておく</li>
+  </ol>
+  <p>中継の住所まわりでは、ほかに <a href="/notes/pages-dev-name-taken/">Cloudflare Pages のプロジェクト名と *.pages.dev の住所が違った件</a>も書いています。</p>
+
+
+<!--related-->
+  <section class="related">
+  <p class="eyebrow">ほかの記録</p>
+  <ul class="related-list">
+    <li><a href="/notes/budoux-wbr-headings/"><b>日本語の見出しを文節で折り返す：BudouX のモデルでビルド時に wbr を入れたら、span で区切った見出しだけ折り返せなくなった</b><span>BudouX の日本語モデル（1,619 項目の JSON）で文節の切れ目を判定し、ビルドのときに wbr を入れて keep-all で折り返す。94 ページ・3,922 個。文字の固まりごとに判定していたため span の境目に切れ目が入らず、トップの見出しが 343px の幅で 551px まで伸びた原因と、印を開始タグの手前に出す直し方、作品名を割らない後始末のコード。</span></a></li>
+    <li><a href="/notes/logo-pop/"><b>Retina で canvas が2倍の大きさになる：inset:0 では広がらない（押すと弾けるロゴの不具合）</b><span>押して弾ける動きの粒が「変なところから出る」。原因は、Retina で canvas の CSS 上の大きさが2倍になること（inset:0 では広がらない）と、GSAP が位置を書き換えること。三段階で直した記録。</span></a></li>
+    <li><a href="/notes/deploy-gotchas/"><b>手元では動くのに、配ると壊れる：このサイトで起きた四つの事故</b><span>古いキャッシュ、組むたびに増えるパンくず、環境の中を指す symlink、手元にしか無い絵。サイトを配るときに続いた四つの事故と、検査を足してはじめて見つかった経緯。</span></a></li>
+  </ul>
+  </section>
+<!--/related-->
+
+<!--comments-->
+  <section class="comments" id="comments" data-repo="murakamikoshin/koshin-studio" data-repo-id="R_kgDOURc3ew"
+    data-category="Announcements" data-category-id="DIC_kwDOURc3e84DHTVr">
+    <h2 id="comments-h">コメント</h2>
+    <p>感想や、記事の間違いの指摘は、ここへ。書くには、GitHub のアカウントが要ります。</p>
+    <p><button type="button" class="btn ghost" id="load-comments">コメントを開く</button></p>
+    <p class="note">押すと、giscus（giscus.app）と GitHub に接続します。押さなければ、接続しません。詳しくは<a href="/privacy/">プライバシーポリシー</a>に書いています。</p>
+    <div id="giscus-box"></div>
+  </section>
+<!--/comments-->
+</div>
+</main>
+
+<footer class="site"><div class="wrap">
+  <span>© 2026 Koshin Studio</span>
+  <div class="sns-row"></div>
+  <nav><a href="/works/">Works</a><a href="/services/">Services</a><a href="/notes/">Notes</a><a href="/picks/">Picks</a><a href="/about/">運営者情報</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" hreflang="en" lang="en">English</a></nav>
+</div></footer>
+<script src="/motion.js?v=2e208ada" defer></script>
+</body>
+</html>

@@ -1,5 +1,13 @@
 [
   {
+    "slug": "worker-meta-fill",
+    "title": "別のリポジトリのゲームを自分のドメインで中継するとき、無い meta タグだけ足す：Cloudflare Workers の HTMLRewriter で説明文・共有カード・構造化データを補う",
+    "date": "2026-12-28",
+    "work": "Koshin Studio",
+    "url": "/notes/worker-meta-fill/",
+    "blurb": "別リポジトリから別の Pages に出したゲームを Worker で自分のドメインに中継し、作品の側に無い description・OGP・twitter:card・構造化データだけを HTMLRewriter で足す。meta を覚えて head の onEndTag で足すコード、組になる札は組で足す決まり、Miniflare で 2 種類の HTML に当てた結果（12 行足した／6 行だけ足した）、JPEG の SOF から幅と高さを読む関数、HEAD~1 ではなく github.event.before で worker/ の変更を見る判定。"
+  },
+  {
     "slug": "budoux-wbr-headings",
     "title": "日本語の見出しを文節で折り返す：BudouX のモデルでビルド時に wbr を入れたら、span で区切った見出しだけ折り返せなくなった",
     "date": "2026-12-21",

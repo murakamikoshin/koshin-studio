@@ -101,8 +101,8 @@
   <p class="eyebrow">ほかの記録</p>
   <ul class="related-list">
     <li><a href="/notes/qiita-post-interval/"><b>Qiita の「投稿頻度が高過ぎます」を測った：新しいアカウントは、投稿から約 30 分、次の記事を作れなかった</b><span>Qiita の投稿頻度の制限を、5 分おきの記録で測った。新しいアカウントでは、2 回とも、投稿から約 30 分。3 回目は記録が欠けた。</span></a></li>
+    <li><a href="/notes/worker-meta-fill/"><b>別のリポジトリのゲームを自分のドメインで中継するとき、無い meta タグだけ足す：Cloudflare Workers の HTMLRewriter で説明文・共有カード・構造化データを補う</b><span>別リポジトリから別の Pages に出したゲームを Worker で自分のドメインに中継し、作品の側に無い description・OGP・twitter:card・構造化データだけを HTMLRewriter で足す。meta を覚えて head の onEndTag で足すコード、組になる札は組で足す決まり、Miniflare で 2 種類の HTML に当てた結果（12 行足した／6 行だけ足した）、JPEG の SOF から幅と高さを読む関数、HEAD~1 ではなく github.event.before で worker/ の変更を見る判定。</span></a></li>
     <li><a href="/notes/budoux-wbr-headings/"><b>日本語の見出しを文節で折り返す：BudouX のモデルでビルド時に wbr を入れたら、span で区切った見出しだけ折り返せなくなった</b><span>BudouX の日本語モデル（1,619 項目の JSON）で文節の切れ目を判定し、ビルドのときに wbr を入れて keep-all で折り返す。94 ページ・3,922 個。文字の固まりごとに判定していたため span の境目に切れ目が入らず、トップの見出しが 343px の幅で 551px まで伸びた原因と、印を開始タグの手前に出す直し方、作品名を割らない後始末のコード。</span></a></li>
-    <li><a href="/notes/logo-pop/"><b>Retina で canvas が2倍の大きさになる：inset:0 では広がらない（押すと弾けるロゴの不具合）</b><span>押して弾ける動きの粒が「変なところから出る」。原因は、Retina で canvas の CSS 上の大きさが2倍になること（inset:0 では広がらない）と、GSAP が位置を書き換えること。三段階で直した記録。</span></a></li>
   </ul>
   </section>
 <!--/related-->
