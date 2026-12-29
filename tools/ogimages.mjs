@@ -51,7 +51,7 @@ for (const f of pages()) {
     html,body{margin:0;width:1200px;height:630px;overflow:hidden}
     .card{width:1200px;height:630px;position:relative;display:flex;flex-direction:column;
       justify-content:center;padding:0 88px;
-      background:#fbfaf7}
+      background:#ffffff}
     .card .ks-logo{width:${home ? 660 : 300}px;margin:0 0 ${home ? 40 : 34}px}
     .card h1{font-family:var(--font);font-weight:600;font-size:${home ? 48 : 60}px;letter-spacing:.01em;
       color:#1b2433;margin:0;line-height:1.25;max-width:1000px}

@@ -11,7 +11,9 @@ Cloudflare Pages に置く静的サイト。枠組み（Next.js など）は使�
 
 ---
 
-## 見た目の決まり（2026-12-19）
+## 見た目の決まり（2026-12-19、トップは 2026-12-29 に作り直し）
+
+トップの 3D は `tools/world/README.md`。
 
 文字・余白・角丸・色・動きは、`style.css` の先頭の変数（トークン）からだけ取る。
 決まりの中身は `.claude/skills/koshinstudio-design/SKILL.md`（土台は elayadesign/ai-design-skills の

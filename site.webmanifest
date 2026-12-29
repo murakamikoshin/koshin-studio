@@ -6,8 +6,8 @@
   "scope": "/",
   "display": "browser",
   "lang": "ja",
-  "background_color": "#fbfaf7",
-  "theme_color": "#fbfaf7",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "/favicon.svg",

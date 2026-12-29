@@ -128,34 +128,47 @@ CASES_JA=f'''<div class="cases">
     </div>'''
 
 # ---------- 表紙 ----------
+import hashlib,glob
+WORLD_V=hashlib.sha1(b''.join(open(f,'rb').read() for f in sorted(glob.glob(R+'/assets/world/*')) if os.path.isfile(f))).hexdigest()[:8]
+def stop(i,main,alt,tag='article'):
+    """トップのジオラマの 1 場面。絵は、3D を出せないとき・動きを減らす設定のときだけ見える止め絵"""
+    n=['logo','danmaku','nazotte','infinity','sushi','door','next'][i]
+    return f'''<{tag} class="stop" data-stop="{i}">
+          <picture><source srcset="/assets/world/still/{n}.webp" type="image/webp"><img src="/assets/world/still/{n}.jpg" alt="{alt}" width="1200" height="750"{' fetchpriority="high"' if i==0 else ' loading="lazy"'} decoding="async"></picture>
+          <div class="stop-text">{main}</div>
+        </{tag}>'''
+def work_stop(i,name,p,href,alt):
+    return stop(i,f'''<h2>{name}</h2><p>{p}</p><a class="run-link" href="{href}">{name}を見る</a>''',alt)
 home_main=f'''
-  <div class="wide">
-    <section class="home-hero" id="hero">
-      <h1><span>アプリも</span><wbr><span>ゲームも</span><wbr><span>Web サイトも、</span><wbr><br class="pc"><span>企画から</span><wbr><span>公開まで</span><wbr><span>作ります。</span></h1>
-      <div class="hero-text">
-        <p class="lead">Koshin Studio は iPhone アプリ、ブラウザゲーム、Web サイトを制作しています。このサイトで公開しているアプリやゲームが、そのまま制作実績です。</p>
-        <div class="lp-cta"><a class="btn" href="/contact/">相談する</a><a class="btn ghost" href="/works/">作ったものを見る</a></div>
-        <p class="lp-proof">{ico('seal-check')}アプリ {N_APPS} 本、ブラウザゲーム {N_GAMES} 本を公開中</p>
+  <section class="run" id="run" data-v="{WORLD_V}">
+    <div class="run-stage">
+      <canvas aria-hidden="true"></canvas>
+      <div class="stops">
+        {stop(0,f'''<h1><span>アプリも</span><wbr><span>ゲームも</span><wbr><span>Web サイトも、</span><wbr><br class="pc"><span>企画から</span><wbr><span>公開まで</span><wbr><span>作ります。</span></h1>
+            <div class="stop-side"><p>アプリ {N_APPS} 本、ブラウザゲーム {N_GAMES} 本を公開しています。</p>
+            <div class="lp-cta"><a class="btn" href="/contact/">相談する</a><a class="btn ghost" href="#services">料金の目安を見る</a></div></div>''','白い立体の文字で作った KOSHIN STUDIO のロゴと、黄色い玉','header')}
+        {work_stop(1,'弾幕メーカー','弾幕ステージを作って投稿し、世界中の人が作ったステージを遊べる iPhone アプリです。ダウンロードは 2,000 以上、10 言語に対応しています。','/works/danmaku-maker/','iPhone の画面からあふれた弾の間を、黄色い玉が転がっていく模型')}
+        {work_stop(2,'なぞってラン','止まらない棒人間の足元に、指で道を描き続ける iPhone アプリです。全 80 ステージ、49 言語に対応しています。','/works/nazotterun/','方眼紙の前に描いた黒い線の上を、自転車の棒人間と黄色い玉が走る模型')}
+        {work_stop(3,'INFINITY REFLECTION','ガラス玉を 1 発撃ち、500 枚のリングを抜けるまでの反射の回数を競うブラウザゲームです。その日の世界ランキングに載ります。','/works/infinity-reflection/','宙に並んだリングの中を、黄色い玉が飛び抜ける模型')}
+        {work_stop(4,'すし積む','同じネタの寿司をぶつけて育てる落ち物パズルです。インストールなしで、ブラウザですぐ遊べます。','/works/sushitsumu/','大きなサーモン、玉子、いくらの寿司の上を、黄色い玉が跳ねていく模型')}
+        {work_stop(5,'ドパガキ脱出！！','謎を解かずに、扉ごと壊して出る 3D の脱出ゲームです。ブラウザで遊べて、全 200 ステージあります。','/works/dopagaki/','EXIT の扉を、黄色い玉が突き破る模型')}
+        {stop(6,'''<h2>次に作るものを<wbr>お聞かせください</h2><p>iPhone アプリもブラウザゲームも Web サイトも、まだ形になっていない段階からご相談いただけます。</p><a class="btn" href="/contact/">相談する</a>''','まだ何も描かれていない、白い iPhone と Web サイトの模型','div')}
       </div>
-      <div class="hero-reel" aria-label="制作したゲームのプレイ映像">
-        {reel('ld','/works/nazotterun/','なぞってラン','iPhone アプリ','描いた線の上を棒人間が自転車で走る、なぞってランのプレイ映像')}
-        {reel('dm','/works/danmaku-maker/','弾幕メーカー','iPhone アプリ','色とりどりの弾の間を自機がすり抜ける、弾幕メーカーのプレイ映像')}
-        {reel('su','/works/sushitsumu/','すし積む','ブラウザゲーム','落とした寿司が重なって合体する、すし積むのプレイ映像')}
-      </div>
-    </section>
-  </div>
+      <nav class="run-nav" aria-label="作ったもの"><a href="#run" data-to="1">弾幕メーカー</a><a href="#run" data-to="2">なぞってラン</a><a href="#run" data-to="3">INFINITY REFLECTION</a><a href="#run" data-to="4">すし積む</a><a href="#run" data-to="5">ドパガキ脱出！！</a></nav>
+    </div>
+  </section>
 
-  <section class="block tint" id="featured"><div class="wide">
-    <div class="sec-head"><div><h2>代表作</h2><p>企画から公開、公開後の運用まで担当したアプリです。</p></div></div>
+  <section class="block" id="featured"><div class="wide">
+    <div class="sec-head"><div><h2>代表作で担当したこと</h2><p>企画から公開、公開後の運用まで担当したアプリです。</p></div></div>
     {CASES_JA}
   </div></section>
 
-  <section class="block" id="services"><div class="wide">
+  <section class="block sun" id="services"><div class="wide">
     <div class="sec-head"><div><h2>できることと料金の目安</h2><p>金額は目安です。内容をうかがったうえでお見積もりします。ご相談とお見積もりは無料です。直接のご依頼なので、仲介サイトの手数料はかかりません。</p></div><a class="more-link" href="/services/">くわしく見る</a></div>
     {price_list(SVC_JA)}
   </div></section>
 
-  <section class="block tint" id="works-teaser"><div class="wide">
+  <section class="block" id="works-teaser"><div class="wide">
     <div class="sec-head"><div><h2>ほかに作ったもの</h2><p>ブラウザですぐ遊べるゲームや診断です。計算機などのツールもあります。</p></div><a class="more-link" href="/works/">すべて見る</a></div>
     <ul class="works cols"><!--works:start-->
     <!--works:end--></ul>
@@ -166,21 +179,21 @@ home_main=f'''
     {flow(FLOW_JA)}
   </div></section>
 
-  <section class="block tint" id="notes-teaser"><div class="wrap">
+  <section class="block" id="notes-teaser"><div class="wide">
     <div class="sec-head"><div><h2>制作の過程を記事にしています</h2><p>不具合の原因や測った数字を、制作の記録として公開しています。</p></div><a class="more-link" href="/notes/">すべて読む</a></div>
     <ul class="notes"><!--notes:start-->
     <!--notes:end--></ul>
     <div class="link-row more"><a class="btn ghost" href="/calc/">計算機</a><a class="btn ghost" href="/picks/">比べたもの・買ったもの</a><a class="btn ghost" href="/anime/">アニメ診断ガイド</a></div>
   </div></section>
 
-  <div class="wide block">
-    {cta_band('作りたいものをお聞かせください','まだ形になっていない段階でも問題ありません。メールでご相談を受け付けています。','相談する','/contact/')}
+  <div class="goal">
+    <div class="wide">{cta_band('作りたいものをお聞かせください','まだ形になっていない段階でも問題ありません。メールでご相談を受け付けています。','相談する','/contact/')}</div>
+    <section class="wordmark" aria-label="Koshin Studio のロゴ">
+      <div class="logo-xl"><span class="sr">Koshin Studio</span><!--logo:start-->
+      <!--logo:end--></div>
+    </section>
   </div>
-
-  <section class="wordmark" aria-label="Koshin Studio のロゴ">
-    <div class="logo-xl"><span class="sr">Koshin Studio</span><!--logo:start-->
-    <!--logo:end--></div>
-  </section>
+  <script type="module">addEventListener('load',()=>import('/assets/world/world.js?v={WORLD_V}'))</script>
 '''
 s=open(R+'/index.html').read()
 head=s[:s.index('<body')]; foot=s[s.index('<footer class="site">'):]
