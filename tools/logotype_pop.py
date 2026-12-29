@@ -20,7 +20,7 @@ WORD1, WORD2 = 'KOSHIN', 'STUDIO'
 DEFAULT_VARS = 'K0 O1 S0 H2 I1 N0 / S1 T0 U2 D1 I0 O1'
 TRACK = 40      # 字間（書体の送り幅に足す）
 GAP = 90        # 上段と下段のあいだ
-SEAM = 3        # 輪郭に足す細い線。輪郭どうしが接する所に出る継ぎ目を消す
+SEAM = 6        # 輪郭に足す細い線。輪郭どうしが接する所に出る継ぎ目を消す
 
 
 def font_path(weight):
@@ -97,16 +97,16 @@ def main():
         for x, adv, inner, b in c1)
 
     masks = ''.join(
-        f'\n    <mask id="ksM{i}" maskUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{H}">'
+        f'\n    <mask id="ksM{i}" maskUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{H + 75}">'
         f'<g fill="#fff" stroke="#fff" stroke-width="{SEAM}" stroke-linejoin="round" transform="translate(0,{H}) scale(1,-1)">'
         f'<g transform="translate({off2 + x},{base2})">{inner}</g></g></mask>'
         for i, (x, adv, inner, b) in enumerate(c2))
     rects = ''.join(
-        f'\n    <g class="ks-ch" data-box="{box(x, base2, off2, b)}"><rect x="{off2 + x - TRACK / 2}" y="{H - h2 - 1}" width="{adv + TRACK}" height="{h2 + 2}"'
+        f'\n    <g class="ks-ch" data-box="{box(x, base2, off2, b)}"><rect x="{off2 + x - TRACK / 2}" y="{H - h2 - 1}" width="{adv + TRACK}" height="{h2 + 76}"'
         f' fill="url(#ksGrad)" mask="url(#ksM{i})"/></g>'
         for i, (x, adv, inner, b) in enumerate(c2))
 
-    svg = f'''<svg class="ks-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:.0f} {H:.0f}" role="img" aria-label="Koshin Studio" preserveAspectRatio="xMidYMid meet">
+    svg = f'''<svg class="ks-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:.0f} {H + 55:.0f}" role="img" aria-label="Koshin Studio" preserveAspectRatio="xMidYMid meet">
   <defs>
     <!-- 字形は書体「恒紳ポップ」（SIL OFL 1.1）から。tools/logotype_pop.py が書く。
          グラデーションは、字ごとの座標系で解決されると先頭の色しか拾わない。

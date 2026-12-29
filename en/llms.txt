@@ -6,6 +6,16 @@ Site (English): https://koshinstudio.com/en/
 Full text of the English pages: https://koshinstudio.com/en/llms-full.txt
 Japanese index: https://koshinstudio.com/llms.txt
 
+## Services (commissioned work: iPhone apps, browser games, websites and automation. Prices are starting points; quotes are free; all communication is by email)
+Details: https://koshinstudio.com/en/services/  Contact: https://koshinstudio.com/en/contact/
+- iPhone app, simple: from ¥50,000. Apps with only a few screens
+- iPhone app with more features: from ¥180,000. Purchases in the app, leaderboards, online play, user posts
+- Mini game: from ¥12,000. One-screen browser games, quizzes
+- Online game or web app: from ¥100,000. Online matches, leaderboards, 3D
+- Small tool: from ¥5,000. Calculators, simulators
+- Website: from ¥30,000. Sites for a company, a shop or a product (price per page)
+- Automation and data collection: from ¥30,000. Crawling, alerts, scheduled jobs
+
 ## Works (free browser games and apps; each page has a Markdown version at the page URL + index.md)
 - [Negaeri Shogi — a free 6×6 board game where sandwiched pieces defect](https://koshinstudio.com/en/works/negaeri-shogi/): Negaeri Shogi is a free browser board game on a 6×6 board. Drop a piece to sandwich your opponent’s pieces: they defect to your side and get promoted, and chains flip many at once. Play locally, vs AI, or online with ratings. Play: https://koshinstudio.com/play/negaeri-shogi/
 - [Anime Type Quiz — find your anime type and the one anime that fits you](https://koshinstudio.com/en/works/shindananime/): A free anime quiz. Answer 12 questions (up to 50), get your anime type from 6 axes (like RDCP-VM) and a nickname, and see your destined anime plus two runners-up chosen from over 6,000 real titles. Play: https://koshinstudio.com/app/shindananime/

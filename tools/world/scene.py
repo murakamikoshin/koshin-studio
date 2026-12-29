@@ -52,25 +52,55 @@ def sph(name,r,loc,g,m,sub=3):
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=sub,radius=r,location=loc);o=bpy.context.object;o.name=name;add(o,g,m);bpy.ops.object.shade_smooth();return o
 # ---------- 1. 立体の KOSHIN STUDIO ----------
 from fontTools.ttLib import TTFont
-from fontTools import subset
-from fontTools.ttLib.removeOverlaps import removeOverlaps
-f=TTFont('/home/claude/murakamikoshin/koshin-font/build/KoshinPop-Black.ttf')
-op=subset.Options();op.layout_features=[];s=subset.Subsetter(op);s.populate(text='KOSHINSTUDIO');s.subset(f);removeOverlaps(f);f.save('/tmp/ks.ttf')
-font=D.fonts.load('/tmp/ks.ttf')
-def word(t,z,h,width):
-    os_=[]
+from fontTools.pens.basePen import BasePen
+from shapely.geometry import Polygon
+from shapely.ops import unary_union
+FT=TTFont('/home/claude/murakamikoshin/koshin-font/build/KoshinPop-Black.ttf');GS=FT.getGlyphSet();CM=FT.getBestCmap();UPM=FT['head'].unitsPerEm
+class Flat(BasePen):
+    """輪郭を折れ線にする"""
+    def __init__(s,gs):super().__init__(gs);s.c=[]
+    def _moveTo(s,p):s.c.append([p])
+    def _lineTo(s,p):s.c[-1].append(p)
+    def _curveToOne(s,a,b,c):
+        p=s.c[-1][-1]
+        for i in range(1,17):
+            t=i/16;u=1-t;s.c[-1].append((u**3*p[0]+3*u*u*t*a[0]+3*u*t*t*b[0]+t**3*c[0],u**3*p[1]+3*u*u*t*a[1]+3*u*t*t*b[1]+t**3*c[1]))
+    def _qCurveToOne(s,a,c):
+        p=s.c[-1][-1]
+        for i in range(1,13):
+            t=i/12;u=1-t;s.c[-1].append((u*u*p[0]+2*u*t*a[0]+t*t*c[0],u*u*p[1]+2*u*t*a[1]+t*t*c[1]))
+def outline(ch):
+    """字の輪郭を 1 つの面にまとめる。恒紳ポップは線を重ねて字を作っているので、重なりを足し合わせて、
+    継ぎ目の小さな切れ込みを埋める（そのまま立体にすると、継ぎ目がヒビになる）"""
+    pen=Flat(GS);GS[CM[ord(ch)]].draw(pen)
+    ps=[Polygon(c).buffer(0) for c in pen.c if len(c)>2]
+    sg=lambda c:sum(c[i][0]*c[(i+1)%len(c)][1]-c[(i+1)%len(c)][0]*c[i][1] for i in range(len(c)))
+    cs=[c for c in pen.c if len(c)>2];big=max(cs,key=lambda c:abs(sg(c)));o=sg(big)>0
+    solid=unary_union([p for p,c in zip(ps,cs) if (sg(c)>0)==o]);hole=[p for p,c in zip(ps,cs) if (sg(c)>0)!=o]
+    if hole:solid=solid.difference(unary_union(hole))
+    solid=solid.buffer(26,quad_segs=10).buffer(-8,quad_segs=10).simplify(.6)   # 切れ込みを埋めて、少し太らせる
+    return max(solid.geoms,key=lambda g:g.area) if solid.geom_type=='MultiPolygon' else solid
+def word(t,z,h,width,cap=None):
+    os_=[];k=h*1.32/UPM
     for i,c in enumerate(t):
-        cu=D.curves.new(f'L_{t}_{i}','FONT');cu.body=c;cu.font=font;cu.size=h*1.32;cu.extrude=.30;cu.bevel_depth=.13;cu.bevel_resolution=4;cu.resolution_u=8;cu.offset=-.012
+        pg=outline(c);cu=D.curves.new(f'L_{t}_{i}','CURVE');cu.dimensions='2D';cu.fill_mode='BOTH';cu.extrude=.30;cu.bevel_depth=.13;cu.bevel_resolution=4;cu.offset=-.012
+        for ring in [pg.exterior]+list(pg.interiors):
+            pts=list(ring.coords)[:-1];sp=cu.splines.new('POLY');sp.points.add(len(pts)-1);sp.use_cyclic_u=True
+            for p,q in zip(sp.points,pts):p.co=(q[0]*k,q[1]*k,0,1)
         o=D.objects.new(f'L_{t}_{i}',cu);S.collection.objects.link(o);o=apply(o);o.name=f'L_{t}_{i}';os_.append(o)
-    ws=[];
+    ws=[];hs=[]
     for o in os_:
-        v=np.array([x.co[:] for x in o.data.vertices]);lo,hi=v.min(0),v.max(0);ws.append(hi[0]-lo[0])
+        v=np.array([x.co[:] for x in o.data.vertices]);lo,hi=v.min(0),v.max(0);ws.append(hi[0]-lo[0]);hs.append(hi[1]-lo[1])
         for x in o.data.vertices:x.co=(x.co.x-(lo[0]+hi[0])/2,-(x.co.z),x.co.y-lo[1])
-        o.data.flip_normals() if False else None
+    if cap and max(hs)>cap:   # 上のレールを突き抜けないように、いちばん背の高い字がちょうど届く大きさにする
+        f=cap/max(hs);ws=[w*f for w in ws]
+        for o in os_:
+            for x in o.data.vertices:x.co=x.co*f
     gap=(width-sum(ws))/(len(ws)-1);x=-width/2
     for i,(o,w) in enumerate(zip(os_,ws)):
         o.location=(x+w/2-1.05,0,z);x+=w+gap;add(o,'a',W);smooth(o,50)
-word('STUDIO',0,2.1,11.9);word('KOSHIN',2.34,2.1,12.3)
+        bm=bmesh.new();bm.from_mesh(o.data);bmesh.ops.remove_doubles(bm,verts=bm.verts,dist=.0005);bmesh.ops.recalc_face_normals(bm,faces=bm.faces);bm.to_mesh(o.data);bm.free()
+word('STUDIO',0,2.1,10.9,cap=2.155);word('KOSHIN',2.34,2.1,11.7)
 # ---------- コース ----------
 def ribbon(name,c,prof,g,m,y=0):
     """断面 prof（y,z）を道 c に沿って押し出す"""

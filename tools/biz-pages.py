@@ -134,27 +134,32 @@ def stop(i,main,alt,tag='article'):
     """トップのジオラマの 1 場面。絵は、3D を出せないとき・動きを減らす設定のときだけ見える止め絵"""
     n=['logo','danmaku','nazotte','infinity','sushi','door','next'][i]
     return f'''<{tag} class="stop" data-stop="{i}">
-          <picture><source srcset="/assets/world/still/{n}.webp" type="image/webp"><img src="/assets/world/still/{n}.jpg" alt="{alt}" width="1200" height="750"{' fetchpriority="high"' if i==0 else ' loading="lazy"'} decoding="async"></picture>
+          <picture><source srcset="/assets/world/still/{n}.webp" type="image/webp"><img src="/assets/world/still/{n}.jpg" alt="{alt}" width="1200" height="750" loading="lazy" decoding="async"></picture>
           <div class="stop-text">{main}</div>
         </{tag}>'''
-def work_stop(i,name,p,href,alt):
-    return stop(i,f'''<h2>{name}</h2><p>{p}</p><a class="run-link" href="{href}">{name}を見る</a>''',alt)
+def work_stop(i,name,p,made,btn,href,more,alt):
+    ext=' rel="noopener"' if href.startswith('http') else ''
+    return stop(i,f'''<h2>{name}</h2><p>{p}</p><p class="made"><b>作った機能</b>{made}</p><div class="run-actions"><a class="btn" href="{href}"{ext}>{btn}</a><a class="run-link" href="{more}">制作の内容を見る</a></div>''',alt)
+_w2={w['slug']:w for w in _w}
 home_main=f'''
   <section class="run" id="run" data-v="{WORLD_V}">
+    <script>(function(){{var r=document.getElementById("run"),ok=false;try{{ok=!matchMedia("(prefers-reduced-motion:reduce)").matches&&!(navigator.connection&&navigator.connection.saveData)&&!!document.createElement("canvas").getContext("webgl2")}}catch(e){{}}if(ok){{r.className+=" is-3d";document.body.className+=" on-blue"}}}})()</script>
     <div class="run-stage">
+      <picture class="run-poster"><source media="(max-aspect-ratio:95/100)" srcset="/assets/world/still/poster-sp.webp" type="image/webp"><img src="/assets/world/still/poster-pc.webp" alt="" width="1440" height="810" fetchpriority="high" decoding="async"></picture>
       <canvas aria-hidden="true"></canvas>
       <div class="stops">
         {stop(0,f'''<h1><span>アプリも</span><wbr><span>ゲームも</span><wbr><span>Web サイトも、</span><wbr><br class="pc"><span>企画から</span><wbr><span>公開まで</span><wbr><span>作ります。</span></h1>
-            <div class="stop-side"><p>アプリ {N_APPS} 本、ブラウザゲーム {N_GAMES} 本を公開しています。</p>
+            <div class="stop-side"><p>アプリ {N_APPS} 本とブラウザゲーム {N_GAMES} 本を公開しています。お見積もりは無料で、やり取りはメールだけで進みます。</p>
             <div class="lp-cta"><a class="btn" href="/contact/">相談する</a><a class="btn ghost" href="#services">料金の目安を見る</a></div></div>''','白い立体の文字で作った KOSHIN STUDIO のロゴと、黄色い玉','header')}
-        {work_stop(1,'弾幕メーカー','弾幕ステージを作って投稿し、世界中の人が作ったステージを遊べる iPhone アプリです。ダウンロードは 2,000 以上、10 言語に対応しています。','/works/danmaku-maker/','iPhone の画面からあふれた弾の間を、黄色い玉が転がっていく模型')}
-        {work_stop(2,'なぞってラン','止まらない棒人間の足元に、指で道を描き続ける iPhone アプリです。全 80 ステージ、49 言語に対応しています。','/works/nazotterun/','方眼紙の前に描いた黒い線の上を、自転車の棒人間と黄色い玉が走る模型')}
-        {work_stop(3,'INFINITY REFLECTION','ガラス玉を 1 発撃ち、500 枚のリングを抜けるまでの反射の回数を競うブラウザゲームです。その日の世界ランキングに載ります。','/works/infinity-reflection/','宙に並んだリングの中を、黄色い玉が飛び抜ける模型')}
-        {work_stop(4,'すし積む','同じネタの寿司をぶつけて育てる落ち物パズルです。インストールなしで、ブラウザですぐ遊べます。','/works/sushitsumu/','大きなサーモン、玉子、いくらの寿司の上を、黄色い玉が跳ねていく模型')}
-        {work_stop(5,'ドパガキ脱出！！','謎を解かずに、扉ごと壊して出る 3D の脱出ゲームです。ブラウザで遊べて、全 200 ステージあります。','/works/dopagaki/','EXIT の扉を、黄色い玉が突き破る模型')}
-        {stop(6,'''<h2>次に作るものを<wbr>お聞かせください</h2><p>iPhone アプリもブラウザゲームも Web サイトも、まだ形になっていない段階からご相談いただけます。</p><a class="btn" href="/contact/">相談する</a>''','まだ何も描かれていない、白い iPhone と Web サイトの模型','div')}
+        {work_stop(1,'弾幕メーカー','弾幕ステージを作って投稿し合う iPhone アプリです。ダウンロードは 2,000 以上あります。','ステージのエディタ、投稿とランキング、アプリ内課金、10 言語対応','App Store で見る',_w2['danmaku-maker']['appStoreUrl'],'/works/danmaku-maker/','iPhone の画面からあふれた弾の間を、黄色い玉が転がっていく模型')}
+        {work_stop(2,'なぞってラン','止まらない棒人間の足元に、指で道を描き続ける iPhone アプリです。','世界ランキング、最大 4 人の同時プレイ、リプレイ動画の共有、49 言語対応','App Store で見る',_w2['nazotterun']['appStoreUrl'],'/works/nazotterun/','方眼紙の前に描いた黒い線の上を、自転車の棒人間と黄色い玉が走る模型')}
+        {work_stop(3,'INFINITY REFLECTION','ガラス玉を 1 発撃って、反射の回数を競うブラウザゲームです。','毎日変わる盤面、その日の世界ランキング、反射で進む曲','今日の盤面で遊ぶ','/play/infinity-reflection/','/works/infinity-reflection/','宙に並んだリングの中を、黄色い玉が飛び抜ける模型')}
+        {work_stop(4,'すし積む','同じネタの寿司をぶつけて育てる落ち物パズルです。','オンラインの番付、14 言語対応、インストールなしで動く作り','今すぐ遊ぶ','/play/sushitsumu/','/works/sushitsumu/','大きなサーモン、玉子、いくらの寿司の上を、黄色い玉が跳ねていく模型')}
+        {work_stop(5,'ドパガキ脱出！！','謎を解かずに、扉ごと壊して出る 3D の脱出ゲームです。','ブラウザで動く 3D、全 200 ステージ、9 種類の操作','今すぐ遊ぶ','/play/dopagaki/','/works/dopagaki/','EXIT の扉を、黄色い玉が突き破る模型')}
+        {stop(6,'''<h2>次に作るものを<wbr>お聞かせください</h2><p>iPhone アプリもブラウザゲームも Web サイトも、まだ形になっていない段階からご相談いただけます。</p><div class="run-actions"><a class="btn" href="/contact/">相談する</a><a class="run-link" href="/about/">運営者について</a></div>''','まだ何も描かれていない、白い iPhone と Web サイトの模型','div')}
       </div>
       <nav class="run-nav" aria-label="作ったもの"><a href="#run" data-to="1">弾幕メーカー</a><a href="#run" data-to="2">なぞってラン</a><a href="#run" data-to="3">INFINITY REFLECTION</a><a href="#run" data-to="4">すし積む</a><a href="#run" data-to="5">ドパガキ脱出！！</a></nav>
+      <a class="run-skip" href="#services">料金の目安</a>
     </div>
   </section>
 
@@ -193,7 +198,7 @@ home_main=f'''
       <!--logo:end--></div>
     </section>
   </div>
-  <script type="module">addEventListener('load',()=>import('/assets/world/world.js?v={WORLD_V}'))</script>
+  <script type="module">if(document.getElementById('run').classList.contains('is-3d'))import('/assets/world/world.js?v={WORLD_V}')</script>
 '''
 s=open(R+'/index.html').read()
 head=s[:s.index('<body')]; foot=s[s.index('<footer class="site">'):]
@@ -204,6 +209,7 @@ head=re.sub(r'<meta name="description" content="[^"]*">',f'<meta name="descripti
 head=re.sub(r'<meta property="og:title" content="[^"]*">',f'<meta property="og:title" content="{T}">',head)
 head=re.sub(r'<meta property="og:description" content="[^"]*">',f'<meta property="og:description" content="{D}">',head)
 head=re.sub(r'<link rel="preload" as="image"[^>]*>\n?','',head)
+head=re.sub(r'<meta name="theme-color" content="[^"]*">','<meta name="theme-color" content="#1f49c9">',head)   # 最初の画面の青に合わせる
 write('/index.html',head+f'''<body class="home biz">
 <header class="site"><div class="wrap">
   <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg" alt="" width="28" height="28">Koshin Studio</a>

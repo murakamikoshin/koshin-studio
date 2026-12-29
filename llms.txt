@@ -1,11 +1,21 @@
 # Koshin Studio
 
-> なんでも挑戦する。作って、試して、書く。 ゲーム・アプリ・診断を作って、試して、書いているスタジオです。記事は、実際に作って測ったことと、公式ページだけで比べた結果（出典と確認日つき）を書いています。確認できなかったことは、確認できなかったと書きます。
+> なんでも挑戦する。作って、試して、書く。 iPhone アプリ、ブラウザゲーム、Web サイト、自動化の仕組みの制作を受けているスタジオです。公開しているゲーム・アプリ・診断が制作実績です。記事は、実際に作って測ったことと、公式ページだけで比べた結果（出典と確認日つき）を書いています。確認できなかったことは、確認できなかったと書きます。
 
 サイト: https://koshinstudio.com/
 全文: https://koshinstudio.com/llms-full.txt
 
 English: a studio making browser games and an iPhone app, with development logs that report measured numbers and say what could not be confirmed. English index for AI: https://koshinstudio.com/en/llms.txt (full text: https://koshinstudio.com/en/llms-full.txt).
+
+## Services（制作のご依頼。金額は目安で、相談と見積もりは無料。やり取りはメール）
+くわしい内容: https://koshinstudio.com/services/　お問い合わせ: https://koshinstudio.com/contact/
+- iPhone アプリ（シンプル）: 5万円から。画面の数が少ないアプリ
+- iPhone アプリ（機能つき）: 18万円から。アプリ内課金、ランキング、オンライン対戦、投稿機能など
+- ミニゲーム: 1.2万円から。ブラウザで遊べるひと画面のゲーム、診断など
+- 対戦ゲーム・Web アプリ: 10万円から。オンライン対戦、ランキング、3D など
+- 小さなツール: 5,000円から。計算機、シミュレーターなど
+- Web サイト: 3万円から。会社やお店、サービスの紹介サイトなど（1ページあたり）
+- 自動化・データ収集: 3万円から。情報の巡回と整理、通知、定期実行など
 
 ## Notes（制作の記録。各記事の Markdown 版は、URL の末尾を index.md にした所）
 - [別のリポジトリのゲームを自分のドメインで中継するとき、無い meta タグだけ足す：Cloudflare Workers の HTMLRewriter で説明文・共有カード・構造化データを補う](https://koshinstudio.com/notes/worker-meta-fill/): 別リポジトリから別の Pages に出したゲームを Worker で自分のドメインに中継し、作品の側に無い description・OGP・twitter:card・構造化データだけを HTMLRewriter で足す。meta を覚えて head の onEndTag で足すコード、組になる札は組で足す決まり、Miniflare で 2 種類の HTML に当てた結果（12 行足した／6 行だけ足した）、JPEG の SOF から幅と高さを読む関数、HEAD~1 ではなく github.event.before で worker/ の変更を見る判定。

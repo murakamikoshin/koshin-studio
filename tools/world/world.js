@@ -1,6 +1,6 @@
 /* トップのジオラマ。Blender で作って光を焼き込んだ模型（world.glb と t_*.webp）を three.js で動かす。
    スクロールで玉が進む。作り方は tools/world/README.md */
-import {Scene,PerspectiveCamera,WebGLRenderer,TextureLoader,VideoTexture,MeshBasicMaterial,MeshPhongMaterial,ShaderMaterial,PlaneGeometry,SphereGeometry,Mesh,InstancedMesh,Object3D,Color,Vector2,Vector3,DirectionalLight,HemisphereLight,CanvasTexture,SRGBColorSpace,NoColorSpace,Raycaster,MathUtils,DynamicDrawUsage,MultiplyBlending,LinearMipmapLinearFilter} from 'three';
+import {CylinderGeometry,Scene,PerspectiveCamera,WebGLRenderer,TextureLoader,VideoTexture,MeshBasicMaterial,MeshPhongMaterial,ShaderMaterial,PlaneGeometry,SphereGeometry,Mesh,InstancedMesh,Object3D,Color,Vector2,Vector3,DirectionalLight,HemisphereLight,CanvasTexture,SRGBColorSpace,NoColorSpace,Raycaster,MathUtils,DynamicDrawUsage,MultiplyBlending,LinearMipmapLinearFilter} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import PATH from './path.json';
@@ -8,14 +8,14 @@ import PATH from './path.json';
 const run=document.getElementById('run');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const thrifty=navigator.connection&&navigator.connection.saveData;
-if(run&&!calm&&!thrifty)start().catch(e=>{console.warn('3D を出せないので止め絵のまま',e);bail()});
+if(run&&run.classList.contains('is-3d'))start().catch(e=>{console.warn('3D を出せないので止め絵のまま',e);bail()});
 function bail(){run.classList.remove('is-3d','is-ready');document.body.classList.remove('on-blue')}
 
 async function start(){
   const V=run.dataset.v||'',base='/assets/world/',canvas=run.querySelector('canvas');
   const url=n=>base+n+(V?'?v='+V:'');
   const gl=new WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
-  run.classList.add('is-3d');document.body.classList.add('on-blue');
+  
   const R=.42,BLUE=new Color('#1f49c9'),scene=new Scene(),cam=new PerspectiveCamera(27,1,1,400);
   gl.setClearColor(BLUE,1);
 
@@ -29,13 +29,13 @@ async function start(){
 
   // ---- 止まる所ごとの、玉の位置とカメラ。w は横に見せたい幅、h は縦（広い画面／縦長の画面） ----
   const K=[
-    {b:6.01,x:-.75,z:2.2,w:[22,15.6],h:[12.6,10],yaw:-9,p:13,ox:[0,0],oy:[.17,.2]},
-    {b:14.0,x:14.2,z:3.0,w:[15,7.2],h:[13.4,13],yaw:-15,p:12,ox:[.14,0],oy:[.13,.17]},
-    {b:26.2,x:26.0,z:3.0,w:[18,9.6],h:[13,13],yaw:9,p:13,ox:[.14,0],oy:[.15,.18]},
-    {b:36.0,x:36.0,z:3.4,w:[17,10.4],h:[12,12],yaw:-28,p:14,ox:[.12,0],oy:[.13,.17]},
-    {b:48.9,x:49.0,z:1.9,w:[17,8.8],h:[11,11],yaw:12,p:19,ox:[.12,0],oy:[.17,.18]},
-    {b:58.7,x:58.4,z:2.0,w:[17,8.6],h:[11.6,11],yaw:38,p:18,ox:[.12,0],oy:[.16,.18]},
-    {b:66.4,x:69.2,z:2.0,w:[21,10.8],h:[13.4,11],yaw:-6,p:14,ox:[.1,0],oy:[.16,.18]}];
+    {b:6.01,x:-.75,z:2.2,w:[22,15.6],h:[12.6,10],yaw:-9,p:13,ox:[0,0],oy:[.17,.1]},
+    {b:14.0,x:14.2,z:3.0,w:[15,7.2],h:[13.4,13],yaw:-15,p:12,ox:[.14,0],oy:[.13,.1]},
+    {b:26.2,x:26.0,z:3.0,w:[18,9.6],h:[13,13],yaw:9,p:13,ox:[.14,0],oy:[.15,.1]},
+    {b:36.0,x:36.0,z:3.4,w:[17,10.4],h:[12,12],yaw:-28,p:14,ox:[.12,0],oy:[.13,.1]},
+    {b:48.9,x:49.0,z:1.9,w:[17,8.8],h:[11,11],yaw:12,p:19,ox:[.12,0],oy:[.17,.04]},
+    {b:58.7,x:58.4,z:2.0,w:[17,8.6],h:[11.6,11],yaw:38,p:18,ox:[.12,0],oy:[.16,.04]},
+    {b:66.4,x:69.2,z:2.0,w:[21,10.8],h:[13.4,11],yaw:-6,p:14,ox:[.1,0],oy:[.16,.04]}];
   const LAST=K.length-1;
 
   // ---- 読み込み ----
@@ -109,6 +109,15 @@ async function start(){
   const sc=document.createElement('canvas');sc.width=sc.height=64;const sg=sc.getContext('2d'),rg=sg.createRadialGradient(32,32,4,32,32,31);rg.addColorStop(0,'rgba(20,34,90,.62)');rg.addColorStop(.5,'rgba(20,34,90,.3)');rg.addColorStop(1,'rgba(20,34,90,0)');sg.fillStyle=rg;sg.fillRect(0,0,64,64);
   const shade=new Mesh(new PlaneGeometry(1.02,.92),new MeshBasicMaterial({map:new CanvasTexture(sc),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));shade.material.map.colorSpace=SRGBColorSpace;scene.add(shade);
   const AIR=[[31.2,40.4],[44.5,53.3]];
+  // コイン：道の上と、ジャンプしないと届かない高さに置く
+  const COINS=[[9,0],[11.8,1.5],[17.2,1.5],[23,1.6],[27.2,1.7],[33.5,0],[36.2,0],[42.6,1.5],[47.7,0],[50.05,0],[55,1.5],[63.5,1.4]];
+  const cg=new CylinderGeometry(.27,.27,.07,28),cm=new MeshPhongMaterial({color:0xffbe0b,shininess:120,specular:0xffffff,emissive:0x5a3c00});
+  const coins=COINS.map(([x,dy],i)=>{const m=new Mesh(cg,cm);m.rotation.order='YXZ';m.rotation.x=Math.PI/2;m.position.set(x,at(x).z+dy,0);m.userData={y:m.position.y,got:-1,i};scene.add(m);return m});
+  let jy=0,jv=0,got=0,hinted=false,pbx=null;
+  const hud=document.createElement('p');hud.className='run-coins';hud.setAttribute('aria-live','polite');hud.innerHTML='<i></i><b>0</b> / '+COINS.length+'<span>画面を押すと玉が跳ねます</span>';run.querySelector('.run-stage').appendChild(hud);
+  const hudN=hud.querySelector('b'),hudT=hud.querySelector('span');
+  function rainbow(){const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d');['#ff5d5d','#ffbe0b','#3ddc84','#3fa9ff','#b57bff','#ff7ac8'].forEach((k,i)=>{x.fillStyle=k;x.fillRect(0,i*256/6,512,256/6+1)});const t=new CanvasTexture(c);t.colorSpace=SRGBColorSpace;t.anisotropy=ani;ball.material.map=t;ball.material.needsUpdate=true}
+  let done=false;try{done=localStorage.getItem('ks-coins')==='1'}catch(e){}
 
   // ---- 弾幕 ----
   const RN=7,RK=18,bullets=new InstancedMesh(new SphereGeometry(.13,14,10),new MeshBasicMaterial(),RN*RK*2);bullets.instanceMatrix.setUsage(DynamicDrawUsage);bullets.frustumCulled=false;
@@ -132,16 +141,16 @@ async function start(){
   function size(){W=run.querySelector('.run-stage').clientWidth;H=run.querySelector('.run-stage').clientHeight;port=W/H<.95?1:0;gl.setPixelRatio(dpr);gl.setSize(W,H,false);cam.aspect=W/H}
   size();addEventListener('resize',size);
   const stops=[...run.querySelectorAll('.stop')],navs=[...run.querySelectorAll('.run-nav a')];
-  const target=()=>{const r=run.getBoundingClientRect();return MathUtils.clamp(-r.top/(r.height-H),0,1)*LAST};
-  const goTo=i=>scrollTo({top:run.getBoundingClientRect().top+scrollY+(run.offsetHeight-H)*i/LAST,behavior:'smooth'});
+  const HOLD=.86,target=()=>{const r=run.getBoundingClientRect();return MathUtils.clamp(-r.top/(r.height-H)/HOLD,0,1)*LAST};
+  const goTo=i=>scrollTo({top:run.getBoundingClientRect().top+scrollY+(run.offsetHeight-H)*HOLD*i/LAST,behavior:'smooth'});
   navs.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();goTo(+a.dataset.to)}));
 
   // ---- 文字を押すと跳ねる ----
   const ray=new Raycaster(),pt=new Vector2();
   const hit=e=>{const b=canvas.getBoundingClientRect();pt.set((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2);ray.setFromCamera(pt,cam);
     const h=ray.intersectObjects(letters,true)[0];if(!h)return;let o=h.object;while(o&&!letters.includes(o))o=o.parent;return o};
-  const hop=e=>{if(q>1)return;const o=hit(e);if(o&&now-o.userData.t>.55)o.userData.t=now};
-  canvas.addEventListener('pointerdown',hop);canvas.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')hop(e)});
+  const hop=e=>{if(q>1)return;const o=hit(e);if(o&&now-o.userData.t>.55){o.userData.t=now;return true}};
+  canvas.addEventListener('click',e=>{if(hop(e))return;if(jy===0&&q<5.9){jv=8.6;jy=.001;if(!hinted){hinted=true;hudT.textContent=''}}});canvas.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')hop(e)});
 
   const mix=(a,b,t)=>a+(b-a)*t,sm=t=>t*t*(3-2*t);
   let q=target(),now=0,last=0,born=0,cur=-1,seen=true,slow=0,fr=0;
@@ -159,10 +168,12 @@ async function start(){
     const P=at(bx);let y=P.z;
     sushi.forEach((o,k)=>{const sx=[46.5,48.9,51.2][k],g=Math.exp(-(((bx-sx)/.34)**2)),u=o.userData;o.scale.set(u.s.x*(1+.1*g),u.s.y*(1-.26*g),u.s.z*(1+.1*g));y-=.26*g*(1.0)});
     const idle=q<.03?Math.abs(Math.sin(now*2.1))**.7*.0+Math.max(0,Math.sin(now*2.4))*.16*(1-q/.03):0;
-    pivot.position.set(bx,y+idle,0);pivot.rotation.z=-P.s/R;
+    if(jy>0){jv-=22*dt;jy+=jv*dt;if(jy<=0){jy=0;jv=0}}
+    y+=jy;pivot.position.set(bx,y+idle,0);pivot.rotation.z=-P.s/R;
     fu.ball.value.copy(pivot.position);
-    const air=AIR.some(([u,v])=>bx>u&&bx<v)||bx>56.4;shade.visible=!air;
-    if(!air){shade.position.set(bx+Math.sin(P.a)*(R-.012),y-Math.cos(P.a)*(R-.012),0);shade.rotation.set(-Math.PI/2,0,0);shade.rotation.order='ZXY';shade.rotation.z=P.a;shade.scale.setScalar(1-idle)}
+    const air=AIR.some(([u,v])=>bx>u&&bx<v)||bx>56.4;
+    {const lo=Math.min(pbx??bx,bx)-.6,hi=Math.max(pbx??bx,bx)+.6;pbx=bx;coins.forEach(c=>{const u=c.userData;c.rotation.y=now*2.4+u.i;if(u.got<0){if(now-born>1&&c.position.x>lo&&c.position.x<hi&&Math.abs(y-u.y)<.75){u.got=now;got++;hudN.textContent=got;hud.classList.add('on');if(got===COINS.length){hudT.textContent='全部集めました。玉が虹色になります';rainbow();try{localStorage.setItem('ks-coins','1')}catch(e){}}}}else{const k=Math.min((now-u.got)/.35,1);c.position.y=u.y+k*1.4;c.scale.setScalar((1+k)*(1-k*k)+.0001);c.visible=k<1}})}shade.visible=!air;
+    if(!air){shade.position.set(bx+Math.sin(P.a)*(R-.012),y-Math.cos(P.a)*(R-.012),0);shade.rotation.set(-Math.PI/2,0,0);shade.rotation.order='ZXY';shade.rotation.z=P.a;shade.scale.setScalar(Math.max(.2,1-idle-(jy)*.35))}
     // カメラ
     const c=k=>mix(Array.isArray(a[k])?a[k][port]:a[k],Array.isArray(b[k])?b[k][port]:b[k],e),tan=Math.tan(cam.fov*Math.PI/360);
     const follow=mix(mix(a.x,b.x,f),bx+mix(a.x-a.b,b.x-b.b,e),.6);
@@ -171,9 +182,10 @@ async function start(){
     cam.lookAt(look);cam.setViewOffset(W,H,-c('ox')*W,c('oy')*H,W,H);
     // 文字：最初に上から落ちてきて弾む。押すと跳ねる
     const near=q<1.6;
-    letters.forEach(o=>{o.visible=near;if(!near)return;const u=o.userData,s=now-born-.1-u.i*.055,up=/KOSHIN/.test(o.name)?.25:0;let h=0,sq=0;const d=s-up;
-      if(d<0)h=14;else if(d<.42){const k=d/.42;h=14*(1-k*k)}else{const k=d-.42;sq=Math.exp(-k*6)*Math.cos(k*20)*.24}
+    letters.forEach(o=>{o.visible=near;if(!near)return;const u=o.userData,s=now-born-.1-u.i*.055,top=/KOSHIN/.test(o.name),up=top?.25:0;let h=0,sq=0;const d=s-up;
+      if(d>0&&d<1.4){h=Math.sin(Math.min(d/.34,1)*Math.PI)*.55;if(d>.34)sq=Math.exp(-(d-.34)*6)*Math.cos((d-.34)*20)*.2}
       const j=now-u.t;if(j<.5){h+=Math.sin(j/.5*Math.PI)*1.0;sq-=.08}else if(j<1.3){const k=j-.5;sq+=Math.exp(-k*7)*Math.cos(k*22)*.18}
+      if(!top){h=0;sq=Math.abs(sq)*1.2}
       o.position.y=u.p.y+h;o.scale.set(u.s.x*(1+sq*.5),u.s.y*(1-sq),u.s.z*(1+sq*.5))});
     const sk=MathUtils.smoothstep(q,4.3,4.8);fu.sink.value=sk;const dy=-3.4*sk;if(plate)plate.position.y=plate.userData.p.y+dy;sushi.forEach(o=>o.position.y=o.userData.p.y+dy);[...sushi,plate].forEach(o=>{if(o)o.visible=sk<1});
     // 弾幕・棒人間・トゲ・輪・扉
@@ -186,14 +198,16 @@ async function start(){
       o.position.set(u.p.x+u.v.x*kk,Math.max(py,.09),u.p.z+u.v.z*kk);o.quaternion.copy(u.q);o.rotation.x+=u.w.x*kk;o.rotation.y+=u.w.y*kk;o.rotation.z+=u.w.z*kk;if(land)o.rotation.set(0,u.w.y,Math.PI/2)});
     fu.wipe.value=ft<=0?0:Math.pow(ft,1.5)*62;
     {const k=MathUtils.clamp((ft-.55)/.9,0,1),z=1-k;rise.value=7*z*z*z}
+    if(!hinted&&q>2.4&&got<COINS.length){hinted=true;hudT.textContent=''}
     // 言葉と帯
-    const near2=Math.round(q),n=Math.abs(q-near2)<(near2===LAST||near2===0?.3:.36)?near2:-1;if(n!==cur){cur=n;stops.forEach((s,k)=>s.classList.toggle('on',k===n));navs.forEach(s=>s.toggleAttribute('aria-current',+s.dataset.to===n));}
+    const near2=Math.round(q),n=near2;if(n!==cur){cur=n;stops.forEach((s,k)=>s.classList.toggle('on',k===n));navs.forEach(s=>s.toggleAttribute('aria-current',+s.dataset.to===n));}
     run.classList.toggle('white',q>5.2);document.body.classList.toggle('on-blue',ft<.42&&run.getBoundingClientRect().bottom>60);
     vids.forEach(v=>{const on=Math.abs(q-v.q)<1.1;if(on!==v.on){v.on=on;on?v.v.play().catch(()=>{}):v.v.pause()}});
     gl.render(scene,cam)}
+  if(done)rainbow();
   gl.compile(scene,cam);
   gl.setAnimationLoop(frame);
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();gl.setAnimationLoop(null);bail()});
   new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(!seen){document.body.classList.remove('on-blue');vids.forEach(v=>{v.v.pause();v.on=false})}}).observe(run);
-  run.classList.add('is-ready');
+  run.classList.add('is-ready');setTimeout(()=>{const p=run.querySelector('.run-poster');if(p)p.remove()},600);
 }
