@@ -546,7 +546,25 @@ footer.site nav a:hover,footer.site .sns:hover{color:var(--text);background:var(
 .calc-out{margin:var(--s-75) 0 var(--s-400);padding:var(--s-300);border:1px solid var(--line);border-radius:var(--r-2xl);background:var(--surface)}
 .calc-main p{margin:0;color:var(--muted)}
 .calc-main .big{font-size:36px;line-height:1.25;font-weight:600;color:var(--text)}
-@media(min-width:640px){.calc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+/* 計算機（2026-12-29）：狭い画面でも入力を 2 列にして、入力と結果が 1 画面に収まるようにする。
+   選ぶ欄と文字を打つ欄、半端に余った最後の欄は横いっぱい */
+.calc{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+.calc label:has(select),.calc label:has(+ label select),.calc label:has(input[type=text]),.calc label:last-child:nth-child(odd){grid-column:1/-1}
+.calc-out{border:2px solid var(--text)}
+.calc-main .big{font-size:44px;line-height:1.15;color:var(--blue);font-variant-numeric:tabular-nums}
+.calc-out ul{margin-bottom:0}
+.calc-range{margin:var(--s-300) 0 var(--s-300)}
+.cr-bar{display:flex;height:12px;border-radius:var(--r-full);overflow:hidden}
+.cr-bar i{display:block;background:var(--blue)}
+.cr-bar i:nth-child(2){background:#7d9be8}
+.cr-bar i:nth-child(3){background:#cfdaf7}
+.cr-ticks{position:relative;height:44px;margin-top:var(--s-50)}
+.cr-ticks span{position:absolute;top:0;transform:translateX(-50%);display:grid;justify-items:center;font-size:12px;line-height:16px;color:var(--muted);white-space:nowrap}
+.cr-ticks span::before{content:"";width:1px;height:6px;background:var(--line-strong)}
+.cr-ticks span.end{transform:translateX(-100%);justify-items:end}
+.cr-ticks b{font-size:15px;line-height:20px;color:var(--text);font-variant-numeric:tabular-nums}
+/* 表の数字は途中で折らない（入りきらない表は、横に送って読む） */
+.scroll th,.scroll td{white-space:nowrap}
 
 /* コメント欄・紹介枠 */
 .comments,.picks{margin-top:var(--s-600);padding-top:var(--s-75)}
