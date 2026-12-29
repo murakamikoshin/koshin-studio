@@ -152,6 +152,14 @@ def work_stop(i,name,p,made,btn,href,more,alt):
     ext=' rel="noopener"' if href.startswith('http') else ''
     return stop(i,f'''<h2>{name}</h2><p>{p}</p><p class="made"><b>作った機能</b>{made}</p><div class="run-actions"><a class="btn" href="{href}"{ext}>{btn}</a><a class="run-link" href="{more}">制作の内容を見る</a></div>''',alt)
 _w2={w['slug']:w for w in _w}
+FAQ_JA=[('相談だけでも大丈夫ですか','はい。作りたいものが固まっていない段階でもご相談いただけます。メールで内容をお知らせください。'),
+ ('料金はどう決まりますか','このページの金額は目安です。機能や画面の数、公開後の運用をどこまで含めるかで変わるため、内容をうかがったうえでお見積もりします。'),
+ ('どのくらいの期間でできますか','内容によって変わります。ご相談の際にご希望の時期をお知らせください。'),
+ ('公開したあとの修正や運用もお願いできますか','はい、対応します。このサイトで公開しているアプリも、公開後に機能の追加と不具合の修正を続けています。'),
+ ('打ち合わせや電話は必要ですか','必要ありません。ご相談から納品まで、やり取りはすべてメールで行います。お電話やビデオ会議での打ち合わせは行っていません。画面の確認が必要な所は、動くものや画像をお送りします。'),
+ ('アカウントやパスワードを渡す必要はありますか','パスワードをうかがうことはありません。アプリの配信やサーバーはお客さまの名義でご用意いただき、作業が必要な所にメンバーとして招待していただきます。くわしくは<a href="/services/prepare/">ご用意いただくもの</a>にまとめています。'),
+ ('Android アプリは作れますか','現在は iPhone・iPad 向けのアプリを制作しています。Android でも使いたい場合は、ブラウザで動く形での制作をご提案できます。')]
+def faq(items): return '<div class="faq">\n'+'\n'.join(f'      <details><summary>{q}{ico("plus")}</summary><div class="a"><p>{a}</p></div></details>' for q,a in items)+'\n    </div>'
 home_main=f'''
   <section class="run" id="run" data-v="{WORLD_V}">
     <script>(function(){{var r=document.getElementById("run"),ok=false;try{{ok=!matchMedia("(prefers-reduced-motion:reduce)").matches&&!(navigator.connection&&navigator.connection.saveData)&&!!window.WebGL2RenderingContext}}catch(e){{}}if(ok){{r.className+=" is-3d";document.body.className+=" on-blue"}}}})()</script>
@@ -172,9 +180,28 @@ home_main=f'''
       <nav class="run-nav" aria-label="作ったもの"><a href="#run" data-to="1">弾幕メーカー</a><a href="#run" data-to="2">なぞってラン</a><a href="#run" data-to="3">INFINITY REFLECTION</a><a href="#run" data-to="4">すし積む</a><a href="#run" data-to="5">ドパガキ脱出！！</a></nav>
       <a class="run-skip" href="#services">料金の目安</a>
       <p class="run-loading">3D を読み込んでいます</p>
-      <p class="run-coins" aria-live="polite"><i></i><b>0</b> / 12<span>画面を押すと玉が跳ねます</span><span hidden>全部集めました。玉が虹色になります</span></p>
+      <p class="run-coins" aria-live="polite"><i></i><b>0</b> / 12<span>画面を押すと玉が跳ねます</span><span hidden>全部集めました。玉が虹色になります</span><button type="button" class="run-roll" hidden>エンドロールを見る</button></p>
     </div>
     {RUN_PRE}
+    <dialog class="roll" id="roll" aria-labelledby="roll-h">
+      <form method="dialog"><button class="roll-x" aria-label="閉じる">{ico("x")}</button></form>
+      <div class="roll-in">
+        <h2 id="roll-h">エンドロール</h2>
+        <dl>
+          <div><dt>企画・設計・実装</dt><dd>Koshin Studio</dd></div>
+          <div><dt>立体の模型</dt><dd>Blender で作り、光を焼き込みました</dd></div>
+          <div><dt>動き</dt><dd>three.js</dd></div>
+          <div><dt>書体</dt><dd>Koshin Pop（自作の書体）</dd></div>
+          <div><dt>出演</dt><dd>弾幕メーカー<br>なぞってラン<br>INFINITY REFLECTION<br>すし積む<br>ドパガキ脱出！！</dd></div>
+          <div><dt>コインを 12 枚集めた人</dt><dd>あなた</dd></div>
+        </dl>
+        <div class="roll-end">
+          <p class="roll-thanks">最後まで遊んでくださって、<br>ありがとうございます。</p>
+          <p>次は、あなたの企画を作らせてください。</p>
+          <div class="link-row"><a class="btn" href="/contact/">相談する</a><a class="btn ghost" href="/services/">料金の目安を見る</a></div>
+        </div>
+      </div>
+    </dialog>
   </section>
 
   <section class="block" id="featured"><div class="wide">
@@ -196,6 +223,11 @@ home_main=f'''
   <section class="block" id="flow"><div class="wide">
     <div class="sec-head"><div><h2>進め方</h2><p>やり取りはすべてメールで行います。打ち合わせの日程を合わせていただく必要はなく、決まったことが文面で残ります。</p></div></div>
     {flow(FLOW_JA)}
+  </div></section>
+
+  <section class="block" id="faq"><div class="wrap">
+    <div class="sec-head"><div><h2>よくある質問</h2></div><a class="more-link" href="/services/#faq">すべて見る{ico("arrow-right")}</a></div>
+    {faq(FAQ_JA[:5])}
   </div></section>
 
   <section class="block" id="notes-teaser"><div class="wide">
@@ -236,14 +268,6 @@ write('/index.html',head+f'''<body class="home biz">
 '''+foot)
 
 # ---------- Services ----------
-FAQ_JA=[('相談だけでも大丈夫ですか','はい。作りたいものが固まっていない段階でもご相談いただけます。メールで内容をお知らせください。'),
- ('料金はどう決まりますか','このページの金額は目安です。機能や画面の数、公開後の運用をどこまで含めるかで変わるため、内容をうかがったうえでお見積もりします。'),
- ('どのくらいの期間でできますか','内容によって変わります。ご相談の際にご希望の時期をお知らせください。'),
- ('公開したあとの修正や運用もお願いできますか','はい、対応します。このサイトで公開しているアプリも、公開後に機能の追加と不具合の修正を続けています。'),
- ('打ち合わせや電話は必要ですか','必要ありません。ご相談から納品まで、やり取りはすべてメールで行います。お電話やビデオ会議での打ち合わせは行っていません。画面の確認が必要な所は、動くものや画像をお送りします。'),
- ('アカウントやパスワードを渡す必要はありますか','パスワードをうかがうことはありません。アプリの配信やサーバーはお客さまの名義でご用意いただき、作業が必要な所にメンバーとして招待していただきます。くわしくは<a href="/services/prepare/">ご用意いただくもの</a>にまとめています。'),
- ('Android アプリは作れますか','現在は iPhone・iPad 向けのアプリを制作しています。Android でも使いたい場合は、ブラウザで動く形での制作をご提案できます。')]
-def faq(items): return '<div class="faq">\n'+'\n'.join(f'      <details><summary>{q}{ico("plus")}</summary><div class="a"><p>{a}</p></div></details>' for q,a in items)+'\n    </div>'
 svc_main=f'''  <div class="wide">
     <nav class="crumbs" aria-label="現在地"><a href="/">Koshin Studio</a><i aria-hidden="true">›</i><span aria-current="page">Services</span></nav>
     <header class="page-head">

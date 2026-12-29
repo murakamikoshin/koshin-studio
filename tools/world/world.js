@@ -120,6 +120,43 @@ async function start(){
   const hud=run.querySelector('.run-coins'),hudN=hud.querySelector('b'),hudT=hud.querySelector('span'),hudDone=hud.querySelector('span[hidden]');
   function rainbow(){const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d');['#ff5d5d','#ffbe0b','#3ddc84','#3fa9ff','#b57bff','#ff7ac8'].forEach((k,i)=>{x.fillStyle=k;x.fillRect(0,i*256/6,512,256/6+1)});const t=new CanvasTexture(c);t.colorSpace=SRGBColorSpace;t.anisotropy=ani;ball.material.map=t;ball.material.needsUpdate=true}
   let done=false;try{done=localStorage.getItem('ks-coins')==='1'}catch(e){}
+  // エンドロール：12 枚そろえた人にだけ、入口が出る
+  const rollBtn=run.querySelector('.run-roll'),roll=document.getElementById('roll');
+  if(rollBtn&&roll&&roll.showModal){rollBtn.addEventListener('click',()=>roll.showModal());roll.addEventListener('click',e=>{if(e.target===roll)roll.close()})}
+  const reward=()=>{if(rollBtn)rollBtn.hidden=false};
+  // 2 回目からは、ひとこと挨拶する（回数はこの端末の中だけに置く。どこにも送らない）
+  let visits=1;try{const v=JSON.parse(localStorage.getItem('ks-visits')||'{}'),d=new Date().toDateString();visits=(v.n||0)+(v.d===d?0:1)||1;localStorage.setItem('ks-visits',JSON.stringify({n:visits,d}))}catch(e){}
+  if(visits>1){hudT.textContent='おかえりなさい。'+visits+' 回目のご訪問です';hud.classList.add('on')}
+  if(done){hud.classList.add('on');reward()}
+
+  // ---- コインの雨：3 回続けて押す、または koshin と打つ ----
+  const SN=40,rain=new InstancedMesh(cg,cm,SN);rain.instanceMatrix.setUsage(DynamicDrawUsage);rain.frustumCulled=false;rain.visible=false;scene.add(rain);
+  const drops=Array.from({length:SN},()=>({p:new Vector3(),v:new Vector3(),w:0}));let rainT=-9;
+  function shower(){rainT=now;rain.visible=true;drops.forEach((d,i)=>{d.p.copy(pivot.position);d.p.y+=.3;const a=rnd(i+now*13)*Math.PI*2,r=1.2+rnd(i*3+now)*2.6;d.v.set(Math.cos(a)*r,6.5+rnd(i*7+now*3)*5,Math.sin(a)*r*.7);d.w=rnd(i*11+1)*9})}
+  function rainStep(dt){if(!rain.visible)return;const age=now-rainT;if(age>2.6){rain.visible=false;return}
+    drops.forEach((d,i)=>{d.v.y-=20*dt;d.p.addScaledVector(d.v,dt);dm.position.copy(d.p);dm.rotation.set(Math.PI/2,d.w+age*7,0,'YXZ');dm.scale.setScalar(Math.max(.0001,(d.p.y<.2?0:1)*Math.min(1,age*8)*(1-MathUtils.smoothstep(age,2,2.6))));dm.updateMatrix();rain.setMatrixAt(i,dm.matrix)});dm.rotation.set(0,0,0);dm.scale.setScalar(1);rain.instanceMatrix.needsUpdate=true}
+  let typed='';addEventListener('keydown',e=>{if(e.key&&e.key.length===1){typed=(typed+e.key.toLowerCase()).slice(-6);if(typed==='koshin'&&seen){typed='';shower()}}});
+
+  // ---- 季節：冬は雪、正月は鏡餅、春は桜（?season=snow / newyear / sakura / none で確かめられる） ----
+  const day=new Date(),md=(day.getMonth()+1)*100+day.getDate(),ask=new URLSearchParams(location.search).get('season');
+  const season=ask||(md>=101&&md<=107?'newyear':md>=1201||md<=228?'snow':md>=325&&md<=410?'sakura':'none');
+  const FN=season==='none'?0:season==='sakura'?70:110,petal=season==='sakura';
+  const flakes=FN?new InstancedMesh(new SphereGeometry(1,petal?8:6,petal?6:4),new MeshBasicMaterial({color:petal?0xffa8cf:0xffffff}),FN):null;
+  if(flakes){flakes.instanceMatrix.setUsage(DynamicDrawUsage);flakes.frustumCulled=false;scene.add(flakes)}
+  const wrap=(v,m)=>((v%m)+m)%m;
+  function weather(cx){if(!flakes)return;for(let i=0;i<FN;i++){const sp=.45+rnd(i+300)*.5,y=9.5-wrap(rnd(i+100)*9.5+now*sp,9.5),sw=Math.sin(now*(.5+rnd(i+500))+i)*(petal?.5:.22);
+      dm.position.set(cx-10+wrap(rnd(i)*20+sw-(cx-10),20),y,-4.5+rnd(i+200)*9.5);const k=(petal?.16:.035+rnd(i+400)*.03)*MathUtils.smoothstep(y,.05,.5);
+      if(petal){dm.rotation.set(now*(1+rnd(i+600)),i,now*.7+i);dm.scale.set(k,k*.16,k*.62)}else dm.scale.setScalar(k);dm.updateMatrix();flakes.setMatrixAt(i,dm.matrix)}
+    dm.rotation.set(0,0,0);dm.scale.setScalar(1);flakes.instanceMatrix.needsUpdate=true}
+  if(season==='newyear'){   // 鏡餅：三方、餅ふたつ、橙、葉
+    const g=new Object3D(),ph=(c,sh)=>new MeshPhongMaterial({color:c,shininess:sh,specular:0x333333}),add=(geo,mat,x,y,z,sx,sy,sz)=>{const m=new Mesh(geo,mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);g.add(m);return m};
+    const sph=new SphereGeometry(1,32,20);
+    add(new CylinderGeometry(.62,.5,.42,4),ph(0xe6c79a,20),0,.21,0,1,1,1).rotation.y=Math.PI/4;
+    add(sph,ph(0xffffff,40),0,.66,0,.52,.27,.52);add(sph,ph(0xffffff,40),0,1.02,0,.38,.21,.38);
+    add(sph,ph(0xff9a1f,70),0,1.36,0,.17,.16,.17);add(sph,ph(0x2f9e55,30),.1,1.5,0,.12,.02,.06).rotation.z=.5;
+    const sh2=new Mesh(new PlaneGeometry(2.1,1.9),shade.material);sh2.rotation.x=-Math.PI/2;sh2.position.y=.012;g.add(sh2);
+    g.position.set(-7.1,0,1.7);g.rotation.y=.35;g.scale.setScalar(1.2);scene.add(g)}
+  try{console.log('%cKoshin Studio','font:900 26px sans-serif;color:#1f49c9');console.log('中まで見てくださって、ありがとうございます。コインは 12 枚あります。画面を 3 回続けて押すと、少しだけ良いことが起きます。\nご相談は https://koshinstudio.com/contact/ へ。')}catch(e){}
 
   // ---- 弾幕 ----
   const RN=7,RK=18,bullets=new InstancedMesh(new SphereGeometry(.13,14,10),new MeshBasicMaterial(),RN*RK*2);bullets.instanceMatrix.setUsage(DynamicDrawUsage);bullets.frustumCulled=false;
@@ -154,8 +191,10 @@ async function start(){
   const hit=e=>{const b=canvas.getBoundingClientRect();pt.set((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2);ray.setFromCamera(pt,cam);
     const h=ray.intersectObjects(letters,true)[0];if(!h)return;let o=h.object;while(o&&!letters.includes(o))o=o.parent;return o};
   const hop=e=>{if(q>1)return;const o=hit(e);if(o&&now-o.userData.t>.55){o.userData.t=now;return true}};
-  canvas.addEventListener('click',e=>{if(hop(e))return;if(jy===0&&q<5.9){jv=8.6;jy=.001;if(!hinted){hinted=true;hudT.textContent=''}}});canvas.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')hop(e)});
+  let taps=[];
+  canvas.addEventListener('click',e=>{if(hop(e))return;taps=[...taps.filter(t=>now-t<.9),now];if(taps.length>=3&&now-rainT>2.6){taps=[];shower()}if(jy===0&&q<5.9){jv=8.6;jy=.001;if(!hinted){hinted=true;hudT.textContent=''}}});canvas.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')hop(e)});
 
+  let mxT=0,myT=0,mxS=0,myS=0;addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mxT=e.clientX/innerWidth-.5;myT=e.clientY/innerHeight-.5}},{passive:true});
   const mix=(a,b,t)=>a+(b-a)*t,sm=t=>t*t*(3-2*t);
   let q=target(),now=0,last=0,born=0,cur=-1,seen=true,slow=0,fr=0;
   let fN=0,fT=0;
@@ -167,7 +206,7 @@ async function start(){
     const dt=Math.min((ms-last)/1000,.05);last=ms;now=ms/1000;if(!born)born=now;
     // 重い端末では画素を減らす
     if(now-born>2){fr++;slow+=dt;if(fr===50){if(slow/50>.03&&dpr>1){dpr=Math.max(1,dpr*.75);size()}fr=0;slow=0}}
-    q+=(target()-q)*(1-Math.exp(-dt*7));
+    q+=(target()-q)*(1-Math.exp(-dt*7));mxS+=(mxT-mxS)*(1-Math.exp(-dt*4));myS+=(myT-myS)*(1-Math.exp(-dt*4));
     const i=Math.min(LAST-1,Math.floor(q)),t=q-i,a=K[i],b=K[i+1],e=sm(t),f=mix(t,e,.55);
     let bx=mix(a.b,b.b,f);
     // 玉
@@ -178,12 +217,12 @@ async function start(){
     y+=jy;pivot.position.set(bx,y+idle,0);pivot.rotation.z=-P.s/R;
     fu.ball.value.copy(pivot.position);
     const air=AIR.some(([u,v])=>bx>u&&bx<v)||bx>56.4;
-    {const lo=Math.min(pbx??bx,bx)-.6,hi=Math.max(pbx??bx,bx)+.6;pbx=bx;coins.forEach(c=>{const u=c.userData;c.rotation.y=now*2.4+u.i;if(u.got<0){if(now-born>1&&c.position.x>lo&&c.position.x<hi&&Math.abs(y-u.y)<.75){u.got=now;got++;hudN.textContent=got;hud.classList.add('on');if(got===COINS.length){hudT.hidden=true;hudDone.hidden=false;rainbow();try{localStorage.setItem('ks-coins','1')}catch(e){}}}}else{const k=Math.min((now-u.got)/.35,1);c.position.y=u.y+k*1.4;c.scale.setScalar((1+k)*(1-k*k)+.0001);c.visible=k<1}})}shade.visible=!air;
+    {const lo=Math.min(pbx??bx,bx)-.6,hi=Math.max(pbx??bx,bx)+.6;pbx=bx;coins.forEach(c=>{const u=c.userData;c.rotation.y=now*2.4+u.i;if(u.got<0){if(now-born>1&&c.position.x>lo&&c.position.x<hi&&Math.abs(y-u.y)<.75){u.got=now;got++;hudN.textContent=got;hud.classList.add('on');if(got===COINS.length){hudT.hidden=true;hudDone.hidden=false;rainbow();shower();reward();try{localStorage.setItem('ks-coins','1')}catch(e){}}}}else{const k=Math.min((now-u.got)/.35,1);c.position.y=u.y+k*1.4;c.scale.setScalar((1+k)*(1-k*k)+.0001);c.visible=k<1}})}shade.visible=!air;
     if(!air){shade.position.set(bx+Math.sin(P.a)*(R-.012),y-Math.cos(P.a)*(R-.012),0);shade.rotation.set(-Math.PI/2,0,0);shade.rotation.order='ZXY';shade.rotation.z=P.a;shade.scale.setScalar(Math.max(.2,1-idle-(jy)*.35))}
     // カメラ
     const c=k=>mix(Array.isArray(a[k])?a[k][port]:a[k],Array.isArray(b[k])?b[k][port]:b[k],e),tan=Math.tan(cam.fov*Math.PI/360);
     const follow=mix(mix(a.x,b.x,f),bx+mix(a.x-a.b,b.x-b.b,e),.6);
-    const fh=mix(free[i],free[i+1],e),dist=port?Math.max(c('h')*H/(2*tan*fh),c('w')/(2*tan*cam.aspect)):Math.max(c('h')/(2*tan),c('w')/(2*tan*cam.aspect)),yaw=c('yaw')*Math.PI/180,pi=c('p')*Math.PI/180;
+    const fh=mix(free[i],free[i+1],e),dist=port?Math.max(c('h')*H/(2*tan*fh),c('w')/(2*tan*cam.aspect)):Math.max(c('h')/(2*tan),c('w')/(2*tan*cam.aspect)),yaw=c('yaw')*Math.PI/180-(port?0:mxS*.075),pi=c('p')*Math.PI/180+(port?0:myS*.04);
     look.set(follow,c('z'),0);cam.position.set(look.x-Math.sin(yaw)*Math.cos(pi)*dist,look.y+Math.sin(pi)*dist,Math.cos(yaw)*Math.cos(pi)*dist);
     cam.lookAt(look);cam.setViewOffset(W,H,-c('ox')*W,port?H/2-(TOP+fh/2):c('oy')*H,W,H);
     // 文字：最初に上から落ちてきて弾む。押すと跳ねる
@@ -202,6 +241,7 @@ async function start(){
     const ft=Math.max(0,(bx-59.5)/3.4);
     frags.forEach(o=>{const u=o.userData,k=Math.min(ft,1.25);let py=u.p.y+u.v.y*k-7.5*k*k;const land=py<.09,kk=land?Math.min(k,(u.v.y+Math.sqrt(u.v.y*u.v.y+30*(u.p.y-.09)))/15):k;
       o.position.set(u.p.x+u.v.x*kk,Math.max(py,.09),u.p.z+u.v.z*kk);o.quaternion.copy(u.q);o.rotation.x+=u.w.x*kk;o.rotation.y+=u.w.y*kk;o.rotation.z+=u.w.z*kk;if(land)o.rotation.set(0,u.w.y,Math.PI/2)});
+    rainStep(dt);weather(look.x);
     fu.wipe.value=ft<=0?0:Math.pow(ft,1.5)*62;
     {const k=MathUtils.clamp((ft-.55)/.9,0,1),z=1-k;rise.value=7*z*z*z}
     if(!hinted&&q>2.4&&got<COINS.length){hinted=true;hudT.textContent=''}

@@ -967,8 +967,11 @@ const KOSHIN = { '@type': 'Person', '@id': SITE + '#koshin', name: 'Koshin', job
   url: SITE + '/about/', worksFor: { '@id': SITE + '#studio' } };
 const PERSON = {
   '@type': 'Organization', '@id': SITE + '#studio', name: 'Koshin Studio', alternateName: ['KoshinStudio'], founder: { '@id': SITE + '#koshin' },
-  url: SITE, description: 'なんでも挑戦して、作って、試して、書いています。ゲームや診断アプリなどを作り、作り方と検証の記録を公開しています。',
-  logo: SITE + '/assets/og/og_home.jpg',
+  url: SITE, description: 'iPhone アプリ、ブラウザゲーム、Web サイトを、企画から公開、公開後の運用まで制作しているスタジオです。作ったゲームとアプリ、料金の目安、制作の記録を公開しています。',
+  logo: SITE + '/assets/icon/icon-512.png', image: SITE + '/assets/og/og_home.jpg',
+  knowsAbout: ['iPhone アプリ開発', 'SwiftUI', 'ブラウザゲーム開発', 'three.js', 'Web サイト制作', 'Cloudflare Workers', '業務の自動化'],
+  areaServed: { '@type': 'Country', name: '日本' },
+  contactPoint: { '@type': 'ContactPoint', contactType: 'sales', url: SITE + '/contact/', availableLanguage: ['ja', 'en'] },
   sameAs: (conf.social || []).map((x) => x.url),
 };
 
