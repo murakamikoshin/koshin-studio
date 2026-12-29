@@ -14,9 +14,9 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=3af549f7">
+<link rel="stylesheet" href="/style.css?v=51e021b3">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
-<link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=0fc74b0c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=2a0eddea" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="https://koshinstudio.com/">
 <meta property="og:url" content="https://koshinstudio.com/">
 <meta property="og:site_name" content="Koshin Studio">
@@ -42,10 +42,10 @@
 
 <main id="main">
 
-  <section class="run" id="run" data-v="e51e5e35">
+  <section class="run" id="run" data-v="274f4fb7">
     <script>(function(){var r=document.getElementById("run"),ok=false;try{ok=!matchMedia("(prefers-reduced-motion:reduce)").matches&&!(navigator.connection&&navigator.connection.saveData)&&!!window.WebGL2RenderingContext}catch(e){}if(ok){r.className+=" is-3d";document.body.className+=" on-blue"}})()</script>
     <div class="run-stage">
-      <picture class="run-poster"><source media="(max-aspect-ratio:95/100)" srcset="/assets/world/still/p0-sp.webp?v=e51e5e35" type="image/webp"><img src="/assets/world/still/p0-pc.webp?v=e51e5e35" alt="" width="1440" height="810" fetchpriority="high" decoding="async"></picture>
+      <picture class="run-poster"><source media="(max-aspect-ratio:95/100)" srcset="/assets/world/still/p0-sp.webp?v=274f4fb7" type="image/webp"><img src="/assets/world/still/p0-pc.webp?v=274f4fb7" alt="" width="1440" height="810" fetchpriority="high" decoding="async"></picture>
       <canvas aria-hidden="true"></canvas>
       <div class="stops">
         <header class="stop" data-stop="0">
@@ -82,17 +82,18 @@
       <nav class="run-nav" aria-label="作ったもの"><a href="#run" data-to="1">弾幕メーカー</a><a href="#run" data-to="2">なぞってラン</a><a href="#run" data-to="3">INFINITY REFLECTION</a><a href="#run" data-to="4">すし積む</a><a href="#run" data-to="5">ドパガキ脱出！！</a></nav>
       <a class="run-skip" href="#services">料金の目安</a>
       <p class="run-loading">3D を読み込んでいます</p>
+      <p class="run-coins" aria-live="polite"><i></i><b>0</b> / 12<span>画面を押すと玉が跳ねます</span><span hidden>全部集めました。玉が虹色になります</span></p>
     </div>
     <script>(function(){var r=document.getElementById("run");if(!/\bis-3d\b/.test(r.className))return;
 var st=r.querySelectorAll(".stop"),nv=r.querySelectorAll(".run-nav a"),im=r.querySelector(".run-poster img"),sp=matchMedia("(max-aspect-ratio:95/100)"),cur=-1,tick=0,want="";
-function S(k){return "/assets/world/still/p"+k+".webp?v=e51e5e35"}
+function S(k){return "/assets/world/still/p"+k+".webp?v=274f4fb7"}
 function up(){tick=0;if(r.classList.contains("is-ready"))return;var b=r.getBoundingClientRect(),v=Math.max(0,Math.min(1,-b.top/(b.height-innerHeight)/.86))*6,n=Math.round(v);
 document.body.classList.toggle("on-blue",v<5.5&&b.bottom>60);r.classList.toggle("white",v>=5.5);if(n===cur)return;var first=cur<0;cur=n;
 for(var i=0;i<st.length;i++)st[i].classList.toggle("on",i===n);for(i=0;i<nv.length;i++)nv[i].toggleAttribute("aria-current",+nv[i].dataset.to===n);
 if(first&&n===0)return;var u=S(n+"-"+(sp.matches?"sp":"pc"));if(!u)return;want=u;var t=new Image();t.onload=function(){if(want!==u||r.classList.contains("is-ready"))return;var s=im.parentNode.querySelector("source");if(s)s.remove();im.src=u};t.src=u}
 addEventListener("scroll",function(){if(!tick)tick=requestAnimationFrame(up)},{passive:true});
 for(var i=0;i<nv.length;i++)nv[i].addEventListener("click",function(e){if(r.classList.contains("is-ready"))return;e.preventDefault();var b=r.getBoundingClientRect();scrollTo({top:b.top+scrollY+(b.height-innerHeight)*.86*this.dataset.to/6,behavior:"smooth"})});
-up();import("/assets/world/world.js?v=e51e5e35")})()</script>
+up();import("/assets/world/world.js?v=274f4fb7")})()</script>
   </section>
 
   <section class="block" id="featured"><div class="wide">

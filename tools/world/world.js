@@ -117,8 +117,7 @@ async function start(){
   const cg=new CylinderGeometry(.27,.27,.07,28),cm=new MeshPhongMaterial({color:0xffbe0b,shininess:120,specular:0xffffff,emissive:0x5a3c00});
   const coins=COINS.map(([x,dy],i)=>{const m=new Mesh(cg,cm);m.rotation.order='YXZ';m.rotation.x=Math.PI/2;m.position.set(x,at(x).z+dy,0);m.userData={y:m.position.y,got:-1,i};scene.add(m);return m});
   let jy=0,jv=0,got=0,hinted=false,pbx=null;
-  const hud=document.createElement('p');hud.className='run-coins';hud.setAttribute('aria-live','polite');hud.innerHTML='<i></i><b>0</b> / '+COINS.length+'<span>画面を押すと玉が跳ねます</span>';run.querySelector('.run-stage').appendChild(hud);
-  const hudN=hud.querySelector('b'),hudT=hud.querySelector('span');
+  const hud=run.querySelector('.run-coins'),hudN=hud.querySelector('b'),hudT=hud.querySelector('span'),hudDone=hud.querySelector('span[hidden]');
   function rainbow(){const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d');['#ff5d5d','#ffbe0b','#3ddc84','#3fa9ff','#b57bff','#ff7ac8'].forEach((k,i)=>{x.fillStyle=k;x.fillRect(0,i*256/6,512,256/6+1)});const t=new CanvasTexture(c);t.colorSpace=SRGBColorSpace;t.anisotropy=ani;ball.material.map=t;ball.material.needsUpdate=true}
   let done=false;try{done=localStorage.getItem('ks-coins')==='1'}catch(e){}
 
@@ -179,7 +178,7 @@ async function start(){
     y+=jy;pivot.position.set(bx,y+idle,0);pivot.rotation.z=-P.s/R;
     fu.ball.value.copy(pivot.position);
     const air=AIR.some(([u,v])=>bx>u&&bx<v)||bx>56.4;
-    {const lo=Math.min(pbx??bx,bx)-.6,hi=Math.max(pbx??bx,bx)+.6;pbx=bx;coins.forEach(c=>{const u=c.userData;c.rotation.y=now*2.4+u.i;if(u.got<0){if(now-born>1&&c.position.x>lo&&c.position.x<hi&&Math.abs(y-u.y)<.75){u.got=now;got++;hudN.textContent=got;hud.classList.add('on');if(got===COINS.length){hudT.textContent='全部集めました。玉が虹色になります';rainbow();try{localStorage.setItem('ks-coins','1')}catch(e){}}}}else{const k=Math.min((now-u.got)/.35,1);c.position.y=u.y+k*1.4;c.scale.setScalar((1+k)*(1-k*k)+.0001);c.visible=k<1}})}shade.visible=!air;
+    {const lo=Math.min(pbx??bx,bx)-.6,hi=Math.max(pbx??bx,bx)+.6;pbx=bx;coins.forEach(c=>{const u=c.userData;c.rotation.y=now*2.4+u.i;if(u.got<0){if(now-born>1&&c.position.x>lo&&c.position.x<hi&&Math.abs(y-u.y)<.75){u.got=now;got++;hudN.textContent=got;hud.classList.add('on');if(got===COINS.length){hudT.hidden=true;hudDone.hidden=false;rainbow();try{localStorage.setItem('ks-coins','1')}catch(e){}}}}else{const k=Math.min((now-u.got)/.35,1);c.position.y=u.y+k*1.4;c.scale.setScalar((1+k)*(1-k*k)+.0001);c.visible=k<1}})}shade.visible=!air;
     if(!air){shade.position.set(bx+Math.sin(P.a)*(R-.012),y-Math.cos(P.a)*(R-.012),0);shade.rotation.set(-Math.PI/2,0,0);shade.rotation.order='ZXY';shade.rotation.z=P.a;shade.scale.setScalar(Math.max(.2,1-idle-(jy)*.35))}
     // カメラ
     const c=k=>mix(Array.isArray(a[k])?a[k][port]:a[k],Array.isArray(b[k])?b[k][port]:b[k],e),tan=Math.tan(cam.fov*Math.PI/360);

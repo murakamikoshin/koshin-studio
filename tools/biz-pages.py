@@ -172,6 +172,7 @@ home_main=f'''
       <nav class="run-nav" aria-label="作ったもの"><a href="#run" data-to="1">弾幕メーカー</a><a href="#run" data-to="2">なぞってラン</a><a href="#run" data-to="3">INFINITY REFLECTION</a><a href="#run" data-to="4">すし積む</a><a href="#run" data-to="5">ドパガキ脱出！！</a></nav>
       <a class="run-skip" href="#services">料金の目安</a>
       <p class="run-loading">3D を読み込んでいます</p>
+      <p class="run-coins" aria-live="polite"><i></i><b>0</b> / 12<span>画面を押すと玉が跳ねます</span><span hidden>全部集めました。玉が虹色になります</span></p>
     </div>
     {RUN_PRE}
   </section>

@@ -13,4 +13,8 @@ for f in glob.glob(R+'/**/*.html',recursive=True):
     for t in re.findall(r'<h[123][^>]*>([\s\S]*?)</h[123]>|<p class="amt">([\s\S]*?)</p>',s):ch|=set(re.sub(r'<[^>]+>','',''.join(t)))
 out=R+'/vendor/fonts/koshin-pop.woff2'
 subprocess.run(['pyftsubset',SRC,'--text='+''.join(sorted(c for c in ch if ord(c)>31)),'--flavor=woff2','--output-file='+out,'--layout-features=kern,palt'],check=True)
+# 中身が変わったら別の URL になるように、style.css の住所に印を付ける（/vendor/ は 30 日持たせているため）
+import hashlib
+v=hashlib.sha1(open(out,'rb').read()).hexdigest()[:8];c=open(R+'/style.css').read()
+c=re.sub(r'url\("/vendor/fonts/koshin-pop\.woff2[^"]*"\)',f'url("/vendor/fonts/koshin-pop.woff2?v={v}")',c);open(R+'/style.css','w').write(c)
 print(len(ch),'字',os.path.getsize(out)//1024,'KB')
