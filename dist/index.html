@@ -88,7 +88,9 @@ button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
 @media (min-aspect-ratio: 1/1) { #mission-mini { left: 14px; bottom: 14px; width: min(34%, 340px); transform: none; } #mini-text { font-size: 13px; } }
 #timer { font-family: var(--display); font-size: clamp(18px, 5.4vw, 24px); font-variant-numeric: tabular-nums; text-shadow: 2px 3px 0 var(--ink); min-width: 2.6em; text-align: right; }
 #tip { position: absolute; right: 14px; top: clamp(118px, 17%, 150px); font-family: var(--display); font-size: 14px; padding: 5px 13px 7px; background: var(--zap); color: var(--ink); border: 3px solid var(--ink); border-radius: 12px; box-shadow: 2px 3px 0 var(--ink); }
-#mute, #tomap { pointer-events: auto; white-space: nowrap; background: rgba(20, 9, 43, .7); border: 2px solid rgba(255, 246, 220, .5); border-radius: 999px; padding: 5px 9px; font-size: 11px; font-weight: 900; }
+#mute, #tomap { pointer-events: auto; white-space: nowrap; background: rgba(20, 9, 43, .7); border: 2px solid rgba(255, 246, 220, .5); border-radius: 999px; padding: 7px 11px; font-size: 12px; position: relative; font-weight: 900; }
+/* 見た目は小さいまま、指で押せる範囲だけ上下に広げる（44px 相当） */
+#mute::after, #tomap::after { content: ""; position: absolute; left: 0; right: 0; top: -8px; bottom: -8px; }
 .gauge { display: flex; align-items: center; gap: 10px; width: min(100%, 560px); margin: 0 auto; }
 .g-label { font-size: 12px; font-weight: 900; letter-spacing: .06em; white-space: nowrap; text-shadow: 1px 2px 0 var(--ink); width: 5.2em; }
 .g-bar { flex: 1; height: 18px; background: rgba(20, 9, 43, .78); border: 3px solid var(--ink); outline: 2px solid var(--paper); transform: skewX(-16deg); overflow: hidden; }
@@ -116,7 +118,7 @@ button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
   background: rgba(20, 9, 43, .78); border: 2px solid rgba(255, 246, 220, .38); border-radius: 12px;
   font-size: 15px; font-weight: 900; line-height: 1.2; color: rgba(255, 246, 220, .75);
 }
-.chip b { font-size: 10px; letter-spacing: .1em; font-weight: 700; opacity: .8; }
+.chip b { font-size: 11px; letter-spacing: .1em; font-weight: 700; opacity: .8; }
 .chip.on { background: var(--zap); color: var(--ink); border-color: var(--ink); box-shadow: 3px 4px 0 var(--ink); animation: nudge 1.1s ease-in-out infinite; }
 @keyframes nudge { 50% { transform: translateY(-5px) rotate(-2deg); } }
 
