@@ -129,7 +129,18 @@ CASES_JA=f'''<div class="cases">
 
 # ---------- 表紙 ----------
 import hashlib,glob
-WORLD_V=hashlib.sha1(b''.join(open(f,'rb').read() for f in sorted(glob.glob(R+'/assets/world/*')) if os.path.isfile(f))).hexdigest()[:8]
+WORLD_V=hashlib.sha1(b''.join(open(f,'rb').read() for f in sorted(glob.glob(R+'/assets/world/**',recursive=True)) if os.path.isfile(f))).hexdigest()[:8]
+# 模型を読み込んでいる間も、スクロールに合わせて場面の絵と文字を替える。読み込めたら world.js が引き継ぐ
+RUN_PRE=r'''<script>(function(){var r=document.getElementById("run");if(!/\bis-3d\b/.test(r.className))return;
+var st=r.querySelectorAll(".stop"),nv=r.querySelectorAll(".run-nav a"),im=r.querySelector(".run-poster img"),sp=matchMedia("(max-aspect-ratio:95/100)"),cur=-1,tick=0,want="";
+function S(k){return "/assets/world/still/p"+k+".webp?v=__V__"}
+function up(){tick=0;if(r.classList.contains("is-ready"))return;var b=r.getBoundingClientRect(),v=Math.max(0,Math.min(1,-b.top/(b.height-innerHeight)/.86))*6,n=Math.round(v);
+document.body.classList.toggle("on-blue",v<5.5&&b.bottom>60);r.classList.toggle("white",v>=5.5);if(n===cur)return;var first=cur<0;cur=n;
+for(var i=0;i<st.length;i++)st[i].classList.toggle("on",i===n);for(i=0;i<nv.length;i++)nv[i].toggleAttribute("aria-current",+nv[i].dataset.to===n);
+if(first&&n===0)return;var u=S(n+"-"+(sp.matches?"sp":"pc"));if(!u)return;want=u;var t=new Image();t.onload=function(){if(want!==u||r.classList.contains("is-ready"))return;var s=im.parentNode.querySelector("source");if(s)s.remove();im.src=u};t.src=u}
+addEventListener("scroll",function(){if(!tick)tick=requestAnimationFrame(up)},{passive:true});
+for(var i=0;i<nv.length;i++)nv[i].addEventListener("click",function(e){if(r.classList.contains("is-ready"))return;e.preventDefault();var b=r.getBoundingClientRect();scrollTo({top:b.top+scrollY+(b.height-innerHeight)*.86*this.dataset.to/6,behavior:"smooth"})});
+up();import("/assets/world/world.js?v=__V__")})()</script>'''.replace('__V__',WORLD_V)
 def stop(i,main,alt,tag='article'):
     """トップのジオラマの 1 場面。絵は、3D を出せないとき・動きを減らす設定のときだけ見える止め絵"""
     n=['logo','danmaku','nazotte','infinity','sushi','door','next'][i]
@@ -145,7 +156,7 @@ home_main=f'''
   <section class="run" id="run" data-v="{WORLD_V}">
     <script>(function(){{var r=document.getElementById("run"),ok=false;try{{ok=!matchMedia("(prefers-reduced-motion:reduce)").matches&&!(navigator.connection&&navigator.connection.saveData)&&!!document.createElement("canvas").getContext("webgl2")}}catch(e){{}}if(ok){{r.className+=" is-3d";document.body.className+=" on-blue"}}}})()</script>
     <div class="run-stage">
-      <picture class="run-poster"><source media="(max-aspect-ratio:95/100)" srcset="/assets/world/still/poster-sp.webp" type="image/webp"><img src="/assets/world/still/poster-pc.webp" alt="" width="1440" height="810" fetchpriority="high" decoding="async"></picture>
+      <picture class="run-poster"><source media="(max-aspect-ratio:95/100)" srcset="/assets/world/still/p0-sp.webp?v={WORLD_V}" type="image/webp"><img src="/assets/world/still/p0-pc.webp?v={WORLD_V}" alt="" width="1440" height="810" fetchpriority="high" decoding="async"></picture>
       <canvas aria-hidden="true"></canvas>
       <div class="stops">
         {stop(0,f'''<h1><span>アプリも</span><wbr><span>ゲームも</span><wbr><span>Web サイトも、</span><wbr><br class="pc"><span>企画から</span><wbr><span>公開まで</span><wbr><span>作ります。</span></h1>
@@ -161,6 +172,7 @@ home_main=f'''
       <nav class="run-nav" aria-label="作ったもの"><a href="#run" data-to="1">弾幕メーカー</a><a href="#run" data-to="2">なぞってラン</a><a href="#run" data-to="3">INFINITY REFLECTION</a><a href="#run" data-to="4">すし積む</a><a href="#run" data-to="5">ドパガキ脱出！！</a></nav>
       <a class="run-skip" href="#services">料金の目安</a>
     </div>
+    {RUN_PRE}
   </section>
 
   <section class="block" id="featured"><div class="wide">
@@ -198,7 +210,6 @@ home_main=f'''
       <!--logo:end--></div>
     </section>
   </div>
-  <script type="module">if(document.getElementById('run').classList.contains('is-3d'))import('/assets/world/world.js?v={WORLD_V}')</script>
 '''
 s=open(R+'/index.html').read()
 head=s[:s.index('<body')]; foot=s[s.index('<footer class="site">'):]

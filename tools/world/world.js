@@ -29,13 +29,13 @@ async function start(){
 
   // ---- 止まる所ごとの、玉の位置とカメラ。w は横に見せたい幅、h は縦（広い画面／縦長の画面） ----
   const K=[
-    {b:6.01,x:-.75,z:2.2,w:[22,15.6],h:[12.6,10],yaw:-9,p:13,ox:[0,0],oy:[.17,.1]},
-    {b:14.0,x:14.2,z:3.0,w:[15,7.2],h:[13.4,13],yaw:-15,p:12,ox:[.14,0],oy:[.13,.1]},
-    {b:26.2,x:26.0,z:3.0,w:[18,9.6],h:[13,13],yaw:9,p:13,ox:[.14,0],oy:[.15,.1]},
-    {b:36.0,x:36.0,z:3.4,w:[17,10.4],h:[12,12],yaw:-28,p:14,ox:[.12,0],oy:[.13,.1]},
-    {b:48.9,x:49.0,z:1.9,w:[17,8.8],h:[11,11],yaw:12,p:19,ox:[.12,0],oy:[.17,.04]},
-    {b:58.7,x:58.4,z:2.0,w:[17,8.6],h:[11.6,11],yaw:38,p:18,ox:[.12,0],oy:[.16,.04]},
-    {b:66.4,x:69.2,z:2.0,w:[21,10.8],h:[13.4,11],yaw:-6,p:14,ox:[.1,0],oy:[.16,.04]}];
+    {b:6.01,x:-.75,z:2.2,w:[22,15.6],h:[12.6,5.6],yaw:-9,p:13,ox:[0,0],oy:[.17,.1]},
+    {b:14.0,x:14.2,z:3.0,w:[15,7.2],h:[13.4,8.0],yaw:-15,p:12,ox:[.14,0],oy:[.13,.1]},
+    {b:26.2,x:26.0,z:3.0,w:[18,9.6],h:[13,7.4],yaw:9,p:13,ox:[.14,0],oy:[.15,.1]},
+    {b:36.0,x:36.0,z:3.4,w:[17,10.4],h:[12,8.6],yaw:-28,p:14,ox:[.12,0],oy:[.13,.1]},
+    {b:48.9,x:49.0,z:1.9,w:[17,8.8],h:[11,4.8],yaw:12,p:19,ox:[.12,0],oy:[.17,.04]},
+    {b:58.7,x:58.4,z:2.0,w:[17,8.6],h:[11.6,6.2],yaw:38,p:18,ox:[.12,0],oy:[.16,.04]},
+    {b:66.4,x:69.2,z:2.0,w:[21,10.8],h:[13.4,6.6],yaw:-6,p:14,ox:[.1,0],oy:[.16,.04]}];
   const LAST=K.length-1;
 
   // ---- 読み込み ----
@@ -137,10 +137,12 @@ async function start(){
   const frags=[...find(/^frag_\d+$/),node.knob].filter(Boolean).map((o,i)=>{rest(o);const p=o.position;o.userData.v=new Vector3(3.2+rnd(i)*5.2,1.2+(p.y)*1.5+rnd(i+40)*2,p.z*2.6+(rnd(i+80)-.5)*3);o.userData.w=new Vector3(rnd(i+7)-.5,rnd(i+17)-.5,rnd(i+27)-.5).multiplyScalar(13);return o});
 
   // ---- 大きさ ----
-  let W=0,H=0,port=0,dpr=Math.min(devicePixelRatio||1,2);
-  function size(){W=run.querySelector('.run-stage').clientWidth;H=run.querySelector('.run-stage').clientHeight;port=W/H<.95?1:0;gl.setPixelRatio(dpr);gl.setSize(W,H,false);cam.aspect=W/H}
-  size();addEventListener('resize',size);
-  const stops=[...run.querySelectorAll('.stop')],navs=[...run.querySelectorAll('.run-nav a')];
+  const stops=[...run.querySelectorAll('.stop')],navs=[...run.querySelectorAll('.run-nav a')],TOP=108;
+  let W=0,H=0,port=0,dpr=Math.min(devicePixelRatio||1,2),free=[];
+  function size(){W=run.querySelector('.run-stage').clientWidth;H=run.querySelector('.run-stage').clientHeight;port=W/H<.95?1:0;
+    free=stops.map(s=>Math.max(140,H-s.querySelector('.stop-text').offsetHeight-TOP));   // 縦長の画面で、文字の上に空いている高さ
+    gl.setPixelRatio(dpr);gl.setSize(W,H,false);cam.aspect=W/H}
+  size();addEventListener('resize',size);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(size);
   const HOLD=.86,target=()=>{const r=run.getBoundingClientRect();return MathUtils.clamp(-r.top/(r.height-H)/HOLD,0,1)*LAST};
   const goTo=i=>scrollTo({top:run.getBoundingClientRect().top+scrollY+(run.offsetHeight-H)*HOLD*i/LAST,behavior:'smooth'});
   navs.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();goTo(+a.dataset.to)}));
@@ -177,9 +179,9 @@ async function start(){
     // カメラ
     const c=k=>mix(Array.isArray(a[k])?a[k][port]:a[k],Array.isArray(b[k])?b[k][port]:b[k],e),tan=Math.tan(cam.fov*Math.PI/360);
     const follow=mix(mix(a.x,b.x,f),bx+mix(a.x-a.b,b.x-b.b,e),.6);
-    const dist=Math.max(c('h')/(2*tan),c('w')/(2*tan*cam.aspect)),yaw=c('yaw')*Math.PI/180,pi=c('p')*Math.PI/180;
+    const fh=mix(free[i],free[i+1],e),dist=port?Math.max(c('h')*H/(2*tan*fh),c('w')/(2*tan*cam.aspect)):Math.max(c('h')/(2*tan),c('w')/(2*tan*cam.aspect)),yaw=c('yaw')*Math.PI/180,pi=c('p')*Math.PI/180;
     look.set(follow,c('z'),0);cam.position.set(look.x-Math.sin(yaw)*Math.cos(pi)*dist,look.y+Math.sin(pi)*dist,Math.cos(yaw)*Math.cos(pi)*dist);
-    cam.lookAt(look);cam.setViewOffset(W,H,-c('ox')*W,c('oy')*H,W,H);
+    cam.lookAt(look);cam.setViewOffset(W,H,-c('ox')*W,port?H/2-(TOP+fh/2):c('oy')*H,W,H);
     // 文字：最初に上から落ちてきて弾む。押すと跳ねる
     const near=q<1.6;
     letters.forEach(o=>{o.visible=near;if(!near)return;const u=o.userData,s=now-born-.1-u.i*.055,top=/KOSHIN/.test(o.name),up=top?.25:0;let h=0,sq=0;const d=s-up;

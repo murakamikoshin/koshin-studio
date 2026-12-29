@@ -1138,6 +1138,7 @@ body.home main{padding:0}
 /* 3D の形：画面に留めて、スクロールで進める。模型を読み込むまでは、同じ構図の止め絵を敷いておく */
 .is-3d .run-poster{display:block;position:absolute;inset:0}
 .is-3d .run-poster img{width:100%;height:100%;object-fit:cover}
+.run.white .run-poster{background:#fff}
 .is-ready .run-poster{opacity:0;transition:opacity 300ms linear 150ms}
 .made{font-size:14px;line-height:22px;color:rgba(255,255,255,.92)}
 .made b{display:block;color:var(--sun);font-size:12px;line-height:18px;font-weight:600}
@@ -1159,7 +1160,7 @@ body.home main{padding:0}
 .is-3d .stop picture{display:none}
 .is-3d .stop-text{position:absolute;left:0;bottom:0;max-width:min(520px,42vw);margin:0;padding:0 0 clamp(28px,6vh,72px) clamp(24px,4.4vw,72px);
   visibility:hidden;opacity:0;transition:opacity 220ms linear,visibility 0s linear 220ms}
-.is-3d .stop.on .stop-text,.is-3d:not(.is-ready) .stop:first-child .stop-text{visibility:visible;opacity:1;transition:opacity 320ms linear 120ms}
+.is-3d .stop.on .stop-text{visibility:visible;opacity:1;transition:opacity 320ms linear 120ms}
 .is-3d .stop-text :is(a){pointer-events:auto}
 .is-3d .stop:first-child .stop-text{max-width:none;right:0;padding-right:clamp(24px,4.4vw,72px);grid-template-columns:minmax(0,1fr);gap:var(--s-300)}
 .is-3d .stop:first-child .stop-side{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:var(--s-300)}
@@ -1174,7 +1175,7 @@ body.home main{padding:0}
 .run-nav a[aria-current]{color:var(--sun);font-weight:600}
 @media(max-aspect-ratio:95/100){
   .is-3d .run-skip{display:inline-flex;align-items:center;position:absolute;right:var(--s-200);top:72px;min-height:36px;padding:0 var(--s-200);border:1px solid rgba(255,255,255,.7);border-radius:var(--r-full);color:#fff;font-size:13px;font-weight:600;text-decoration:none;transition:opacity 200ms linear}
-  .is-3d:has(.stop:first-child.on) .run-skip,.is-3d.white .run-skip,.is-3d:not(.is-ready) .run-skip{opacity:0;visibility:hidden}
+  .is-3d:has(.stop:first-child.on) .run-skip,.is-3d.white .run-skip{opacity:0;visibility:hidden}
   .is-3d .run-coins{left:var(--s-300);top:78px;font-size:16px}
   .is-3d .run-coins{flex-wrap:wrap;max-width:60vw}
   .run-coins span{flex-basis:100%;margin:0;font-size:12px;line-height:18px}
