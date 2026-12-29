@@ -1197,3 +1197,25 @@ body.home .note-row p,body.home .note-row .tags{display:none}
 .goal .wordmark .ks-logo{width:100%;max-width:1072px}
 .goal .wordmark .ks-l1{color:#fff}.goal .wordmark rect{fill:#fff}
 @media(prefers-reduced-motion:reduce){.is-3d .stop-text,.is-ready canvas{transition:none}}
+
+/* ---- 2026-12-29 仕掛け：エンドロール（コインを 12 枚集めた人だけに入口が出る） ---- */
+.run-roll{pointer-events:auto;margin-left:var(--s-100);padding:6px 14px;min-height:36px;border-radius:var(--r-full);border:0;background:var(--sun);color:var(--text);font:700 13px/20px var(--font);cursor:pointer}
+.run-roll[hidden]{display:none}
+.run-roll:hover{background:#ffd04d}
+.roll{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:#0d1b45;color:#fff;overflow:hidden}
+.roll::backdrop{background:#0d1b45}
+.roll-x{position:fixed;top:14px;right:14px;z-index:2;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;cursor:pointer}
+.roll-x svg{width:20px;height:20px}
+.roll-in{display:grid;justify-items:center;gap:var(--s-600);padding:0 var(--s-300);text-align:center}
+.roll[open] .roll-in{animation:ksRoll 24s linear both}
+@keyframes ksRoll{from{transform:translateY(100dvh)}to{transform:translateY(calc(-100% + 100dvh))}}
+.roll h2{font:900 clamp(34px,7vw,64px)/1.2 "Koshin Pop",var(--font);color:var(--sun);margin:0}
+.roll dl{display:grid;gap:var(--s-500);margin:0}
+.roll dt{font-size:13px;line-height:20px;color:rgba(255,255,255,.62)}
+.roll dd{margin:var(--s-50) 0 0;font:900 clamp(20px,4.4vw,30px)/1.5 "Koshin Pop",var(--font)}
+.roll-end{min-height:100dvh;display:grid;align-content:center;justify-items:center;gap:var(--s-300)}
+.roll-end p{margin:0;font-size:17px;line-height:30px;color:rgba(255,255,255,.86)}
+.roll-end .roll-thanks{font:900 clamp(26px,6vw,44px)/1.4 "Koshin Pop",var(--font);color:#fff}
+.roll-end .btn{background:#fff;color:var(--text)}
+.roll-end .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+@media(max-width:700px){.is-3d .run-coins .run-roll{margin:var(--s-50) 0 0}}
