@@ -44,7 +44,7 @@ def page(code):
 <meta property="og:title" content="{c['h1']}">
 <meta property="og:description" content="{c['og']}">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#fbfaf7">
+<meta name="theme-color" content="#ffffff">
 <script>document.documentElement.className+=" js"</script>
 <link rel="stylesheet" href="/style.css?v=7001672f">
 <meta property="og:image" content="https://koshinstudio.com/assets/torecadash-square@2x.jpg">

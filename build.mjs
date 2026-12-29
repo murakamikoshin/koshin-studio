@@ -80,7 +80,7 @@ const head = (title, desc, extra = '') => `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<meta name="theme-color" content="#fbfaf7">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="website">
@@ -1511,7 +1511,8 @@ for (const file of pages) {
   }
   /* Services（日英）：料金の目安の表と「よくある質問」を、画面に出ている文からそのまま書く。
      金額は「〜から」の目安なので、下限（minPrice）として出す。読み取れない行は金額を書かない */
-  if (/^\/(en\/)?services\/index\.html$/.test(rel)) {
+  /* トップにも同じ料金の表が出ているので、同じ形で出す（2026-12-29） */
+  if (/^\/(en\/)?services\/index\.html$/.test(rel) || rel === '/index.html') {
     const plainT = (t) => t.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
     const yen = (t) => {
       const x = plainT(t).replace(/[,，\s¥￥]/g, '');
@@ -1888,11 +1889,22 @@ function mainAsText(file) {
 const abs = (u) => SITE + u;
 const line = (t, u, d) => `- [${t}](${abs(u)})${d ? ': ' + d : ''}`;
 const toolRows = (typeof tools !== 'undefined' ? tools : []);
+/* 制作の依頼と料金の目安：Services の頁に出ている表を、そのまま文章にする（AI の回答が、画面と同じ金額を引けるように） */
+const priceLines = (file, en) => {
+  if (!existsSync(here + file)) return [];
+  const t = (x) => decodeEnt(x.replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
+  const list = readFileSync(here + file, 'utf8').match(/<ul class="price-list">([\s\S]*?)<\/ul>/);
+  return list ? [...list[1].matchAll(/<li><div><h3>([\s\S]*?)<\/h3><p>([\s\S]*?)<\/p><\/div><p class="amt">([\s\S]*?)<\/p><\/li>/g)]
+    .map((m) => `- ${t(m[1])}: ${en ? t(m[3]).replace(/^from/, 'from ') : t(m[3])}${en ? '. ' : '。'}${t(m[2])}`) : [];
+};
 const llms = [
   '# Koshin Studio', '',
-  `> ${conf.tagline || ''} ゲーム・アプリ・診断を作って、試して、書いているスタジオです。記事は、実際に作って測ったことと、公式ページだけで比べた結果（出典と確認日つき）を書いています。確認できなかったことは、確認できなかったと書きます。`, '',
+  `> ${conf.tagline || ''} iPhone アプリ、ブラウザゲーム、Web サイト、自動化の仕組みの制作を受けているスタジオです。公開しているゲーム・アプリ・診断が制作実績です。記事は、実際に作って測ったことと、公式ページだけで比べた結果（出典と確認日つき）を書いています。確認できなかったことは、確認できなかったと書きます。`, '',
   `サイト: ${SITE}/`, `全文: ${abs('/llms-full.txt')}`, '',
   `English: a studio making browser games and an iPhone app, with development logs that report measured numbers and say what could not be confirmed. English index for AI: ${abs('/en/llms.txt')} (full text: ${abs('/en/llms-full.txt')}).`, '',
+  '## Services（制作のご依頼。金額は目安で、相談と見積もりは無料。やり取りはメール）',
+  `くわしい内容: ${abs('/services/')}　お問い合わせ: ${abs('/contact/')}`,
+  ...priceLines('/services/index.html', false), '',
   '## Notes（制作の記録。各記事の Markdown 版は、URL の末尾を index.md にした所）', ...records.map((n) => line(n.title, n.url, n.blurb)), '',
   '## Picks（比べたもの・買ったもの）', ...picks.map((n) => line(n.title, n.url, n.blurb)), '',
   '## Tools（計算機）', ...toolRows.map((t) => line(t.title, t.url, t.blurb)), '',
@@ -1913,6 +1925,9 @@ const enLlms = [
   '# Koshin Studio (English)', '',
   '> Koshin Studio is run by Koshin, a web and app engineer in Japan. I build free browser games and an iPhone app, and write development logs that report the numbers I measured, cite official sources with the date checked, and say plainly what I could not confirm. Every English article is a hand-checked translation of a Japanese original, linked from the article.', '',
   `Site (English): ${abs('/en/')}`, `Full text of the English pages: ${abs('/en/llms-full.txt')}`, `Japanese index: ${abs('/llms.txt')}`, '',
+  '## Services (commissioned work: iPhone apps, browser games, websites and automation. Prices are starting points; quotes are free; all communication is by email)',
+  `Details: ${abs('/en/services/')}  Contact: ${abs('/en/contact/')}`,
+  ...priceLines('/en/services/index.html', true), '',
   '## Works (free browser games and apps; each page has a Markdown version at the page URL + index.md)',
   ...enWorkPairs.map((p) => { const w = workBySlug[(p.ja.match(/^\/works\/([^/]+)\/$/) || [])[1]] || {};
     return line(p.title, p.en, (p.blurb || '') + (w.play ? ` Play: ${abs(w.play)}` : '') + (w.appStoreUrl ? ` App Store: ${w.appStoreUrl}` : '')); }), '',

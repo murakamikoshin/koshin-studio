@@ -34,8 +34,8 @@ writeFileSync(SITE + '/site.webmanifest', JSON.stringify({
   scope: '/',
   display: 'browser',
   lang: 'ja',
-  background_color: '#fbfaf7',
-  theme_color: '#fbfaf7',
+  background_color: '#ffffff',
+  theme_color: '#ffffff',
   icons: [
     { src: '/favicon.svg', type: 'image/svg+xml', sizes: 'any', purpose: 'any' },
     { src: '/assets/icon/icon-192.png', type: 'image/png', sizes: '192x192' },
