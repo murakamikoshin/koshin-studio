@@ -154,7 +154,7 @@ def work_stop(i,name,p,made,btn,href,more,alt):
 _w2={w['slug']:w for w in _w}
 home_main=f'''
   <section class="run" id="run" data-v="{WORLD_V}">
-    <script>(function(){{var r=document.getElementById("run"),ok=false;try{{ok=!matchMedia("(prefers-reduced-motion:reduce)").matches&&!(navigator.connection&&navigator.connection.saveData)&&!!document.createElement("canvas").getContext("webgl2")}}catch(e){{}}if(ok){{r.className+=" is-3d";document.body.className+=" on-blue"}}}})()</script>
+    <script>(function(){{var r=document.getElementById("run"),ok=false;try{{ok=!matchMedia("(prefers-reduced-motion:reduce)").matches&&!(navigator.connection&&navigator.connection.saveData)&&!!window.WebGL2RenderingContext}}catch(e){{}}if(ok){{r.className+=" is-3d";document.body.className+=" on-blue"}}}})()</script>
     <div class="run-stage">
       <picture class="run-poster"><source media="(max-aspect-ratio:95/100)" srcset="/assets/world/still/p0-sp.webp?v={WORLD_V}" type="image/webp"><img src="/assets/world/still/p0-pc.webp?v={WORLD_V}" alt="" width="1440" height="810" fetchpriority="high" decoding="async"></picture>
       <canvas aria-hidden="true"></canvas>
@@ -171,6 +171,7 @@ home_main=f'''
       </div>
       <nav class="run-nav" aria-label="作ったもの"><a href="#run" data-to="1">弾幕メーカー</a><a href="#run" data-to="2">なぞってラン</a><a href="#run" data-to="3">INFINITY REFLECTION</a><a href="#run" data-to="4">すし積む</a><a href="#run" data-to="5">ドパガキ脱出！！</a></nav>
       <a class="run-skip" href="#services">料金の目安</a>
+      <p class="run-loading">3D を読み込んでいます</p>
     </div>
     {RUN_PRE}
   </section>

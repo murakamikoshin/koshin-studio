@@ -8,8 +8,10 @@ import PATH from './path.json';
 const run=document.getElementById('run');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const thrifty=navigator.connection&&navigator.connection.saveData;
-if(run&&run.classList.contains('is-3d'))start().catch(e=>{console.warn('3D を出せないので止め絵のまま',e);bail()});
-function bail(){run.classList.remove('is-3d','is-ready');document.body.classList.remove('on-blue')}
+// 置き場が違う所（プレビュー）では、ファイルの取り方を差し替えられるようにしておく
+const get=window.__ksGet||(u=>Promise.resolve(u));
+if(run&&run.classList.contains('is-3d'))start().catch(e=>{console.warn('3D を出せないので止め絵のまま',e);bail(e)});
+function bail(e){run.dataset.err=String((e&&e.message)||e||'');run.classList.remove('is-3d','is-ready');document.body.classList.remove('on-blue')}
 
 async function start(){
   const V=run.dataset.v||'',base='/assets/world/',canvas=run.querySelector('canvas');
@@ -40,9 +42,10 @@ async function start(){
 
   // ---- 読み込み ----
   const tl=new TextureLoader(),ani=Math.min(8,gl.capabilities.getMaxAnisotropy());
-  const tex=async(n,srgb=true,flip=false)=>{const t=await tl.loadAsync(url(n));t.flipY=flip;t.colorSpace=srgb?SRGBColorSpace:NoColorSpace;t.anisotropy=ani;return t};
+  const tex=async(n,srgb=true,flip=false)=>{const t=await tl.loadAsync(await get(url(n)));t.flipY=flip;t.colorSpace=srgb?SRGBColorSpace:NoColorSpace;t.anisotropy=ani;return t};
+  const glbFrom=(l,u)=>u.startsWith('data:')?l.parseAsync(Uint8Array.from(atob(u.slice(u.indexOf(',')+1)),c=>c.charCodeAt(0)).buffer,''):l.loadAsync(u);
   const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-  const [glb,ta,tb,tc,td,tf]=await Promise.all([loader.loadAsync(url('world.glb')),tex('t_a.webp'),tex('t_b.webp'),tex('t_c.webp'),tex('t_d.webp'),tex('t_floor.webp',false,true)]);
+  const [glb,ta,tb,tc,td,tf]=await Promise.all([get(url('world.glb')).then(u=>glbFrom(loader,u)).catch(e=>{if(!window.__ksPlain)throw e;return get(window.__ksPlain).then(u=>glbFrom(new GLTFLoader(),u))}),tex('t_a.webp'),tex('t_b.webp'),tex('t_c.webp'),tex('t_d.webp'),tex('t_floor.webp',false,true)]);
   const T={g_a:ta,g_b:tb,g_c:tc,g_d:td};
 
   // 焼いた光の上に、樹脂のつやだけを足す
@@ -71,10 +74,10 @@ async function start(){
 
   // ---- 画面の中の動画 ----
   const vids=[['screen_dm','dm',1],['screen_ld','ld',2]].map(([n,k,q])=>{
-    const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.preload='none';v.src=`/assets/hero/hero-${k}.mp4`;v.crossOrigin='anonymous';
-    const m=new MeshBasicMaterial({color:0xffffff}),holder={v,q,m,on:false};
+    const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.preload='none';v.crossOrigin='anonymous';
+    const m=new MeshBasicMaterial({color:0xffffff}),holder={v,q,m,on:false,load(){this.load=()=>{};get(`/assets/hero/hero-${k}.mp4`).then(u=>{v.src=u;if(holder.on)v.play().catch(()=>{})})}};
     const crop=t=>{t.repeat.set(.71,1);t.offset.set(.145,0)};
-    tl.load(`/assets/hero/hero-${k}.jpg`,t=>{t.colorSpace=SRGBColorSpace;t.flipY=true;crop(t);if(!holder.live){m.map=t;m.needsUpdate=true}});
+    get(`/assets/hero/hero-${k}.jpg`).then(u=>tl.load(u,t=>{t.colorSpace=SRGBColorSpace;t.flipY=true;crop(t);if(!holder.live){m.map=t;m.needsUpdate=true}}));
     v.addEventListener('playing',()=>{if(holder.live)return;const t=new VideoTexture(v);t.colorSpace=SRGBColorSpace;crop(t);m.map=t;m.needsUpdate=true;holder.live=true},{once:true});
     if(node[n])node[n].traverse(o=>{if(o.isMesh){o.material=m;if(o.geometry.userData.up)return;o.geometry.userData.up=1;const uv=o.geometry.attributes.uv;for(let i=0;i<uv.count;i++)uv.setY(i,1-uv.getY(i));uv.needsUpdate=true}});
     return holder});
@@ -156,10 +159,12 @@ async function start(){
 
   const mix=(a,b,t)=>a+(b-a)*t,sm=t=>t*t*(3-2*t);
   let q=target(),now=0,last=0,born=0,cur=-1,seen=true,slow=0,fr=0;
+  let fN=0,fT=0;
   const look=new Vector3(),X=new Vector3(1,0,0),Z=new Vector3(0,0,1);
 
   function frame(ms){
     if(!seen||document.hidden)return;
+    fN++;fT+=ms-last;if(fT>=1000){window.__ksfps=Math.round(fN*1000/fT);fN=0;fT=0}
     const dt=Math.min((ms-last)/1000,.05);last=ms;now=ms/1000;if(!born)born=now;
     // 重い端末では画素を減らす
     if(now-born>2){fr++;slow+=dt;if(fr===50){if(slow/50>.03&&dpr>1){dpr=Math.max(1,dpr*.75);size()}fr=0;slow=0}}
@@ -204,12 +209,12 @@ async function start(){
     // 言葉と帯
     const near2=Math.round(q),n=near2;if(n!==cur){cur=n;stops.forEach((s,k)=>s.classList.toggle('on',k===n));navs.forEach(s=>s.toggleAttribute('aria-current',+s.dataset.to===n));}
     run.classList.toggle('white',q>5.2);document.body.classList.toggle('on-blue',ft<.42&&run.getBoundingClientRect().bottom>60);
-    vids.forEach(v=>{const on=Math.abs(q-v.q)<1.1;if(on!==v.on){v.on=on;on?v.v.play().catch(()=>{}):v.v.pause()}});
+    vids.forEach(v=>{const on=Math.abs(q-v.q)<1.1;if(on!==v.on){v.on=on;if(on){v.load();if(v.v.src)v.v.play().catch(()=>{})}else v.v.pause()}});
     gl.render(scene,cam)}
   if(done)rainbow();
   gl.compile(scene,cam);
   gl.setAnimationLoop(frame);
-  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();gl.setAnimationLoop(null);bail()});
+  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();gl.setAnimationLoop(null);bail('WebGL の描画が止まりました')});
   new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(!seen){document.body.classList.remove('on-blue');vids.forEach(v=>{v.v.pause();v.on=false})}}).observe(run);
-  run.classList.add('is-ready');setTimeout(()=>{const p=run.querySelector('.run-poster');if(p)p.remove()},600);
+  run.dataset.readyAt=Math.round(performance.now());run.classList.add('is-ready');setTimeout(()=>{const p=run.querySelector('.run-poster');if(p)p.remove()},600);
 }

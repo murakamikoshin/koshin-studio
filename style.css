@@ -1116,7 +1116,7 @@ body.home main{padding:0}
 .run{background:#1f49c9;color:#fff;margin-top:-68px}
 .run h1,.run h2{color:#fff;margin:0}
 .run p{margin:0;font-size:16px;line-height:28px}
-.run canvas,.run-nav,.run-poster,.run-skip,.run-coins{display:none}
+.run canvas,.run-nav,.run-poster,.run-skip,.run-coins,.run-loading{display:none}
 .run h1{font-size:clamp(31px,min(4.1vw,7.2vh),64px);line-height:1.22}
 .run h1 span{white-space:nowrap}
 .run h2{font-size:clamp(34px,min(4vw,7vh),60px);line-height:1.15}
@@ -1139,6 +1139,12 @@ body.home main{padding:0}
 .is-3d .run-poster{display:block;position:absolute;inset:0}
 .is-3d .run-poster img{width:100%;height:100%;object-fit:cover}
 .run.white .run-poster{background:#fff}
+/* 模型の読み込みが 1.5 秒を超えたら、読み込み中と出す（すぐ読めたときは出さない） */
+.is-3d:not(.is-ready) .run-loading{display:flex;align-items:center;gap:var(--s-75);position:absolute;left:clamp(24px,4.4vw,72px);top:78px;margin:0;color:#fff;font-size:13px;line-height:20px;font-weight:500;opacity:0;animation:ksLoad .3s linear 1.5s forwards;pointer-events:none}
+.run-loading::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--sun);animation:ksPulse 1s ease-in-out infinite alternate}
+.run.white .run-loading{color:var(--text)}
+@keyframes ksLoad{to{opacity:1}}
+@keyframes ksPulse{from{transform:scale(.6)}to{transform:scale(1.15)}}
 .is-ready .run-poster{opacity:0;transition:opacity 300ms linear 150ms}
 .made{font-size:14px;line-height:22px;color:rgba(255,255,255,.92)}
 .made b{display:block;color:var(--sun);font-size:12px;line-height:18px;font-weight:600}
