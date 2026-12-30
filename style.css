@@ -15,8 +15,8 @@
 @font-face{font-family:"Koshin Sans";font-style:normal;font-weight:600;font-display:swap;src:url("/vendor/fonts/ks-la-600.woff2?v=bf441d31") format("woff2");unicode-range:U+0000-00FF,U+2000-206F;}
 @font-face{font-family:"Koshin Sans";font-style:normal;font-weight:600;font-display:swap;src:url("/vendor/fonts/ks-ex0-600.woff2?v=82f45625") format("woff2");unicode-range:U+03B8,U+03C0,U+221F;}
 /* font-face:end */
-/* 見出し用の自作書体「恒紳ポップ」。使う字だけ（tools/popfont.py） */
-@font-face{font-family:"Koshin Pop";font-style:normal;font-weight:900;font-display:swap;src:url("/vendor/fonts/koshin-pop.woff2?v=95921a02") format("woff2");}
+/* 見出し用の書体：M PLUS Rounded 1c ExtraBold（SIL OFL 1.1、vendor/fonts/OFL-MPLUSRounded1c.txt）。使う字だけ（tools/headfont.py） */
+@font-face{font-family:"Koshin Head";font-style:normal;font-weight:800;font-display:swap;src:url("/vendor/fonts/ks-head.woff2?v=ef57ae22") format("woff2");}
 
 /* ============================================================
    Koshin Studio — 見た目の決まり
@@ -1048,7 +1048,7 @@ html,body{overflow-x:clip}
 header.site{padding:0;display:block;transition:color var(--t-fade) var(--ease)}
 header.site .wrap{max-width:none;width:100%;padding:var(--s-100) var(--s-400);border:0;border-radius:0;box-shadow:none}
 header.site .wrap::before{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;transition:opacity var(--t-fade) var(--ease)}
-header.site .logo{font-family:"Koshin Pop",var(--font);font-weight:900;font-size:20px}
+header.site .logo{font-family:"Koshin Head",var(--font);font-weight:800;font-size:20px}
 @media(max-width:720px){header.site .wrap{width:100%;padding:var(--s-75) var(--s-200)}}
 @media(min-width:721px){
   .on-blue header.site .wrap::before{opacity:0}
@@ -1065,9 +1065,9 @@ header.site .logo{font-family:"Koshin Pop",var(--font);font-weight:900;font-size
 .btn{border-radius:var(--r-full);padding:var(--s-75) var(--s-300);box-shadow:none}
 .btn.ghost{box-shadow:none}
 
-/* 見出し：恒紳ポップ */
+/* 見出し：M PLUS Rounded 1c ExtraBold（tools/headfont.py）。恒紳ポップはロゴにだけ残した */
 body.home h1,body.home h2,body.home h3,body.home .amt b,body.biz .page-head h1,body.biz .sec-head h2,.cta-band h2,.flow li::before{
-  font-family:"Koshin Pop",var(--font);font-weight:900;letter-spacing:0}
+  font-family:"Koshin Head",var(--font);font-weight:800;letter-spacing:0}
 
 /* ---------- ジオラマ ---------- */
 body.home main{padding:0}
@@ -1109,7 +1109,7 @@ body.home main{padding:0}
 .run-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-75) var(--s-300)}
 .run .run-actions .btn{margin:0}
 .stop[data-stop="6"] .run-link{color:var(--blue)}
-.is-3d .run-coins{display:flex;align-items:center;gap:var(--s-75);position:absolute;left:clamp(24px,4.4vw,72px);top:76px;margin:0;color:#fff;font-family:"Koshin Pop",var(--font);font-weight:900;font-size:18px;line-height:24px;opacity:0;transition:opacity 250ms linear;pointer-events:none}
+.is-3d .run-coins{display:flex;align-items:center;gap:var(--s-75);position:absolute;left:clamp(24px,4.4vw,72px);top:76px;margin:0;color:#fff;font-family:"Koshin Head",var(--font);font-weight:800;font-size:18px;line-height:24px;opacity:0;transition:opacity 250ms linear;pointer-events:none}
 .is-3d .run-coins.on{opacity:1}
 .run-coins i{width:18px;height:18px;border-radius:50%;background:var(--sun);box-shadow:inset 0 0 0 3px rgba(13,27,69,.25)}
 .run-coins b{font-weight:900;color:#fff}
@@ -1209,13 +1209,13 @@ body.home .note-row p,body.home .note-row .tags{display:none}
 .roll-in{display:grid;justify-items:center;gap:var(--s-600);padding:0 var(--s-300);text-align:center}
 .roll[open] .roll-in{animation:ksRoll 24s linear both}
 @keyframes ksRoll{from{transform:translateY(100dvh)}to{transform:translateY(calc(-100% + 100dvh))}}
-.roll h2{font:900 clamp(34px,7vw,64px)/1.2 "Koshin Pop",var(--font);color:var(--sun);margin:0}
+.roll h2{font:800 clamp(34px,7vw,64px)/1.2 "Koshin Head",var(--font);color:var(--sun);margin:0}
 .roll dl{display:grid;gap:var(--s-500);margin:0}
 .roll dt{font-size:13px;line-height:20px;color:rgba(255,255,255,.62)}
-.roll dd{margin:var(--s-50) 0 0;font:900 clamp(20px,4.4vw,30px)/1.5 "Koshin Pop",var(--font)}
+.roll dd{margin:var(--s-50) 0 0;font:800 clamp(20px,4.4vw,30px)/1.5 "Koshin Head",var(--font)}
 .roll-end{min-height:100dvh;display:grid;align-content:center;justify-items:center;gap:var(--s-300)}
 .roll-end p{margin:0;font-size:17px;line-height:30px;color:rgba(255,255,255,.86)}
-.roll-end .roll-thanks{font:900 clamp(26px,6vw,44px)/1.4 "Koshin Pop",var(--font);color:#fff}
+.roll-end .roll-thanks{font:800 clamp(26px,6vw,44px)/1.4 "Koshin Head",var(--font);color:#fff}
 .roll-end .btn{background:#fff;color:var(--text)}
 .roll-end .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
 @media(max-width:700px){.is-3d .run-coins .run-roll{margin:var(--s-50) 0 0}}
