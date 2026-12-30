@@ -19,3 +19,12 @@ zone_name = "koshinstudio.com"
 [[routes]]
 pattern = "koshinstudio.com/en/notes/*"
 zone_name = "koshinstudio.com"
+
+# ご相談フォームの受け口（contact.js）
+[[routes]]
+pattern = "koshinstudio.com/api/contact"
+zone_name = "koshinstudio.com"
+
+# フォームの内容をメールで送るための束ね（Email Routing。確認済みの宛先へだけ送れる）
+[[send_email]]
+name = "MAIL"
