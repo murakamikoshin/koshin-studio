@@ -16,7 +16,7 @@ Blender で模型を作り、光をテクスチャに焼き込んで、three.js 
 
 - **動き・カメラだけ直す**：`world.js` を直して `npx esbuild world.js --bundle --minify --format=esm --outfile=../../assets/world/world.js` → `python3 tools/biz-pages.py` → `node build.mjs`
 - **模型を直す**：`path.py` → `scene.py` → `bake.py 24` → `pack.py` → 上と同じ
-- 場面の文章は `tools/biz-pages.py` の `home_main`。見出しの字を足したら `tools/popfont.py`
+- 場面の文章は `tools/biz-pages.py` の `home_main`。見出しの字を足したら `tools/headfont.py`
 
 ## 決めたこと（2026-12-29）
 

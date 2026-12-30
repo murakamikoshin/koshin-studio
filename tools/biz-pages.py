@@ -191,7 +191,7 @@ home_main=f'''
           <div><dt>企画・設計・実装</dt><dd>Koshin Studio</dd></div>
           <div><dt>立体の模型</dt><dd>Blender で作り、光を焼き込みました</dd></div>
           <div><dt>動き</dt><dd>three.js</dd></div>
-          <div><dt>書体</dt><dd>Koshin Pop（自作の書体）</dd></div>
+          <div><dt>ロゴの書体</dt><dd>Koshin Pop（自作の書体）</dd></div>
           <div><dt>出演</dt><dd>弾幕メーカー<br>なぞってラン<br>INFINITY REFLECTION<br>すし積む<br>ドパガキ脱出！！</dd></div>
           <div><dt>コインを 12 枚集めた人</dt><dd>あなた</dd></div>
         </dl>
