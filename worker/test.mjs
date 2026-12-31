@@ -120,5 +120,50 @@ await check('/notes/tcg-store-matching/', { status: 200, asked: 'https://koshins
   console.log('meta  ' + Object.keys(META).length + ' 作品ぶん');
 }
 
+/* ご相談フォームの受け口（contact.js）。外へは送らず、送るはずの中身を受け取って確かめる */
+{
+  const { handleContact, mime, parse, TO, FROM } = await import('./contact.js');
+  const sent = [];
+  const env = { MAIL: { send: async (m) => { sent.push(m); } } };
+  const deps = { make: async (from, to, raw) => ({ from, to, raw }), tooSoon: async () => false };
+  const post = (body, headers = {}) => new Request('https://koshinstudio.com/api/contact', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'https://koshinstudio.com', ...headers }, body: JSON.stringify(body),
+  });
+  const good = { what: 'iPhone アプリ', when: '2〜3か月以内', budget: '10万〜30万円', name: '山田 太郎', email: 'taro@example.com', body: '予約を受け付けるアプリを作りたいです。' };
+  const expect = async (name, res, status, extra = () => true) => {
+    const r = await res; const j = await r.json().catch(() => ({}));
+    if (r.status !== status || !extra(j)) { console.error('× contact: ' + name, r.status, JSON.stringify(j)); bad = 1; }
+  };
+  await expect('ふつうに送れる', handleContact(post(good), env, deps), 200, (j) => j.ok === true);
+  if (sent.length !== 1) { console.error('× contact: 1 通だけ送るはずが ' + sent.length); bad = 1; }
+  else {
+    const { from, to, raw } = sent[0];
+    const bodyB64 = raw.split('\r\n\r\n')[1].replace(/\r\n/g, '');
+    const text = new TextDecoder().decode(Uint8Array.from(atob(bodyB64), (c) => c.charCodeAt(0)));
+    const ok = from === FROM && to === TO && /^Reply-To: <taro@example\.com>$/m.test(raw) && /^Subject: =\?UTF-8\?B\?/m.test(raw)
+      && text.includes('予約を受け付けるアプリ') && text.includes('山田 太郎') && !/[^\x00-\x7f]/.test(raw);
+    if (!ok) { console.error('× contact: メールの中身が違う\n' + raw.slice(0, 400)); bad = 1; }
+  }
+  await expect('メールアドレスが無い', handleContact(post({ ...good, email: '' }), env, deps), 400, (j) => j.error === 'email');
+  await expect('内容が空', handleContact(post({ ...good, body: '' }), env, deps), 400, (j) => j.error === 'body');
+  await expect('よそのサイトからの送信', handleContact(post(good, { Origin: 'https://example.com' }), env, deps), 403);
+  await expect('GET は受けない', handleContact(new Request('https://koshinstudio.com/api/contact'), env, deps), 405);
+  await expect('続けて送ると待たせる', handleContact(post(good), env, { ...deps, tooSoon: async () => true }), 429);
+  await expect('束ねが無ければ 503', handleContact(post(good), {}, deps), 503);
+  await expect('送れなかったら 502', handleContact(post(good), { MAIL: { send: async () => { throw new Error('x'); } } }, deps), 502);
+  const before = sent.length;
+  await expect('機械が埋める欄が入っていたら、送らずに成功を返す', handleContact(post({ ...good, website: 'http://spam' }), env, deps), 200);
+  if (sent.length !== before) { console.error('× contact: 迷惑な送信を送ってしまった'); bad = 1; }
+  /* 見出しの行に改行を混ぜて、宛先などを差し込めないこと */
+  const inj = parse({ ...good, name: 'a\r\nBcc: x@example.com', what: 'x\nSubject: y' });
+  const rawInj = mime({ subject: inj.subject, text: inj.text, replyTo: inj.f.email });
+  if (/^Bcc:/m.test(rawInj) || rawInj.split('\r\n').filter((l) => /^Subject:/.test(l)).length !== 1) { console.error('× contact: 見出しを差し込めてしまう'); bad = 1; }
+  if (parse({ ...good, email: 'a@b.com\r\nBcc: x@y.com' }).error !== 'email') { console.error('× contact: 改行入りのアドレスを通した'); bad = 1; }
+  /* 中継の入口から、ちゃんとここへ来ること */
+  const viaIndex = await mod.fetch(post(good), env);
+  if (viaIndex.status !== 503 && viaIndex.status !== 200 && viaIndex.status !== 502) { console.error('× contact: 入口から届かない ' + viaIndex.status); bad = 1; }
+  console.log('contact 受け口の判定 ' + (bad ? '×' : '○'));
+}
+
 console.log(bad ? '\n合わないところがあります' : '\n判定はすべて狙いどおり。');
 process.exit(bad);

@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="/assets/icon/icon-180.png?v=84e7f0e6">
 <link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="/style.css?v=60521c30">
+<link rel="stylesheet" href="/style.css?v=bed055c5">
 <meta name="google-adsense-account" content="ca-pub-3863314847163872">
 <link rel="preload" href="/vendor/fonts/ks-la-400.woff2?v=2a0eddea" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="https://koshinstudio.com/en/contact/">
@@ -49,18 +49,22 @@
       <p class="lead">Get in touch about work, corrections to an article, or questions. Everything happens by email.</p>
     </header>
     <div class="contact-grid">
-      <form class="ask" id="ask" data-mail="koshinstudio88@gmail.com" data-subject="Work inquiry" data-sep=": " data-copied="Copied. Paste it into an email to koshinstudio88@gmail.com." novalidate>
+      <form class="ask" id="ask" data-mail="koshinstudio88@gmail.com" data-subject="Work inquiry" data-sep=": " data-copied="Copied. Paste it into an email to koshinstudio88@gmail.com." data-lang="en" data-sending="Sending…" data-done-h="Sent" data-done-p="Thank you for getting in touch. You will usually get a reply at the address you entered within 2 days. If nothing arrives, please check your spam folder." data-done-copy="What you sent" data-e-email="Please check the email address." data-e-body="Please fill in the details." data-e-soon="Please wait about 30 seconds before sending again." data-e-send="It could not be sent. Please use “Send from your mail app” or “Copy the text” below." novalidate>
         <h2>Inquiry form</h2>
-        <p>Pick the options and fill in what you can. It makes a draft email for you. Leave blank anything that is undecided.</p>
+        <p>Pick the options, fill in what you can, and send. It reaches Koshin Studio by email. Leave blank anything that is undecided. You will usually get a reply by email within 2 days.</p>
         <fieldset><legend>What you want to build</legend><div class="chips"><label><input type="radio" name="what" value="iPhone app"><span>iPhone app</span></label><label><input type="radio" name="what" value="Browser game or web app"><span>Browser game or web app</span></label><label><input type="radio" name="what" value="Small tool"><span>Small tool</span></label><label><input type="radio" name="what" value="Website"><span>Website</span></label><label><input type="radio" name="what" value="Automation or data collection"><span>Automation or data collection</span></label><label><input type="radio" name="what" value="Not decided yet"><span>Not decided yet</span></label></div></fieldset>
         <div class="ask-two">
           <label><span>When you need it</span><select name="when" data-label="When you need it"><option>Not decided</option><option>Within 1 month</option><option>Within 2 to 3 months</option><option>Within 6 months</option></select></label>
           <label><span>Budget range</span><select name="budget" data-label="Budget range"><option>Decide after talking</option><option>Up to ¥30,000</option><option>¥30,000 to ¥100,000</option><option>¥100,000 to ¥300,000</option><option>Over ¥300,000</option></select></label>
         </div>
         <label><span>Details</span><textarea name="body" rows="5" data-label="Details" placeholder="What you want to build, and any apps or sites you have in mind as references"></textarea></label>
-        <label><span>Your name</span><input type="text" name="name" data-label="Your name" autocomplete="name"></label>
-        <div class="link-row"><button class="btn" type="submit">Create the email</button><button class="btn ghost" type="button" data-copy>Copy the text</button></div>
-        <p class="note" data-status aria-live="polite">Nothing you enter is sent from this page. Your mail app opens with the draft.</p>
+        <div class="ask-two">
+          <label><span>Your name</span><input type="text" name="name" data-label="Your name" autocomplete="name"></label>
+          <label><span>Email address</span><input type="email" name="email" data-label="Email address" autocomplete="email" inputmode="email" placeholder="Where the reply should go" required></label>
+        </div>
+        <label class="ask-hp" aria-hidden="true"><span>Website</span><input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        <div class="link-row"><button class="btn" type="submit">Send</button><button class="btn ghost" type="button" data-mailapp>Send from your mail app</button><button class="btn ghost" type="button" data-copy>Copy the text</button></div>
+        <p class="note" data-status role="status" aria-live="polite">What you enter is delivered to Koshin Studio by email and used only to reply to you. It is not stored on this site.</p>
       </form>
       <div>
         <h2>Or email directly</h2>
@@ -72,16 +76,32 @@
   </div>
   <script>
 (function(){var f=document.getElementById('ask');if(!f)return;
-var sep=f.dataset.sep,st=f.querySelector('[data-status]');
-function text(){var w=f.querySelector('input[name=what]:checked'),L=[];
-  L.push(f.querySelector('legend').textContent+sep+(w?w.value:''));
-  ['name','when','budget'].forEach(function(n){var e=f.elements[n];L.push(e.dataset.label+sep+e.value)});
+var D=f.dataset,sep=D.sep,st=f.querySelector('[data-status]'),btn=f.querySelector('button[type=submit]');
+function val(n){return f.elements[n].value.trim()}
+function what(){var w=f.querySelector('input[name=what]:checked');return w?w.value:''}
+function text(){var L=[];
+  L.push(f.querySelector('legend').textContent+sep+what());
+  ['name','email','when','budget'].forEach(function(n){var e=f.elements[n];L.push(e.dataset.label+sep+e.value)});
   L.push('');L.push(f.elements.body.dataset.label+sep);L.push(f.elements.body.value);return L.join('\n')}
-function subject(){var w=f.querySelector('input[name=what]:checked');return f.dataset.subject+(w?' ('+w.value+')':'')}
+function subject(){var w=what();return D.subject+(w?' ('+w+')':'')}
+function say(t,bad){st.textContent=t;st.classList.toggle('bad',!!bad)}
+function mailapp(){location.href='mailto:'+D.mail+'?subject='+encodeURIComponent(subject())+'&body='+encodeURIComponent(text())}
+f.querySelector('[data-mailapp]').addEventListener('click',mailapp);
 f.addEventListener('submit',function(e){e.preventDefault();
-  location.href='mailto:'+f.dataset.mail+'?subject='+encodeURIComponent(subject())+'&body='+encodeURIComponent(text())});
+  if(!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(val('email'))){say(D.eEmail,1);f.elements.email.focus();return}
+  if(val('body').length<5){say(D.eBody,1);f.elements.body.focus();return}
+  btn.disabled=true;say(D.sending);
+  fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang:D.lang,what:what(),when:val('when'),budget:val('budget'),name:val('name'),email:val('email'),body:f.elements.body.value,website:f.elements.website.value})})
+  .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {s:r.status,j:j}})})
+  .then(function(x){btn.disabled=false;
+    if(x.s===200&&x.j.ok){var sent=text(),box=document.createElement('div');box.className='ask ask-done';box.setAttribute('role','status');box.tabIndex=-1;
+      var h=document.createElement('h2');h.textContent=D.doneH;var p=document.createElement('p');p.textContent=D.doneP;
+      var d=document.createElement('details'),sm=document.createElement('summary');sm.textContent=D.doneCopy;var pre=document.createElement('pre');pre.textContent=sent;d.appendChild(sm);d.appendChild(pre);
+      box.appendChild(h);box.appendChild(p);box.appendChild(d);f.replaceWith(box);box.focus();return}
+    say(x.s===429?D.eSoon:x.j.error==='email'?D.eEmail:x.j.error==='body'?D.eBody:D.eSend,1)})
+  .catch(function(){btn.disabled=false;say(D.eSend,1)})});
 f.querySelector('[data-copy]').addEventListener('click',function(){var t=text();
-  function done(){st.textContent=f.dataset.copied}
+  function done(){say(D.copied)}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fallback)}else fallback();
   function fallback(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(_){}document.body.removeChild(a)}})})();
 </script>
