@@ -11049,9 +11049,15 @@ URL: https://koshinstudio.com/privacy/
 
   名前は自由に決められるので、本名を入れる必要はありません。
 
+## ご相談フォームから送られた内容
+
+  お問い合わせ (https://koshinstudio.com/contact/)のご相談フォームで「送信する」を押すと、入力されたお名前、メールアドレス、ご相談の内容が、Cloudflare の仕組みを通って Koshin Studio のメールに届きます。お返事と、その後のやり取りのためだけに使います。このサイトのサーバーには保存しません。届いたメールは、やり取りが終わったあとも記録として残します。消してほしいときは、メールでお知らせください。
+
+  続けて大量に送られるのを防ぐために、送信した端末の IP アドレスを 30 秒だけ印として覚えます。30 秒たつと消えます。
+
 ## 保存しないデータ
 
-  それ以外は何も集めていません。会員登録も、個人を追跡する仕組みもありません。広告は表示することがあります（下の「広告について」をご覧ください）。メールアドレス、電話番号、位置情報も一切受け取っていません。
+  それ以外は何も集めていません。会員登録も、個人を追跡する仕組みもありません。広告は表示することがあります（下の「広告について」をご覧ください）。ご相談フォームやメールでご自身から送っていただいた場合を除いて、メールアドレスは受け取っていません。電話番号と位置情報は一切受け取っていません。
 
   ただ、このサイトを公開している Cloudflare のアクセス集計（Cloudflare Web Analytics）は動いています。ページが何回開かれたかや、どのページがよく読まれているかを数えるためのもので、個人の追跡や広告には使っていません。
 
@@ -11256,6 +11262,10 @@ See all works (https://koshinstudio.com/en/works/)
       Can I just ask a question first?Yes. Email me even if the idea is not settled yet.
 
       How is the price decided?The prices on this page are starting points. The number of features and screens, and how much work after launch is included, change the total, so I send an estimate after hearing the details.
+
+      How soon will I get a reply?Usually within 2 days, by email. If nothing arrives, please check your spam folder and send it again.
+
+      How do the agreement and payment work?The order is confirmed when you reply to the estimate email with “Please go ahead with this.” Payment is by bank transfer. For orders under ¥100,000, payment is due in full after delivery. For orders of ¥100,000 or more, half is due at the start and the rest after delivery. If you need a written contract, please ask.
 
       Do we need a call or a meeting?No. Everything from the first inquiry to delivery happens by email. I do not do phone calls or video meetings. Where something needs to be seen, I send a working version or images.
 
@@ -12076,9 +12086,15 @@ Last updated December 2026
 
   You can use any name you like. It doesn't have to be your real name.
 
+## What you send through the inquiry form
+
+  When you press Send on the inquiry form on the Contact (https://koshinstudio.com/en/contact/) page, the name, email address and details you entered are delivered to Koshin Studio by email through Cloudflare. They are used only to reply to you and to continue that conversation. They are not stored on this site's servers. The email itself is kept as a record after the conversation ends. If you want it deleted, please say so by email.
+
+  To prevent a flood of submissions, the IP address of the sending device is remembered as a marker for 30 seconds, then discarded.
+
 ## What is not stored
 
-  Nothing else is collected. There is no registration and no mechanism to track individuals. We do not receive your email address, phone number or location.
+  Nothing else is collected. There is no registration and no mechanism to track individuals. We do not receive your email address unless you send it yourself through the inquiry form or by email. We never receive your phone number or location.
 
   The site runs Cloudflare Web Analytics, which counts how many times pages are opened and which pages are read. It is not used to track individuals or for advertising.
 

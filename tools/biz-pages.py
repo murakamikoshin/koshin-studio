@@ -156,6 +156,8 @@ FAQ_JA=[('相談だけでも大丈夫ですか','はい。作りたいものが�
  ('料金はどう決まりますか','このページの金額は目安です。機能や画面の数、公開後の運用をどこまで含めるかで変わるため、内容をうかがったうえでお見積もりします。'),
  ('どのくらいの期間でできますか','内容によって変わります。ご相談の際にご希望の時期をお知らせください。'),
  ('公開したあとの修正や運用もお願いできますか','はい、対応します。このサイトで公開しているアプリも、公開後に機能の追加と不具合の修正を続けています。'),
+ ('返信はどのくらいで届きますか','通常 2 日以内にメールでお返事します。届かない場合は、迷惑メールのフォルダをご確認のうえ、もう一度お送りください。'),
+ ('契約やお支払いはどうなりますか','お見積もりのメールに「この内容でお願いします」とご返信いただいた時点で、ご依頼の成立とします。お支払いは銀行振込です。10 万円未満のご依頼は納品後に一括で、10 万円以上のご依頼は着手時に半額、納品後に残りをお願いしています。契約書が必要な場合は、ご相談ください。'),
  ('打ち合わせや電話は必要ですか','必要ありません。ご相談から納品まで、やり取りはすべてメールで行います。お電話やビデオ会議での打ち合わせは行っていません。画面の確認が必要な所は、動くものや画像をお送りします。'),
  ('アカウントやパスワードを渡す必要はありますか','パスワードをうかがうことはありません。アプリの配信やサーバーはお客さまの名義でご用意いただき、作業が必要な所にメンバーとして招待していただきます。くわしくは<a href="/services/prepare/">ご用意いただくもの</a>にまとめています。'),
  ('Android アプリは作れますか','現在は iPhone・iPad 向けのアプリを制作しています。Android でも使いたい場合は、ブラウザで動く形での制作をご提案できます。')]
@@ -307,30 +309,36 @@ write('/services/index.html',shell('/about/index.html','Services：アプリ・�
 
 
 # ---------- ご相談フォーム ----------
-# 送信はしない。選んだ内容でメールの下書きを開く（mailto）。メールアプリがない人のためにコピーもできる
+# このページから送る（worker/contact.js の POST /api/contact。Koshin Studio のメールに届き、返信はふつうのメールで返す）。
+# 送れなかったときのために、メールアプリの下書きを開く道（mailto）とコピーも残してある
 MAIL='koshinstudio88@gmail.com'
-ASK_JA=dict(h='ご相談フォーム',p='選んで入力すると、ご相談のメールの下書きができます。決まっていない所は空欄のままで問題ありません。',
+ASK_JA=dict(h='ご相談フォーム',p='選んで入力して送ると、Koshin Studio にメールで届きます。決まっていない所は空欄のままで問題ありません。通常 2 日以内に、メールでお返事します。',
  subject='制作のご相談',
  what=('作りたいもの',['iPhone アプリ','ブラウザゲーム・Web アプリ','小さなツール','Web サイト','自動化・データ収集','まだ決まっていない']),
  when=('ご希望の時期',['決まっていない','1か月以内','2〜3か月以内','半年以内']),
  budget=('ご予算の目安',['相談して決めたい','3万円まで','3万〜10万円','10万〜30万円','30万円以上']),
- body=('内容','作りたいものの内容や、参考にされているアプリやサイトなど'),name=('お名前',''),
- send='メールを作成する',copy='内容をコピーする',
- note='入力した内容は、このページからは送信されません。お使いのメールアプリが開きます。',
+ body=('内容','作りたいものの内容や、参考にされているアプリやサイトなど'),name=('お名前',''),email=('メールアドレス','お返事の宛先です'),
+ send='送信する',copy='内容をコピーする',mailapp='メールアプリで送る',lang='ja',
+ note='入力した内容は Koshin Studio のメールに届き、お返事のためだけに使います。このサイトには保存しません。',
+ sending='送信しています…',done_h='送信しました',done_p='ご相談ありがとうございます。通常 2 日以内に、ご入力のメールアドレスへお返事します。届かない場合は、迷惑メールのフォルダもご確認ください。',done_copy='送った内容',
+ e_email='メールアドレスをご確認ください。',e_body='内容をご記入ください。',e_soon='続けての送信はできません。30 秒ほど待ってから、もう一度お試しください。',e_send='送信できませんでした。お手数ですが、下の「メールアプリで送る」か「内容をコピーする」をお使いください。',
  copied='コピーしました。メールに貼り付けて '+MAIL+' までお送りください。',sep='：')
-ASK_EN=dict(h='Inquiry form',p='Pick the options and fill in what you can. It makes a draft email for you. Leave blank anything that is undecided.',
+ASK_EN=dict(h='Inquiry form',p='Pick the options, fill in what you can, and send. It reaches Koshin Studio by email. Leave blank anything that is undecided. You will usually get a reply by email within 2 days.',
  subject='Work inquiry',
  what=('What you want to build',['iPhone app','Browser game or web app','Small tool','Website','Automation or data collection','Not decided yet']),
  when=('When you need it',['Not decided','Within 1 month','Within 2 to 3 months','Within 6 months']),
  budget=('Budget range',['Decide after talking','Up to ¥30,000','¥30,000 to ¥100,000','¥100,000 to ¥300,000','Over ¥300,000']),
- body=('Details','What you want to build, and any apps or sites you have in mind as references'),name=('Your name',''),
- send='Create the email',copy='Copy the text',
- note='Nothing you enter is sent from this page. Your mail app opens with the draft.',
+ body=('Details','What you want to build, and any apps or sites you have in mind as references'),name=('Your name',''),email=('Email address','Where the reply should go'),
+ send='Send',copy='Copy the text',mailapp='Send from your mail app',lang='en',
+ note='What you enter is delivered to Koshin Studio by email and used only to reply to you. It is not stored on this site.',
+ sending='Sending…',done_h='Sent',done_p='Thank you for getting in touch. You will usually get a reply at the address you entered within 2 days. If nothing arrives, please check your spam folder.',done_copy='What you sent',
+ e_email='Please check the email address.',e_body='Please fill in the details.',e_soon='Please wait about 30 seconds before sending again.',e_send='It could not be sent. Please use “Send from your mail app” or “Copy the text” below.',
  copied='Copied. Paste it into an email to '+MAIL+'.',sep=': ')
 def ask_form(a):
     chips=''.join(f'<label><input type="radio" name="what" value="{v}"><span>{v}</span></label>' for v in a['what'][1])
     opt=lambda xs:''.join(f'<option>{v}</option>' for v in xs)
-    return f'''<form class="ask" id="ask" data-mail="{MAIL}" data-subject="{a['subject']}" data-sep="{a['sep']}" data-copied="{a['copied']}" novalidate>
+    msg=' '.join(f'data-{k.replace("_","-")}="{a[k]}"' for k in ('sending','done_h','done_p','done_copy','e_email','e_body','e_soon','e_send'))
+    return f'''<form class="ask" id="ask" data-mail="{MAIL}" data-subject="{a['subject']}" data-sep="{a['sep']}" data-copied="{a['copied']}" data-lang="{a['lang']}" {msg} novalidate>
         <h2>{a['h']}</h2>
         <p>{a['p']}</p>
         <fieldset><legend>{a['what'][0]}</legend><div class="chips">{chips}</div></fieldset>
@@ -339,22 +347,42 @@ def ask_form(a):
           <label><span>{a['budget'][0]}</span><select name="budget" data-label="{a['budget'][0]}">{opt(a['budget'][1])}</select></label>
         </div>
         <label><span>{a['body'][0]}</span><textarea name="body" rows="5" data-label="{a['body'][0]}" placeholder="{a['body'][1]}"></textarea></label>
-        <label><span>{a['name'][0]}</span><input type="text" name="name" data-label="{a['name'][0]}" autocomplete="name"></label>
-        <div class="link-row"><button class="btn" type="submit">{a['send']}</button><button class="btn ghost" type="button" data-copy>{a['copy']}</button></div>
-        <p class="note" data-status aria-live="polite">{a['note']}</p>
+        <div class="ask-two">
+          <label><span>{a['name'][0]}</span><input type="text" name="name" data-label="{a['name'][0]}" autocomplete="name"></label>
+          <label><span>{a['email'][0]}</span><input type="email" name="email" data-label="{a['email'][0]}" autocomplete="email" inputmode="email" placeholder="{a['email'][1]}" required></label>
+        </div>
+        <label class="ask-hp" aria-hidden="true"><span>Website</span><input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        <div class="link-row"><button class="btn" type="submit">{a['send']}</button><button class="btn ghost" type="button" data-mailapp>{a['mailapp']}</button><button class="btn ghost" type="button" data-copy>{a['copy']}</button></div>
+        <p class="note" data-status role="status" aria-live="polite">{a['note']}</p>
       </form>'''
 ASK_JS='''<script>
 (function(){var f=document.getElementById('ask');if(!f)return;
-var sep=f.dataset.sep,st=f.querySelector('[data-status]');
-function text(){var w=f.querySelector('input[name=what]:checked'),L=[];
-  L.push(f.querySelector('legend').textContent+sep+(w?w.value:''));
-  ['name','when','budget'].forEach(function(n){var e=f.elements[n];L.push(e.dataset.label+sep+e.value)});
+var D=f.dataset,sep=D.sep,st=f.querySelector('[data-status]'),btn=f.querySelector('button[type=submit]');
+function val(n){return f.elements[n].value.trim()}
+function what(){var w=f.querySelector('input[name=what]:checked');return w?w.value:''}
+function text(){var L=[];
+  L.push(f.querySelector('legend').textContent+sep+what());
+  ['name','email','when','budget'].forEach(function(n){var e=f.elements[n];L.push(e.dataset.label+sep+e.value)});
   L.push('');L.push(f.elements.body.dataset.label+sep);L.push(f.elements.body.value);return L.join('\\n')}
-function subject(){var w=f.querySelector('input[name=what]:checked');return f.dataset.subject+(w?' ('+w.value+')':'')}
+function subject(){var w=what();return D.subject+(w?' ('+w+')':'')}
+function say(t,bad){st.textContent=t;st.classList.toggle('bad',!!bad)}
+function mailapp(){location.href='mailto:'+D.mail+'?subject='+encodeURIComponent(subject())+'&body='+encodeURIComponent(text())}
+f.querySelector('[data-mailapp]').addEventListener('click',mailapp);
 f.addEventListener('submit',function(e){e.preventDefault();
-  location.href='mailto:'+f.dataset.mail+'?subject='+encodeURIComponent(subject())+'&body='+encodeURIComponent(text())});
+  if(!/^[^\\s@]+@[^\\s@]+\\.[A-Za-z]{2,}$/.test(val('email'))){say(D.eEmail,1);f.elements.email.focus();return}
+  if(val('body').length<5){say(D.eBody,1);f.elements.body.focus();return}
+  btn.disabled=true;say(D.sending);
+  fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang:D.lang,what:what(),when:val('when'),budget:val('budget'),name:val('name'),email:val('email'),body:f.elements.body.value,website:f.elements.website.value})})
+  .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {s:r.status,j:j}})})
+  .then(function(x){btn.disabled=false;
+    if(x.s===200&&x.j.ok){var sent=text(),box=document.createElement('div');box.className='ask ask-done';box.setAttribute('role','status');box.tabIndex=-1;
+      var h=document.createElement('h2');h.textContent=D.doneH;var p=document.createElement('p');p.textContent=D.doneP;
+      var d=document.createElement('details'),sm=document.createElement('summary');sm.textContent=D.doneCopy;var pre=document.createElement('pre');pre.textContent=sent;d.appendChild(sm);d.appendChild(pre);
+      box.appendChild(h);box.appendChild(p);box.appendChild(d);f.replaceWith(box);box.focus();return}
+    say(x.s===429?D.eSoon:x.j.error==='email'?D.eEmail:x.j.error==='body'?D.eBody:D.eSend,1)})
+  .catch(function(){btn.disabled=false;say(D.eSend,1)})});
 f.querySelector('[data-copy]').addEventListener('click',function(){var t=text();
-  function done(){st.textContent=f.dataset.copied}
+  function done(){say(D.copied)}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fallback)}else fallback();
   function fallback(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(_){}document.body.removeChild(a)}})})();
 </script>'''
@@ -408,6 +436,8 @@ FLOW_EN=[('Tell me what you need','Use the form or email to say what you want to
  ('Launch and after','I handle the release to the App Store or the server. Fixes and new features after launch can be arranged.')]
 FAQ_EN=[('Can I just ask a question first?','Yes. Email me even if the idea is not settled yet.'),
  ('How is the price decided?','The prices on this page are starting points. The number of features and screens, and how much work after launch is included, change the total, so I send an estimate after hearing the details.'),
+ ('How soon will I get a reply?','Usually within 2 days, by email. If nothing arrives, please check your spam folder and send it again.'),
+ ('How do the agreement and payment work?','The order is confirmed when you reply to the estimate email with “Please go ahead with this.” Payment is by bank transfer. For orders under ¥100,000, payment is due in full after delivery. For orders of ¥100,000 or more, half is due at the start and the rest after delivery. If you need a written contract, please ask.'),
  ('Do we need a call or a meeting?','No. Everything from the first inquiry to delivery happens by email. I do not do phone calls or video meetings. Where something needs to be seen, I send a working version or images.'),
  ('Do I have to hand over an account or a password?','No. I never ask for a password. The developer account and servers stay in your name, and you invite me as a member where the work needs it. The details are on <a href="/en/services/prepare/">What to prepare</a>.'),
  ('Do you build Android apps?','Right now I build for iPhone and iPad. If you also need Android, I can suggest building it to run in the browser.')]

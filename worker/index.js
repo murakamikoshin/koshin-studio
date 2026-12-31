@@ -50,6 +50,7 @@ const MOVED = {
 import { MOVED_NOTES } from './moved-notes.js';
 import { aboutHtml } from './about.js';
 import { META } from './meta.js';
+import { handleContact } from './contact.js';
 
 /* 遊ぶ画面の入口に、検索と共有のための札を「無いものだけ」足す（meta.js。build.mjs が data/works.json から書く）。
    作品の側が自分で書いた札（title・description・og:image など）は、上書きしない。
@@ -80,7 +81,7 @@ function metaFill(meta, self, seen) {
 }
 
 export default {
-  async fetch(request) {
+  async fetch(request, env) {
     const url = new URL(request.url);
 
     /* /notes/ と /en/notes/：束ねた旧記事だけ 301 で送り、ほかはそのまま Pages へ通す */
@@ -90,6 +91,9 @@ export default {
       if (to) return Response.redirect(url.origin + to, 301);
       return fetch(request);
     }
+
+    /* ご相談フォームの受け口（contact.js） */
+    if (url.pathname === '/api/contact') return handleContact(request, env);
 
     const m = url.pathname.match(/^\/(play|app)(?:\/([A-Za-z0-9_-]+)(\/.*)?)?\/?$/);
     if (!m) return new Response('Not found', { status: 404 });
